@@ -1,0 +1,18 @@
+#info
+02:00:00:00:04:10
+Successfully set STA MAC: 02:00:00:00:00:E1
+02:00:00:00:04:10
+Successfully set STA MAC: 02:00:00:00:00:E1
+RAM Free: 142148 bytes
+Firmware: Marauder
+Version: v1.10.2
+Hardware: Marauder v6.1
+ESP-IDF: v5.5.1-710-g8410210c9a
+WSL Bypass: enabled
+Station MAC: 02:00:00:00:00:E1
+AP MAC: 02:00:00:00:04:10
+RAM Free: 142148 bytes
+SD Card: Not Connected
+SD Card Size: 0
+Battery Monitor: not supported
+> 

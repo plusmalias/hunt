@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- HackRF One (and PortaPack in HackRF mode) -->
+    <usb-device vendor-id="7504" product-id="24713" />
+    <!-- PortaPack Mayhem (serial mode): Hunt can switch it into HackRF mode -->
+    <usb-device vendor-id="7504" product-id="24600" />
+    <!-- ESP32 Marauder board over CH340/CH341 USB-serial (6790 = 0x1A86) -->
+    <usb-device vendor-id="6790" product-id="29987" />
+    <usb-device vendor-id="6790" product-id="21795" />
+    <usb-device vendor-id="6790" product-id="29986" />
+</resources>

@@ -1,0 +1,37 @@
+{
+  "id": "trackers",
+  "name": "Item trackers",
+  "category": "TRACKER",
+  "source": "Bluetooth SIG 16-bit UUID member registry, verified 2026-10-31. The rule engine only uses unambiguous accessory service UUIDs for broad UI labelling; TrackerParser is authoritative for manufacturer payloads and shared UUIDs, including Google FMDN versus Eddystone (state, battery, DULT).",
+  "version": 2,
+  "rules": [
+    {
+      "id": "apple_findmy",
+      "label": "Apple Find My",
+      "threat": "NOTABLE",
+      "serviceUuids": [64836],
+      "note": "Find My Network accessory service 0xFD44. Apple company ID 0x004C alone is intentionally insufficient; ordinary Apple devices use it too."
+    },
+    {
+      "id": "samsung_smarttag",
+      "label": "Samsung SmartTag",
+      "threat": "NOTABLE",
+      "serviceUuids": [64858, 64857],
+      "note": "0xFD5A registered, 0xFD59 unregistered (SIG → Samsung)."
+    },
+    {
+      "id": "tile",
+      "label": "Tile",
+      "threat": "NOTABLE",
+      "serviceUuids": [65261, 65260, 64900],
+      "note": "0xFEED, 0xFEEC, 0xFD84 (SIG → Tile, Inc.)."
+    },
+    {
+      "id": "chipolo",
+      "label": "Chipolo",
+      "threat": "NOTABLE",
+      "serviceUuids": [65075, 65125],
+      "note": "0xFE33, 0xFE65 (SIG → CHIPOLO d.o.o.)."
+    }
+  ]
+}

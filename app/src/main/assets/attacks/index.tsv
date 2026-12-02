@@ -1,0 +1,8 @@
+cred	Credential login (baseline)	A plain 'sign in to continue' page. Your control condition — compare the clever techniques against it.
+social	Social-media login	A generic social-network login — the most phished category by volume.
+webmail	Webmail login	Email is the master key that resets everything else.
+bitb	Browser-in-the-Browser	Draws a fake browser pop-up with a spoofed address bar + padlock inside the page, defeating 'check the URL'.
+oauth	OAuth consent phishing	Asks the victim to 'Allow' an app access — hands over a token, so MFA doesn't help and it survives password changes.
+mfa	MFA / OTP real-time relay	Takes the password then the OTP, the shape a live relay uses to step through MFA inside the code's window.
+clickfix	ClickFix / paste-jacking	A fake 'verify you are human' that tells the victim to paste a command — a 2024-era delivery trick. (Lab payload is a harmless marker.)
+smuggle	HTML smuggling (delivery)	Assembles the 'download' in the browser via JS/blob so no file crosses the network for a filter to scan. (Lab file is benign.)

@@ -1,0 +1,776 @@
+# cid_hex	kind	brand	model — Bluetooth SIG validated company IDs (verified against ref/company_identifiers.yaml)
+0001	PHONE	Nokia	Nokia phone / accessory
+0004	TV_MEDIA	Toshiba	Toshiba TV / appliance
+0008	PHONE	Motorola	Motorola phone / radio accessory
+000D	TOOL	Texas Instruments	Texas Instruments tool / trade instrument
+0014	SMART_HOME	Mitsubishi Electric	Mitsubishi Electric air conditioner
+0019	MILITARY	Rohde & Schwarz	Rohde & Schwarz RF monitoring / DF gear
+001B	HEALTH	Signia Technologies	Signia hearing aid
+001F	NETWORK	AVM Berlin	AVM FRITZ!Box router
+0024	PHONE	Alcatel	Alcatel phone / mobile modem
+003A	TV_MEDIA	Panasonic Holdings	Panasonic TV / appliance
+0040	COMPUTER	Seiko Epson	Epson printer / projector
+0043	VEHICLE	Parrot	Parrot automotive kit / drone
+0044	RETAIL_POS	Socket Mobile	Socket Mobile retail barcode scanner
+0055	AUDIO	Plantronics	Poly / Plantronics headset
+0056	PHONE	Sony Ericsson	Sony mobile / accessory
+0057	AUDIO	Harman International Industries	Harman / JBL audio
+0058	TV_MEDIA	Vizio	Vizio smart TV / soundbar
+005C	SMART_HOME	Belkin	Belkin Wemo / SoundForm / router
+0067	HEALTH	GN Hearing	GN Hearing / ReSound hearing aid
+0068	VEHICLE	General Motors	GM vehicle
+0069	HEALTH	A&D Engineering	A&D Medical blood-pressure monitor
+006B	WEARABLE	Polar Electro	Polar fitness wearable
+0087	WEARABLE	Garmin International	Garmin wearable
+0089	HEALTH	GN Hearing	GN Hearing / Jabra hearing aid
+008B	TOOL	Topcon Positioning Systems	Topcon survey / construction tool
+008C	BEACON	Gimbal	Gimbal proximity beacon
+0095	SMART_HOME	NEC Lighting	NEC Lighting smart home / building device
+009B	VEHICLE	Jiangsu Toppower Automotive Electronics	Jiangsu Toppower Automotive Electronics vehicle / mobility device
+009E	AUDIO	Bose	Bose audio
+009F	WEARABLE	Suunto	Suunto sports watch
+00A4	SMART_HOME	LINAK	LINAK adjustable bed / desk
+00AA	RETAIL_POS	CAEN RFID	CAEN retail / industrial RFID reader
+00B1	WEARABLE	Saris Cycling Group	Saris Cycling Group wearable / sports device
+00B9	SMART_HOME	Johnson Controls	Johnson Controls / Tyco building BMS
+00BA	HEALTH	Starkey Hearing Technologies	Starkey hearing aid
+00C4	TV_MEDIA	LG Electronics	LG smart TV / ThinQ device
+00C5	ENVIRONMENT	Onset HOBO	Onset HOBO weather / flood water-level logger
+00C7	TRACKER	Quuppa	Quuppa AoA people / asset tracker
+00CC	AUDIO	Beats Electronics	Beats audio
+00CE	SMART_HOME	Eve Systems	Eve Systems HomeKit accessory
+00D0	HEALTH	Dexcom	Dexcom continuous glucose monitor
+00D1	WEARABLE	Polar	Polar fitness watch / heart-rate strap
+00D9	AUDIO	Voyetra Turtle Beach	Turtle Beach gaming headset
+00DB	HEALTH	Snuza	Snuza baby breathing monitor
+00DC	HEALTH	Procter & Gamble	Oral-B smart toothbrush
+00E0	PHONE	Google	Google / Android / Pixel / Nest device
+00EA	EMERGENCY	Nielsen-Kellerman	Kestrel ballistics weather meter
+00F0	RETAIL_POS	PayPal	PayPal / Zettle mobile POS reader
+00F3	RETAIL_POS	Kent Displays	Kent e-paper retail shelf display
+00FE	TOOL	Stanley Black and Decker	DeWalt / Stanley Black & Decker tool
+0103	AUDIO	Bang & Olufsen	Bang & Olufsen audio
+0104	TRACKER	PLUS Location Systems	PLUS Location Systems RTLS tracker
+0107	HEALTH	Demant	Demant / Oticon hearing aid
+010E	VEHICLE	Audi AG	Audi vehicle
+0111	INPUT	Steelseries ApS	SteelSeries gaming peripheral
+0118	BEACON	Radius Networks	Radius Networks beacon
+011B	NETWORK	HPE Aruba	Aruba / HPE enterprise Wi-Fi & BLE AP
+011E	VEHICLE	Škoda	Škoda vehicle BLE
+011F	VEHICLE	Volkswagen AG	Volkswagen vehicle
+0120	VEHICLE	Porsche AG	Porsche vehicle
+0124	LOCK	HID Global	HID Global access control
+0127	VEHICLE	Salutica Allied Solutions	FOBO TPMS tire sensor
+0128	FLEET	GPSI Group	GPSI Group AU GPS fleet tracker
+012C	TOOL	TEMEC Instruments	TEMEC Instruments tool / trade instrument
+012D	UNKNOWN	Sony	Sony device
+012E	LOCK	ASSA	ASSA ABLOY / Lockwood smart lock
+012F	VEHICLE	Clarion	Clarion car / marine head unit
+0133	SMART_HOME	Blue Maestro	Blue Maestro temp / humidity logger
+0136	SMART_HOME	Silvair	Silvair commercial BLE Mesh lighting
+013B	LOCK	Allegion	Schlage / Allegion smart lock
+0140	VEHICLE	Alpine	Alpine car head unit / audio
+014A	AUDIO	Tivoli Audio	Tivoli Audio home radio
+014B	LOCK	Master Lock	Master Lock Bluetooth padlock
+014D	VEHICLE	HUIZHOU DESAY SV AUTOMOTIVE	HUIZHOU DESAY SV AUTOMOTIVE vehicle / mobility device
+0150	AUDIO	Pioneer	Pioneer home audio
+0155	SMART_HOME	NETATMO	Netatmo weather / thermostat
+0157	WEARABLE	Anhui Huami Information Technology	Huami / Amazfit wearable
+015D	BEACON	Estimote	Estimote beacon
+015E	LOCK	Unikey Technologies	Kevo / UniKey smart lock
+0165	TOOL	Milwaukee Electric Tools	Milwaukee ONE-KEY power tool
+0167	HEALTH	Ascensia	Contour Next blood glucose meter
+016D	HEALTH	LifeScan	OneTouch blood glucose meter
+0170	HEALTH	Roche Diabetes Care AG	Roche Accu-Chek glucose meter
+0171	SMART_HOME	Amazon	Amazon Echo / Ring / Sidewalk device
+0176	LOCK	SentriLock	SentriLock real-estate BLE lockbox
+0178	WEARABLE	Casio	Casio G-Shock / Edifice Bluetooth watch
+017C	VEHICLE	Mercedes-Benz Group AG	Mercedes-Benz vehicle
+0183	WEARABLE	Disney	Disney MagicBand+ / smart toy
+018B	COMPUTER	Konica Minolta	Konica Minolta office printer / copier
+018E	PHONE	Google	Google / Android / Nest device
+0194	AUDIO	Acoustic Stream	Acoustic Stream audio device
+0196	LOCK	Paxton Access	Paxton access control
+0199	LOCK	SALTO SYSTEMS S.L	SALTO electronic lock
+01A4	EMERGENCY	MSA Safety	MSA firefighter SCBA / LUNAR / ALTAIR
+01A5	WEARABLE	Icon Health and Fitness	iFIT / NordicTrack fitness
+01A9	COMPUTER	Canon	Canon printer / camera
+01B0	RETAIL_POS	Star Micronics	Star Micronics POS printer
+01B5	SMART_HOME	Nest Labs	Google Nest device
+01B7	SMART_HOME	GE Appliances	GE smart home appliance
+01BA	WEARABLE	SPIA Cycling	SPIA Cycling wearable / sports device
+01BB	HEALTH	Cochlear Bone Anchored Solutions	Cochlear implant processor
+01C8	LOCK	Danalock	Danalock / Poly-Control smart lock
+01CA	EMERGENCY	Laerdal Medical	Laerdal Medical EMS resuscitation gear
+01CB	SMART_HOME	Fetch My Pet	Fetch My Pet smart collar
+01CF	SMART_HOME	BSH	BSH (Bosch / Siemens) appliance
+01D1	LOCK	August Home	August smart lock
+01D9	SMART_HOME	Savant Systems	Savant smart home controller
+01DA	INPUT	Logitech International SA	Logitech peripheral
+01DD	HEALTH	Koninklijke Philips N.V	Philips Sonicare / personal care
+01DE	TOOL	Minelab Electronics Pty Limited	Minelab metal detector
+01E0	HEALTH	WS Audiology Denmark	WS Audiology / Signia hearing aid
+01E3	TOOL	Caterpillar	Caterpillar heavy machinery telemetry
+01F1	RETAIL_POS	Zebra Technologies	Zebra commercial scanner / printer
+01F2	ENERGY	Itron	Itron utility smart meter
+01F9	HEALTH	Medtronic	Medtronic insulin pump / CGM
+01FC	WEARABLE	Wahoo Fitness	Wahoo fitness / bike computer
+01FD	BEACON	Kontakt Micro-Location Sp. z o.o	Kontakt.io beacon
+01FE	SMART_HOME	Radio Systems	PetSafe smart pet feeder / door
+0200	RETAIL_POS	Verifone Systems Pte	Verifone EFTPOS terminal
+020B	VEHICLE	Jaguar Land Rover Limited	Jaguar Land Rover vehicle
+020E	HEALTH	Omron Healthcare	Omron health monitor
+021B	NETWORK	Cisco Systems	Cisco network device
+0225	SMART_HOME	Nestlé Nespresso S.A	Nespresso smart coffee machine
+022B	VEHICLE	Tesla	Tesla vehicle
+022E	ENERGY	Siemens AG	Siemens energy / building controller
+0236	SMART_HOME	Pitpatpet	PitPat pet activity collar
+0243	HEALTH	Masimo	Masimo pulse oximeter
+024C	RETAIL_POS	Blue Clover	Blue Clover POS / barcode device
+0258	AUDIO	Devialet SA	Devialet wireless speaker
+025D	COMPUTER	Lexmark International	Lexmark printer
+025E	TOOL	Fluke	Fluke test instrument
+025F	LAW_ENFORCEMENT	Yardarm Technologies	Yardarm firearm holster telemetry sensor
+0272	VEHICLE	Alps Alpine	Alps Alpine automotive BLE module
+0275	FLEET	Geotab	Geotab fleet tracker
+0278	MARINE	Johnson Outdoors	Minn Kota / Humminbird marine electronics
+027D	PHONE	HUAWEI Technologies	Huawei phone / wearable
+0282	HEALTH	Sonova AG	Sonova / Phonak hearing aid
+0295	HEALTH	Sivantos	Sivantos / Signia hearing aid
+02A0	CAMERA_IOT	Polaroid / Impossible	Polaroid / Impossible instant camera
+02A4	LOCK	PACLOCK	Pacific Lock smart padlock
+02A6	SMART_HOME	Robert Bosch	Bosch smart home / power tool
+02AB	RETAIL_POS	BBPOS	BBPOS / Stripe EFTPOS card reader
+02B2	WEARABLE	Oura Health	Oura smart ring
+02B6	ENERGY	Schneider Electric	Schneider Electric / Clipsal Wiser
+02B9	SMART_HOME	Rinnai	Rinnai hot water / aircon
+02C0	TOOL	Dash Robotics	Dash Robotics tool / trade instrument
+02C3	TOOL	Techtronic Power Tools Technology Limited	TTI / Ryobi / AEG power tool
+02C5	COMPUTER	Lenovo (Singapore) Pte	Lenovo PC / tablet
+02D0	TOOL	3M	3M Peltor / industrial PPE headset
+02D5	HEALTH	OMRON	Omron health monitor
+02DE	LOCK	Samsung SDS	Samsung SDS smart door lock
+02E1	ENERGY	Victron Energy BV	Victron solar / battery device
+02EA	SMART_HOME	Fujitsu Limited	Fujitsu air conditioner
+02ED	WEARABLE	HTC	HTC VIVE VR / smartphone
+02EE	WEARABLE	Citizen	Citizen Bluetooth watch
+02F2	CAMERA_IOT	GoPro	GoPro action camera
+02FB	HEALTH	Clarius	Clarius handheld ultrasound
+0304	WEARABLE	Oura	Oura smart ring
+0308	EMERGENCY	Surefire	SureFire tactical weapon light / switch
+030B	SMART_HOME	Magnitude Lighting Converters	Magnitude Lighting Converters smart home / building device
+030C	TOOL	Hilti AG	Hilti construction tool
+0328	SMART_HOME	Grundfos	Grundfos commercial building / pool pump
+0333	LOCK	Mul-T-Lock	Mul-T-Lock electronic security lock
+0334	SMART_HOME	Airthings ASA	Airthings air-quality monitor
+0345	BEACON	Locus Positioning	Locus indoor positioning beacon
+0346	SMART_HOME	Acuity Brands Lighting	Acuity Brands smart lighting
+034D	LAW_ENFORCEMENT	TASER International	Axon / TASER equipment
+034F	RETAIL_POS	Heartland	Heartland payment / POS terminal
+0356	LOCK	Spectrum Brands	Kwikset / Spectrum Brands smart lock
+0359	HEALTH	Novotec Medical	Novotec Medical health / medical device
+035C	ENERGY	Eaton	Eaton electrical / building power
+0360	HEALTH	Insulet	Insulet Omnipod insulin pump
+0364	WEARABLE	Favero Electronics Srl	Favero Assioma cycling power meter
+036A	HEALTH	SetPoint Medical	SetPoint Medical health / medical device
+036D	TRACKER	AirBolt	AirBolt GPS / BLE tracker
+036E	FLEET	MOTIVE TECHNOLOGIES	Motive (KeepTruckin) vehicle tracker
+0374	SMART_HOME	Holman Industries	Holman AU smart garden tap / weather
+0376	TOOL	Electronic Temperature Instruments	Electronic Temperature Instruments tool / trade instrument
+0377	SMART_HOME	Plejd	Plejd smart dimmer / building lighting
+037B	SMART_HOME	Apption Labs	MEATER wireless meat thermometer
+0381	TV_MEDIA	Sharp	Sharp TV / appliance
+038A	SMART_HOME	Kohler Mira Limited	Kohler Mira digital shower
+038D	HEALTH	Resmed	ResMed CPAP device
+038F	SMART_HOME	Xiaomi	Xiaomi device
+0397	SMART_HOME	LEGO	LEGO Powered Up smart hub / toy
+0399	CAMERA_IOT	Nikon	Nikon digital camera (SnapBridge)
+03A1	CAMERA_IOT	Alpine Labs	Alpine Labs camera trigger / slider
+03A2	TOOL	Candura Instruments	Candura Instruments tool / trade instrument
+03A6	HEALTH	Medela	Medela smart breast pump
+03A7	TRACKER	AeroScout	AeroScout enterprise RTLS tag
+03B3	TOOL	Midwest Instruments & Controls	Midwest Instruments & Controls tool / trade instrument
+03B8	TOOL	A-Safe	A-Safe warehouse impact safety barrier
+03BB	HEALTH	Abbott	Abbott FreeStyle Libre CGM
+03C2	CAMERA_IOT	Snapchat	Snap Spectacles glasses
+03C3	SMART_HOME	Casambi Technologies	Casambi BLE mesh lighting
+03C5	HEALTH	Abbott Medical	Abbott medical sensor
+03C9	SURVEILLANCE_HUB	Gallagher	Gallagher security / access controller
+03D5	CAMERA_IOT	Wyzelink Systems	Wyzelink camera / IoT
+03DD	TOOL	Andreas Stihl AG & Co. KG	Stihl outdoor power equipment
+03E6	TOOL	IoT Instruments	IoT Instruments tool / trade instrument
+03E7	WEARABLE	TRUE Fitness Technology	TRUE Fitness Technology wearable / sports device
+03F1	SMART_HOME	Hestan Smart Cooking	Hestan Cue smart cookware
+03FB	HEALTH	Nox Medical	Nox Medical health / medical device
+03FD	TOOL	Trimble	Trimble survey / GNSS tool
+03FF	HEALTH	Withings	Withings health monitor
+0407	AUDIO	Swiss Audio SA	Swiss Audio SA audio device
+040D	ENERGY	NorthStar Battery Company	NorthStar Battery Company solar / battery / energy device
+0410	TOOL	Fender Musical Instruments	Fender Musical Instruments tool / trade instrument
+041E	COMPUTER	Dell Computer	Dell PC / monitor
+0426	TOOL	Husqvarna	Husqvarna outdoor equipment
+042A	HEALTH	BD Medical	BD Medical health / medical device
+042F	SMART_HOME	Danfoss	Danfoss commercial HVAC / chiller
+0434	SMART_HOME	Hatch Baby	Hatch Baby Rest sound machine
+0438	SMART_HOME	Helvar	Helvar commercial building lighting
+043F	AUDIO	Tentacle Sync	Tentacle Sync pocket audio recorder
+0446	NETWORK	NETGEAR	NETGEAR router / mesh AP
+044A	VEHICLE	SHIMANO	Shimano Di2 / STEPS e-bike
+044C	LOCK	LifeStyle Lock	LifeStyle smart door lock
+0451	HEALTH	Tunstall	Tunstall aged-care fall-alert pendant
+045D	HEALTH	Boston Scientific	Boston Scientific medical implant
+0475	EMERGENCY	Icom	Icom two-way / marine radio
+0482	RETAIL_POS	POS Tuning	POS Tuning retail shelf display
+0485	RETAIL_POS	SKIDATA	SKIDATA car park gate / ticket kiosk
+048E	HEALTH	Companion Medical	Companion Medical health / medical device
+0494	AUDIO	SENNHEISER electronic	Sennheiser audio
+0497	HEALTH	Cochlear Limited	Cochlear implant processor
+0499	SMART_HOME	Ruuvi Innovations	Ruuvi sensor tag
+049F	RETAIL_POS	Popper Pay	Popper Pay POS terminal
+04AD	AUDIO	Shure	Shure microphone / audio
+04BA	SMART_HOME	Crestron Electronics	Crestron home automation
+04BC	EMERGENCY	Dräger	Dräger firefighter SCBA / gas detector
+04C8	SMART_HOME	Shanghai Flyco Electrical Appliance	Shanghai Flyco Electrical Appliance smart home / building device
+04CA	EMERGENCY	Steiner-Optik	Steiner-Optik tactical scope / laser optic
+04D0	CAMERA_IOT	Olympus	Olympus / OM System camera
+04D8	CAMERA_IOT	Fujifilm	Fujifilm camera / Instax printer
+04DB	AUDIO	Engineered Audio	Engineered Audio audio device
+04DE	SMART_HOME	Lutron Electronics Co	Lutron smart dimmer / blinds
+04DF	TOOL	Emerson Electric Co	Emerson / RIDGID trade tool
+04EB	CAMERA_IOT	Bird Home Automation	DoorBird IP video intercom
+04EC	LAW_ENFORCEMENT	Motorola Solutions	Motorola Solutions radio / camera
+04F3	HEALTH	Cerevast Medical	Cerevast Medical health / medical device
+0500	RETAIL_POS	Wiliot	Wiliot IoT retail pixel
+0506	ENERGY	Hager	Hager electrical device
+050C	SMART_HOME	OSRAM	OSRAM smart lighting
+051A	CAMERA_IOT	Leica	Leica digital camera
+051F	ENERGY	Setec	BMPRO / Setec caravan power system
+0526	SMART_HOME	Honeywell	Honeywell commercial BMS / scanner / alarm
+0527	SMART_HOME	Albrecht JUNG	JUNG smart wall switch
+0528	SMART_HOME	Lunera Lighting	Lunera Lighting smart home / building device
+052E	SMART_HOME	LEDVANCE	LEDVANCE smart lighting
+0533	AUDIO	Nura Operations	Nura headphones
+0538	HEALTH	Medela AG	Medela smart breast pump
+0539	SMART_HOME	OPPLE Lighting	OPPLE smart lighting
+0542	BEACON	Mist Systems	Juniper Mist BLE location array
+0543	LOCK	MIWA	MIWA commercial / hotel door lock
+0553	INPUT	Nintendo	Nintendo Switch / controller
+0554	TOOL	National Instruments	National Instruments tool / trade instrument
+055A	LOCK	CANDY HOUSE	Sesame smart door lock
+055D	INPUT	Valve	Valve Steam Deck / controller
+0566	FLEET	CORE TRANSPORT TECHNOLOGIES NZ LIMITED	CORE Transport cargo tracker
+056F	TRACKER	BikeFinder AS	BikeFinder GPS bike tracker
+0573	SMART_HOME	Lighting Science Group	Lighting Science Group smart home / building device
+0576	FLEET	Globalstar	Globalstar / SPOT satellite tracker
+057F	INPUT	Scuf Gaming International	SCUF gaming controller
+0584	SMART_HOME	Gira Giersiepen	Gira smart wall switch
+0586	ENERGY	LEGRAND	Legrand / HPM electrical device
+058E	CAMERA_IOT	Meta	Meta Quest / Ray-Ban Meta wearable
+0591	FLEET	Viasat Group	Viasat satellite / vehicle telematics
+0594	SMART_HOME	Kohler Company	Kohler smart bathroom fixture
+0596	SMART_HOME	My Smart Blinds	My Smart Blinds
+059D	HEALTH	Tandem Diabetes Care	Tandem Diabetes insulin pump
+059F	HEALTH	Fisher & Paykel Healthcare	Fisher & Paykel Healthcare medical
+05A1	CAMERA_IOT	Shanghai Xiaoyi Technology	Yi / Kami IP camera
+05A2	HEALTH	ADHERIUM(NZ) LIMITED	Adherium Hailie inhaler sensor
+05A7	AUDIO	Sonos	Sonos speaker
+05BA	LOCK	igloohome	igloohome smart lock
+05BC	SMART_HOME	Leviton Mfg. Co	Leviton smart switch / outlet
+05BD	TOOL	ULC Robotics	ULC Robotics tool / trade instrument
+05C0	HEALTH	Nalu Medical	Nalu Medical health / medical device
+05C8	SMART_HOME	SOMFY SAS	Somfy motorised blinds
+05D0	SMART_HOME	Anova Applied Electronics	Anova sous-vide cooker
+05DC	SMART_HOME	Petronics	Petronics robotic pet toy
+05DE	HEALTH	QT Medical	QT Medical health / medical device
+05E6	TOOL	Motion Instruments	Motion Instruments tool / trade instrument
+05E8	VEHICLE	Cowboy	Cowboy connected e-bike
+05EB	VEHICLE	Bayerische Motoren Werke AG	BMW vehicle
+05ED	COMPUTER	Fuji Xerox	Fuji Xerox printer
+0600	SMART_HOME	iRobot	iRobot vacuum
+0601	VEHICLE	Schrader Electronics	Schrader TPMS tire sensor
+0602	SMART_HOME	Geberit	Geberit commercial smart washroom
+0606	TOOL	John Deere	John Deere agricultural / machinery BLE
+0608	LOCK	KeySafe	KeySafe-Cloud smart key safe
+060A	SMART_HOME	IQAir AG	IQAir air purifier / monitor
+060C	WEARABLE	Vuzix	Vuzix smart glasses
+060E	SMART_HOME	Blueair	Blueair smart air purifier
+060F	SMART_HOME	Signify Netherlands	Signify / Philips Hue lighting
+0611	HEALTH	Beurer	Beurer health monitor
+0618	AUDIO	Audio-Technica	Audio-Technica headphones / mic
+062F	AUDIO	ONKYO	Onkyo AV receiver
+0637	TOOL	GiP Innovation Tools	GiP Innovation Tools tool / trade instrument
+0638	FLEET	LX SOLUTIONS PTY LIMITED	LX Solutions IoT tracker
+0639	BEACON	Shenzhen Minew Technologies	Minew BLE beacon / tag
+063C	HEALTH	Contec Medical Systems	Contec Medical Systems health / medical device
+0643	TOOL	makita	Makita power tool
+0644	TOOL	Apogee Instruments	Apogee Instruments tool / trade instrument
+0647	HEALTH	MED-EL	MED-EL cochlear implant processor
+064F	FLEET	Digital Matter	Digital Matter GPS / fleet tracker
+065A	AUDIO	Marshall Group	Marshall headphones / speaker
+065F	COMPUTER	Ricoh Company	Ricoh printer / copier
+0661	SMART_HOME	Mode Lighting Limited	Mode Lighting Limited smart home / building device
+0663	TRACKER	ATS	Advanced Telemetry wildlife / asset tracker
+066B	SMART_HOME	DewertOkin	DewertOkin adjustable bed
+067C	TRACKER	Tile	Tile tracker
+0689	WEARABLE	Tacx	Tacx smart bike trainer
+068E	INPUT	Razer	Razer gaming peripheral
+0695	TOOL	Koki Holdings	HiKOKI / Koki power tool
+06A0	BEACON	OBIQ Location Technology	OBIQ Location BLE beacon
+06A1	AUDIO	Cardo	Cardo motorcycle helmet intercom
+06A8	SMART_HOME	GD Midea Air-Conditioning Equipment	Midea smart aircon / appliance
+06B1	CAMERA_IOT	SimpliSafe	SimpliSafe alarm / camera
+06BA	BEACON	Beaconzone	Beaconzone BLE beacon
+06BD	ENERGY	ABB	ABB solar / EV / industrial
+06C1	CAMERA_IOT	Alarm.com Holdings	Alarm.com security camera / panel
+06D5	SMART_HOME	Sensirion	Sensirion CO2 / air quality sensor
+06D6	HEALTH	JCT Healthcare	JCT Healthcare medical system
+06D7	VEHICLE	FUBA Automotive Electronics	FUBA Automotive Electronics vehicle / mobility device
+06DB	FLEET	Automatic Labs	Automatic Labs OBD-II tracker
+06E7	SMART_HOME	VELUX	VELUX smart roof window / blind
+06EA	SMART_HOME	SafeLine	SafeLine elevator emergency intercom
+06EB	CAMERA_IOT	Houston Radar	Houston Radar traffic radar
+0705	SMART_HOME	AB Electrolux	Electrolux / Westinghouse appliance
+070D	SMART_HOME	SmartSnugg	SmartSnugg AU baby sleep sensor
+071A	WEARABLE	REVSMART WEARABLE HK CO	REVSMART WEARABLE HK CO wearable / sports device
+0721	RETAIL_POS	Clover Network	Clover POS terminal
+0723	VEHICLE	Ford Motor Company	Ford vehicle
+0725	LOCK	Tedee Sp. z o.o	Tedee smart lock
+072B	LOCK	Bitkey	Bitkey smart door lock
+072D	SMART_HOME	Safera	Safera smart stove safety sensor
+072F	PHONE	OnePlus Electronics (Shenzhen)	OnePlus phone / accessory
+0730	AUDIO	Wildlife Acoustics	Wildlife Acoustics audio device
+0755	COMPUTER	Brother Industries	Brother printer / sewing machine
+0757	TRACKER	ELA Innovation	ELA Innovation RTLS tracker
+0759	LOCK	InGeek	InGeek digital car / door key
+075A	AUDIO	Harman	Harman / JBL audio device
+075D	CAMERA_IOT	RHOMBUS SYSTEMS	Rhombus cloud / LPR camera
+0761	EMERGENCY	Mantis Tech	MantisX rail-mounted firearm sensor
+0768	WEARABLE	Peloton Interactive	Peloton fitness equipment
+076B	HEALTH	Engineered Medical Technologies	Engineered Medical Technologies health / medical device
+0770	HEALTH	InnoCon Medical ApS	InnoCon Medical ApS health / medical device
+0771	WEARABLE	Corvex	Corvex connected worker safety sensor
+078F	TOOL	Hanna Instruments	Hanna Instruments tool / trade instrument
+0792	SMART_HOME	Cricut	Cricut smart craft cutter
+0794	RETAIL_POS	Coca-Cola	Coca-Cola smart vending / Freestyle
+079A	PHONE	GuangDong Oppo Mobile Telecommunications	OPPO phone / accessory
+07A2	TV_MEDIA	Roku	Roku streaming player / TV
+07A5	SMART_HOME	RAB Lighting	RAB smart lighting
+07B3	CAMERA_IOT	2N TELEKOMUNIKACE a.s	2N IP video intercom
+07BA	ENERGY	Battery-Biz	Battery-Biz solar / battery / energy device
+07C9	AUDIO	Skullcandy	Skullcandy headphones / earbuds
+07D0	SMART_HOME	Hangzhou Tuya Information  Technology	Tuya smart-home device
+07D6	SMART_HOME	ecobee	ecobee smart thermostat
+07DF	TOOL	Snap-on	Snap-on diagnostic / torque tool
+07E0	AUDIO	Edifier International Limited	Edifier headphones / speaker
+07E2	TOOL	Alfred Kaercher SE & Co. KG	Kärcher cleaning equipment
+07EF	INFRASTRUCTURE	Sandvik	Sandvik mining / industrial equipment
+07F1	ENERGY	Zimi Innovations	Zimi Powermesh smart switch
+07FA	AUDIO	Klipsch Group	Klipsch home speaker / soundbar
+07FC	VEHICLE	Renault	Renault vehicle BLE
+0809	AUDIO	Trulli Audio	Trulli Audio audio device
+080B	SMART_HOME	Nanoleaf Canada Limited	Nanoleaf smart lighting
+0814	HEALTH	Össur	Össur smart bionic prosthetic
+0819	SMART_HOME	Hunter Douglas	Hunter Douglas smart blinds
+0820	SMART_HOME	Brilliant Home Technology	Brilliant smart wall controller
+0822	UNKNOWN	adafruit industries	Adafruit maker board
+0826	VEHICLE	Hyundai Motor Company	Hyundai / Genesis vehicle
+0829	INFRASTRUCTURE	Hexagon	Hexagon survey / metrology instrument
+082E	ENERGY	ABB	ABB solar / EV / industrial
+0837	PHONE	vivo Mobile Communication	vivo phone / accessory
+083B	VEHICLE	Piaggio	Piaggio / Vespa smart mobility
+083F	NETWORK	D-Link	D-Link Wi-Fi router / camera
+0845	VEHICLE	Dometic	Dometic CFX3 / caravan fridge & RV
+084D	LOCK	SafePort	SafePort smart security enclosure
+084F	WEARABLE	Embedded Fitness	Embedded Fitness wearable / sports device
+0850	NETWORK	Yealink	Yealink office / retail VoIP headset & phone
+0859	TRACKER	BlueUp	BlueUp RTLS / AoA beacon
+0862	CAMERA_IOT	SmartDrive	SmartDrive fleet dashcam
+0865	SMART_HOME	Emergency Lighting Products Limited	Emergency Lighting Products Limited smart home / building device
+0867	COMPUTER	Western Digital Techologies	Western Digital storage / NAS
+0869	LOCK	EVVA	EVVA AirKey electronic door lock
+086E	SMART_HOME	Vorwerk Elektrowerke	Vorwerk Thermomix / Kobold
+0870	CAMERA_IOT	Wyze Labs	Wyze camera / smart home
+0878	LOCK	The Chamberlain Group	Chamberlain / Merlin myQ garage
+088F	EMERGENCY	Tait International Limited	Tait two-way radio
+0893	SMART_HOME	Maytronics	Maytronics Dolphin pool cleaner
+0895	HEALTH	Gimer medical	Gimer medical health / medical device
+089A	FLEET	Private limited company "Teltonika	Teltonika vehicle GPS tracker
+08A4	PHONE	Realme Chongqing Mobile Telecommunications	Realme phone / accessory
+08B4	SMART_HOME	Sengled	Sengled smart light bulb
+08B7	ENERGY	ABB	ABB solar / EV / industrial
+08C3	TRACKER	CHIPOLO d.o.o	Chipolo tracker
+08D5	LOCK	KEYes	KEYes smart key / lock
+08DC	SMART_HOME	AUKEY	AUKEY charger / smart accessory
+08EE	NETWORK	Askey	Askey ISP Wi-Fi router / gateway
+08F9	HEALTH	Spacelabs	Spacelabs patient monitor
+08FC	HEALTH	Hill-Rom	Hill-Rom / Welch Allyn clinical monitor
+0903	AGRICULTURE	Datamars	Datamars / Tru-Test livestock EID reader
+0909	CAMERA_IOT	70mai	70mai dashcam
+0911	SMART_HOME	Douglas Lighting Controls	Douglas Lighting Controls smart home / building device
+0915	VEHICLE	Honda Motor	Honda / Acura vehicle
+0928	TRACKER	AiRISTA	AiRISTA Flow RTLS tag
+0929	SMART_HOME	Qingdao Haier Technology	Haier / Fisher & Paykel appliance
+0933	VEHICLE	SRAM	SRAM AXS cycling drivetrain
+0941	VEHICLE	Rivian Automotive	Rivian vehicle
+0948	WEARABLE	Wearable Link Limited	Wearable Link Limited wearable / sports device
+094A	WEARABLE	Zwift	Zwift smart indoor bike trainer
+094F	NETWORK	Limited Liability Company "Mikrotikls	MikroTik router / AP
+0955	SMART_HOME	Breville Group	Breville appliance
+0958	PHONE	ZTE	ZTE phone / mobile broadband modem
+095B	TOOL	Lismore Instruments Limited	Lismore Instruments Limited tool / trade instrument
+095F	HEALTH	NUANCE HEARING	NUANCE HEARING health / medical device
+0960	AUDIO	Sena	Sena motorcycle / cycling intercom
+0969	SMART_HOME	Woan Technology (Shenzhen)	Woan / SwitchBot device
+096D	EMERGENCY	Gunwerks	Gunwerks ballistic riflescope / rangefinder
+0976	AUDIO	Fauna Audio	Fauna Audio audio device
+0977	VEHICLE	TOYOTA motor	Toyota / Lexus vehicle
+0979	HEALTH	BIOTRONIK	BIOTRONIK cardiac medical implant
+097B	ENERGY	CTEK Sweden	CTEK battery / EV charger
+099A	AUDIO	New Audio	New Audio audio device
+099F	HEALTH	Koya Medical	Koya Medical health / medical device
+09A5	LOCK	SES	SES keyless vault / utility lock
+09AE	TRACKER	Pozyx NV	Pozyx UWB / BLE RTLS tracker
+09B4	LOCK	PentaLock	PentaLock smart bike lock
+09B9	SMART_HOME	SAVOY ELECTRONIC LIGHTING	SAVOY ELECTRONIC LIGHTING smart home / building device
+09C2	AUDIO	Universal Audio	Universal Audio audio device
+09C6	PHONE	Honor Device	Honor phone / wearable
+09D1	RETAIL_POS	AblePay	AblePay payment terminal
+09EC	CAMERA_IOT	Yukon advanced optics worldwide, UAB	Yukon / Pulsar thermal optics
+09F2	HEALTH	Audeara	Audeara hearing headphones
+09F3	DRONE	Beijing Zero Zero Infinity Technology	HoverAir autonomous camera drone
+0A04	HEALTH	Flosonics Medical	Flosonics Medical health / medical device
+0A10	VEHICLE	SUBARU	Subaru vehicle
+0A12	SMART_HOME	Dyson Technology Limited	Dyson appliance
+0A1B	SMART_HOME	Embrava	Embrava AU office status / occupancy sensor
+0A1F	HEALTH	DeVilbiss Healthcare	DeVilbiss Healthcare health / medical device
+0A23	RETAIL_POS	BIXOLON	BIXOLON POS printer
+0A2A	AUDIO	Yamaha	Yamaha AV / MusicCast speaker
+0A2D	UNKNOWN	Shenzhen Feasycom Technology	Feasycom Bluetooth serial module
+0A33	RETAIL_POS	WMF	WMF commercial cafe coffee machine
+0A35	BEACON	Safectory	Safectory BLE indoor tracking beacon
+0A39	RETAIL_POS	BlueTicketing	BlueTicketing transit / venue validator
+0A45	TRACKER	3SI Security Systems	3SI Security covert GPS tracker
+0A48	MARINE	JRC	JRC marine navigation / radar gateway
+0A4D	LOCK	Lockn	Lockn smart door lock
+0A4F	VEHICLE	VanMoof	VanMoof connected e-bike
+0A51	EMERGENCY	CSIRO	CSIRO Australian federal research sensor
+0A58	HEALTH	Indigo Diabetes	Indigo Diabetes health / medical device
+0A5B	LOCK	LEGIC Identsystems AG	LEGIC access credential reader
+0A5F	EMERGENCY	Stryker	Stryker ambulance cot / LIFEPAK / LUCAS
+0A62	TRACKER	MOKO TECHNOLOGY	MokoSmart BLE tracking beacon
+0A65	CAMERA_IOT	Lytx	Lytx DriveCam AI dashcam
+0A69	SMART_HOME	HAPPIEST BABY	Happiest Baby SNOO bassinet
+0A71	TOOL	Senquip	Senquip mining / industrial telemetry
+0A79	ENERGY	Webasto SE	Webasto EV charger / heater
+0A7C	LOCK	Waferlock	Waferlock commercial smart lock
+0A7D	AUDIO	Freedman Electronics	RØDE microphone / audio
+0A7E	ENERGY	KEBA Handover Automation	Keba EV charger
+0A7F	HEALTH	Intuity Medical	Intuity Medical health / medical device
+0A81	HEALTH	Universal Biosensors	Universal Biosensors medical meter
+0A82	INPUT	Corsair	Corsair gaming peripheral
+0A88	VEHICLE	Peugeot / Citroën	PSA Peugeot / Citroën vehicle BLE
+0A89	RETAIL_POS	VusionGroup	VusionGroup electronic shelf label
+0A8F	SMART_HOME	TOTO	TOTO Washlet smart toilet
+0A92	HEALTH	Carestream Dental	Carestream Dental health / medical device
+0A9D	COMPUTER	Canon	Canon ID card / label printer
+0AA8	ENERGY	Zencontrol	Zencontrol lighting controller
+0AB1	RETAIL_POS	InVue	InVue retail anti-theft display lock
+0AB3	LOCK	INNER RANGE	Inner Range access control
+0ABA	HEALTH	Open Bionics	Open Bionics Hero Arm prosthetic
+0AC9	LOCK	Swedlock	Swedlock digital master-key lock
+0ACF	MILITARY	CACI	CACI Technologies military / intel RF gear
+0ADB	RETAIL_POS	Reelables	Reelables smart shipping label
+0ADD	AUDIO	Boss Audio	Boss Audio audio device
+0AE9	CAMERA_IOT	FLIR Systems	FLIR thermal camera
+0AEB	RETAIL_POS	Square	Square / Block POS reader
+0AF0	EMERGENCY	Leupold & Stevens	Leupold ballistic optic / rangefinder
+0B01	SMART_HOME	RESIDEO TECHNOLOGIES	Resideo / Honeywell Home thermostat
+0B0E	LOCK	Minebea Access	Minebea vehicle / door access system
+0B11	SMART_HOME	ThermoWorks	ThermoWorks smart thermometer
+0B16	TRACKER	Guard RFID Solutions	Guard RFID security tracker
+0B17	EMERGENCY	SIG SAUER	SIG SAUER BDX firearm optic / rangefinder
+0B20	CAMERA_IOT	TKH Security	TKH Security CCTV camera
+0B26	HEALTH	Baracoda	Baracoda smart toothbrush / mirror
+0B27	SMART_HOME	Lumi United Technology	Aqara / Lumi smart home device
+0B2D	ENERGY	REDARC ELECTRONICS	REDARC 4WD / caravan power system
+0B38	AUDIO	WISYCOM S.R.L	Wisycom RF wireless bodypack mic
+0B39	SMART_HOME	Red 100 Lighting	Red 100 Lighting smart home / building device
+0B3E	LOCK	ISEO	ISEO smart cylinder / door lock
+0B47	MILITARY	Gentex	Gentex / Ops-Core tactical helmet comms
+0B48	VEHICLE	NIO	NIO electric vehicle BLE
+0B54	WEARABLE	Emotion Fitness	Emotion Fitness wearable / sports device
+0B55	VEHICLE	H G M Automotive Electronics	H G M Automotive Electronics vehicle / mobility device
+0B61	TOOL	Sentek	Sentek agriculture sensor
+0B6B	FLEET	Samsara Networks	Samsara fleet tracker
+0B6D	RETAIL_POS	SOLUM	SoluM electronic shelf label
+0B82	WEARABLE	Mammut	Mammut Barryvox avalanche beacon / outdoor
+0B83	VEHICLE	Taiga Motors	Taiga electric watercraft / vehicle
+0B84	HEALTH	Presidio Medical	Presidio Medical health / medical device
+0B86	VEHICLE	Trek	Trek smart bicycle / e-bike
+0B88	SMART_HOME	Muguang (Guangdong) Intelligent Lighting Technology	Muguang (Guangdong) Intelligent Lighting Technology smart home / building device
+0B8A	RETAIL_POS	Seiko Instruments	Seiko thermal receipt / label printer
+0B91	ENERGY	Alfen ICU	Alfen EV charger
+0B99	VEHICLE	The Goodyear Tire & Rubber Company	Goodyear TPMS tire sensor
+0B9C	TOOL	Komatsu	Komatsu heavy machinery / mining BLE
+0B9E	AUDIO	Audio Partnership	Audio Partnership audio device
+0BA2	VEHICLE	TireCheck	TireCheck TPMS tire sensor
+0BA3	HEALTH	Sonova Consumer Hearing	Sonova / Phonak hearing aid
+0BA4	AUDIO	Vervent Audio Group	Vervent Audio Group audio device
+0BA6	VEHICLE	Nissan Motor	Nissan / Infiniti vehicle
+0BA7	HEALTH	hearX	hearX digital audiometer / hearing
+0BA9	SMART_HOME	Allterco Robotics	Shelly smart-home device
+0BB6	TOOL	Build With Robots	Commercial cleaning / service robot
+0BBE	MILITARY	Saab	Saab defence / sensor system
+0BC1	SMART_HOME	Miele & Cie. KG	Miele smart appliance
+0BC6	TV_MEDIA	TCL COMMUNICATION EQUIPMENT	TCL smart TV / appliance
+0BD3	FLEET	Procon Analytics	Procon vehicle telematics
+0BD4	HEALTH	ndd Medical	ndd EasyOne spirometer
+0BDE	LOCK	Yale	Yale smart lock
+0BE0	SMART_HOME	Koizumi	Koizumi smart lighting fixture
+0BE6	SMART_HOME	Puratap	Puratap water filter sensor
+0BEB	HEALTH	Luna Health	Luna Health insulin patch pump
+0BEE	NETWORK	LINKSYS USA	Linksys router / mesh AP
+0BEF	TOOL	Safetytest	Safetytest electrical appliance tester
+0BF2	HEALTH	Angel Medical	AngelMed cardiac monitor
+0BF3	LOCK	PONE Biometrics	PONE biometric smart lock / access
+0BF6	WEARABLE	greenTEG	CORE body-temperature sports sensor
+0BFE	RETAIL_POS	Media-Cartec	Media-Cartec smart shopping trolley
+0C0A	SMART_HOME	Automated Pet Care Products	Whisker Litter-Robot
+0C10	HEALTH	COSMED	COSMED cardiopulmonary monitor
+0C17	HEALTH	SomnoMed	SomnoMed AU sleep-apnea sensor
+0C19	CAMERA_IOT	Arlo Technologies	Arlo camera
+0C1A	WEARABLE	Catapult	Catapult AU athlete GPS wearable
+0C20	CAMERA_IOT	COMELIT GROUP	Comelit video door intercom
+0C21	SMART_HOME	Viomi	Viomi smart home appliance
+0C25	SMART_HOME	JURA Elektroapparate AG	JURA espresso machine
+0C29	SMART_HOME	DENSO	DENSO HVAC / air conditioner
+0C2E	ENERGY	Easee AS	Easee EV charger
+0C34	VEHICLE	BYD Company Limited	BYD vehicle
+0C3C	VEHICLE	Classified	Classified wireless bicycle hub shifter
+0C42	TOOL	Heath Consultants	Heath gas leak detector
+0C4C	HEALTH	Orpyx Medical Technologies	Orpyx Medical Technologies health / medical device
+0C4F	SMART_HOME	SharkNinja Operating	SharkNinja appliance / vacuum
+0C54	SMART_HOME	HiViz Lighting	HiViz Lighting smart home / building device
+0C56	SMART_HOME	Rheem Sales Company	Rheem hot water system
+0C57	HEALTH	UNEEG medical	UNEEG medical health / medical device
+0C5A	LOCK	Lockswitch	Lockswitch smart lock
+0C5C	WEARABLE	Spacetalk	Spacetalk AU kids GPS watch
+0C60	ENERGY	KEBA Energy Automation	Keba EV charger
+0C64	LOCK	dormakaba Holding AG	dormakaba electronic lock
+0C6F	LOCK	Parakey	Parakey BLE mobile access reader
+0C77	AUDIO	TEAC	TEAC / Tascam audio recorder
+0C7C	SMART_HOME	Mopeka Products	Mopeka tank level sensor
+0C81	SMART_HOME	Carrier	Carrier air conditioner
+0C8F	VEHICLE	Radar Automobile Sales(Shandong)Co.,Ltd	Radar Automobile Sales(Shandong)Co.,Ltd vehicle / mobility device
+0C94	HEALTH	Baxter Healthcare	Baxter medical device
+0C9C	BEACON	Sunstone-RTLS Ipari Szolgaltato Korlatolt Felelossegu Tarsasag	Sunstone-RTLS UWB tracker
+0C9F	ENERGY	Dragonfly / Battle Born	Battle Born / Dragonfly lithium battery
+0CA1	VEHICLE	YAMAHA MOTOR	Yamaha motorcycle / audio
+0CA4	SMART_HOME	Mitsubishi Lighting	Mitsubishi Electric smart lighting
+0CAC	AUDIO	Shenzhen Shokz	Shokz bone-conduction headphones
+0CAD	HEALTH	Openhearing	Openhearing BLE hearing aid
+0CB7	SMART_HOME	Cucumber Lighting Controls Limited	Cucumber Lighting Controls Limited smart home / building device
+0CBD	RETAIL_POS	Pricer	Pricer electronic shelf label
+0CC0	TOOL	Garnet Instruments	Garnet Instruments tool / trade instrument
+0CC2	AUDIO	Anker Innovations Limited	Anker / Soundcore audio & power
+0CC4	LOCK	ABUS	ABUS smart padlock / bike lock / alarm
+0CCA	VEHICLE	Cyclops Marine	Cyclops Marine sailing load sensor
+0CCB	PHONE	NOTHING TECHNOLOGY LIMITED	Nothing phone / Ear audio
+0CCC	MILITARY	Kord Defence	Kord Defence AU tactical controller
+0CCD	VEHICLE	YanFeng Visteon	Automotive dashboard / infotainment BLE
+0CD9	AUDIO	Minami acoustics Limited	Minami acoustics Limited audio device
+0CDC	HEALTH	Ypsomed AG	Ypsomed insulin pump
+0CE2	HEALTH	CORVENT MEDICAL	CORVENT MEDICAL health / medical device
+0CE7	WEARABLE	TAG Heuer	TAG Heuer Connected smartwatch
+0CE9	AUDIO	JLab	JLab earbuds / headphones
+0CEA	SMART_HOME	HAYWARD INDUSTRIES	Hayward smart pool controller
+0CF7	VEHICLE	TVS Motor	TVS motorcycle / scooter BLE
+0D03	WEARABLE	MakuSafe	MakuSafe industrial safety wearable
+0D04	VEHICLE	Bartec	Bartec TPMS diagnostic tool / sensor
+0D07	RETAIL_POS	Datalogic S.r.l	Datalogic barcode scanner
+0D08	RETAIL_POS	Datalogic USA	Datalogic barcode scanner
+0D09	TOOL	Leica Geosystems AG	Leica Geosystems laser / survey
+0D0A	VEHICLE	CATEYE	CATEYE cycling computer / light
+0D0F	WEARABLE	Timebirds Australia	Timebirds workout timer
+0D10	VEHICLE	JVC Kenwood	JVC / Kenwood car stereo / two-way radio
+0D1B	SMART_HOME	RACHIO	Rachio smart sprinkler
+0D23	SMART_HOME	GREE Electric Appliances	Gree air conditioner
+0D24	TV_MEDIA	Japan Display	Japan Display commercial signage
+0D32	ENERGY	Badger Meter	Badger Meter smart water meter
+0D38	LOCK	CycLock	CycLock smart bike lock
+0D3B	VEHICLE	Lone Star Marine	Lone Star Marine controller
+0D3C	HEALTH	SIRONA Dental Systems	SIRONA Dental Systems health / medical device
+0D40	BEACON	SignalFire	SignalFire industrial RF telemetry
+0D46	MILITARY	Thales	Thales military tactical / training gear
+0D4B	HEALTH	Soundwave	Soundwave OTC hearing aid
+0D50	SMART_HOME	NINGBO FOTILE KITCHENWARE	Fotile kitchen rangehood / cooktop
+0D53	CAMERA_IOT	Luxottica Group	Ray-Ban / Oakley Meta glasses
+0D5A	LOCK	Gunnebo	Gunnebo / Chubbsafes safe / vault lock
+0D5B	CAMERA_IOT	Axis Communications	Axis network camera
+0D64	LOCK	Southco	Southco electronic safe / cabinet lock
+0D65	HEALTH	Mölnlycke	Mölnlycke connected medical device
+0D68	AUDIO	Status Audio	Status Audio headphones / earbuds
+0D69	SMART_HOME	Air Aroma	Air Aroma AU retail scent diffuser
+0D6B	RETAIL_POS	Crane Payment	Crane vending / self-checkout validator
+0D6E	VEHICLE	Look Cycle	Look cycling power meter / bike
+0D7D	AUDIO	Taiko Audio	Taiko Audio audio device
+0D7E	VEHICLE	Daihatsu	Daihatsu vehicle BLE
+0D84	TOOL	Testo SE & Co. KGaA	Testo HVAC / trade instrument
+0D86	TOOL	Rockwell	Rockwell Automation industrial PLC
+0D8F	COMPUTER	Canon	Canon scanner / printer
+0D91	TOOL	Beamex	Beamex industrial calibration meter
+0D93	ENERGY	HagerEnergy	Hager electrical device
+0D95	SMART_HOME	Hunter Industries	Hunter Hydrawise irrigation
+0D9A	HEALTH	Yeasound	Yeasound BLE hearing aid
+0DA4	VEHICLE	HP Tuners	HP Tuners OBD-II vehicle interface
+0DAE	AUDIO	TITUM AUDIO	TITUM AUDIO audio device
+0DAF	INFRASTRUCTURE	Hexagon	Hexagon industrial / geospatial sensor
+0DB2	SMART_HOME	Whirlpool	Whirlpool / KitchenAid appliance
+0DB6	TOOL	Safeguard	Safeguard high-voltage proximity detector
+0DCE	HEALTH	Novafon	Novafon vibration therapy device
+0DD6	HEALTH	Modular Medical	Modular Medical insulin pump
+0DDC	VEHICLE	Author-Alarm	IGLA / Author-Alarm vehicle immobiliser
+0DE0	VEHICLE	KNOG	Knog bike light / Scout alarm
+0DE8	CAMERA_IOT	Vivint	Vivint security camera / hub
+0DE9	TOOL	General Laser	General Laser survey / alignment tool
+0DF2	SMART_HOME	Weber-Stephen Products	Weber smart BBQ / Connect
+0DF4	TOOL	REEKON	REEKON digital tape measure / tool
+0DF5	SMART_HOME	Delta Faucet Company	Delta Faucet smart tap
+0DFB	VEHICLE	Beidou Auto	Connected vehicle telematics
+0E00	AUDIO	SoundPEATS	SoundPEATS wireless earbuds
+0E05	HEALTH	SurePulse	SurePulse neonatal heart monitor
+0E0B	AUDIO	Sounding Audio Industrial	Sounding Audio Industrial audio device
+0E10	HEALTH	Eko Health	Eko smart digital stethoscope
+0E12	SMART_HOME	CLEVER LOGGER TECHNOLOGIES PTY LIMITED	Clever Logger temperature sensor
+0E18	CAMERA_IOT	HIKMICRO	HIKMICRO thermal imaging camera
+0E1B	TRACKER	Time Location Systems AS	Time Location Systems RTLS tag
+0E24	AUDIO	Zildjian	Zildjian smart cymbals / drum audio
+0E25	CAMERA_IOT	Hangzhou Hikvision Digital Technology	Hikvision camera / DVR
+0E29	ATTACK_TOOL	Flipper Devices	Flipper Zero
+0E2E	HEALTH	NIHON KOHDEN	Nihon Kohden patient monitor
+0E32	VEHICLE	PACIFIC INDUSTRIAL	Pacific TPMS tire sensor
+0E41	COMPUTER	Asustek Computer	ASUS PC / ROG device
+0E43	HEALTH	InnoVision Medical Technologies	InnoVision Medical Technologies health / medical device
+0E4F	RETAIL_POS	eBet Gaming Sytems Pty Limited	eBet venue gaming terminal
+0E56	ENERGY	Inepro	Inepro EV / energy smart meter
+0E59	TV_MEDIA	Loewe Technology	Loewe smart TV
+0E5E	TOOL	Shaper Tools	Shaper Origin handheld CNC router
+0E5F	FLEET	Ruptela	Ruptela vehicle GPS tracker
+0E61	FLEET	Queclink Wireless Solutions	Queclink vehicle GPS tracker
+0E62	LOCK	GOKI	Goki smart lock
+0E63	LOCK	Last Lock	Last Lock commercial smart lock
+0E65	SMART_HOME	Daikin Industries	Daikin air conditioner
+0E76	CAMERA_IOT	Nanlite	Nanlite / Nanguang studio video light
+0E7B	WEARABLE	Circular	Circular smart ring
+0E86	VEHICLE	Mercury Marine	Mercury Marine outboard / VesselView
+0E9B	VEHICLE	Panasonic Auto	Panasonic automotive infotainment
+0E9F	CAMERA_IOT	Owlet Baby Care	Owlet baby monitor camera
+0EA4	VEHICLE	BiTECH Automotive (Wuhu)	BiTECH Automotive (Wuhu) vehicle / mobility device
+0EAB	EMERGENCY	STEYR Sport	STEYR Sport electronic firearm trigger
+0EBC	AUDIO	GP Acoustics International Limited	GP Acoustics International Limited audio device
+0EBE	AUDIO	Deity Acoustic Technology Co	Deity wireless mic / recorder
+0EC1	LOCK	Crossdoor	Crossdoor smart door access
+0EC4	ENERGY	PACIFIC MARINE BATTERIES PTY. LIMITED	Pacific Marine Batteries BMS
+0EC6	LOCK	AuthGate	AuthGate BLE access gate controller
+0EC7	VEHICLE	Canyon	Canyon smart bicycle / e-bike
+0ED7	TOOL	CS INSTRUMENTS	CS INSTRUMENTS tool / trade instrument
+0ED9	LOCK	Overhead Door	Overhead Door garage opener
+0EDE	VEHICLE	Sony Honda	Sony Honda AFEELA EV BLE
+0EDF	AUDIO	Dynaudio	Dynaudio hi-fi wireless speaker
+0EE7	SMART_HOME	Rickard Air	Rickard commercial HVAC diffuser
+0EEC	HEALTH	Willow	Willow smart wearable breast pump
+0EFA	MILITARY	Sensear	Sensear AU tactical comms headset
+0EFE	TOOL	Teledyne Instruments	Teledyne Instruments tool / trade instrument
+0EFF	HEALTH	Healthcare Technology Limited	Healthcare Technology Limited health / medical device
+0F02	HEALTH	GE HEALTHCARE TECHNOLOGIES	GE HealthCare medical monitor
+0F08	VEHICLE	Lezyne	Lezyne smart bike light / GPS
+0F0C	INFRASTRUCTURE	Hitachi Industrial	Hitachi Industrial Equipment drive / telemetry
+0F18	LOCK	iKeyless	iKeyless vehicle / remote keyless module
+0F1F	VEHICLE	Ninebot (Changzhou) Tech	Segway / Ninebot e-scooter
+0F29	INPUT	Trezor	Trezor hardware crypto wallet
+0F30	CAMERA_IOT	Opal Camera	Opal smart webcam
+0F38	TOOL	GILL INSTRUMENTS LIMITED	GILL INSTRUMENTS LIMITED tool / trade instrument
+0F3A	AUDIO	Southern Audio Services	Southern Audio Services audio device
+0F3D	HEALTH	Vitio Medical S.L	Vitio Medical S.L health / medical device
+0F3E	HEALTH	Salyx Medical	Salyx Medical health / medical device
+0F45	EMERGENCY	Tactica Defense	Tactica Defense firearm holster / gear
+0F4A	VEHICLE	Mitsubishi Motors	Mitsubishi Motors vehicle
+0F4E	SMART_HOME	Ningbo Dooya Mechanic & Electronic Technology	Dooya motorised blinds
+0F56	LOCK	Astute Access	Astute Access control reader
+0F64	WEARABLE	SafeNow	SafeNow personal safety button
+0F68	VEHICLE	Navico	Navico / Lowrance / Simrad marine
+0F6E	WEARABLE	iSi Safety	iSi wearable airbag / safety vest
+0F73	LOCK	Keycafe	Keycafe smart key locker / cabinet
+0F75	HEALTH	Senseonics	Senseonics Eversense CGM
+0F7C	AUDIO	Polk Audio	Polk Audio soundbar / speaker
+0F7E	BEACON	shenzhen Holyiot Technology	Holyiot BLE beacon / tag
+0F7F	VEHICLE	Badass eBikes	e-bike speed / motor module
+0F85	LOCK	TTLock	TTLock / Sciener smart lock or safe
+0F88	SMART_HOME	Kohler	Kohler smart home / bathroom device
+0F89	RETAIL_POS	Storeio	Storeio retail smart shelf / kiosk
+0F9B	RETAIL_POS	Hanshow Technology	Hanshow electronic shelf label
+0F9F	WEARABLE	Seiko	Seiko Bluetooth watch
+0FA4	LOCK	Nice	Nice smart gate / garage door motor
+0FA5	HEALTH	Avanos	Avanos medical pump / monitor
+0FA6	COMPUTER	Ugreen Group Limited	Ugreen NAS / charging hub
+0FB2	CAMERA_IOT	PLAUD	PLAUD Note / NotePin AI recorder
+0FBB	SMART_HOME	Rollease Acmeda	Rollease Acmeda smart blinds
+0FBD	TOOL	Locus Robotics	Locus warehouse / logistics robot
+0FC1	FLEET	Air Automotive tracking	Air Automotive vehicle GPS tracker
+0FC3	FLEET	Shenzhen Jimi loT	Jimi IoT / Concox GPS tracker
+0FC4	VEHICLE	FulScience	Automotive cockpit / infotainment BLE
+0FC6	SMART_HOME	ASD Lighting	ASD Lighting smart home / building device
+0FC9	VEHICLE	Zirbel	Zirbel wireless bike shifter
+0FCA	AUDIO	Legato Audio	Legato Audio audio device
+0FD7	VEHICLE	Hondata	Hondata vehicle ECU tuner
+1047	VEHICLE	Yamaha Motor eBike Systems	Yamaha e-bike system
+1048	VEHICLE	Ferrari	Ferrari vehicle BLE
+104B	AUDIO	Yoto	Yoto Player kids audio player
+104E	SMART_HOME	LSC Control Systems	LSC Control lighting controller
+104F	EMERGENCY	Safety Lighting Research	AU emergency vehicle lightbar / siren controller
+1050	HEALTH	Hangzhou Sneuro Medical	Hangzhou Sneuro Medical health / medical device
+105C	MARINE	Yanmar	Yanmar marine engine / vessel telemetry
+105D	AUDIO	Williams Sound	Williams AV venue assistive listening
+1062	AUDIO	Framason Audio S.A	Framason Audio S.A audio device
+1064	WEARABLE	Shearwater	Shearwater scuba dive computer
+106A	LOCK	OSKEY	OSKEY smart security lock
+1074	TRACKER	CenTrak	CenTrak room-level RTLS tag
+108C	TV_MEDIA	Tiny Displays	Tiny Displays retail digital sign
+10A3	LOCK	BQT Solutions (NZ) Limited	BQT Solutions access reader
+10A5	HEALTH	Cebreo Medical	Cebreo Medical health / medical device
+10AA	ENERGY	Sigenergy Technology	Sigenergy solar / home battery
+10B1	TRACKER	Senops Tracker	Senops asset tracker
+10BA	AUDIO	Noble Audio	Noble HiFi wireless earbuds / audio
+10BC	VEHICLE	Harley-Davidson Motor Company	Harley-Davidson motorcycle
+10C2	RETAIL_POS	SainStore	SainStore retail POS / scanner
+10C8	HEALTH	mylife	mylife YpsoPump insulin pump
+10CA	PHONE	FairPhone	Fairphone smartphone
+10CD	VEHICLE	Kumho	Kumho smart tire / TPMS
+10CE	HEALTH	Inito	Inito home fertility monitor
+10CF	SMART_HOME	Tempur World	Tempur-Pedic smart bed
+10D1	COMPUTER	Acer	Acer PC / accessory
+10D3	AGRICULTURE	AGCO	AGCO / Fendt / Massey Ferguson tractor BLE
+10D4	CAMERA_IOT	Hasselblad	Hasselblad medium-format camera
+10D7	CAMERA_IOT	Arashi Vision	Insta360 camera
+10D9	SMART_HOME	Liebherr-Hausgeraete	Liebherr smart fridge / freezer
+10DD	VEHICLE	Triumph	Triumph motorcycle BLE
+10DF	HEALTH	Hawkeye Surgical Lighting	Hawkeye Surgical Lighting health / medical device
+10E3	AUDIO	Vybe Audio	Vybe Audio audio device
+10E6	VEHICLE	KYMCO	KYMCO scooter / Noodoe BLE
+10E9	VEHICLE	Hankook	Hankook smart tire / TPMS
+10EA	HEALTH	Guangdong Youhong Medical Technology	Guangdong Youhong Medical Technology health / medical device
+10F0	RETAIL_POS	RFID N PRINT	RFID N PRINT AU retail RFID printer
+10F1	TOOL	Ralston Instruments	Ralston Instruments tool / trade instrument
+10F9	WEARABLE	Even Realities	Even Realities smart glasses
+10FF	AUDIO	Sonus Faber	Sonus Faber hi-fi wireless speaker
+1114	TOOL	Metabowerke	Metabo power tool
+1127	HEALTH	Permobil	Permobil smart power wheelchair
+112A	SMART_HOME	Flowil International Lighting (Holding)	Flowil International Lighting (Holding) smart home / building device
+112B	WEARABLE	IXI Eyewear	IXI Eyewear smart glasses
+112C	AUDIO	mees audio technology	mees audio technology audio device
+112E	HEALTH	Oticon Medical	Demant / Oticon hearing aid
+1139	HEALTH	NaturalCycles	NaturalCycles smart thermometer
+113E	FLEET	Wabtec	Wabtec rail / locomotive telemetry
+1142	SMART_HOME	Eight Sleep	Eight Sleep Pod smart mattress
+1147	SMART_HOME	NESTLE PURINA PETCARE COMPANY	Purina Petivity smart pet monitor
+1152	FLEET	LIMITED LIABILITY COMPANY “SFERA TELEMATICS”	Sfera Telematics vehicle GPS tracker

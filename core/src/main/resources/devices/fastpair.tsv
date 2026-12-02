@@ -1,0 +1,2919 @@
+# model id	kind	brand	name — Google Fast Pair model IDs (KU Leuven COSIC WhisperPair CC-BY-4.0 + Fieldwatch MIT + community)
+000006	AUDIO	Google	Google Pixel buds
+000007	AUDIO		Android Auto
+000008	AUDIO		Foocorp Foophones
+000009	AUDIO		Test Android TV
+00000A	AUDIO		Anti-Spoof Test
+00000B	AUDIO	Google	Google Gphones
+00000C	AUDIO	Google	Google Gphones Transfer
+00000D	AUDIO	Google	Test 00000D
+00000F	PHONE		Google Pixel Buds A-Series
+000035	AUDIO		Test 000035
+000047	AUDIO	Arduino	Arduino 101
+000048	AUDIO		Fast Pair Headphones
+000049	AUDIO		Fast Pair Headphones 3
+0000F0	AUDIO	Bose	Bose QuietComfort 35 II
+0001F0	UNKNOWN	Bisto	Bisto CSR8670 Dev Board
+0002F0	AUDIO	JBL	JBL Everest 110GA
+0003F0	AUDIO	LG	LG HBS-835S
+00044F	TRACKER		Wireless tag
+001000	AUDIO	LG	LG HBS1110
+002000	AUDIO		AIAIAI TMA-2 (H60)
+003000	AUDIO	Libratone	Libratone Q Adapt On-Ear
+003001	AUDIO	Libratone	Libratone Q Adapt On-Ear 2
+003B41	AUDIO	Master & dynamic	M&D MW65
+003D8A	AUDIO	Cleer	Cleer FLOW II
+0052DA	AUDIO	blackbox	blackbox TRIP II
+005896	AUDIO	Sony	ULT WEAR
+005BC3	AUDIO	Panasonic	Panasonic RP-HD610N
+005E8C	AUDIO	Skullcandy	Method 360 ANC
+006E9D	AUDIO	Sony	WF-C510
+008F7D	AUDIO	Anker	soundcore Glow Mini
+00A168	AUDIO	Imagine marketing Pvt	boAt Airdopes 621
+00A2E2	AUDIO	Bose	Bose QC Ultra Earbuds
+00AA48	AUDIO	Jabra	Jabra Elite 2
+00AA91	AUDIO	Bang & Olufsen	Beoplay E8 2.0
+00B6C1	TRACKER	ALOGIC CORPORATION	Loc8 Laptop Sleeve Universal
+00B727	INPUT	Google	Smart Controller 1
+00BFA7	TRACKER	InPlay	UGREEN Finder Pro
+00C95C	AUDIO	Sony	Sony WF-1000X
+00F7D4	AUDIO		Smart Setup
+00FA72	AUDIO	Pioneer	Pioneer SE-MS9BN
+00FBAF	AUDIO	Sony	ULT FIELD 1
+010079	TRACKER	InPlay	Tagigo
+010088	AUDIO	Harman	JBL Tune 780NC
+0100F0	AUDIO	Bose	Bose QuietComfort 35 II
+0102F0	AUDIO	JBL	JBL Everest 110GA - Gun Metal
+0103F0	AUDIO	LG	LG HBS-835
+011242	AUDIO	Imagine Marketing India	Nirvana Ion
+013D8A	AUDIO		Cleer EDGE Voice
+0140EE	AUDIO	Sony	LinkBuds Open
+01472F	AUDIO	Harman	JBL Sense Lite
+014FCB	TRACKER	Shenzhen Lunci	LocaTag
+01AA91	AUDIO	Bang & Olufsen	Beoplay H9 3rd Generation
+01C95C	AUDIO	Sony	Sony WF-1000X
+01C960	AUDIO	JVC KENWOOD	Victor HA-NP1T
+01DAC6	AUDIO	Harman	JBL Tune 680NC
+01E5CE	PHONE	Google	BLE-Phone
+01EEB4	AUDIO	Sony	WH-1000XM4
+0200F0	AUDIO		Goodyear
+0202F0	AUDIO	JBL	JBL Everest 110GA - Silver
+0203F0	AUDIO	LG	LG HBS-830
+0235C4	AUDIO	GN Netcom	Jabra Elite 10 Gen 2
+02AA91	AUDIO	Bang & Olufsen	B&O Earset
+02C95C	AUDIO	Sony	Sony WH-1000XM2
+02D815	AUDIO	audio-technica	ATH-CK1TW
+02D886	AUDIO	JBL	JBL REFLECT MINI NC
+02D955	AUDIO	Harman	JBL Junior Free
+02DD4F	AUDIO	JBL	JBL TUNE770NC
+02E2A9	AUDIO	TCL	TCL MOVEAUDIO S200
+02F637	AUDIO	JBL	JBL LIVE FLEX
+02FC97	AUDIO	Google	Pixel Buds Pro 2
+0302F0	AUDIO	JBL	JBL Everest 310GA - Brown
+0303F0	AUDIO	LG	LG HBS-930
+033E0A	AUDIO	Sony	WH-1000XM6
+03464E	AUDIO	NOTHING	Nothing Ear (a)
+035754	AUDIO	Plantronics	Plantronics PLT_K2
+035764	AUDIO		PLT V8200 Series
+03614E	AUDIO	Lautsprecher Teufel	FxT ROCKSTER CROSS 2
+036F5D	AUDIO	HP	Poly VFree 20
+037242	TRACKER	Shenzhen Lunci	N Tag
+038B91	AUDIO	Denon	DENON AH-C830NCW
+038CC7	AUDIO	JBL	JBL TUNE760NC
+038F16	AUDIO	Beats	Beats Studio Buds
+039F8F	AUDIO	Michael Kors	Michael Kors Darci 5e
+03AA91	AUDIO	Bang & Olufsen	B&O Beoplay H8i
+03B716	AUDIO	Sony	YY2963
+03C95C	AUDIO	Sony	Sony WH-1000XM2
+03C99C	AUDIO	Motorola	MOTO BUDS 135
+03CCF1	AUDIO	Sony	ULT TOWER 9
+03EA25	AUDIO	Harman	JBL PartyBox Encore 2
+03F5D4	AUDIO	Google	Writing Account Key
+0402F0	AUDIO	JBL	JBL Everest 310GA - Gun Metal
+0403F0	AUDIO	LG	LG HBS-1010
+045090	AUDIO	Zound Industries International AB	MIDDLETON II
+045754	AUDIO	Plantronics	Plantronics PLT_K2
+045764	AUDIO		PLT V8200 Series
+0496F2	AUDIO	Bose	Bose QC Ultra Headphones
+04A0CA	AUDIO	Anker Innovations	soundcore Boom 3i
+04AA91	AUDIO	Bang & Olufsen	Beoplay H4
+04ACFC	AUDIO	JBL	JBL WAVE BEAM
+04AFB8	AUDIO	JBL	JBL TUNE 720BT
+04C95C	AUDIO	Sony	Sony WI-1000X
+04FB40	AUDIO	Harman	JBL Vibe Beam 2
+0502F0	AUDIO	JBL	JBL Everest 310GA - Silver
+0503F0	AUDIO	LG	LG HBS-1500
+050F0C	AUDIO	Goertek & Zound Industry	Major III Voice
+05117F	AUDIO	Skullcandy	Sesh ANC Active
+051690	AUDIO	Marshall	ACTON III
+051E7C	AUDIO	Earfun Technology (HK)	EarFun OpenJump
+052019	AUDIO	Harman	JBL Junior 470NC
+052038	WEARABLE	Google	Pixel Watch 3
+052CC7	AUDIO	Marshall	MINOR III
+054B2D	AUDIO	JBL	JBL TUNE125TWS
+0577B1	AUDIO	Samsung	Galaxy S23 Ultra
+057802	AUDIO	Mobvoi Information Technology Company Li	TicWatch Pro 5
+058057	AUDIO	HP	HyperX Cloud Mini
+0582FD	AUDIO	Google	Pixel Buds
+058B79	AUDIO	Realme Chongqing Mobile Telecommunicatio	realme Buds T310
+058D08	AUDIO	Sony	WH-1000XM4
+059103	AUDIO	Imagine Marketing	Rockerz Prime 255Z
+05A43A	AUDIO	Harman	JBL Tune 135BT
+05A963	AUDIO	Logitech	WONDERBOOM 3
+05A9BC	AUDIO	Samsung	Galaxy S20+
+05AA91	AUDIO	Bang & Olufsen	B&O Beoplay E6
+05C452	AUDIO	JBL	JBL LIVE220BT
+05C95C	AUDIO	Sony	Sony WI-1000X
+05D40E	AUDIO	Google	Pixel Buds Pro 2
+060000	AUDIO	Google	Google Pixel buds 2
+0602F0	AUDIO	JBL	JBL Everest 310GA
+0603F0	AUDIO	LG	LG HBS-1700
+0614B8	AUDIO	Marshall Group	MAJOR V
+0660D7	AUDIO	JBL	JBL LIVE770NC
+06654B	AUDIO	Sony	LinkBuds Fit
+0685AA	AUDIO	Anker Innovations	soundcore Q30
+0686A8	AUDIO	Sony	LinkBuds Open
+06AE20	AUDIO	Samsung	Galaxy S21 5G
+06C197	AUDIO	Oppo	OPPO Enco Air3 Pro
+06C95C	AUDIO	Sony	Sony WH-1000XM2
+06D8FC	AUDIO	Anker	soundcore Liberty 4 NC
+070000	AUDIO		Android Auto 2
+070278	AUDIO	701x	Noise Buds 1
+0702F0	AUDIO	JBL	JBL Everest 710GA - Gun Metal
+0703F0	AUDIO	LG	LG HBS-1120
+071C74	AUDIO	JBL	JBL Flip 6
+07346F	AUDIO	Harman	JBLGo4DuoL
+0744B6	AUDIO	Technics	Technics EAH-AZ60M2
+0772C5	AUDIO	PEAG, LLC dba JLab Audio	JLab Epic Work ANC
+077D80	AUDIO	Audio-Technica	ATH-SQ1TW2
+0791CE	AUDIO	Harman	JBL Endurance Run 3 Wireless
+07A41C	AUDIO	Sony	WF-C700N
+07AC03	AUDIO	Bowers & Wilkins	Pi8
+07C729	WEARABLE	GuangDong Oppo Mobile Telecommunications	OPPO Watch 4X
+07C95C	AUDIO	Sony	Sony WH-1000XM2
+07F426	AUDIO	Google	Nest Hub Max
+080000	AUDIO		Foocorp Foophones 2
+0802F0	AUDIO	JBL	JBL Everest 710GA - Silver
+0803F0	AUDIO	LG	LG HBS-1125
+081E2B	WEARABLE	Hublot	Big Bang e Gen 3
+0860A9	AUDIO	Google	testing
+0862AB	AUDIO	Harman	JBL WAVE BUDS
+087FFD	AUDIO	HMD Global Oy	HMD AMPED BUDS (BK)
+089656	TRACKER	Beijing Zizai	BOOMCARD
+08A0D5	AUDIO	Harman	SoundSticks 5
+08A2A6	AUDIO	Zound Industries International AB	BROMLEY 750
+08A97F	AUDIO	Google	Pixel Buds Pro
+08C750	AUDIO	Xiaomi	Redmi Buds 4 Lite
+08C95C	AUDIO	Sony	Sony WI-1000X
+08E0CC	AUDIO	Anker Innovations	soundcore Liberty 4 Pro
+090000	AUDIO		Test Android TV 2
+0903F0	AUDIO	LG	LG HBS-2000
+091827	AUDIO	Marshall	MOTIF II A.N.C.
+092261	AUDIO	Earfun Technology (HK)	EarFun Air Pro 4i
+092AEE	AUDIO	PEAG, LLC dba JLab Audio	JLab GO Pop+
+093CA5	AUDIO	Harman	JBL Grip
+095A2B	AUDIO	Xiaomi	Redmi Buds 4 Lite
+095B17	AUDIO	Harman	JBL Endurance Run 3 Wireless
+095F37	AUDIO	TRANSSION HOLDINGS	oraimo FreePods Pro+
+098C4C	AUDIO	LG	LG-TONE-NP3
+09A135	AUDIO	Harman	JBL Sense Lite
+09C95C	AUDIO	Sony	Sony WI-1000X
+09CA5E	AUDIO	Imagine Marketing Private	boAt Airdopes 452
+0A0000	AUDIO		Anti-Spoof Test 2
+0A2386	AUDIO	Harman	JBL TUNE 520BT
+0A4DB9	AUDIO	Zound Industries International AB	EMBERTON III
+0AC95C	AUDIO	Sony	Sony WH-1000XM3
+0AE239	AUDIO	GuangDong Oppo Mobile Telecommunications	OPPO Enco X3s
+0AEC6F	AUDIO	Realme Chongqing Mobile Telecommunicatio	realme TechLife Studio H1
+0B0000	AUDIO	Google	Google Gphones 2
+0B255B	AUDIO	Harman	JBL Horizon 3
+0B2B80	AUDIO	GP Acoustics	Muo
+0B2E9B	AUDIO	Realme Chongqing Mobile Telecommunicatio	realme Buds Air7 Pro
+0B3288	TRACKER	Pebblebee	Pebblebee Card
+0B3F9F	AUDIO	Marshall Group	MAJOR V
+0B4091	AUDIO	Realme Chongqing Mobile Telecommunicatio	realme Buds Air7 Pro
+0B5374	AUDIO	realme	realme Buds Air 2 Neo
+0B6862	AUDIO	Harman	JBL Sense Lite
+0B97BD	WEARABLE	Google	Pixel Watch 4
+0B9DC6	AUDIO	Harman	JBL Go 4
+0BA884	AUDIO	Harman	JBL Endurance Peak 4
+0BAB06	TRACKER	SHENZHEN REFLYING ELECTRONIC	Xtorm TravelTag
+0BC95C	AUDIO	Sony	Sony WH-1000XM3
+0BD9C2	TRACKER	Shenzhen Lunci	Finder tag
+0BDBB0	AUDIO	Harman	JBL Boombox 4
+0BDE52	AUDIO	Sony	LinkBuds Speaker
+0BE22D	AUDIO	OnePlus	OnePlus Buds Pro 2
+0C0000	AUDIO	Google	Google Gphones 3
+0C79B0	WEARABLE	Google	Pixel Watch 4
+0CA28F	AUDIO	Sony	WH-1000XM6
+0CB74C	TRACKER	Shenzhen Lunci	MiLock
+0CC0A0	AUDIO	Harman	JBL Live Buds 3
+0CC95C	AUDIO	Sony	Sony WH-1000XM3
+0CCB98	AUDIO	Earfun Technology (HK)	EarFun Air Pro 4+AI
+0D0D33	AUDIO	Imagine Marketing	NIRVANA NEBULA
+0D1488	AUDIO	Panasonic Holdings	Technics EAH-AZ100
+0D15E7	TRACKER	Shenzhen Lunci	Mi Tracker 007
+0D2602	AUDIO	Sony	LinkBuds
+0D55D7	TRACKER	Beijing Zizai	Roam Smart Finder
+0DB60C	AUDIO	Earfun Technology (HK)	EarFun Air Pro 4
+0DC039	AUDIO	Xiaomi	Redmi Buds 6 Basic
+0DC6BF	AUDIO	Google	My Awesome Device II
+0DC95C	AUDIO	Sony	Sony WH-1000XM3
+0DE283	AUDIO	Harman	JBL Endurance Peak 4
+0DEC2B	AUDIO	Emporio Armani	Emporio Armani EA Connected
+0DEF3C	AUDIO	Imagine Marketing	Airdopes 300
+0DF833	TRACKER	Shenzhen Lunci	FindNow-Dual
+0E138D	AUDIO	Sony	WF-SP800N
+0E2818	AUDIO	Xiaomi	Redmi Buds 5A
+0E30C3	AUDIO	Razer	Razer Hammerhead TWS
+0E7DBD	AUDIO	701x	Noise Air Buds 6
+0EAEB0	AUDIO	GuangDong Oppo Mobile Telecommunications	OPPO Enco Buds3 Pro
+0EB31D	AUDIO	vivo Mobile	vivo Buds
+0EC157	TRACKER	InPlay	Carbon Finder
+0EC95C	AUDIO	Sony	Sony WI-C600N
+0ECE95	AUDIO	Philips	Philips TAT3508
+0F0993	AUDIO	Koppo	COUMI TWS-834A
+0F1A4F	AUDIO	NOTHING	CMF Buds Pro 2
+0F1B8D	AUDIO	JBL	JBL VIBE BEAM
+0F232A	AUDIO	JBL	JBL TUNE BUDS
+0F2D16	AUDIO	Sony	WH-CH520
+0F55B7	WEARABLE	Google	Google Pixel Watch 2
+0F6592	AUDIO	Jabra	Jabra Elite 10
+0F87CB	AUDIO	JLab	JLab JBuds Air Pro
+0FAA99	AUDIO	Audio-Technica	ATH-SQ1TW2
+0FB376	AUDIO	Harman	JBL Charge 6
+0FBFE4	AUDIO	Bose	Bose QC Ultra Headphones
+0FC95C	AUDIO	Sony	Sony WI-C600N
+0FF98A	AUDIO	Harman	JBL Boombox 4
+0FFEC2	WEARABLE	GuangDong Oppo Mobile Telecommunications	OnePlus Watch 2
+1016DD	AUDIO	NOTHING	Ear (stick)
+102DAB	AUDIO	Sony	LinkBuds Speaker
+105C7B	AUDIO	realme	realme Buds  Air 6
+106BB3	AUDIO	Audio-Technica	ATH-SQ1TW2
+107C23	AUDIO	Imagine Marketing	boAt Airdopes 458
+109201	AUDIO	Bang & Olufsen	Beoplay H9 3rd Generation
+1099C1	TRACKER	SHENZHEN DNS INDUSTRIES	NOVOO Smart Tag
+10ACEC	AUDIO	Harman	JBL Tune 255NC
+10C3CB	WEARABLE	TAG Heuer	TAG Heuer Calibre E4 45mm
+10C95C	AUDIO	Sony	Sony WI-C600N
+10DBBE	AUDIO	TCL	TCL MOVEAUDIO Neo
+1101E3	AUDIO	Sony	SRS-XE300
+11054F	AUDIO	realme	realme Buds Wireless 3 Neo
+1115E7	AUDIO	Harman	JBL TUNE130NC TWS
+11286D	AUDIO	Harman	JBL TUNE760NC
+114828	AUDIO	OnePlus	OnePlus Buds Z2
+116933	AUDIO	Anker Innovations	soundcore Motion 100
+1178EE	AUDIO	Harman	JBLGo4DuoL
+117F68	AUDIO	JBL	JBL LIVE FREE NC+ TWS
+118002	AUDIO	Harman	JBL LIVE220BT
+118B3C	AUDIO	Sony	WH-CH720N
+11B1A8	AUDIO	Harman	JBL Junior 320BT
+11B981	WEARABLE	TAG Heuer	TAG Heuer Calibre E4 45mm
+11C95C	AUDIO	Sony	Sony WI-C600N
+11CCFF	AUDIO	Xiaomi	Redmi Buds 5A
+120F69	AUDIO	LG	LG HBS-PFL7P
+12113B	AUDIO	GP Acoustics	Coda W
+124366	PHONE		BLE-Phone
+12532D	AUDIO	Sony	WH-CH720N
+1253C0	AUDIO	NOTHING	CMF Buds Pro 2
+125663	AUDIO	Zound Industries International AB	EMBERTON III
+126238	AUDIO	Sony	WF-H800 (h.ear)
+126644	AUDIO		WH-1000XM4
+1283F3	AUDIO	Status Audio	Pro X
+1297A5	AUDIO	HP	HyperX Cloud MIX 2
+129896	WEARABLE	Fitbit	Fitbit Versa 3
+12A45A	AUDIO	701x	Master Buds Max
+12C287	AUDIO	Sony	WH-1000XM5
+12C95C	AUDIO	Sony	Sony WI-C600N
+12D03B	AUDIO	Sony	SRS-XP700
+12EC9A	AUDIO	Logitech International SA	Logi Zone Wireless 2 ES B2B
+1328D8	AUDIO	Harman	JBL Boombox 4
+1339C4	AUDIO	Jabra	Jabra Elite 4
+134C07	AUDIO	Bose	Bose SoundLink Plus Speaker
+1393DE	AUDIO	OnePlus	OnePlus Buds Z
+13994C	AUDIO	Harman	JBL Grip
+13A794	AUDIO	Nexxbase Marketing Pvt	Buds Play
+13B39D	AUDIO		Talking Sasquach
+13C95C	AUDIO	Sony	Sony WI-C600N
+13D425	WEARABLE	Google	Pixel Watch 3
+13EFD1	AUDIO	Bowers & Wilkins	Pi5 S2
+13F618	AUDIO	Skullcandy	Dime Evo
+1407F4	TRACKER	Chipolo	Chipolo POP
+140A00	AUDIO	Jaybird	Jaybird Tarah
+140A01	AUDIO	Jaybird	Jaybird Tarah
+140A02	AUDIO	Jaybird	Jaybird Tarah
+140A03	AUDIO	Jaybird	Jaybird Vista
+140A04	AUDIO	Jaybird	Jaybird Vista
+140A05	AUDIO	Jaybird	Jaybird Vista
+140A06	AUDIO	Jaybird	Jaybird Tarah Pro
+140A07	AUDIO	Jaybird	Jaybird Tarah Pro
+140A08	AUDIO	Jaybird	Jaybird Tarah Pro
+141190	TRACKER	Shenzhen Lunci	LocaTag
+14471F	AUDIO	Sony	WF-1000XM5
+1448C9	AUDIO		BLM
+1481A8	AUDIO	Harman	JBL Soundgear Clips
+14C058	AUDIO	DSEA	ADAPT E1 Nordic White
+14C95C	AUDIO		Sony WI-SP600N
+14D0C4	AUDIO	Smart Products Connection, S.A	SPC BOOST BUDS
+14EA98	AUDIO	Dongguan Koppo	Ear Soul TWS-817A
+150A27	AUDIO	NOTHING	CMF Buds
+15135E	AUDIO	Harman	JBL Partybox Club 120
+151731	AUDIO	Harman	JBL Go 4
+152819	AUDIO	Harman	JBL Wave Buds 2
+153CBD	AUDIO	HMD Global Oy	HMD DUB S60 TWS
+155E40	AUDIO	Harman	JBL RACE TWS
+1586D3	AUDIO	Harman	JBL TUNE 525BT
+1588DF	AUDIO	Harman	JBL LIVE FLEX
+159286	AUDIO	SB C&S	GLIDiC TW-4100
+1597F2	AUDIO	Sony	WH-H810 (h.ear)
+159DC1	AUDIO	Harman	JBL Tune Beam 2
+15AE46	AUDIO	Marshall	EMBERTON II
+15B7AC	AUDIO	Harman	JBL Boombox 4
+15BA5F	AUDIO	Harman	JBL LIVE PRO+ TWS
+15BB6D	AUDIO	LG	LG HBS-FN5W
+15BD54	AUDIO	Yamaha	TW-E7B
+15C95C	AUDIO		Sony WI-SP600N
+15DC6A	AUDIO	Harman	JBL Tune 780NC
+15E0D2	AUDIO	Harman	JBL Clip 5
+15EC81	AUDIO	Xiaomi	Redmi Buds 5
+162578	AUDIO	LG	TONE-T60Q
+1634BB	TRACKER	Shenzhen Lunci	Smart Pulse Card
+165F3D	AUDIO	Sony	WF-C700N
+16847C	AUDIO	Walmart	onn Pro OWS Clips
+1690E3	WEARABLE	GuangDong Oppo Mobile Telecommunications	OnePlus Watch 2R
+16A28E	AUDIO	Xiaomi	Redmi Buds 6 Active
+16AB90	AUDIO	Imagine Marketing	Nirvana Ion ANC
+16C653	AUDIO	Bose	Bose SoundLink Plus Speaker
+16C95C	AUDIO		Sony WI-SP600N
+16E2DD	AUDIO	Actions (Zhuhai) Technology Co	ATS_2835P2_EVB
+171098	AUDIO	Xiaomi	Xiaomi OpenWear Stereo Pro
+172888	TRACKER	Shenzhen Lunci	Otic Smart Finder 2607S
+173295	AUDIO	JLab	JLab Epic Air Sport ANC
+174614	AUDIO	TRANSSION HOLDINGS	oraimo SpaceBox Pro
+17486E	AUDIO	JBL	JBL LIVE FREE NC+ TWS
+178D6F	AUDIO	OnePlus	OnePlus Buds Pro 2R
+178EC9	AUDIO	Audio-Technica	ATH-TWX7
+17C95C	AUDIO		Sony WI-SP600N
+17EBB8	AUDIO	audio-technica	ATH-SQ1TW
+181AB1	PHONE	Google	Pixel 8 Pro
+185664	VEHICLE	Bayerische Motoren Werke AG	Your BMW
+18A615	AUDIO	Sony	WH-H810 (h.ear)
+18C95C	AUDIO		Sony WI-SP600N
+18E712	AUDIO	Anker Innovations	soundcore Boom V2
+18FD1D	AUDIO	Harman	JBL Boombox 4
+191582	TRACKER	InPlay	VibeTag
+191AEB	AUDIO	Audio Partnership Plc	Melomania P100
+191FE9	AUDIO	Audio-Technica	ATH-SQ1TW2
+1924D0	TRACKER	Shenzhen Lunci	MiCard
+192ACC	AUDIO	LG	LG-TONE-TFP9
+194CB1	AUDIO	Harman	JBL Soundgear Frames
+1953E0	AUDIO	Motorola	moto buds loop
+198B73	WEARABLE	TAG Heuer	TAG Heuer Calibre E4 45mm
+19C95C	AUDIO		Sony WI-SP600N
+19EA62	AUDIO	realme	realme Buds N1 Pro
+19EC57	AUDIO	JBL	JBL FREE II
+19EF24	AUDIO	NOTHING	CMF Buds 2
+1A0C41	AUDIO	锐飞（深圳）智慧科技有限公司	DIZO GoPods Neo
+1A53D2	AUDIO	Harman	JBL WAVE BUDS
+1A5B93	AUDIO	Zound Industries International AB	WILLEN II
+1A61C5	AUDIO	Harman	JBL Live Flex 3
+1A6A2A	AUDIO	Jabra	Jabra Elite 8 Active
+1AC95C	AUDIO		Sony WI-SP600N
+1ADEDB	AUDIO	realme	realme Buds Air 3S
+1AE444	AUDIO	Zound Industries	Monitor II A.N.C.
+1B07F2	AUDIO	LG	LG-TONE-TFP6
+1B180D	AUDIO	PEAG, LLC dba JLab Audio	JLab JBuds Pods ANC
+1B5FA7	AUDIO	Anker Innovations	soundcore Rave 3
+1B94F0	AUDIO	Sony	WH-H910N (h.ear)
+1BA034	AUDIO	vivo	vivo TWS Air
+1BA048	AUDIO	JVC	KENWOOD  KH-KZ1G
+1BAA65	AUDIO	Harman	JBL BandBox Trio
+1BADE2	AUDIO	Anker Innovations	soundcore Select 3
+1BB317	AUDIO	HP	Poly VFree 20
+1BC95C	AUDIO		Sony WI-SP600N
+1BDAC0	AUDIO	ASUSTek Computer	ROG Cetra True Wireless Pro
+1BDF1E	AUDIO	Harman	JBL Sense Lite
+1BDFA8	AUDIO	beyerdynamic GmbH & Co. KG	Free BYRD
+1BE8A1	AUDIO	Qualcomm	S7
+1C4758	AUDIO	Apple	Beats Studio Buds +
+1C5B44	AUDIO	Harman	JBL Tune 730BT
+1C6DE4	AUDIO	OnePlus Electronics (Shenzhen)	OnePlus Buds Raman
+1C6E77	AUDIO	Sony	WH-H910N (h.ear)
+1C847E	AUDIO	GuangDong Oppo Mobile Telecommunications	OPPO Enco Air4
+1CA991	AUDIO	Teufel	ROCKSTER GO 2
+1CB91A	AUDIO	realme	realme Buds Wireless 3 Neo
+1CC144	AUDIO	Google	Pixel Buds
+1CC3D3	AUDIO	Sony	WH-CH520
+1CC95C	UNKNOWN		Sony WI-SP600N
+1CDA3F	AUDIO	Lautsprecher Teufel	AIRY OPEN TWS
+1CEE9C	AUDIO	LG	LG-TONE-FP8
+1CFBE7	AUDIO	Sony	LinkBuds S
+1CFD18	AUDIO	Sony	ULT WEAR
+1D41CD	AUDIO	Harman	JBL Clip 5
+1D7EB2	AUDIO	Harman	JBL VIBE BUDS
+1D8FE1	WEARABLE	Mobvoi Information Technology Company Li	TicWatch Atlas
+1DC95C	AUDIO		Sony WI-SP600N
+1E0DE9	AUDIO	Earfun Technology (HK)	EarFun Clip
+1E3035	PHONE	Samsung	Galaxy Note20
+1E5341	TRACKER	SHENZHEN DNS INDUSTRIES	Hama Finder
+1E5AA2	AUDIO	POGS B.V	POGS The Turtle Blue
+1E5E76	AUDIO	NOTHING	Corsola
+1E74FE	AUDIO	16Lab	Buds X Ultra
+1E7630	AUDIO	TPV	Philips TAT7000
+1E76CE	WEARABLE	Google	Pixel Watch 3
+1E89A7	AUDIO	Actions Semiconductor	ATS2833_EVB
+1E8B18	AUDIO	Sony	SRS-XB43
+1E955B	AUDIO	Sony	WI-1000XM2
+1EC95C	AUDIO	Sony	Sony WF-SP700N
+1ED9F9	AUDIO	JBL	JBL WAVE FLEX
+1EE890	AUDIO	Audio-Technica	ATH-CKS30TW WH
+1EEDF5	AUDIO	Teufel	Teufel REAL BLUE TWS 3
+1EEF58	AUDIO	GuangDong Oppo Mobile Telecommunications	OPPO Enco X3i
+1EFB39	AUDIO	NOTHING	24211
+1F1101	TRACKER	TAG Heuer	TAG Heuer Calibre E4 45mm
+1F181A	AUDIO	Sony	LinkBuds S
+1F2E13	AUDIO	Jabra	Jabra Elite 2
+1F4589	AUDIO	Jabra	Jabra Elite 2
+1F4627	AUDIO	Sony	SRS-XG300
+1F5865	AUDIO	Imagine Marketing Pvt	boAt Airdopes 441
+1F7C8C	AUDIO	Harman	JBLGo4DuoR
+1F9924	AUDIO	Xiaomi	Redmi Buds 6 Lite
+1FB180	AUDIO	Sony	WH-1000XM6
+1FB4C1	AUDIO	Marshall	ACTON III
+1FBB50	AUDIO	Sony	WF-C700N
+1FC93B	TRACKER	Chipolo	Chipolo LOOP
+1FC95C	AUDIO	Sony	Sony WF-SP700N
+1FDCBA	AUDIO	Harman	JBL Wave Flex 2
+1FDDC7	AUDIO	Zound Industries International AB	MIDDLETON II
+1FE765	AUDIO	LG	TONE-TF7Q
+1FF858	AUDIO	701x	Noise Air Buds Pro 6
+1FF8FA	AUDIO	JBL	JBL REFLECT MINI NC
+200020	AUDIO	HP	Poly VFree 20
+201C7C	AUDIO	Montblanc	SUMMIT
+202B3D	WEARABLE	Anhui Huami Information	Amazfit PowerBuds
+203170	AUDIO	Realme Chongqing Mobile Telecommunicatio	realme Buds T310
+20330C	AUDIO	Sony	SRS-XB33
+207B6C	AUDIO	Harman	JBL Live 675NC
+20A19B	AUDIO	Sony	WF-SP800N
+20C95C	AUDIO	Sony	Sony WF-SP700N
+20CC2C	AUDIO	Sony	SRS-XB43
+20D4D1	AUDIO	Sony	LinkBuds Fit
+212FF0	TRACKER	Pebblebee	Pebblebee Tag
+213C8C	AUDIO	Realfit (Shenzhen) Intelligent	DIZO Wireless Power
+214A23	AUDIO	GuangDong Oppo Mobile Telecommunications	OPPO Enco Buds3 Pro+
+21521D	AUDIO	Imagine Marketing Pvt	boAt Rockerz 355 (Green)
+21A04E	AUDIO	Oraimo	oraimo FreePods Pro
+21C95C	AUDIO	Sony	Sony WF-SP700N
+21CA73	AUDIO	Skullcandy	Dime Evo
+21CDC9	AUDIO	Harman	JBL Endurance Pace
+21CE29	WEARABLE	r11-model	Google Pixel Watch
+2217C0	AUDIO	Lautsprecher Teufel	ROCKSTER NEO
+22370A	AUDIO	Harman	JBL Clip 5
+225243	AUDIO	Motorola	moto buds
+22A8B4	AUDIO	Walmart	onn Pro OWS Clips
+22B738	AUDIO	LG	LG-TONE-TNP3
+22C95C	AUDIO	Sony	Sony WF-SP700N
+230803	AUDIO	Earfun Technology (HK)	EarFun Clip
+230C11	AUDIO	Teufel	AIRY TWS PRO
+232D01	AUDIO	Britz	Britz BT6000 ANC
+238D75	AUDIO	Harman	JBL Junior 470NC
+239964	AUDIO	Harman	JBL Go 4
+23C95C	AUDIO	Sony	Sony WF-SP700N
+23C96A	TRACKER	Shenzhen Lunci	Loshall Card
+23DC9B	WEARABLE	Fitbit	Fitbit Versa 2
+23E944	AUDIO	Jabra	Jabra Elite 5
+2415BC	AUDIO	Sony	WF-SP800N
+2415F0	AUDIO	audio-technica	ATH-SQ1TW
+2417AE	AUDIO	Marshall	MIDDLETON
+245450	AUDIO	Realme Chongqing Mobile Telecommunicatio	realme Buds T200
+245F00	AUDIO	HP	Poly VLegend 30
+248C95	AUDIO	LG	LG TONE-FN7
+24C95C	AUDIO	Sony	Sony WF-SP700N
+24DBEE	AUDIO	Harman	JBL ENDURANCE PEAK 3
+24F1AA	AUDIO	Harman	JBL Wave Beam 2
+2515AE	AUDIO	Sony	LinkBuds S
+2519F0	AUDIO	Bang & Olufsen	Beosound A1 2nd Gen
+252A97	WEARABLE	Google	Pixel Watch 4
+254AF2	AUDIO	Harman	JBL Endurance Run 3 Wireless
+255215	AUDIO	Harman	JBL Flip 7
+256B54	AUDIO	Anker	soundcore Space One
+259349	AUDIO	POGS B.V	POGS The Gecko 2 rPink
+25975F	AUDIO	OnePlus Electronics (Shenzhen)	OnePlus Nord Buds 3r
+25B722	TRACKER	InPlay	UGREEN Finder Slim Pro
+25B8F1	AUDIO	Beyerdynamic GmbH & Co. KG	Amiron 200
+25C95C	AUDIO	Sony	Sony WF-SP700N
+25F748	AUDIO	LG	LG HBS-TFN4
+268687	AUDIO	Anker Innovations	soundcore Space One Pro
+269526	AUDIO	Goog	shawn-test-device-007
+2699A3	AUDIO	Logitech International SA	Logi Zone Wireless 2 ES
+26C007	AUDIO	Marshall	STANMORE III
+26C190	AUDIO	NOTHING	CMF Neckband Pro
+26C95C	AUDIO	Sony	Sony WF-SP700N
+26E582	TRACKER	Shenzhen Lunci	amine Smart Tag BETG1series
+26F697	AUDIO	AudioWise	PAU 1823
+2740F7	TRACKER	Shenzhen Lunci	SMART FINDER CARD
+275C8E	AUDIO	PEAG, LLC dba JLab Audio	JLab Epic Lux Lab Edition
+27A9CE	AUDIO	Bang & Olufsen	Beoplay Portal PS
+27B700	INPUT	Google	Smart Controller 1
+27C95C	AUDIO	Sony	Sony WF-SP700N
+27E87C	AUDIO	Harman	JBL Soundgear Clips
+27F5B9	AUDIO	Harman	JBL LIVE FREE 2 TWS
+27FE15	AUDIO	beyerdynamic GmbH & Co. KG	SPACE MAX
+280E0E	AUDIO	Harman	JBLGo4DuoR
+28262C	AUDIO	Logitech	WONDERBOOM 3
+282B0B	AUDIO	Harman	JBL Clip 5
+282FD1	AUDIO	HMD Global Oy	HMD AMPED BUDS (PK)
+284500	AUDIO	Plantronics	Plantronics PLT_K2
+287CC7	AUDIO	Harman	JBL ENDURANCE PEAK 3
+2885EC	AUDIO	Harman	JBL Endurance Run 3 Wireless
+28A33F	AUDIO	Realme Chongqing Mobile Telecommunicatio	realme TechLife Studio H1
+28A7EE	AUDIO	Bang & Olufsen	Beoplay H95
+28AF66	INPUT	Google	Smart Controller 3
+28B22E	AUDIO	OnePlus Electronics (Shenzhen)	OnePlus Nord Buds 3r
+28B96C	AUDIO	PEAG, LLC dba JLab Audio	JLab GO Sport+
+28DB68	WEARABLE	TAG Heuer	TAG Heuer Calibre E4 42mm
+28EF54	AUDIO	Hamman	JBL TOUR PRO 2
+28EF82	WEARABLE	Google	Google Pixel Watch
+28FBF0	AUDIO	Harman	JBL Grip
+290F12	AUDIO	OPPO	OPPO Enco X2
+2910EC	AUDIO	SB C&S	GLIDiC TW-4100
+2925DD	AUDIO	Oraimo	oraimo OpenPods
+2933B2	AUDIO	Sony	LinkBuds Fit
+293789	WEARABLE	Xiaomi	Xiaomi Watch 2 Pro
+295F09	AUDIO	Earfun Technology (HK)	EarFun OpenJump
+296A8E	AUDIO	Beyerdynamic GmbH & Co. KG	AMIRON 300
+29C992	AUDIO	realme	realme Techlife Buds T100
+29F981	AUDIO	Sony	ULT FIELD 3
+2A0173	AUDIO	Anker Innovations	soundcore Boom 2 Pro
+2A0AED	AUDIO	POGS B.V	POGS The Turtle Grey
+2A12A0	AUDIO	Harman	JBL VIBE BEAM
+2A187D	AUDIO	PEAG, LLC dba JLab Audio	JLab Epic Sport ANC 3
+2A1948	AUDIO	GN Netcom	Jabra Elite 4 Active Gen 2
+2A2C11	AUDIO	Earfun Technology (HK)	EarFun Clip
+2A35AD	AUDIO	Harman	JBL LIVE300TWS
+2A4D53	AUDIO	GuangDong Oppo Mobile Telecommunications	OPPO Enco X3i
+2A6992	AUDIO	Oraimo	oraimo FreePods Pro
+2AA2EE	AUDIO	Jabra	Jabra Speak2 55 MS
+2AA9FC	AUDIO	Realme Chongqing Mobile Telecommunicatio	realme Buds T01
+2AB3EF	AUDIO	Sony	WH-1000XM6
+2AB86D	AUDIO	Imagine Marketing Private	Nirvana Crown
+2AE153	TRACKER	InPlay	InCard Finder
+2B0598	AUDIO	Earfun Technology (HK)	EarFun Air Pro 4+
+2B0711	AUDIO	Realme Chongqing Mobile Telecommunicatio	realme Buds T200x
+2B09D0	AUDIO	Sony	WH-H910N (h.ear)
+2B1668	AUDIO	701x	Noise Air Buds 6
+2B353E	AUDIO	NOTHING	CMF Buds Pro 2
+2B414B	AUDIO	Logitech International SA	Logi Zone Wireless 2 ES
+2B81FD	AUDIO	Teufel	ROCKSTER GO 2
+2BE547	PHONE	Bose	Bose NC 700 Headphones
+2C0A57	AUDIO	realme	realme Buds Wireless 3
+2C24CC	AUDIO	701x	Air Buds Pro 4
+2C2B35	AUDIO	Hamman	JBL TOUR PRO 2
+2C2DFB	AUDIO	HMD  Global Oy	Nokia TWS-122
+2C8FC9	AUDIO	Harman	JBL VIBE BEAM
+2C99ED	WEARABLE	Google	Pixel Watch 3
+2C9E5A	AUDIO	Harman	JBL BandBox Solo
+2CB24D	TRACKER	Beijing Zizai	Noise Tag 1
+2CC1D3	AUDIO	Jabra	Jabra Elite 4
+2CDD7E	AUDIO	Skullcandy	PUSH 720 OPEN
+2CF529	AUDIO	Skullcandy	Icon ANC
+2D039D	AUDIO	Earfun Technology (HK)	EarFun Air 2 NC
+2D0E65	AUDIO	Harman	JBL Go 4
+2D3BFE	AUDIO	SB C&S	GLIDiC TW-4100
+2D5784	AUDIO	audio-technica	ATH-S220BT
+2D5F24	AUDIO	Harman	JBL Charge 6
+2D6CDD	AUDIO	realme Buds Wireless 2S	realme Buds Wireless 2S
+2D6FDA	AUDIO	NOTHING	Nothing Headphone (1)
+2D7A23	AUDIO	Sony	Sony WF-1000XM4
+2D9457	AUDIO	Teufel	ROCKSTER GO 2
+2DC6D1	TRACKER	Beijing Zizai	Noise Tag 1
+2DFC43	AUDIO	PEAG, LLC dba JLab Audio	JLab Studio Pro Wireless+
+2E0FEB	TRACKER	Shenzhen Lunci	Dahe Tag
+2E166B	AUDIO	Realme Chongqing Mobile Telecommunicatio	realme Buds Wireless 5 ANC
+2E3E03	UNKNOWN	Logitech	Zone 950
+2E4822	WEARABLE	Meta Platforms	Quest 3
+2E5C30	TRACKER	Beijing Zizai	BOOMCARD
+2E83C1	TRACKER	Shenzhen Lunci	LocaTag
+2EA117	AUDIO	Jabra	Jabra Elite 10
+2EB1CA	AUDIO	NOTHING	Buds Pro
+2ED5F9	AUDIO	MMD Hong Kong Holding	Philips TAA5508
+2EE57B	AUDIO	Google	Pixel Buds Pro 2
+2F13B6	TRACKER	Beijing Zizai	Nutale
+2F167B	AUDIO	Sony	LinkBuds Open
+2F208E	AUDIO	realme	realme Buds Air Pro
+2F2230	AUDIO	Smart Products Connection, S.A	SPC BOOST PRO
+2F2C08	AUDIO	Sony	WF-C710N
+2F36AE	AUDIO	Sony	SRS-XV900
+2F45F5	AUDIO	NOTHING	CMF Buds Pro 2
+2F4F0A	AUDIO	Apple	Beats Solo 4
+2F81FF	PHONE	Samsung	Galaxy M54 5G
+2F9212	AUDIO	Sony	YY7862E
+2F9851	AUDIO	Smart Products Connection, S.A	SPC BOOST CLIP
+2F9E96	AUDIO	Masimo	Denon AH-C840NCW
+2FB611	AUDIO	Harman	JBL ENDURANCE PEAK II
+2FB677	AUDIO	Sony	WI-1000XM2
+2FB6CC	AUDIO	realme	realme Buds T100
+30018E	PHONE		Google Pixel Buds Pro 2
+302222	TRACKER	Shenzhen Lunci	SATECHI FindAll Card
+302DF9	UNKNOWN	Muzik	Muzik LUX
+302F3C	AUDIO	Google	Nest Hub
+305FDE	AUDIO	Lautsprecher Teufel	MYND
+306846	COMPUTER	Google	Chromebook
+308228	AUDIO	Bose	Bose SoundLink Flex (2nd Gen)
+3086A0	AUDIO	Sony	WH-CH520
+309D49	AUDIO	Sony	LinkBuds S
+30D222	AUDIO	Sony	SRS-XB23
+30D535	AUDIO	Harman	JBL Clip 5
+30DFC2	AUDIO	Bang & Olufsen	Beoplay HX
+30E7A4	AUDIO	Harman	JBL Wave Buds 2
+30F3E5	TRACKER	InPlay	Tagigo
+3112DB	AUDIO	701x	Master Buds Max
+314A67	AUDIO	Sony	WH-XB910N
+3175CB	AUDIO	Xiaomi	Redmi Buds 4 Active
+318AFF	AUDIO	Sony	WH-H910N (h.ear)
+31D53D	AUDIO	NOTHING	Nothing ear (1)
+31DE8F	AUDIO	Bose	Bose QC Ultra 2 Earbuds
+31F307	PHONE	Samsung	Galaxy M14 5G
+3203F1	TRACKER	Shenzhen Lunci	AirNotch Pro
+320670	AUDIO	POGS B.V	POGS The Turtle
+322C69	AUDIO	16Lab	Buds X Ultra
+32408B	AUDIO	Harman	JBL TUNE BEAM
+325F70	AUDIO	Wyze Labs	Wyze Buds
+3275AE	AUDIO	JBL	JBL CLUB700BT
+328EC1	AUDIO	Anker Innovations	Anker PowerConf
+32A02F	AUDIO	Yamaha	TW-EF3A
+32A44F	AUDIO	Harman	JBL Grip
+32AB90	TRACKER	InPlay	Arctic Fox Tracker One
+32B26B	AUDIO	Actions (Zhuhai) Technology Co	ATS_2875H_EVB
+32B9A6	AUDIO	Belkin	SoundForm Pulse
+32CEA3	AUDIO	Harman	JBL ENDURANCE PEAK II
+32EF15	AUDIO	701x	Master Buds Max
+330FEC	AUDIO	GuangDong Oppo Mobile Telecommunications	OPPO Enco Buds3
+331C32	AUDIO	Technics	EAH-AZ60
+3361A1	AUDIO	LG	LG-TONE-FP9
+3390EA	TRACKER	Motorola	moto tag
+3395A3	AUDIO	Harman	JBL Tune 777NC
+33EB40	AUDIO	Xiaomi	Redmi Buds 6
+3414EB	AUDIO	Sony	SRS-XB23
+342200	VEHICLE	Hyundai Motor Company	Kia
+3436D1	AUDIO	Sony	WH-H910N (h.ear)
+347166	AUDIO	OnePlus	OnePlus Buds Z2
+347C9F	AUDIO	OnePlus Electronics (Shenzhen)	OnePlus Buds 3
+349228	AUDIO	Microsoft	Surface Earbuds
+34B536	AUDIO	Anker Innovations	soundcore Motion X500
+34C9EA	WEARABLE	GuangDong Oppo Mobile Telecommunications	OnePlus Watch 3
+34E2F2	AUDIO	Smart Products Connection, S.A	SPC BOOST PRO
+34F47D	TRACKER	Shenzhen Lunci	Otic Smart Finder 6407S
+34FE9B	TRACKER	Beijing Zizai	Smart Tag
+350000	AUDIO		Test 000035 2
+352EE9	WEARABLE	Xiaomi	Xiaomi Watch 2
+356575	AUDIO	HP	HyperX Cloud MIX Buds 2
+35BE07	AUDIO	New Audio	M&D MH40W
+35D676	AUDIO	GN Netcom	Jabra Elite 10 Gen 2
+35EA92	AUDIO	LG	LG HBS-PFL7
+36093C	AUDIO	16Lab	Buds X Ultra
+3609E0	AUDIO	JLab	JLab JBuds ANC 3
+36153A	AUDIO	Sony	WH-1000XM5
+361A2E	INPUT	Google	Simulate keyboard
+362AC3	PHONE	Samsung	Galaxy A14 5G
+36309D	AUDIO	Harman	JBL PartyBox Encore 2
+36490F	AUDIO	realme	realme Buds T110
+364B14	AUDIO	Harman	JBL Soundgear Clips
+36ABBA	AUDIO	Oladance	Oladance Wearable Stereo
+36EFA5	AUDIO	Sony	SRS-XB13
+36FE70	AUDIO	Qualcomm Technologies International, Ltd	QCC Earbud (LEA,FMD)
+3727DB	AUDIO	RHA	TrueControl
+373ABC	TRACKER	Shenzhen Lunci	ELECOM SmartTrackerWCCDseries
+37660C	TRACKER	Shenzhen Lunci	MiTag
+379380	AUDIO	Harman	JBL PartyBox 720
+37BCB7	AUDIO	Imagine Marketing	Nirvana Ion
+37D58B	AUDIO	Harman	JBL PartyBox Encore 2
+37EEBD	AUDIO	LG	LG HBS-FN6
+383567	AUDIO	Google	Autotest Test Device
+384118	AUDIO	Harman	JBL Vibe Flex 2
+388CC3	AUDIO	Sony	SRS-XB100
+389936	PHONE	Samsung	Galaxy S23
+38B14F	WEARABLE	Google	Google Pixel Watch 2
+38B410	AUDIO	Harman	JBL Endurance Race 2
+38C95C	AUDIO	Sony	Sony WF-1000XM3
+38CCD5	PHONE	Samsung	Galaxy A24
+38E101	VEHICLE	BMW AG	Your BMW
+391843	AUDIO	Bose	Bose SoundLink Max Speaker
+394973	AUDIO	Harman	JBL Grip
+3965DF	AUDIO	BEKEN	BK3296_TWS
+39982B	AUDIO	Masimo	AH-C500W
+399F82	PHONE	Google	Set up your new Pixel XL
+39A19C	PHONE	Samsung	Galaxy A54 5G
+39A8BA	AUDIO	Jabra	Jabra Elite 8 Active
+39AE58	AUDIO	GuangDong Oppo Mobile Telecommunications	OPPO Enco Raman
+39B2EF	INPUT	Google	Smart Controller 4
+39C95C	AUDIO	Sony	Sony WF-1000XM3
+3A2608	TRACKER	Shenzhen Lunci	Micard Pro
+3A4DD8	AUDIO	Lautsprecher Teufel	REAL BLUE NC 3
+3A76A0	AUDIO	Xiaomi	Redmi Buds 6 Active
+3A7A5C	AUDIO	Beyerdynamic GmbH & Co. KG	Aventho 100
+3A91EB	AUDIO	adidas	Z.N.E. 01 ANC
+3A9CF9	WEARABLE	WWZN Information Technology Company	TicWatch Pro 3  Ultra
+3AC95C	AUDIO	Sony	Sony WF-1000XM3
+3ACAFB	AUDIO	Harman	JBL PartyBox 720
+3B130E	AUDIO	Skullcandy	HESH 540 ANC
+3B2506	AUDIO	Realme Chongqing Mobile Telecommunicatio	realme Buds T200x
+3B5EA8	AUDIO	Anker Innovations	soundcore Motion 300
+3B7723	AUDIO	Beyerdynamic GmbH & Co. KG	AMIRON 100
+3B8D9C	AUDIO	Harman	JBL Flip 7
+3BC95C	AUDIO	Sony	Sony WF-1000XM3
+3BDEC0	AUDIO	Harman	JBL TUNE BEAM
+3BF2B8	AUDIO	HMD Global Oy	Nokia TWS-842W
+3C0E94	AUDIO	Harman	JBL Flip 6
+3C310C	TRACKER	Shenzhen Lunci	LocaTag
+3C64B8	AUDIO	Marshall	MINOR III
+3C8E8D	AUDIO	Harman	JBL Flip 7
+3CC95C	AUDIO	Sony	Sony WH-XB700
+3CCF5E	AUDIO	Anker	soundcore Glow
+3CE380	TRACKER	InPlay	VibeTag
+3CFDE9	AUDIO	Harman	JBL Tune Beam 2
+3D07AC	AUDIO	Harman	JBL Wave Flex 2
+3D0AFC	AUDIO	Zound Industries International AB	EMBERTON III
+3D1A49	AUDIO	Sony	WF-C510
+3D3068	TRACKER	ALOGIC CORPORATION	LOC8 Finder Tag Universal
+3D558B	WEARABLE	Mobvoi Information Technology Company Li	TicWatch Pro 5 Enduro
+3D59CF	AUDIO	realme	realme Buds Air
+3D8399	AUDIO	Marshall	MINOR IV
+3D9064	AUDIO	Harman	JBL Endurance Zone
+3D9345	AUDIO	GuangDong Oppo Mobile Telecommunications	OPPO Enco Buds3
+3DAD85	AUDIO	Harman	JBL VIBE BEAM
+3DB291	AUDIO	Skullcandy	Sesh ANC Active
+3DC95C	AUDIO	Sony	Sony WH-XB700
+3DD340	AUDIO	Sony	WH-1000XM6
+3DE13B	AUDIO	Jabra	Jabra Elite 8 Active
+3DF04D	AUDIO	Harman	JBL Go 4
+3E039D	TRACKER	Shenzhen Lunci	AirCard Pro Dual
+3E0E84	AUDIO	Earfun Technology (HK)	EarFun Air Pro 4i
+3E1F81	AUDIO	Harman	JBL Grip
+3E314C	AUDIO	Sony	WH-H810 (h.ear)
+3E4192	AUDIO	Motorola	moto buds
+3E6B5B	AUDIO	Sony	SRS-XB13
+3E7540	AUDIO	Google	Pixel Buds A-Series
+3E7F38	AUDIO	Google	NIMBUS 2000
+3E8690	AUDIO	Sony	WH-1000XM4
+3E8A1B	TRACKER	ALOGIC CORPORATION	Loc8 Laptop Sleeve Universal
+3E9645	AUDIO	Harman	JBL TOUR ONE M2
+3E9A8C	AUDIO	Earfun Technology (HK)	EarFun Air 2 NC
+3EBD57	AUDIO	Bose	Bose SoundLink Micro (2nd Gen)
+3EC95C	AUDIO	Sony	Sony WH-XB700
+3ED9EB	AUDIO	Harman	JBL BandBox Trio
+3EDCB2	AUDIO	Airoha	Airoha Bluetooth Headset
+3EF1CB	WEARABLE	Hublot	Big Bang e Gen 3
+3EF9B1	AUDIO	Realme Chongqing Mobile Telecommunicatio	realme TechLife Studio H1
+3F0B45	AUDIO	Panasonic Holdings	Technics EAH-AZ100
+3F183B	AUDIO	Google	Test Device Name
+3F35D0	AUDIO	Harman	JBL Endurance Peak 4
+3F44AB	AUDIO	Walmart	onn TWS Sport Gen2
+3F4C9B	AUDIO	Harman	JBL TUNE FLEX
+3F517A	AUDIO	Bose	Bose Ultra Open Earbuds
+3F6F4A	AUDIO	Anker Innovations	soundcore Motion 100
+3F7457	AUDIO	Harman	JBL Go 4
+3F74DB	AUDIO	NOTHING	Particles
+3F7847	AUDIO	Motorola	moto buds+
+3FC95C	AUDIO	Sony	Sony WH-XB700
+3FEDBF	AUDIO	Harman	JBL Soundgear Frames
+3FEF81	TRACKER	Beijing Zizai	BOOMTAG recharge
+400F1B	AUDIO	Harman	JBL Live Flex 3
+402292	AUDIO	OnePlus Electronics (Shenzhen)	OnePlus Nord Buds 3 Pro
+4027A0	AUDIO	Earfun Technology (HK)	EarFun Air Pro 4+
+402EEA	AUDIO	audio-technica	ATH-SQ1TW STB
+40440A	AUDIO	realme	realme Buds Wireless 3 Neo
+404D6D	AUDIO	NOTHING	Nothing Ear (a)
+409023	AUDIO	Imagine Marketing Pvt	boAt Airdopes 601ANC
+4094AD	AUDIO	Lautsprecher Teufel	MOTIV GO 2
+40A288	AUDIO	Sony	YY2963
+40C95C	AUDIO	Sony	Sony WH-XB900N
+40F28A	AUDIO	realme	realme Buds Wireless 3 Neo
+41328D	AUDIO	Xiaomi	Redmi Buds 4 Lite
+413B00	AUDIO	Master & dynamic	M&D MW65
+41439B	AUDIO	OnePlus	OnePlus Buds Pro 2R
+41599D	TRACKER	Felion Technologies Company	Vos Tag
+41C95C	AUDIO	Sony	Sony WH-XB900N
+41DE5C	AUDIO	Sony	LinkBuds S
+41DF91	AUDIO	New Audio	M&D MW09
+420ABB	AUDIO	Sony	WH-H910N (h.ear)
+4215F7	AUDIO	POGS B.V	POGS The Gecko 2 rBlue
+4247FE	AUDIO	Harman	JBL JR460NC
+42794B	AUDIO	OnePlus	OnePlus Buds Z2
+42AD54	AUDIO	Harman	JBL Tune 780NC
+42BBA1	AUDIO	Sony	SRS-NB10
+42BEFE	AUDIO	Harman	JBL BandBox Solo
+42BF91	VEHICLE	Hyundai Motor Company	Genesis
+42C95C	AUDIO	Sony	Sony WH-XB900N
+42E93E	AUDIO	Bang & Olufsen	Beoplay EQ
+42F35D	AUDIO	Sony	LinkBuds Fit
+42F38C	AUDIO	Harman	JBLGo4DuoR
+430B99	AUDIO	Skullcandy	Push Play Active
+431A5E	AUDIO	Harman	AKG N9 Hybrid
+434EA5	AUDIO	Teufel	AIRY TWS 2
+4350B7	AUDIO	audio-technica	ATH-SQ1TW
+435495	AUDIO	Harman	JBL TUNE BUDS
+43587E	AUDIO	Harman	JBL TUNE235NC TWS
+436FD1	AUDIO	Harman	JBL TUNE130NC TWS
+4372AE	AUDIO	audio-technica	ATH-CKS50TW
+438188	AUDIO	Sony	SRS-XB23
+4394C4	AUDIO	Audio Partnership Plc	Melomania P100 SE
+439628	AUDIO	Lautsprecher Teufel	REAL BLUE NC 3
+43C7E2	AUDIO	Beyerdynamic GmbH & Co. KG	Aventho 100
+43C95C	AUDIO	Sony	Sony WH-XB900N
+441312	AUDIO	NOTHING	Nothing Ear (a)
+4418D8	AUDIO	701x	Noise Air Buds Pro 6
+443563	AUDIO	Realme Chongqing Mobile Telecommunicatio	realme Buds Air7 Pro
+44472D	AUDIO	Harman	JBL Go 4
+445901	AUDIO	Harman	UA PROJECT ROCK
+448C01	AUDIO	ASUSTek Computer	ROG CETRA TWS SN
+44995E	AUDIO	OnePlus Electronics (Shenzhen)	OnePlus Buds Raman
+44B268	AUDIO	Realme Chongqing Mobile Telecommunicatio	realme Buds T310
+44C95C	AUDIO	Sony	Sony WH-XB900N
+44E662	AUDIO	Sony	WH-CH720N
+44F29F	AUDIO	Anker Innovations	soundcore Motion X500
+45284E	AUDIO	Bose	Bose QC Ultra Earbuds
+4541D6	AUDIO	Harman	JBL Clip 5
+454ED4	AUDIO	Teufel	REAL BLUE TWS 3
+4555EE	AUDIO	Dreamus Company	AK UW100MKII
+455B90	AUDIO	Sony	WI-C100
+455E34	WEARABLE	Google	Pixel Watch 4
+458A7C	TRACKER	Scosche	FoundIT Charge
+459710	AUDIO	Harman	JBL Grip
+45C95C	AUDIO	Sony	Sony WH-XB900N
+461BB8	AUDIO	Harman	JBL LIVE PRO+ TWS
+462468	AUDIO	Sony	WH-H810 (h.ear)
+4652C3	AUDIO	boAt	boAt R315SVA
+4673B7	AUDIO	Harman	JBL Tune 730BT
+467AB2	AUDIO	Harman	JBL Grip
+469738	TRACKER	SHENZHEN DNS INDUSTRIES	O2 tag
+469F8E	AUDIO	Harman	JBL LIVE660NC
+46DE37	AUDIO	TPV	Philips TAK4200
+46E9E3	AUDIO	Lautsprecher Teufel	ROCKSTER 2 Channel 1
+46F0FD	AUDIO	PEAG, LLC dba JLab Audio	JLab Studio 2
+470000	AUDIO	Arduino	Arduino 101 2
+470E12	AUDIO	Harman	SoundSticks 5
+472C17	VEHICLE	Ford	Ford Digital Experience
+474125	AUDIO	Sony	LinkBuds Open
+47BF60	AUDIO	Sony	WH-1000XM4
+47CF93	AUDIO	JBL	UA | JBL TWS STREAK
+47D0C5	VEHICLE	Google	TestNullSafety
+47E164	AUDIO	Harman	JBL Tour Pro 3
+47ECDB	AUDIO	Sony	WF-1000XM5
+47F09B	AUDIO	Harman	JBL Junior 470NC
+480000	AUDIO		Fast Pair Headphones 2
+481788	AUDIO	Harman	JBL Endurance Zone
+482252	AUDIO	Cleer	Cleer HALO
+48295B	AUDIO	Goog	My D1 Buds
+4841E1	AUDIO	Earfun Technology (HK)	EarFun Air Pro 4
+4853B6	PHONE	Google	Set up your new Pixel 4
+48596A	AUDIO	Anker	AnkerWork S600
+485CB2	AUDIO	Sony	LinkBuds S
+486DDB	PHONE	Google	Set up your new Pixel 4a
+487204	AUDIO	Imagine Marketing	Airdopes Prime 701 ANC
+48C438	PHONE	Samsung	Galaxy S22
+48D869	AUDIO	JBL	UA | JBL TWS STREAK
+48E36F	AUDIO	Anker Innovations	soundcore Space A40
+490000	AUDIO		Fast Pair Headphones 4
+49327D	AUDIO	Harman	JBL Charge 6
+49426D	INPUT	Google	BLE-keyboard
+494287	AUDIO	Audio Partnership Plc	Melomania A100
+495B22	AUDIO	LG	LG HBS-PL5
+499BF0	AUDIO	Sony	ULT WEAR
+49CAB9	AUDIO	Logitech International SA	Logi Zone Wireless 2 ES B2B
+49CABA	AUDIO	Harman	JBL LIVE FREE 2 TWS
+49CE1D	AUDIO	Imagine Marketing	Airdopes 800 HiDef
+49FE6A	AUDIO	JLab	JLab Epic Lab Edition
+4A04FE	PHONE	Samsung	Galaxy S23+
+4A050C	AUDIO	Harman	JBL Sense Lite
+4A54A9	VEHICLE	Google	testNullSafety3
+4A7C23	AUDIO	OnePlus Electronics (Shenzhen)	OnePlus Buds Pro 3
+4A7EA6	AUDIO	Zound Industries International AB	MONITOR III A.N.C.
+4A7EE4	AUDIO	701x	Air Buds Pro 4
+4A8299	AUDIO	Edifier Technology Co., Ltd. Dongguan Ed	EDIFIER W350TN
+4A9EF6	AUDIO	Sony	SRS-XB23
+4AAB57	AUDIO	Sony	SRS-XV500
+4AD632	AUDIO	Harman	JBL TUNE 720BT
+4AD654	AUDIO	Harman	JBL TUNE 525BT
+4AEB6E	AUDIO	NOTHING	CMF Buds 2 Plus
+4B0A86	AUDIO	Harman	JBL Flip 7
+4B3428	AUDIO	realme	realme Buds Air 3
+4B4433	AUDIO	JLab	JLab JBuds Mini
+4B44C2	AUDIO	Xiaomi	Xiaomi Buds 5
+4B6CD1	AUDIO	Sony	ULT FIELD 7
+4BC398	AUDIO	Anker	Soundcore Life 2 NC GVA
+4BCB68	AUDIO	Harman	JBL TOUR PRO+ TWS
+4BF7C9	AUDIO	Sony	WF-H800 (h.ear)
+4C296B	VEHICLE	Lincoln	Sync
+4C5D84	AUDIO	Audio-Technica	ATH-CKS30TW BL
+4C5DB7	AUDIO	Harman	JBL Charge 6
+4C6A38	AUDIO	Realtek Semiconductor	RTL8763BFP
+4C71C0	AUDIO	Logitech	Zone Wireless 2
+4C7B73	AUDIO	Imagine Marketing	Nirvana Space
+4C8EF1	AUDIO	TPV	Philips TAK5500
+4CA3E3	INPUT	Google	Smart Controller 2
+4CBCAD	TRACKER	InPlay	SeekTag G
+4CC9EC	AUDIO	Harman	JBL Tune 530BT
+4CDE44	AUDIO	Sony	WF-H800 (h.ear)
+4CF8E0	AUDIO	Apple	Beats Pill
+4D1789	WEARABLE	Google	Google Pixel Watch
+4D1AEB	AUDIO	audio-technica	ATH-S220BT
+4D1CA6	AUDIO	imagine marketing Pvt	boAt Rockerz 330 / 333
+4D2EC7	AUDIO	Harman	JBL Boombox 4
+4D3513	AUDIO	Harman	JBL Endurance Peak 4
+4D4FA4	WEARABLE	Google	Pixel Watch 3
+4D61ED	AUDIO	Masimo	Px8 S2
+4D77BC	AUDIO	Harman	JBL Endurance Pace
+4D8A1B	PHONE	Google	Set up your new Pixel
+4D9139	AUDIO	Sony	LinkBuds Fit
+4DA602	AUDIO	Teufel	AIRY TWS 2
+4DB87E	AUDIO	realme	realme Buds T100
+4DDA4F	AUDIO	SB C&S	GLIDiC TW-5300
+4DF87D	UNKNOWN	Muzik	Muzik LUX
+4DFC4A	AUDIO	NOTHING	CMF Neckband Pro
+4DFF91	AUDIO	Bang & Olufsen	Bang & Olufsen Cisco 950
+4E04EC	AUDIO	Anker	soundcore Space One
+4E13EC	AUDIO	Logitech International SA	Logi Zone Wireless 2 ES B2B
+4E5FA9	AUDIO	Harman	JBL Tune 235BT
+4E68A2	AUDIO	GN Netcom	Jabra Elite 4 Gen 2
+4E7152	AUDIO	Lautsprecher Teufel	ROCKSTER CROSS 2
+4E7C13	TRACKER	Chipolo	Chipolo LOOP
+4E8BCB	AUDIO	Skullcandy	Dime Evo
+4EE962	AUDIO	HMD Global Oy	Nokia SB-222
+4F03CD	AUDIO	Sony	WF-H800 (h.ear)
+4F0ED4	AUDIO	Sony	WH-H810 (h.ear)
+4F2019	AUDIO	Harman	JBL Tuner 3
+4F2147	AUDIO	Realme Chongqing Mobile Telecommunicatio	realme Buds Air7
+4F28D5	AUDIO	LG	TONE-TF8Q
+4F3A58	AUDIO	MTI	NUARL N10 Plus
+4F6BBA	AUDIO	Imagine Marketing	Nirvana Zenith Pro
+4FAFAE	AUDIO	Sony	LinkBuds Fit
+4FBF9A	AUDIO	Edifier	EDIFIER NeoDots
+4FF02B	AUDIO	Harman	JBL RACE TWS
+4FF545	AUDIO	Harman	JBL PartyBox OTG 2
+4FF54B	AUDIO	Sony	WH-H810 (h.ear)
+509CAE	AUDIO	NOTHING	CMF Buds 2a
+50AB53	AUDIO	Harman	JBL Tuner 3
+50D858	AUDIO	Sony	LinkBuds Open
+50E761	AUDIO	Goog	shawnding-test-device-001
+512180	AUDIO	Harman	JBL TUNE ANC
+5123F7	AUDIO	Lautsprecher Teufel	MYND
+513CE3	AUDIO	Shenzhen DOKE Electronic	AirBuds 30
+514442	AUDIO	Skullcandy	Icon ANC
+517C8F	INPUT	Logitech	Logitech Test
+5180FF	AUDIO	Goog	OptOut-Three
+51DF63	AUDIO	Harman	JBL TUNE 520BT
+522248	AUDIO	Cleer	Cleer HALO
+522296	AUDIO	Sony	LinkBuds S
+5233D6	AUDIO	GuangDong Oppo Mobile Telecommunications	OPPO Enco X3s
+525503	AUDIO	Harman	JBL PartyBox Stage 320
+526413	AUDIO	Anker Innovations	Anker PowerConf S3
+528C42	AUDIO	Anker	soundcore Liberty 4 NC
+52DA5F	AUDIO	Realme Chongqing Mobile Telecommunicatio	realme Buds Wireless 5 ANC
+52E173	AUDIO	Zound Industries International AB	KILBURN III
+5317D4	AUDIO	Harman	JBL TUNE 720BT
+532011	AUDIO		Big Bang e Gen 3
+533FA3	AUDIO	Cambridge Audio	Melomania M100
+53559D	AUDIO	LG	LG-TONE-FP5
+5357E7	UNKNOWN	Google	Hawk
+535A68	AUDIO	Zound Industries International AB	KILBURN III
+535E01	AUDIO	OnePlus Electronics (Shenzhen)	OnePlus Buds Raman
+538BAC	AUDIO	Harman	JBL Tune 680NC
+539B07	AUDIO	Harman	JBL LIVE FLEX
+539C01	AUDIO	Nexxbase Marketing Pvt	Buds Play
+53CCF4	AUDIO	Anker Innovations	Anker PowerConf
+53E4DD	TRACKER	Shenzhen Lunci	LogitecSmartTrackerWCCDseries
+5433C8	WEARABLE	GuangDong Oppo Mobile Telecommunications	OnePlus Watch 2
+543BD3	AUDIO	Montblanc	Montblanc_MB01
+545703	AUDIO		Plantronics PLT_K2
+545704	AUDIO		Plantronics PLT_K2
+545C0D	AUDIO	Philips	Philips Fidelio T1
+546588	TRACKER	Shenzhen Lunci	FnR 6ACTAG6
+547D67	AUDIO	Imagine Marketing India	Rockerz 255 Plus Ultra
+549547	AUDIO	JBL	JBL WAVE BUDS
+54ABBD	AUDIO	Xiaomi	Redmi Buds 5
+54AE1F	TRACKER	Beijing Zizai	AirCard Pro
+54E17B	AUDIO	Harman	JBL TUNE770NC
+54EBCC	AUDIO	Bang & Olufsen	Beoplay Portal
+551B3F	AUDIO	LG	TONE-T90S
+55222B	AUDIO	Qualcomm Technologies International, Ltd	QCC Earbud (Legacy FP)
+5529E5	AUDIO	Logitech	WONDERBOOM 3
+555127	AUDIO		CSR8675_fastPair
+5566BB	AUDIO	LG	xboom Stage301
+558C12	WEARABLE	Google	Google Pixel Watch 2
+55ADCF	UNKNOWN	Muzik	Muzik LTD
+55B6EF	AUDIO	Harman	JBL LIVE660NC
+55CFB9	AUDIO	Zound Industries International AB	EMBERTON III
+55DA8D	AUDIO	Anker Innovations	soundcore Liberty 4 Pro
+55F1C7	INPUT	Daniel C	Fake Test Keyboard
+560FF6	AUDIO	Audio Partnership Plc	Melomania P100 SE
+561440	AUDIO	Anker Innovations	soundcore Liberty 4 Pro
+562650	AUDIO	Beyerdynamic GmbH & Co. KG	Aventho 100
+562AA6	AUDIO	Google	Test Device 1
+563DA5	AUDIO	NOTHING	24211
+56488E	PHONE	Samsung	Galaxy M34 5g
+56546D	AUDIO	HMD Global Oy	HMD AMPED BUDS (CN)
+565EAA	AUDIO	Harman	JBL TUNE125TWS
+5673A2	AUDIO	Bose	Bose SoundLink Micro (2nd Gen)
+567679	AUDIO	Google	Pixel Buds Pro
+568B56	AUDIO	Xiaomi	Redmi Buds 5 Pro
+56D370	WEARABLE	Google	Google Pixel Watch 2
+56DB24	AUDIO	Harman	JBL LIVE PRO+ TWS
+56ED19	AUDIO	Xiaomi	Redmi Buds 5
+56F1A1	AUDIO	Xiaomi	Redmi Buds 6 Basic
+5737EB	WEARABLE	GuangDong Oppo Mobile Telecommunications	OPPO Watch X
+57559D	AUDIO	Bose	Bose QC Ultra Headphones
+575836	AUDIO	Sony	Sony WI-1000X
+578232	AUDIO	LG	LG HBS-FN7
+580B6E	AUDIO	Harman	JBL RACE TWS
+58389F	AUDIO	Imagine Marketing India Pvt	boAt Rockerz 330 Pro
+583F90	AUDIO	Xiaomi	Redmi Buds 6 Basic
+586F0E	AUDIO	Imagine Marketing	Nirvana Ivy
+589D74	AUDIO	Harman	JBL Tune 245NC TWS
+58B0B7	AUDIO	Imagine Marketing	Nirvana X TWS
+58C346	AUDIO	Realme Chongqing Mobile Telecommunicatio	realme Buds T200
+58EEB2	WEARABLE	Fitbit	Fitbit Sense
+58F5C9	TRACKER	Shenzhen Lunci	AirCard Pro
+58F8B0	AUDIO	GN Netcom	Jabra Elite 4 Active Gen 2
+58FDA4	WEARABLE	GuangDong Oppo Mobile Telecommunications	OPPO Watch X2
+592A15	AUDIO	Bowers & Wilkins	Bowers & Wilkins PI5
+5930B1	AUDIO	Earfun Technology (HK)	EarFun Air Pro 4
+593A2C	AUDIO	Sony	LinkBuds Open
+593CB3	AUDIO	audio-technica	ATH-SQ1TW STB
+59425D	AUDIO	Sony	WH-H810 (h.ear)
+596007	AUDIO		MOTIF II A.N.C.
+5981BA	AUDIO	SB C&S	GLIDiC TW-9100
+598DC0	AUDIO	PEAG, LLC dba JLab Audio	JLab JBuds Lux ANC
+598F8D	AUDIO	Harman	JBL Vibe Buds 2
+599386	AUDIO	LG	TONE-T90Q
+5A0DDA	AUDIO	Sony	SRS-XB33
+5A19AE	AUDIO	Jabra	Jabra Elite 10
+5A1E0B	TRACKER	SHENZHEN DNS INDUSTRIES	NOVOO Smart Tag
+5A2B4A	AUDIO	Sony	WF-1000XM4
+5A36A5	AUDIO	Google	Pixel Buds Pro
+5ABF39	AUDIO	Bose	Bose Ultra Open Earbuds
+5AC0F2	AUDIO	Harman	JBL TUNE770NC
+5ADDCB	AUDIO	audio-technica	ATH-CK1TW
+5AF707	AUDIO	Realme Chongqing Mobile Telecommunicatio	realme Buds Air7
+5B00C9	AUDIO	Audio-Technica	ATH-TWX7
+5B0D6F	AUDIO	Edifier	EDIFIER STAX SPIRIT S10
+5B1D23	AUDIO	Zound Industries International AB	adidas RPD-01
+5B37A0	AUDIO	Earfun Technology (HK)	EarFun Air 2 NC
+5B4634	AUDIO	Lautsprecher Teufel	FxT ROCKSTER NEO
+5BA9B5	AUDIO	Sony	WF-SP800N
+5BACD6	AUDIO	Bose	Bose QC Ultra Earbuds
+5BD6C9	AUDIO	JBL	JBL TUNE225TWS
+5BE3D4	AUDIO	JBL	JBL Flip 6
+5C00F6	TRACKER	Shenzhen Lunci	amine Smart Tag BETG1series
+5C0206	AUDIO	JBL	UA | JBL TWS STREAK
+5C0697	AUDIO	Sony	YY7862E
+5C0C73	TRACKER	Shenzhen Lunci	Silver Monkey TAG Android
+5C0C84	AUDIO	JBL	JBL TUNE225TWS
+5C2358	AUDIO	Anker Innovations	soundcore Boom 2 Pro
+5C4833	AUDIO	Sony	WH-CH720N
+5C4A7E	AUDIO	LG	LG HBS-XL7
+5C55E7	AUDIO	TCL	TCL MOVEAUDIO S200
+5C587F	AUDIO	NOTHING	CMF Buds 2 Plus
+5C7CDC	AUDIO	Sony	WH-1000XM5
+5C8AA5	AUDIO	JBL	JBL LIVE220BT
+5CC900	AUDIO	Sony	Sony WF-1000X
+5CC901	AUDIO	Sony	Sony WF-1000X
+5CC902	AUDIO	Sony	Sony WH-1000XM2
+5CC903	AUDIO	Sony	Sony WH-1000XM2
+5CC904	AUDIO	Sony	Sony WI-1000X
+5CC905	AUDIO	Sony	Sony WI-1000X
+5CC906	AUDIO	Sony	Sony WH-1000XM2
+5CC907	AUDIO	Sony	Sony WH-1000XM2
+5CC908	AUDIO	Sony	Sony WI-1000X
+5CC909	AUDIO	Sony	Sony WI-1000X
+5CC90A	AUDIO	Sony	Sony WH-1000XM3
+5CC90B	AUDIO	Sony	Sony WH-1000XM3
+5CC90C	AUDIO	Sony	Sony WH-1000XM3
+5CC90D	AUDIO	Sony	Sony WH-1000XM3
+5CC90E	AUDIO	Sony	Sony WI-C600N
+5CC90F	AUDIO	Sony	Sony WI-C600N
+5CC910	AUDIO	Sony	Sony WI-C600N
+5CC911	AUDIO	Sony	Sony WI-C600N
+5CC912	AUDIO	Sony	Sony WI-C600N
+5CC913	AUDIO	Sony	Sony WI-C600N
+5CC914	AUDIO	Sony	Sony WI-SP600N
+5CC915	AUDIO	Sony	Sony WI-SP600N
+5CC916	AUDIO	Sony	Sony WI-SP600N
+5CC917	AUDIO	Sony	Sony WI-SP600N
+5CC918	AUDIO	Sony	Sony WI-SP600N
+5CC919	AUDIO	Sony	Sony WI-SP600N
+5CC91A	AUDIO	Sony	Sony WI-SP600N
+5CC91B	AUDIO	Sony	Sony WI-SP600N
+5CC91C	AUDIO	Sony	Sony WI-SP600N
+5CC91D	AUDIO	Sony	Sony WI-SP600N
+5CC91E	AUDIO	Sony	Sony WF-SP700N
+5CC91F	AUDIO	Sony	Sony WF-SP700N
+5CC920	AUDIO	Sony	Sony WF-SP700N
+5CC921	AUDIO	Sony	Sony WF-SP700N
+5CC922	AUDIO	Sony	Sony WF-SP700N
+5CC923	AUDIO	Sony	Sony WF-SP700N
+5CC924	AUDIO	Sony	Sony WF-SP700N
+5CC925	AUDIO	Sony	Sony WF-SP700N
+5CC926	AUDIO	Sony	Sony WF-SP700N
+5CC927	AUDIO	Sony	Sony WF-SP700N
+5CC928	AUDIO	Sony	Sony WH-H900N
+5CC929	AUDIO	Sony	Sony WH-H900N
+5CC92A	AUDIO	Sony	Sony WH-H900N
+5CC92B	AUDIO	Sony	Sony WH-H900N
+5CC92C	AUDIO	Sony	Sony WH-H900N
+5CC92D	AUDIO	Sony	Sony WH-H900N
+5CC92E	AUDIO	Sony	Sony WH-H900N
+5CC92F	AUDIO	Sony	Sony WH-H900N
+5CC930	AUDIO	Sony	Sony WH-H900N
+5CC931	AUDIO	Sony	Sony WH-H900N
+5CC932	AUDIO	Sony	Sony WH-CH700N
+5CC933	AUDIO	Sony	Sony WH-CH700N
+5CC934	AUDIO	Sony	Sony WH-CH700N
+5CC935	AUDIO	Sony	Sony WH-CH700N
+5CC936	AUDIO	Sony	Sony WH-CH700N
+5CC937	AUDIO	Sony	Sony WH-CH700N
+5CC938	AUDIO	Sony	Sony WF-1000XM3
+5CC939	AUDIO	Sony	Sony WF-1000XM3
+5CC93A	AUDIO	Sony	Sony WF-1000XM3
+5CC93B	AUDIO	Sony	Sony WF-1000XM3
+5CC93C	AUDIO	Sony	Sony WH-XB700
+5CC93D	AUDIO	Sony	Sony WH-XB700
+5CC93E	AUDIO	Sony	Sony WH-XB700
+5CC93F	AUDIO	Sony	Sony WH-XB700
+5CC940	AUDIO	Sony	Sony WH-XB900N
+5CC941	AUDIO	Sony	Sony WH-XB900N
+5CC942	AUDIO	Sony	Sony WH-XB900N
+5CC943	AUDIO	Sony	Sony WH-XB900N
+5CC944	AUDIO	Sony	Sony WH-XB900N
+5CC945	AUDIO	Sony	Sony WH-XB900N
+5CEE3C	AUDIO	Fitbit	Fitbit Charge 4
+5D1200	AUDIO	Harman	JBL Flip 7
+5D1B78	TRACKER	Felion Technologies Company	Vos Tag
+5D1E21	AUDIO	Skullcandy	Icon ANC
+5D2BA8	AUDIO	GuangDong Oppo Mobile Telecommunications	OPPO Enco X3i
+5D36D3	AUDIO	Imagine Marketing	Nirvana Ivy Pro
+5D65E9	VEHICLE	MOTREX	Kia
+5D7D5F	AUDIO	audio-technica	ATH-M50xBT2
+5D8640	AUDIO	Sony	WH-H810 (h.ear)
+5D9DD5	AUDIO	Euse	MySink
+5DB5A2	AUDIO	Technics	EAH-AZ40
+5DC04D	TRACKER	SHENZHEN REFLYING ELECTRONIC	boAt Tag
+5DD452	TRACKER	Beijing Zizai	Boomtag wallet
+5DDAC2	AUDIO	Harman	JBL Junior Free
+5DE3C1	AUDIO	Skullcandy	Push Play Active
+5E1486	AUDIO	TPV	Philips TAT2000
+5E3FBC	AUDIO	NOTHING	Nothing Ear (a)
+5E4A46	TRACKER	Chipolo	Chipolo POP
+5E6871	AUDIO	Bowers & Wilkins	Px7 S2
+5E6C92	AUDIO	Sony	ULT TOWER 10
+5E755B	AUDIO	Xiaomi	Redmi Buds 5 Pro
+5E980E	AUDIO	Sony	SRS-XE200
+5EB9D9	AUDIO	Lenovo	Lenovo PS-1551B
+5EC677	AUDIO	Sony	SRS-XE200
+5ED45A	AUDIO	Harman	JBL ENDURANCE PEAK II
+5ED8A0	AUDIO	Sony	WH-1000XM4
+5EE878	AUDIO	Harman	JBL LIVE FREE 2 TWS
+5EF9D9	AUDIO	HP	HyperX Cloud Mini
+5F0EC5	AUDIO	MMD Hong Kong Holding	Philips TAT6908
+5F126C	AUDIO	Imagine Marketing	Nirvana Zenith
+5F242E	AUDIO	realme	realme Buds  Air 5
+5F39C2	AUDIO	Harman	JBL Endurance Pace
+5F5806	AUDIO	OnePlus Technology (Shenzhen) Co.,Ltd	OnePlus Buds
+5F6FCD	AUDIO	Sony	WF-1000XM5
+5F8B09	WEARABLE	Mobvoi Information Technology Company Li	TicWatch Pro 5 Enduro
+5F8F82	AUDIO	NOTHING	Buds Pro
+5FB16E	AUDIO	Harman	JBL LIVE460NC
+5FC6AB	WEARABLE	TAG Heuer	TAG Heuer Calibre E4 42mm
+5FCCF4	AUDIO	Harman	JBL Soundgear Clips
+5FD2B3	AUDIO	Qualcomm Technologies International, Ltd	QCC Earbud (LEA)
+603EDC	AUDIO	Realme Chongqing Mobile Telecommunicatio	realme Buds Wireless 5 ANC
+604766	WEARABLE	TAG Heuer	TAG Heuer Calibre E4 45mm
+60485F	AUDIO	Zound Industries International AB	EMBERTON III
+6065F0	AUDIO	Harman	JBL Sense Pro
+607065	AUDIO	Skullcandy	Method 360 ANC
+6074E8	AUDIO	realme	realme Buds T100
+6086C8	AUDIO	Harman	JBL TUNE FLEX
+6093A4	PHONE	Samsung	Galaxy A24 5g
+60A9EE	TRACKER	Shenzhen Jahport Electronic	Wireless tag
+60AB12	AUDIO	Harman	JBL Tour One M3
+60BB55	AUDIO	realme	realme Buds Air 3S
+60E778	AUDIO	Harman	JBL Wave Beam 2
+60EB56	WEARABLE	Google	App-launch watch
+60EECA	AUDIO	Bowers & Wilkins	Px8
+610D7B	AUDIO	Sony	WH-1000XM6
+611F26	PHONE	Google	Set up your new Pixel 5
+612907	AUDIO	Xiaomi	Redmi Buds 4 Lite
+6133D8	AUDIO	Sony	LinkBuds UC
+614199	AUDIO		Oraimo FreePods Pro
+615FB5	AUDIO	Sony	LinkBuds Fit
+617DC4	AUDIO	Imagine marketing Pvt	boAt Airdopes 441 / 443
+6193F2	AUDIO	Harman	JBL Horizon 3
+619949	AUDIO	LG	LG HBS-FA4
+61AB17	PHONE	Samsung	Galaxy Note20 Ultra 5G
+61B183	AUDIO	Status Audio	Pro X
+61B82C	AUDIO	Anker	soundcore Glow Mini
+61C6DA	AUDIO	Earfun Technology (HK)	EarFun Air Pro 4+AI
+624011	AUDIO	NOTHING	Nothing ear (1)
+625740	AUDIO	LG	LG-TONE-NP3
+626440	AUDIO	Realme Chongqing Mobile Telecommunicatio	realme Buds T200x
+62648F	AUDIO	Audio-Technica	ATH-SQ1TW2
+628FB8	AUDIO	Sony	WH-H810 (h.ear)
+629EF6	WEARABLE	GuangDong Oppo Mobile Telecommunications	OPPO Watch 4X
+62C2C2	AUDIO	Smart Products Connection, S.A	SPC BOOST CLIP
+62E69F	AUDIO	realme	realme TechLife Buds T100
+62F690	AUDIO	Sony	WH-1000XM6
+630F4A	AUDIO	beyerdynamic GmbH & Co. KG	SPACE
+63406B	AUDIO	Marshall	MINOR IV
+634874	AUDIO	Earfun Technology (HK)	EarFun OpenJump
+635B86	AUDIO	Sony	WH-1000XM4
+636CAF	AUDIO	JLab	JLab JBuds Air Sport
+637582	WEARABLE	Google	Google Pixel Watch
+638EDB	AUDIO	BEKEN	BK3288
+6398DD	WEARABLE	TAG Heuer	TAG Heuer Calibre E4 45mm
+6408B5	UNKNOWN	Sony	SRS-XE200
+641372	AUDIO	Sony	Sony WI-1000X
+641630	AUDIO		boAt Airdopes 452
+641C2C	AUDIO	Google	Pixel Buds
+64264A	AUDIO	Sony	LinkBuds
+6430F8	AUDIO	Realme Chongqing Mobile Telecommunicatio	realme Buds T200 Lite
+645295	AUDIO	TPV	Philips TAH8000
+64565C	AUDIO	Sony	LinkBuds Fit
+645703	AUDIO		PLT V8200 Series
+645704	AUDIO		PLT V8200 Series
+645D68	AUDIO	Harman	JBL Go 4
+646DC8	AUDIO	Harman	JBL TUNE BEAM
+64761F	AUDIO	Actions Semiconductor	ATS3015P_EVB
+6480A7	AUDIO	Harman	UA PROJECT ROCK
+648478	AUDIO	Razer	Razer Hammerhead TWS Pro.
+6484A6	WEARABLE	GuangDong Oppo Mobile Telecommunications	OPPO Watch X2 Mini
+649562	AUDIO	GuangDong Oppo Mobile Telecommunications	OPPO Enco Buds3 Pro
+64DF93	AUDIO	Cambridge Audio	Melomania M100
+64F967	AUDIO	Harman	JBL Sense Pro
+651110	WEARABLE	Google	Pixel Watch 4
+651C6B	TRACKER	Shenzhen Lunci	Smart Card
+65631D	AUDIO	Logitech	WONDERBOOM 3
+657E27	AUDIO	Technics	Technics EAH-AZ40M2
+65B68B	AUDIO	Harman	JBL WAVE BEAM
+65CA80	AUDIO	ASUSTeK Computer	ROG CETRA TRUE WIRELESS
+662AE7	AUDIO	Jabra	Jabra Speak2 75
+662B33	WEARABLE	TAG Heuer	TAG Heuer Calibre E4 45mm
+664000	AUDIO	Harman	JBL Live Beam 3
+664454	AUDIO	JBL	JBL TUNE 520BT
+6660BA	AUDIO	LG	xboom Buds Plus
+667C37	TRACKER	Anker	eufy SmartTrack Card
+667FA0	AUDIO	Harman	JBL LIVE PRO 2 TWS
+669281	AUDIO	Sony	WF-C710N
+66AF28	INPUT	Google	Smart Controller 3
+66BE23	WEARABLE	WWZN Information Technology Company	TicWatch E3
+66C9B7	AUDIO	Harman	JBL PartyBox OTG 2
+66CB3F	AUDIO	Tiinlab	1MORE EVO
+66DBBB	WEARABLE	TAG Heuer	TAG Heuer Calibre E4 45mm
+66E913	AUDIO	audio-technica	ATH-M50xBT2
+66ED1B	AUDIO	Harman	JBL Endurance Pace
+66F6FE	AUDIO	realme	realme Buds Air 6 Pro
+670836	AUDIO	Harman	JBL PartyBox Stage 320
+671DB5	AUDIO	Sony	LinkBuds S
+672415	AUDIO	HMD Global Oy	Nokia TWS-842W
+672861	AUDIO	OnePlus Electronics (Shenzhen)	OnePlus Buds 4
+674942	AUDIO	Anker Innovations	soundcore Motion X500
+674A7E	TRACKER	Shenzhen Lunci	LiTag
+676036	AUDIO	Sony	WF-1000XM5
+67678C	AUDIO	Xiaomi	Redmi Buds 4 Active
+676DC9	AUDIO	Harman	AKG N5 Hybrid
+67951A	AUDIO	Bose	Bose Ultra Open Earbuds
+67B851	AUDIO	Realme Chongqing Mobile Telecommunicatio	realme Buds T200 Lite
+67EAF6	AUDIO	Qualcomm Technologies International, Ltd	QCC Earbud (LEA,SASS,FMD)
+6817DC	AUDIO	GN Netcom	Jabra Elite 10 Gen 2
+682891	AUDIO	New Audio	M&D MW75
+6855EB	AUDIO	Teufel	AIRY TWS PRO
+6858CE	AUDIO	Anker Innovations	soundcore Q30
+6862B7	AUDIO	Anker Innovations	soundcore Select 3
+689CA6	AUDIO	Harman	JBL Xtreme 4
+68C229	AUDIO	Google	Pixel Buds A-Series
+68D818	AUDIO	Sony	WH-H810 (h.ear)
+68F955	AUDIO	Harman	JBL Tune 680NC
+69034F	AUDIO	Sonos	Sonos Ace
+695519	AUDIO	Xiaomi	Redmi Buds 6 Lite
+695D58	WEARABLE	Google	Pixel Watch 3
+697D1C	AUDIO	Sony	WH-CH520
+69839C	WEARABLE	Hublot	Big Bang e Gen 3
+69D5A3	AUDIO	Zound Industries International AB	EMBERTON III
+6A21E8	PHONE	Samsung	Galaxy A14 5G
+6A239B	PHONE	Samsung	Galaxy M34 5g
+6A244E	PHONE	Samsung	Galaxy A54 5G
+6A2F1D	AUDIO	Marshall Group	MAJOR V
+6A351A	AUDIO	Xiaomi	POCO Pods
+6A4F39	AUDIO	Harman	JBL SOUNDGEAR SENSE
+6A5C11	AUDIO	realme	realme Buds  Air 5
+6A5DE4	AUDIO	Sony	WF-SP800N
+6A7932	TRACKER	Beijing Zizai	BOOMCARD
+6A83E4	AUDIO	Apple	Beats Solo Buds
+6A8895	AUDIO	Xiaomi	Redmi Buds 5C
+6AB3CC	AUDIO	Harman	JBL Endurance Pace
+6ABCC9	AUDIO	Sony	SRS-XB23
+6AD226	AUDIO	WWZN Information Technology Company	TicWatch Pro 3
+6B0CF3	AUDIO	Sony	YY7862E
+6B1C64	AUDIO	Google	Pixel Buds
+6B5B9F	AUDIO	701x	Noise Air Buds Pro 6
+6B8C65	AUDIO	oraimo	oraimo FreePods 4
+6B9304	AUDIO	Nokia	Nokia SB-101
+6BA5C3	AUDIO	Jabra	Jabra Elite 4
+6BAA8F	AUDIO	Audio Partnership Plc	Melomania A100
+6BDB2D	WEARABLE	Google	Pixel Watch 3
+6BF6CA	TRACKER	Shenzhen Lunci	LocaCard
+6C42C0	AUDIO	ELECOM	TWS05
+6C4DE5	AUDIO	JBL	JBL LIVE PRO 2 TWS
+6C581B	AUDIO	Harman	JBL Tuner 3
+6C5F61	AUDIO	Bose	Bose SoundLink Flex (2nd Gen)
+6C6EB7	AUDIO	Lautsprecher Teufel	ROCKSTER 2 Channel 2
+6C6F9E	AUDIO	Zound Industries International AB	WILLEN II
+6C73F1	AUDIO	OnePlus Technology (Shenzhen) Co.,Ltd	OnePlus Buds
+6C8D58	TRACKER	ALOGIC CORPORATION	Loc8 Urban Key Organiser Universal
+6C9BA5	AUDIO	Harman	JBL Xtreme 4
+6CA611	AUDIO	Harman	JBL Live Buds 3
+6CA881	AUDIO	LG	LG HBS-PL6S
+6CBD90	AUDIO	Skullcandy	Dime Evo
+6D06EA	AUDIO	Xiaomi	Redmi Buds 6 Play
+6D2571	INPUT	HP	HP 690 Qi-Charging WRLS Mouse
+6D34E6	AUDIO	Beyerdynamic GmbH & Co. KG	Amiron 200
+6D3D3E	WEARABLE	Fitbit	Fitbit Sense 2
+6D42C9	AUDIO	Harman	JBL QUANTUM TWS AIR
+6D468C	AUDIO	Bose	Bose Ultra Open Earbuds
+6D5D15	AUDIO	Realme Chongqing Mobile Telecommunicatio	realme Buds Air7
+6D6A70	AUDIO	Motorola	moto buds bass
+6D91FF	AUDIO	Realme Chongqing Mobile Telecommunicatio	realme Buds Air7 Pro
+6DC4B7	AUDIO	Sony	SRS-XB43
+6DC7AD	AUDIO	vivo Mobile	vivo TWS 3e
+6DFEFA	AUDIO	Harman	JBL Tune Beam 2
+6E0A3E	AUDIO	Sony	WH-1000XM4
+6E132B	AUDIO	Sony	LSPX-S3
+6E1715	AUDIO	GN Netcom	Jabra Elite 4 Gen 2
+6E1D0A	AUDIO	Sony	WH-1000XM5
+6E1F9B	AUDIO	Harman	JBL TUNE230NC TWS
+6E23A6	AUDIO	Skullcandy	Dime Evo
+6E5AE7	AUDIO	Harman	JBL BandBox Solo
+6E6EA6	AUDIO	Logitech International SA	WONDERBOOM 4
+6E7499	AUDIO	Bose	Bose SoundLink Flex (2nd Gen)
+6EC2E3	AUDIO	adidas	FWD-02 SPORT
+6ED00B	AUDIO	LG	LG HBS-TFN5W
+6ED784	WEARABLE	Google	Google Pixel Watch
+6EDAF7	AUDIO	Google	Pixel Buds Pro
+6EDC07	AUDIO	Philips	Philips TAH9505
+6EDDA5	TRACKER	Chipolo	Chipolo ONE Point
+6F08A1	AUDIO	PEAG, LLC dba JLab Audio	JLab JBuds Sport ANC 4
+6F116A	AUDIO	Harman	JBL Flip 6
+6F2CD4	TRACKER	Scosche	FoundIT Keychain
+6F40BE	AUDIO	Sony	WH-1000XM5
+6F44C7	AUDIO	Audio-Technica	ATH-CKS30TW
+6F4900	AUDIO	Skullcandy	ICON 180
+6F725B	AUDIO	JLab	JLab JBuds Air ANC
+6F75CC	AUDIO	Sony	WF-H800 (h.ear)
+6F7D2E	AUDIO	Harman	JBL Junior 320BT
+6F98BB	AUDIO	OnePlus Electronics (Shenzhen)	OnePlus Buds Pro 3
+6F9B86	TRACKER	Beijing Zizai	BOOMPODS LOCK
+6FA853	TRACKER	Ehong	Smart Tag
+6FB9A5	AUDIO	tempow	test device
+6FEAD4	AUDIO	Sony	LinkBuds Fit
+6FEBFF	WEARABLE	Google	Pixel Watch 4
+6FF36E	AUDIO	Zgmicro	WS965X
+7001CF	AUDIO	Sonos	Sonos Ace
+702060	AUDIO	Harman	JBL TUNE FLEX
+7031D1	AUDIO	GuangDong Oppo Mobile Telecommunications	OPPO Enco Buds3 Pro+
+70347B	AUDIO	Sony	WH-1000XM6
+705966	AUDIO	Lautsprecher Teufel	MOTIV GO 2
+705DAD	AUDIO	Bose	Bose Ultra Open Earbuds
+706908	AUDIO	Sony	Sony WH-1000XM3
+707599	AUDIO	Sony	WI-C100
+708AA3	AUDIO	Bose	Bose QC Ultra 2 Earbuds
+70BAB0	AUDIO	Harman	JBL Partybox Club 120
+70F0E1	AUDIO	Harman	JBL Go 4
+70F5E1	AUDIO	TPV	Philips TAH8000E
+70F8E3	AUDIO	NOTHING	CMF Buds 2a
+710801	AUDIO	Skullcandy	Dime Evo
+711163	AUDIO	Marshall	WOBURN III
+7143DC	AUDIO	Harman	JBL Clip 5
+718C17	AUDIO	Google	Pixel Buds A-Series
+718FA4	AUDIO	JBL	JBL Live 300TWS
+719739	WEARABLE	Fitbit	Fitbit Luxe
+71A9D4	AUDIO	Harman	JBL Flip 7
+71C275	AUDIO	Xiaomi	Redmi Buds 5A
+71C5CA	AUDIO	Oladance	Oladance Wearable Stereo
+71F20A	AUDIO	Harman	JBL TUNE230NC TWS
+723491	AUDIO	Smart Products Connection, S.A	SPC DREAMER 2 PRO
+725317	AUDIO	Anker Innovations	soundcore Liberty 4 Pro
+727DD1	AUDIO	Belkin	SF Immerse
+728239	AUDIO	Sony	WH-H910N (h.ear)
+728F55	AUDIO	Marshall	WOBURN III
+72901B	AUDIO	Sony	SRS-XG300
+729DB0	AUDIO	PEAG, LLC dba JLab Audio	JLab GO
+72AC02	AUDIO	Imagine Marketing India Pvt	boAt Airdopes 501ANC
+72C415	AUDIO	realme	realme Buds Q2 TWS
+72EE72	WEARABLE	GuangDong Oppo Mobile Telecommunications	OnePlus Watch 3 43mm
+72EF8D	AUDIO	Razer	Razer Hammerhead TWS X
+72F8CF	AUDIO	Zound Industries International AB	MONITOR III A.N.C.
+72FA00	AUDIO	Pioneer	Pioneer SE-MS9BN
+72FB00	AUDIO	Anker	Soundcore Spirit Pro GVA
+730D44	AUDIO	Xiaomi	Xiaomi Buds 4 Pro
+736AFB	AUDIO	Harman	JBLGo4DuoR
+736C3D	AUDIO	701x	Noise Air Buds Pro 6
+73A6F2	AUDIO		Momentum Firmware
+73C9EB	AUDIO	NOTHING	24211
+73CA9E	AUDIO		boAt Rockerz 355 (Orange)
+73CB82	WEARABLE	GuangDong Oppo Mobile Telecommunications	OPPO Watch X2 Mini
+73D86D	AUDIO	Harman	JBLGo4DuoL
+73D9D4	WEARABLE	Xiaomi	Xiaomi Watch 2 Pro
+73E47E	AUDIO	Bang & Olufsen	Beocom Portal
+73EA37	AUDIO	Lautsprecher Teufel	AIRY OPEN TWS
+73F608	AUDIO	Zound Industries International AB	EMBERTON III
+73FF8E	AUDIO	Harman	JBL TUNE FLEX
+741594	AUDIO	Sony	SRS-XB13
+742E52	AUDIO	Harman	JBL Charge 6
+742E56	AUDIO	Anker Innovations	soundcore P40i
+7435E9	AUDIO	MMD Hong Kong Holding	Phililps TAA5608
+7441BF	AUDIO	Lautsprecher Teufel	MYND
+744E31	AUDIO	POGS B.V	POGS The Gecko 2 rYellow
+7459BE	AUDIO	MMD Hong Kong Holding	Philips TAT5505
+7465A3	AUDIO	Harman	JBL Tune 235BT
+747761	AUDIO	Harman	JBL Endurance Run 3 Wireless
+74AC23	AUDIO	Sony	WH-H910N (h.ear)
+74BD61	AUDIO	Anker Innovations	soundcore Rave 3S
+74BEB9	TRACKER	Chipolo	Chipolo POP
+74D1FF	AUDIO	earin	Doro HearingBuds
+750ACA	AUDIO	Google	NIMBUS 2000
+75410D	AUDIO	OnePlus Electronics (Shenzhen)	OnePlus Buds 4
+75550E	TRACKER	Felion Technologies Company	Vos Tag
+756B9D	AUDIO	Skullcandy	Sesh ANC Active
+7598F8	AUDIO	Skullcandy	Icon ANC
+75BF52	AUDIO	Harman	JBL Vibe Beam 2
+75E11F	AUDIO	audio-technica	ATH-M50xBT2
+7600D5	AUDIO	Realme Chongqing Mobile Telecommunicatio	realme Buds T200x
+760DD7	AUDIO	Harman	JBL Wave Beam 2
+7672EB	AUDIO	GN Netcom	Jabra Elite 8 Active Gen 2
+7687E4	AUDIO	LG	xboom Bounce
+76B6F8	AUDIO	OnePlus Electronics (Shenzhen)	OnePlus Bullets Wireless Z3
+76BDB3	AUDIO	Harman	JBL Grip
+76C34F	AUDIO	Zound Industries International AB	KILBURN III
+76D561	TRACKER	Shenzhen Lunci	REMAX
+76DACF	AUDIO	Bose	Bose QC Ultra Earbuds
+76E444	AUDIO	Xiaomi	Redmi Buds 5C
+76ED80	UNKNOWN	Muzik	Muzik LTD
+773E7C	AUDIO	Skullcandy	Method 360 ANC
+773FFF	AUDIO	OnePlus	OnePlus BulletsWireless Z2 ANC
+776918	AUDIO	E-USE (Hong Kong) Co	e-use GoEars
+776E66	AUDIO	Bose	Bose SoundLink Micro (2nd Gen)
+7785C4	PHONE	Samsung	Galaxy S20+ 5G
+77932D	AUDIO	Minami acoustics	Philips TAT2139
+77ABFF	AUDIO	HMD Global Oy	Nokia TWS-842W
+77C7D7	PHONE	Google	Set up your new Pixel 3
+77FF67	AUDIO		Free Robux
+781197	AUDIO	realme	realme Buds  Air 6
+783B8D	AUDIO	Harman	JBL RFL FLOW PRO
+78738E	AUDIO	Harman	JBL Endurance Zone
+7873EF	WEARABLE	Fitbit	Fitbit Inspire 2
+787DF4	AUDIO	Anker Innovations	soundcore Liberty 5
+789103	AUDIO	Zound Industries International AB	KILBURN III
+78A346	AUDIO	Harman	JBL TUNE BUDS
+78C6EC	AUDIO	Jabra	Jabra Elite 2
+78CDD0	AUDIO	Xiaomi	Xiaomi OpenWear Stereo Pro
+78CEB6	TRACKER	SHENZHEN REFLYING ELECTRONIC	MOMAX BR10A
+78D81D	AUDIO	Sony	LinkBuds Open
+78F576	AUDIO	Smart Products Connection, S.A	SPC HERON 2 PRO
+7923BC	AUDIO	Teufel	AIRY TWS PRO
+79337F	AUDIO	Harman	JBL WAVE FLEX
+798CA8	AUDIO	Sony	WF-H800 (h.ear)
+79B799	AUDIO	Zound Industries International AB	EMBERTON III
+7A357D	AUDIO	Jabra	Jabra Connect 5t
+7A3EE7	TRACKER	Shenzhen Lunci	Ekster Finder Card
+7A7456	AUDIO	Smart Products Connection, S.A	SPC BOOST CLIP
+7A7642	AUDIO	Sony	WF-SP800N
+7A80ED	WEARABLE	Google	Glass Enterprise Edition 2
+7A84F8	AUDIO	Imagine Marketing	Rockerz Prime 205
+7A9198	AUDIO	Harman	JBL Tune Flex 2
+7AA4B1	AUDIO	Xiaomi	Redmi Buds 4 Lite
+7AC5B4	AUDIO	Harman	HK FLY TWS
+7ACB93	AUDIO	TPV	Philips TAT3519
+7ACF77	AUDIO	audio-technica	ATH-SQ1TW STB
+7AE331	WEARABLE	TAG Heuer	TAG Heuer Calibre E4 45mm
+7B1075	AUDIO	Harman	JBL REFLECT MINI NC
+7B23A5	AUDIO	Technics	EAH-A800
+7B30A4	AUDIO	JBL	UA | JBL TWS STREAK
+7B372F	AUDIO	Earfun Technology (HK)	EarFun Clip
+7B4D4C	AUDIO	Audio-Technica	ATH-CKS30TW+
+7B7259	AUDIO	realme	realme Buds Air 3
+7B72CB	AUDIO	HMD Global Oy	Nokia CB-301
+7B7525	AUDIO	Zound Industries International AB	EMBERTON III
+7B7BC4	TRACKER	Shenzhen Lunci	Life Tag
+7B93AF	AUDIO	HMD Global Oy	Nokia TWS-222
+7BA708	AUDIO	Harman	JBL VIBE BUDS
+7BABCE	AUDIO	beyerdynamic GmbH & Co. KG	Blue Byrd (2nd gen.)
+7BAE15	AUDIO	Harman	JBL TOUR ONE M2
+7BD822	AUDIO	Harman	JBL Soundgear Frames
+7BEFA9	WEARABLE	Google	Pixel Watch 3
+7BFE8A	AUDIO	GN Netcom	Jabra Elite 10 Gen 2
+7C109C	AUDIO	Harman	JBL Sense Lite
+7C1241	AUDIO	Beyerdynamic GmbH & Co. KG	AMIRON 100
+7C18F9	AUDIO	Sony	LinkBuds Fit
+7C1A08	PHONE	Samsung	Galaxy S20 Ultra 5G
+7C1C37	AUDIO	Harman	JBL LIVE300TWS
+7C2707	AUDIO	Harman	JBL Endurance Race 2
+7C3BAF	AUDIO	Lautsprecher Teufel	ROCKSTER CROSS 2
+7C3C65	AUDIO	Anker Innovations	soundcore Space One Pro
+7C3E74	AUDIO	Google	ota critical test
+7C4B5A	AUDIO	Earfun Technology (HK)	EarFun Air Pro 4+
+7C5006	AUDIO	Urbanears	Urbanears Juno
+7C50AE	AUDIO	Sony	WF-H800 (h.ear)
+7C5380	AUDIO	Harman	JBL Soundgear Frames
+7C714F	AUDIO	Marshall	ACTON III
+7CB574	AUDIO	Anker Innovations	soundcore Liberty Buds
+7CF61C	AUDIO	LG	xboom Grab
+7D0E02	AUDIO	Marshall	MINOR IV
+7D46E5	AUDIO	NOTHING	Feraligatr
+7D5BF2	AUDIO	Audeze	Audeze Maxwell
+7D5C0E	AUDIO	Sony	WH-XB910N
+7D6052	AUDIO	RHA	RHA Atlas ANC
+7D8631	AUDIO	Masimo	Denon AH-C840NCW
+7D8BB5	AUDIO	Sony	YY2963
+7D9834	AUDIO	Harman	JBL LIVE PRO 2 TWS
+7DBDF4	AUDIO	GuangDong Oppo Mobile Telecommunications	OPPO Enco Lion
+7DE285	WEARABLE	Google	Google Pixel Watch
+7DEDF3	WEARABLE	Google	Google Pixel Watch 2
+7DF6A4	PHONE	Google	Set up your new Pixel 2 XL
+7DF7A9	AUDIO	Actions Semiconductor	ATS3019_EVB
+7DF84D	UNKNOWN	Muzik	Muzik LUX
+7DFE61	PHONE	Samsung	Galaxy S22+
+7E29D0	AUDIO	Harman	JBL TUNE BUDS
+7E4021	AUDIO	Xiaomi	Redmi Buds 6 Basic
+7E60CB	TRACKER	Shenzhen Lunci	Loshall Tag Dual
+7E6DAA	AUDIO	SB C&S	GLIDiC mameBuds
+7E94DF	AUDIO	Sony	LinkBuds S
+7EA496	AUDIO	OnePlus Electronics (Shenzhen)	OnePlus Buds 3
+7EAC7F	AUDIO	Skullcandy	Dime Evo
+7F0270	TRACKER	Shenzhen Lunci	YoYovac
+7F2C55	TRACKER	Beijing Zizai	July Luggage
+7F4AE2	AUDIO	Xiaomi	Redmi Buds 6 Active
+7F5C3E	AUDIO	Harman	JBL Endurance Pace
+7F8026	AUDIO	Teufel	REAL BLUE TWS 3
+7F8C44	AUDIO	Harman	JBL Junior 320BT
+7F9400	TRACKER	Shenzhen Lunci	MiTag Plus
+7FA831	AUDIO	Harman	JBL Endurance Race 2
+7FC2DA	AUDIO	Harman	Harman Kardon Aura Studio 5
+7FD38D	AUDIO	HP	Poly VLegend 50
+7FE8B2	AUDIO	Sony	WH-CH720N
+8018AF	PHONE	Samsung	Galaxy A34 5G
+803861	AUDIO	Sony	WH-1000XM5
+803D11	AUDIO	Anhui Huami Information	Amazfit PowerBuds Pro
+804693	AUDIO	GN Netcom	Jabra Elite 4 Active Gen 2
+80602F	AUDIO	Harman	JBL Tune Buds 2
+80714D	AUDIO	Harman	SoundSticks 5
+80BB72	AUDIO	LG	LG-TONE-TFP3
+80C167	AUDIO	Sony	WF-SP800N
+80C193	AUDIO	Anker Innovations	soundcore Liberty 5
+80E21D	AUDIO	Lautsprecher Teufel	MYND
+80ED76	UNKNOWN	Muzik	Muzik LTD
+811EF3	AUDIO	Sony	WI-1000XM2
+814204	AUDIO	701x	Noise Buds 1
+81422B	WEARABLE	GuangDong Oppo Mobile Telecommunications	OnePlus Watch 2
+814845	AUDIO	audio-technica	ATH-SQ1TW
+814BE9	AUDIO	LG	LG HBS-SL6S
+814C5F	AUDIO	Harman	JBL Charge 6
+81581B	AUDIO	OnePlus	OnePlus BulletsWireless Z2 ANC
+815E88	TRACKER	InPlay	Carbon Finder
+819069	AUDIO	Bose	Bose SoundLink Max Speaker
+81A30A	AUDIO	Harman	JBL Live Beam 3
+81B1BE	AUDIO	701x	Air Buds Pro 4
+81B915	AUDIO	OnePlus Technology (Shenzhen) Co.,Ltd	OnePlus Buds
+81BF08	AUDIO	Zound Industries International AB	EMBERTON III
+81DB0B	AUDIO	Harman	JBL Endurance Zone
+81FFDC	AUDIO	POGS B.V	POGS The Turtle Yellow
+821F66	AUDIO	JBL	JBL Flip 6
+823AF6	AUDIO	Lautsprecher Teufel	ROCKSTER CROSS 2
+8242E3	TRACKER	Beijing Zizai	AirNotch Pro
+826379	AUDIO	Xiaomi	Redmi Buds 4 Lite
+829F6D	AUDIO	Imagine Marketing	Airdopes 800
+82BE45	AUDIO	Sony	WF-C500
+82C04E	AUDIO	SOUND UNITED	DENON AH-C830NCW
+82C643	AUDIO	Harman	JBL Charge 6
+82DA6E	AUDIO	Cypress	CY 20721B2
+82F492	VEHICLE	Hyundai Motor Company	Hyundai
+8301BE	AUDIO	Skullcandy	Method 360 ANC
+830D14	AUDIO	Sony	SRS-NS7
+83134D	AUDIO	Xiaomi	Xiaomi Buds 5
+831787	AUDIO	Sony	WH-H910N (h.ear)
+8321D8	AUDIO	Harman	JBL Tune Beam 2
+834E02	AUDIO	Harman	JBL PartyBox ENC ESS 2
+834EBD	AUDIO	Bowers & Wilkins	Px8
+8369E0	AUDIO	Sony	WF-SP800N
+837980	AUDIO	Sony	Sony WH-1000XM3
+839E9A	AUDIO	NOTHING	Nothing Ear (a)
+83E47A	AUDIO	Imagine Marketing	Rockerz 210 ANC
+83EF0B	AUDIO	Harman	JBL Grip
+83F85C	AUDIO	Skullcandy	ICON 180
+83FEA2	AUDIO	LG	xboom Buds
+843E68	TRACKER	Beijing Zizai	BOOMCARD
+84514C	AUDIO	Harman	JBL LIVE300TWS
+846536	AUDIO	HMD Global Oy	Nokia TWS-222
+848414	AUDIO	Jaybird	Jaybird Vista 2
+848B13	AUDIO	GN Netcom	Jabra Elite 4 Active Gen 2
+84978F	TRACKER	Chipolo	Chipolo LOOP
+84A27D	AUDIO	OnePlus	OnePlus Buds Pro 2
+84CE6D	AUDIO	Harman	JBL Endurance Race 2
+850022	AUDIO	Harman	JBL WAVE BUDS
+85167F	AUDIO	Walmart	onn TWS Sport Gen2
+851DF4	AUDIO	Imagine Marketing	Rockerz 255 ANC
+852A0F	AUDIO	Masimo	AH-C500W
+855347	AUDIO		NIRVANA NEBULA
+85541A	AUDIO	GuangDong Oppo Mobile Telecommunications	OPPO Enco Air3s
+859169	AUDIO	Harman	JBL Endurance Pace
+85AB26	AUDIO	Bose	Bose Ultra Open Earbuds
+85B430	AUDIO	LG	LG HBS-TFN5
+85BCA0	AUDIO	Harman	JBL ENDURANCE RUN 2 WIRELESS
+85C3E3	AUDIO	Harman	HK FLY ANC
+85C655	PHONE	Google	Set up your new Pixel 3a
+85C6BC	AUDIO	Skullcandy	Dime Evo
+85CBAC	AUDIO	Harman	JBL Boombox 4
+85CEA9	AUDIO	Zound Industries International AB	MODE II
+85D294	AUDIO	audio-technica	ATH-CK1TW
+85FB9F	AUDIO	realme	realme Buds Air 6 Pro
+860092	AUDIO	Focal JMLab	Focal Bathys MG
+861698	AUDIO		LinkBuds
+862194	AUDIO	Meizhou Guo Wei	MOTO XT800 ANC
+863E48	AUDIO	Hamman	JBL TOUR PRO 2
+8652D3	AUDIO	realme	realme Buds T110
+8671C8	AUDIO	Harman	JBL Endurance Pace
+867568	AUDIO	Harman	JBL Charge 6
+868C42	AUDIO	oraimo	oraimo SpacePods
+869605	AUDIO	Sony	LinkBuds Fit
+869EAA	AUDIO	Harman	JBL Tune 775NC
+86A3FC	AUDIO	Sony	LinkBuds
+86D1F1	AUDIO	JLab	JLab JBuds Air Pro ANC
+86D42B	AUDIO	Anker Innovations	soundcore Liberty 5
+86DB29	AUDIO	Harman	JBL TUNE 520BT
+86EDA4	AUDIO	Panasonic Holdings	RB-M600B
+86F249	AUDIO	Harman	JBL TUNE670NC
+8723EC	AUDIO	Harman	JBL Xtreme 4
+87B25F	AUDIO		Animated Rickroll
+87B926	AUDIO	Technics	Technics EAH-AZ80
+87BD86	AUDIO	Google	Pixel Buds
+87D2C3	AUDIO	Sony	WI-1000XM2
+87DE97	AUDIO	Skullcandy	Icon ANC
+880174	AUDIO	TRANSSION HOLDINGS	oraimo SpaceBuds Pro
+882AC3	AUDIO	Teufel	ROCKSTER GO 2
+883D26	AUDIO	Harman	JBL Vibe Beam 2
+887AA6	AUDIO	JVCKENWOOD	KENWOOD WS-A1G
+889F85	AUDIO	Imagine Marketing Private	boAt Rockerz 355
+88A1EE	TRACKER	Shenzhen Lunci	Wireless card
+88AB40	AUDIO	Bowers & Wilkins	Pi7 S2
+88BBD2	AUDIO	Anker Innovations	soundcore Q30
+88D4F0	AUDIO	701x	Noise Air Buds 6
+89081D	AUDIO	Urbanears	Urbanears Juno
+890B06	AUDIO	Bose	Bose SoundLink Micro (2nd Gen)
+890EAD	AUDIO	Panasonic Holdings	Technics EAH-AZ100
+891148	AUDIO	Realme Chongqing Mobile Telecommunicatio	realme Buds T310
+89403D	WEARABLE	Montblanc	SUMMIT
+894F5B	AUDIO	audio-technica	ATH-CC500BT
+89B946	AUDIO	Zound Industries International AB	EMBERTON III
+89BAD5	AUDIO	Samsung	Galaxy A23 5G
+89D26F	AUDIO	Harman	JBL Go 4
+89D466	AUDIO	Skullcandy	PUSH 720 OPEN
+89F7FF	TRACKER	ALOGIC CORPORATION	Loc8 Laptop Sleeve Universal
+8A31B7	AUDIO	Bose	Bose QC Ultra Headphones
+8A3D00	AUDIO	Cleer	Cleer FLOW Ⅱ
+8A3D01	AUDIO		Cleer EDGE Voice
+8A5A04	AUDIO	Harman	JBL Tune Flex 2
+8A6881	AUDIO	Harman	JBL Tune 135BT
+8A8F23	AUDIO	Sony	WF-1000XM5
+8A9AC6	AUDIO	Imagine Marketing	Nirvana Ion ANC Pro
+8A9BA9	AUDIO	Sony	YY7862E
+8A9C22	AUDIO	Anker Innovations	soundcore Liberty 4 Pro
+8AADAE	AUDIO	JLab	JLab GO Work 2
+8AC9C6	AUDIO	Sony	ULT FIELD 5
+8ADC1B	AUDIO	Sony	WH-CH720N
+8AEF2F	AUDIO	GN Netcom	Jabra Elite 8 Active Gen 2
+8B0A91	AUDIO	Jabra	Jabra Elite 5
+8B5614	AUDIO	HMD Global Oy	HMD DUB X50 PRO TWS
+8B5A7B	AUDIO	WWZN Information Technology Company	TicWatch Pro 3 GPS
+8B6350	AUDIO	Harman	JBL Endurance Peak 4
+8B6380	AUDIO	NOTHING	Nothing Ear (a)
+8B66AB	AUDIO	Google	Pixel Buds A-Series
+8BB0A0	AUDIO	Nokia	Nokia Solo Bud+
+8BF261	AUDIO	Logitech International SA	WONDERBOOM 4
+8BF79A	AUDIO	Oladance	Oladance Whisper E1
+8C07D2	AUDIO	Jabra	Jabra Elite 4 Active
+8C1706	AUDIO	Sony	YY7861E
+8C2E40	AUDIO	PEAG, LLC dba JLab Audio	JLab Rewind Wireless 2
+8C4236	AUDIO	SB C&S	GLIDiC mameBuds
+8C5AFB	AUDIO	Realme Chongqing Mobile Telecommunicatio	realme Buds T200 Lite
+8C62B8	AUDIO	Bose	Bose Ultra Open Earbuds
+8C637A	AUDIO	Audio-Technica	ATH-CKS30TW+
+8C6B6A	AUDIO	Realme	realme Buds Air 3S
+8C9FC1	AUDIO	Harman	JBL Tune 235BT
+8CAD81	AUDIO	JVCKENWOOD	KENWOOD WS-A1
+8CB05C	AUDIO	JBL	JBL LIVE PRO+ TWS
+8CC84F	AUDIO	Harman	JBL PartyBox ENC ESS 2
+8CD10F	AUDIO	Realme	realme Buds Air Pro
+8D13B9	AUDIO	Google	BLE-TWS
+8D16EA	AUDIO	Samsung	Galaxy M14 5G
+8D57C4	INPUT	HP	HP 695 Qi-Charging Wireless Mouse
+8D5B67	AUDIO	Google	Pixel 90c
+8D9718	AUDIO	vivo Mobile	vivo Buds
+8DA303	AUDIO	Edifier	EDIFIER W80
+8DAF2B	AUDIO	Harman	JBL Wave Flex 2
+8DC8C1	AUDIO	Xiaomi	Xiaomi Buds 5
+8DCA70	TRACKER	Shenzhen Lunci	HOCO Tag
+8E14D7	AUDIO	LG	LG-TONE-TFP8
+8E1885	AUDIO	Skullcandy	Icon ANC
+8E1996	AUDIO	Samsung	Galaxy A24 5g
+8E4666	AUDIO	Oladance	Oladance Wearable Stereo
+8E5550	AUDIO	Imagine Marketing Pvt	boAt Airdopes 511v2
+8E6260	AUDIO	Harman	JBL Flip 7
+8E720E	AUDIO	Sony	LinkBuds Fit
+8ED259	TRACKER	Shenzhen Lunci	Am Tag F2
+8EEC75	AUDIO	HMD  Global Oy	Nokia TWS-122
+8F04F4	AUDIO	Sony	WF-SP800N
+8F0679	AUDIO	Sony	WH-1000XM4
+8F0C44	AUDIO	Smart Products Connection, S.A	SPC BOOST PRO
+8F2137	WEARABLE	Google	Pixel Watch 4
+8F2264	AUDIO	Sony	LinkBuds
+8F421A	AUDIO	Sony	ULT FIELD 5
+8F5CF4	AUDIO	SB C&S	GLIDiC TW-5300
+8F7B0A	AUDIO	Motorola	moto buds+
+8F95F8	AUDIO	Anker Innovations	soundcore Boom 2
+8F9F08	AUDIO	Actions (Zhuhai) Technology Co	ATS_2835P_EVB
+8FA243	AUDIO	Harman	JBL Endurance Peak 4
+8FB284	AUDIO	Foneric	PALOVUE SportSound
+8FE661	AUDIO	Harman	JBL Charge 6
+90093A	PHONE	Google	Set up your new Pixel 3a XL
+901DE3	AUDIO	Sony	SRS-XB100
+90401A	AUDIO	Harman	JBL Tune 527BT
+905605	AUDIO	Bose	Bose SoundLink Micro (2nd Gen)
+90613C	WEARABLE	Google	Google Pixel Watch
+9061AE	AUDIO	Imagime marketing Private	boAt Rockerz 355
+906935	AUDIO	Smart Products Connection, S.A	SPC ETHER 2 PRO
+909541	AUDIO	Sony	WF-C500
+90DC3D	AUDIO	PEAG, LLC dba JLab Audio	JLab Pop Party
+90E576	AUDIO	Harman	JBL Junior Free
+90F102	AUDIO	Meizhou Guo Wei	MOTO BUDS 500
+9101F0	AUDIO	Jabra	Jabra Elite 2
+9108E7	AUDIO	GuangDong Oppo Mobile Telecommunications	OPPO Enco Raman
+910B70	AUDIO	Poly	Poly VSurround 80 Series
+9128CB	AUDIO	TCL	TCL MOVEAUDIO Neo
+913B0C	AUDIO	Yamaha	YH-E700B
+915CFA	AUDIO	Samsung	Galaxy A14
+9171BE	AUDIO	Jabra	Jabra Evolve2 65 Flex
+917A54	AUDIO	Zound Industries International AB	EMBERTON III
+917E46	AUDIO	Sony	LinkBuds
+91AA00	AUDIO	Bang & Olufsen	Beoplay E8 2.0
+91AA01	AUDIO	Bang & Olufsen	Beoplay H9 3rd Generation
+91AA02	AUDIO	Bang & Olufsen	B&O Earset
+91AA03	AUDIO	Bang & Olufsen	B&O Beoplay H8i
+91AA04	AUDIO	Bang & Olufsen	Beoplay H4
+91AA05	AUDIO	Bang & Olufsen	B&O Beoplay E6
+91AAB6	AUDIO	Harman	JBL PartyBox ENC ESS 2
+91BD38	AUDIO	LG	LG HBS-FL7
+91C813	AUDIO	JBL	JBL TUNE770NC
+91DABC	AUDIO	Sony	SRS-XB33
+91E74F	AUDIO	Sony	ULT FIELD 1
+91EBEA	AUDIO	Skullcandy	Push ANC Active
+92255E	AUDIO	LG	LG-TONE-FP6
+922900	AUDIO	Anker Innovations	soundcore Boom 2
+92489D	AUDIO	Teufel	AIRY TWS PRO
+926989	AUDIO	Harman	JBL TUNE FLEX
+927BA1	AUDIO	OnePlus Electronics (Shenzhen)	OnePlus Buds Pro 3
+92933A	AUDIO	Logitech International SA	Logi Zone Wireless 2 ES
+929A7A	WEARABLE	GuangDong Oppo Mobile Telecommunications	OnePlus Watch 2R
+92BBBD	AUDIO	Google	Pixel Buds
+92BCEB	AUDIO	Xiaomi	Redmi Buds 6
+92BDAD	AUDIO	Harman	JBL Flip 6
+92D4FF	TRACKER	ALOGIC CORPORATION	Loc8 Urban Key Organiser Universal
+92E10C	AUDIO	Xiaomi	Redmi Buds 6 Lite
+92FCED	TRACKER	Shenzhen Lunci	Micard Pro
+931C29	AUDIO	Audiowise	AW GRS Audio
+9321F5	AUDIO	Harman	JBL Vibe Beam 2
+939379	AUDIO	Zound Industries International AB	MIDDLETON II
+93B689	AUDIO	Harman	JBL Sense Lite
+93BED2	WEARABLE	Montblanc	SUMMIT
+93C258	AUDIO	Audio-Technica	ATH-TWX9
+93CDAA	TRACKER	Shenzhen Lunci	OTAG
+93D203	TRACKER	Shenzhen Lunci	Otic Slim Smart card
+93FD1D	AUDIO	Harman	JBL ENDURANCE RUN 2 WIRELESS
+9402C3	AUDIO	Harman	JBL Go 4
+941F9E	AUDIO	Anker	Soundcore Life 2 NC GVA
+943682	TRACKER	Shenzhen Lunci	OTag
+944668	AUDIO	Anker	soundcore Glow Mini
+945C42	AUDIO	Realme Chongqing Mobile Telecommunicatio	realme Buds T200
+94719B	AUDIO	Harman	UA Project Rock TW X
+9471A0	AUDIO	Bose	Bose Ultra Open Earbuds
+94837C	AUDIO	Harman	JBL TUNE760NC
+94A9A3	AUDIO	Xiaomi	Xiaomi Buds 5
+94C33F	VEHICLE	Ford	Mustang
+954895	AUDIO	Audio Partnership Plc	Melomania P100
+954F7B	TRACKER	Shenzhen Lunci	X Tag
+95622E	AUDIO	Zound Industries International AB	MONITOR III A.N.C.
+956361	AUDIO	Harman	JBL Vibe Buds 2
+95A461	AUDIO	Harman	JBL RFL FLOW PRO
+95D6F8	AUDIO	Harman	JBL LIVE670NC
+95E790	AUDIO	Jabra	Jabra Elite 3
+9630AB	AUDIO	NOTHING	CMF Buds 2 Plus
+963C18	AUDIO	Anker Innovations	soundcore Boom 2 Plus
+965C9C	AUDIO	Imagine Marketing Private	Airdopes Prime 513 ANC
+966F75	AUDIO	JBL	JBL FREE II
+96A5F3	AUDIO	Anker	soundcore Motion X600
+96AFD7	AUDIO	Lautsprecher Teufel	ROCKSTER CROSS 2
+96C12E	AUDIO	Harman	JBL TUNE230NC TWS
+96CB32	AUDIO	OPPO	OPPO Enco Air3
+96E475	AUDIO	Jabra	Jabra Speak2 55 UC
+96FEB2	AUDIO	Google	Pixel Buds
+9706A6	AUDIO	Harman	JBL Tuner 3
+97089B	AUDIO	JBL	JBL FREE II
+970D36	AUDIO	Anker	soundcore Motion X600
+972167	AUDIO	Marshall	ACTON III
+972487	AUDIO	GN Netcom	Jabra Elite 8 Active Gen 2
+973E22	AUDIO	Google	NIMBUS 2000
+977D8D	AUDIO	realme	realme Buds T110
+978916	AUDIO	OPPO	OPPO Enco Air3
+97D36E	AUDIO	Imagine Marketing Pvt	boAt Airdopes 401ANC
+97EBED	AUDIO	beyerdynamic GmbH & Co. KG	Xelento wireless (2nd gen.)
+981BAD	AUDIO	Teufel	CAGE PRO
+988701	AUDIO	Sony	SRS-XB100
+989D0A	PHONE	Google	Set up your new Pixel 2
+98CFD8	AUDIO	Sony	WH-1000XM6
+991C35	TRACKER	Scosche	FoundIT Card
+9939BC	AUDIO	audio-technica	ATH-SQ1TW
+994374	AUDIO	Edifier	EDIFIER W320TN
+996DE5	AUDIO	Skullcandy	Dime Evo
+997B4A	AUDIO	JBL	UA | JBL True Wireless Flash X
+99C87B	AUDIO	Sony	WH-H810 (h.ear)
+99D7EA	AUDIO	Oraimo	oraimo OpenCirclet
+99F098	AUDIO	Samsung	Galaxy S22 Ultra
+99F1DF	AUDIO	Lautsprecher Teufel	ROCKSTER 2 Channel 1
+99F751	AUDIO	Harman	JBL Tune 530BT
+9A0145	AUDIO	Walmart	onn Pro X-Large Boombox
+9A09C2	AUDIO	Harman	JBL Go 4
+9A18FD	AUDIO	Smart Products Connection, S.A	SPC ETHER 2 PRO
+9A408A	AUDIO	Motorola	MOTO BUDS 065
+9A7398	AUDIO	Sony	WF-C510
+9A9BDD	AUDIO	Sony	WH-XB910N
+9AA7BB	AUDIO	ambie	ambie AM-TW02
+9AA941	AUDIO	JVC KENWOOD	JVC HA-S75N
+9ADB11	AUDIO	Google	Pixel Buds Pro
+9AE05C	AUDIO	Sony	WF-1000XM5
+9AE291	AUDIO	Walmart	onn On-Ear
+9AE3FE	AUDIO	Harman	SoundSticks 5
+9AEEA4	AUDIO	LG	LG HBS-FN4
+9B1414	AUDIO	Harman	JBL PartyBox Stage 320
+9B5E19	AUDIO	Bose	Bose Ultra Open Earbuds
+9B6893	AUDIO	Harman	JBL Sense Lite
+9B7339	AUDIO	AKG	AKG N9 Hybrid
+9B735A	AUDIO	JBL	JBL RFL FLOW PRO
+9B9872	AUDIO	Hyundai Motor Company	Hyundai
+9BB470	AUDIO	realme	realme Buds T110
+9BC64D	AUDIO	JBL	JBL TUNE225TWS
+9BE931	AUDIO	Sony	WI-C100
+9C0562	AUDIO	Edifier	EDIFIER STAX SPIRIT S5
+9C0AF7	AUDIO	JBL	JBL VIBE BUDS
+9C26B4	TRACKER	InPlay	UGREEN FineTrack Slim G
+9C3997	AUDIO	audio-technica	ATH-M50xBT2
+9C4058	AUDIO	JBL	JBL WAVE FLEX
+9C41F5	AUDIO	JVC KENWOOD	JVC HA-A30T2
+9C66F4	AUDIO	OnePlus Electronics (Shenzhen)	OnePlus Nord Buds 3
+9C6BC0	AUDIO	Sony	LinkBuds S
+9C888B	AUDIO	Sony	WH-H910N (h.ear)
+9C98DB	AUDIO	JBL	JBL TUNE225TWS
+9CA277	AUDIO	Sony	YY2963
+9CB5F3	AUDIO	Sony	WH-1000XM5
+9CB881	AUDIO	Anker	soundcore Motion 300
+9CD0F3	AUDIO	LG	LG HBS-TFN7
+9CE3C7	AUDIO	Edifier	EDIFIER NeoBuds Pro 2
+9CEF52	AUDIO	Zound Industries International AB	MIDDLETON II
+9CEFD1	AUDIO	Sony	SRS-XG500
+9CF08F	AUDIO	JLab	JLab Epic Air ANC
+9D00A6	AUDIO	Urbanears	Urbanears Juno
+9D34C8	AUDIO	Bose	Bose Ultra Open Earbuds
+9D3F8A	AUDIO		soundcore Liberty 4
+9D7D42	AUDIO	Samsung	Galaxy S20
+9D8DED	AUDIO	Xiaomi	POCO Buds X1
+9DB896	AUDIO	BMW AG	Your BMW
+9DC653	TRACKER	Beijing Zizai	BOOMTAG recharge
+9DCF1F	AUDIO	Skullcandy	Dime Evo
+9DD38B	AUDIO	Harman	JBL Flip 7
+9DD3EB	TRACKER	Shenzhen Lunci	W Tag
+9DDF28	AUDIO	Yamaha	YH-L500A
+9DE0CA	AUDIO	Harman	JBL PartyBox 720
+9DE0F9	AUDIO	Earfun Technology (HK)	EarFun OpenJump
+9E0A9C	AUDIO	Harman	JBL Tune Flex 2
+9E2DCF	AUDIO	Zound Industries International AB	EMBERTON III
+9E519D	AUDIO	Anker Innovations	soundcore Liberty 5
+9E5DAE	TRACKER	Shenzhen Lunci	ISYTag
+9EBDAD	AUDIO	Harman	JBL Live Beam 3
+9EDBD3	AUDIO	GN Netcom	Jabra Elite 4 Gen 2
+9EFAA0	AUDIO	JBL	JBL LIVE FREE NC+ TWS
+9F190C	AUDIO	Harman	JBL Flip 7
+9F33D5	AUDIO	Xiaomi	Redmi Buds 5
+9F43AF	AUDIO	Skullcandy	Dime Evo
+9F4720	AUDIO	Anker	soundcore Motion X600
+9F7177	AUDIO	Smart Products Connection, S.A	SPC BOOST BUDS
+9F993E	AUDIO	Harman	JBL Boombox 3
+9F9EE4	AUDIO	701x	Noise Buds 1
+9FA623	AUDIO	TCL	TCL MOVEAUDIO S200
+9FB6D7	AUDIO	realme	realme Buds Air 6
+9FC2BE	AUDIO	ASUSTeK Computer	ROG CETRA TRUE WIRELESS
+A05281	TRACKER	Chipolo	Chipolo POP
+A084E1	AUDIO	Harman	JBL LIVE770NC
+A08A64	WEARABLE	Google	Pixel Watch 3
+A0A2D8	AUDIO	realme	realme Buds T110
+A0C324	AUDIO	Anker Innovations	soundcore Space A40
+A0C7CB	AUDIO	Harman	JBL TUNE ANC
+A11718	AUDIO	Harman	JBL Charge 6
+A1446A	WEARABLE	Hublot	Big Bang e Gen 3
+A16619	AUDIO	Bang & Olufsen	Beocom EX
+A1667B	AUDIO	Motorola	moto buds loop
+A1A26B	AUDIO	Anker Innovations	soundcore Motion X500
+A1B0F1	AUDIO	Imagine marketing Pvt	boAt Rockerz 335
+A1C671	AUDIO	Apple	Beats Studio Pro
+A20444	AUDIO	NOTHING	Nothing Ear
+A21EF0	AUDIO	Harman	JBL PartyBox OTG 2
+A23B00	AUDIO		Soundcore Flare+
+A23B01	AUDIO		Soundcore Flare+
+A23B02	AUDIO		Soundcore Flare+
+A23B03	AUDIO		Soundcore Flare+
+A23B04	AUDIO		Soundcore Flare
+A23B05	AUDIO		Soundcore Flare
+A23B06	AUDIO		Soundcore Flare
+A23B07	AUDIO		Soundcore Flare
+A25AD2	AUDIO	701x	Noise Buds 1
+A26A0F	AUDIO	Imagine Marketing	Airdopes Prime 413
+A26B6C	AUDIO	Edifier	EDIFIER NeoBuds Planar
+A26B89	AUDIO	Harman	JBL Charge 6
+A2C199	AUDIO	TRANSSION HOLDINGS	oraimo SpaceBuds
+A2DA8B	AUDIO	Zound Industries International AB	EMBERTON III
+A2E65F	AUDIO	Skullcandy	Dime Evo
+A3244F	AUDIO	realme	realme TechLife Buds T100
+A32EF8	WEARABLE	WWZN Information Technology Company	TicWatch Pro 3 Ultra GPS
+A36841	AUDIO	Sony	WF-C710N
+A377E8	AUDIO	Jabra	Jabra Elite 10
+A380A7	AUDIO	Harman	JBL Boombox 4
+A382C3	VEHICLE	Ford	Bronco
+A38B9B	AUDIO	Harman	JBL Tune Buds 2
+A3B280	AUDIO	Xiaomi	Redmi Buds 5
+A3D58D	AUDIO	Marshall	MINOR III
+A3F156	AUDIO	Harman	JBL TUNE660NC
+A41C91	AUDIO	OnePlus	OnePlus Buds Z
+A45154	AUDIO	Xiaomi	Redmi Buds 6 Pro
+A46216	TRACKER	Beijing Zizai	BOOMCARD
+A47950	AUDIO	Harman	JBL Soundgear Frames
+A479F0	AUDIO	POGS B.V	POGS The Gecko 2 rGrey
+A48966	AUDIO	Grandsun	233621 ® Shell
+A49913	AUDIO	Harman	JBL Tune Flex 2
+A4C160	AUDIO	beyerdynamic GmbH & Co. KG	Free BYRD
+A4D4F5	AUDIO	Xiaomi	Redmi Buds 6 Pro
+A501E2	AUDIO	Bose	Bose QC Ultra 2 Earbuds
+A52532	AUDIO	Edifier	EDIFIER WH950NB
+A52801	AUDIO	Audio-Technica	ATH-SQ1TW2
+A53E44	AUDIO	vivo Mobile	iQOO Buds 1i
+A559FA	AUDIO	GN Netcom	Jabra Elite 4 Active Gen 2
+A57155	AUDIO	Teufel	REAL BLUE TWS 3
+A597E0	AUDIO	Harman	JBL Live Buds 3
+A5E54F	AUDIO	Zound Industries International AB	KILBURN III
+A5FBF3	AUDIO	Anker Innovations	soundcore Motion 300
+A60ADC	AUDIO	Harman	JBL Soundgear Clips
+A66E09	AUDIO	Harman	JBL REFLECT AERO
+A6D3DF	AUDIO	TCL COMMUNICATION EQUIPMENT	TCL MOVEAUDIO Go
+A6D5E9	TRACKER	ALOGIC CORPORATION	Loc8 Finder Fob 2 Universal
+A6E1A6	AUDIO	realme	realme Buds Air Pro
+A6ED8E	AUDIO	Anker Innovations	soundcore P40i
+A6F269	AUDIO	Earfun Technology (HK)	EarFun Air Pro 4+
+A6FF23	AUDIO	realme	realme Buds Air 3
+A774F6	AUDIO	Harman	JBL TUNE BUDS
+A79037	WEARABLE	Fitbit	Fitbit Charge 6
+A7B220	AUDIO	NOTHING	CMF Buds Pro 2
+A7B54E	AUDIO	Earfun Technology (HK)	EarFun Air Pro 4i
+A7D628	AUDIO	Harman	JBL Endurance Run 3 Wireless
+A7D7A0	AUDIO	Google	Pixel Buds Pro
+A7E52B	AUDIO	Bose	Bose NC 700 Headphones
+A7E860	TRACKER	Shenzhen Lunci	Locator Tag
+A7E966	AUDIO	OnePlus Electronics (Shenzhen)	OnePlus Buds 3
+A7EF76	AUDIO	JBL	JBL CLUB PRO+ TWS
+A7F759	WEARABLE	GuangDong Oppo Mobile Telecommunications	OnePlus Watch 3
+A8001A	AUDIO	JBL	JBL CLUB ONE
+A83C10	AUDIO	Zound Industries International AB	adidas Z.N.E. 01
+A8658F	AUDIO	Teufel	ROCKSTER GO
+A8845A	AUDIO	oraimo	oraimo FreePods 4
+A88B69	AUDIO	Sony	WF-SP800N
+A89FAD	AUDIO	Realme Chongqing Mobile Telecommunicatio	realme Buds Air7
+A8A00E	AUDIO	Nokia	Nokia CB-201
+A8A72A	AUDIO	JBL	JBL LIVE670NC
+A8C1E1	TRACKER	Pebblebee	Pebblebee Clip
+A8C636	AUDIO	JBL	JBL TUNE660NC
+A8CAAD	AUDIO	Samsung	Galaxy F04
+A8E353	AUDIO	JBL	JBL TUNE BEAM
+A8E664	AUDIO	Harman	JBL Boombox 4
+A8F96D	AUDIO	JBL	JBL ENDURANCE RUN 2 WIRELESS
+A90358	AUDIO	JBL	JBL LIVE220BT
+A92124	AUDIO	Anker Innovations	soundcore Motion 300
+A92498	AUDIO	JBL	JBL WAVE BUDS
+A9394A	AUDIO	JBL	JBL TUNE230NC TWS
+A9C123	AUDIO	TPV	Philips TAT3509
+A9C83D	AUDIO	Imagine Marketing Private	Airdopes Prime 700 ANC
+AA0A7D	AUDIO	Harman	JBL Flip 6
+AA187F	AUDIO		Free VBucks
+AA1FE1	AUDIO		ClownMaster
+AA323D	AUDIO	Sony	LinkBuds
+AA345E	AUDIO	ambie	ambie AM-TW02
+AA3674	AUDIO	Xiaomi	Redmi Buds 5 Pro
+AA80A4	AUDIO	Bose	Bose SoundLink Flex (2nd Gen)
+AACACE	TRACKER	Beijing Zizai	Noise Tag 1
+AACF75	AUDIO	Earfun Technology (HK)	EarFun Air Pro 4i
+AAD97E	AUDIO	Sony	WH-1000XM5
+AAEDA3	AUDIO	Jabra	Jabra Elite 3 Active
+AAF181	AUDIO	TPV	Philips TAT8505
+AB2263	AUDIO	audio-technica	ATH-S220BT
+AB22FF	AUDIO	Anker Innovations	soundcore P41i
+AB5CDF	AUDIO	Jaybird	Jaybird Vista 2
+AB61D5	AUDIO	Harman	JBL Flip 6
+AB6C6C	AUDIO	Focal JMLab	Focal Bathys
+AB87BA	AUDIO	Skullcandy	Dime Evo
+ABBCB5	AUDIO	Harman	JBL PartyBox 520
+ABC73E	TRACKER	Beijing Zizai	JioTag Go
+ABCE3C	AUDIO	Anker Innovations	soundcore Select 3
+ABCF69	AUDIO	Bowers & Wilkins	Bowers & Wilkins PI5
+ABDCCF	AUDIO	Harman	JBL TUNE 525BT
+ABE3F2	AUDIO	Jabra	Jabra Elite 5
+ABE59E	TRACKER	ALOGIC CORPORATION	Loc8 Urban Key Organiser Universal
+AC2103	AUDIO	Harman	JBL Tune 235BT
+AC382B	AUDIO	HMD Global Oy	Nokia SB-502
+AC67A0	AUDIO	Harman	JBL WAVE FLEX
+AC7F75	AUDIO	Bose	Bose SoundLink Plus Speaker
+AC94C7	AUDIO	Anker Innovations	soundcore Motion 100
+ACBA98	AUDIO	Bose	Bose Ultra Open Earbuds
+ACBDF1	AUDIO	Harman	JBL PartyBox 520
+ACC3B6	AUDIO	Harman	JBL Tune 135BT
+ACC520	AUDIO	NOTHING	Ear (2)
+ACCBE9	AUDIO	Beyerdynamic GmbH & Co. KG	AMIRON 300
+ACCE54	AUDIO	NOTHING	CMF Buds
+ACF6E8	AUDIO	Nexxbase Marketing Pvt	Buds Play
+AD0012	AUDIO	Sony	HT-AX7
+AD08D0	INPUT	HP	420 Programmable WL Mouse
+AD0FAB	AUDIO	Google	Pixel Buds
+AD194F	AUDIO	Bose	Bose QC Ultra Earbuds
+AD268F	AUDIO	Harman	JBL TUNE230NC TWS
+AD2FE0	TRACKER	InPlay	Tagigo G
+AD4581	WEARABLE	Google	Google Pixel Watch 2
+AD79B2	AUDIO	Sony	WH-H910N (h.ear)
+AD9FA9	TRACKER	InPlay	Tagigo G
+ADD2C4	AUDIO	NOTHING	Buds Pro
+ADD6F7	AUDIO	beyerdynamic GmbH & Co. KG	Blue Byrd ANC (2nd gen.)
+ADEE2F	WEARABLE	Google	Pixel Watch 4
+ADF336	AUDIO	Harman	JBL Xtreme 4
+AE0242	AUDIO	Harman	JBL QUANTUM TWS
+AE0DA0	AUDIO	Anker	soundcore CS 30Q
+AE0F4A	AUDIO	Smart Products Connection, S.A	SPC BOOST BUDS
+AE35FD	AUDIO	NOTHING	CMF Neckband Pro
+AE3989	AUDIO		Xiaomi Redmi Buds 5 Pro
+AE43D0	AUDIO	Marshall	ACTON III
+AE620F	AUDIO	Harman	JBL Flip 7
+AE8263	AUDIO	OnePlus Electronics (Shenzhen)	OnePlus Bullets Wireless Z3
+AE8DCA	AUDIO	Jabra	Jabra Elite 8 Active
+AE9B54	AUDIO	Microchip	BM83 Bluetooth Stereo Module
+AEA5F5	AUDIO	Zgmicro	9638X
+AEC2A2	AUDIO	Meizhou Guo Wei Electronics (HK)	MOTO BUDS 450
+AEE065	AUDIO	Sony	LinkBuds Fit
+AEE35D	AUDIO	Earfun Technology (HK)	Steren AUD-AE-800NE
+AF5351	AUDIO	Audio-Technica	ATH-CKS30TW PK
+AF639C	AUDIO	Skullcandy	Method 360 ANC
+AF763F	WEARABLE	GuangDong Oppo Mobile Telecommunications	OnePlus Watch 3 43mm
+AF8CEF	TRACKER	SHENZHEN REFLYING ELECTRONIC	boAt Tag
+AFB46B	WEARABLE	Xiaomi	Xiaomi Watch 2 Pro
+AFC133	AUDIO	Teufel	AIRY TWS 2
+B01CC7	AUDIO	Lautsprecher Teufel	MOTIV GO 2
+B03C3D	PHONE	Samsung	Galaxy S21+ 5G
+B087F7	TRACKER	Beijing Zizai	Disney Tag
+B0A22F	AUDIO	Logitech International SA	WONDERBOOM 4
+B0A4D9	AUDIO	Sony	WH-H910N (h.ear)
+B0BAC8	AUDIO	Earfun Technology (HK)	EarFun Air Pro 4
+B0BB4D	AUDIO	Sony	WH-H910N (h.ear)
+B0CE24	AUDIO	Harman	JBL Partybox Club 120
+B136E6	AUDIO	audio-technica	ATH-SQ1TW SVN
+B154DD	AUDIO	Skullcandy	Icon ANC
+B17E11	AUDIO	Harman	JBL LIVE770NC
+B18857	AUDIO	Harman	JBL VIBE FLEX
+B1BB91	AUDIO	Harman	JBL Charge 6
+B1C654	AUDIO	Anker Innovations	soundcore Boom 2 SE
+B1D058	AUDIO	Imagine Marketing Pvt	boAt Rockerz 255 Pro+
+B1D227	WEARABLE	Google	Pixel Watch 3
+B1F601	AUDIO	Google	NIMBUS 2000
+B22020	AUDIO	Harman	JBL Endurance Zone
+B231B5	PHONE	Samsung	Galaxy Note20 5G
+B2860C	AUDIO	Motorola	moto buds
+B29C8E	AUDIO	Sony	SRS-NB10
+B2A27F	AUDIO	ambie	ambie AM-TW02
+B2A358	AUDIO	OPPO	OPPO Enco X2
+B2B1EA	AUDIO	Harman	JBL Endurance Zone
+B2B5DB	AUDIO	JLab	JLab Work Buds
+B2E5D9	WEARABLE	Motorola	moto watch fit
+B2E725	TRACKER	Shenzhen Lunci	HH-TAG
+B2F7E7	AUDIO	Sony	WH-H910N (h.ear)
+B30621	AUDIO	Bang & Olufsen	Beoplay Eleven
+B307E3	AUDIO	WUQI	WUQI
+B30FF2	AUDIO	Imagine Marketing India	Airdopes Supreme
+B3153F	TRACKER	ALOGIC CORPORATION	Loc8 Finder Fob 2 Universal
+B325FE	AUDIO	Skullcandy	Push Play Active
+B34F93	AUDIO	Jabra	Jabra Elite 4
+B36B82	TRACKER	Chipolo	Chipolo LOOP
+B37A5C	AUDIO	Xiaomi	Xiaomi Buds 3 Star Wars
+B3984B	AUDIO	Harman	JBL SOUNDGEAR SENSE
+B3ABB4	AUDIO	beyerdynamic GmbH & Co. KG	SPACE
+B3BC8B	WEARABLE	Fitbit	Fitbit Inspire 3
+B4122F	TRACKER	Motorola	moto tag
+B420AA	AUDIO	Edifier	EDIFIER NeoBuds Plus
+B42DAA	AUDIO	Harman	JBL ENDURANCE PEAK 3
+B477C3	AUDIO	Realme Chongqing Mobile Telecommunicatio	realme Buds N1
+B484FB	AUDIO	Harman	JBL Tune Beam 2
+B4A5E6	UNKNOWN	Logitech	Zone 950
+B4D888	AUDIO	realme	realme Buds Wireless 3 Neo
+B4DAFA	AUDIO	Harman	JBL WAVE FLEX
+B4EADC	AUDIO	ambie	ambie AM-TW02
+B51C35	WEARABLE	Xiaomi	Xiaomi Watch 2 Pro
+B52935	AUDIO	Motorola	moto buds loop
+B54713	AUDIO	Qualcomm Technologies	Audio Development Kit 4.x
+B555C4	WEARABLE	Montblanc	SUMMIT
+B5CAD3	AUDIO	Imagine Marketing	Nirvana Lucid
+B5D366	AUDIO	Anker	soundcore CS 30Q
+B5F85C	AUDIO	Harman	JBL Tune Buds 2
+B6169B	AUDIO	Anker	soundcore Glow
+B65628	AUDIO	Sony	ULT FIELD 3
+B66271	AUDIO	Harman	JBL WAVE BUDS
+B66F12	AUDIO	Realme Chongqing Mobile Telecommunicatio	realme Buds T200
+B6832A	AUDIO	Harman	JBL RFL FLOW PRO
+B686D2	AUDIO	Harman	JBL Clip 5
+B69E7B	AUDIO	Xiaomi	Redmi Buds 6 Pro
+B73DBA	AUDIO	Harman	JBL TUNE130NC TWS
+B75299	AUDIO	Anker Innovations	soundcore P41i
+B789B1	AUDIO	Harman	JBL Grip
+B797E7	AUDIO	Harman	JBL LIVE660NC
+B7A689	AUDIO	Harman	JBL Tune Buds 2
+B7AE32	AUDIO	audio-technica	ATH-M20xBT
+B7CCF2	AUDIO	PEAG, LLC dba JLab Audio	JLab JBuds Party
+B7DB48	WEARABLE	Google	Pixel Watch 3
+B7EFB0	AUDIO	Sony	WI-C100
+B8373F	AUDIO	Sony	WF-H800 (h.ear)
+B8393A	AUDIO	Harman	JBL TUNE225TWS
+B841D0	AUDIO	Sony	LinkBuds Fit
+B845A8	AUDIO	Harman	JBL TUNE 520BT
+B85FBC	AUDIO	Harman	JBL Charge 6
+B86262	AUDIO	Harman	JBL TUNE670NC
+B86523	AUDIO	GuangDong Oppo Mobile Telecommunications	OPPO Enco X3i
+B86F75	AUDIO	Jabra	Jabra Elite Flex
+B88599	AUDIO	Earfun Technology (HK)	EarFun Air Pro 4i
+B896C3	AUDIO	Harman	JBL TUNE FLEX
+B89C85	AUDIO	Xiaomi	Xiaomi OpenWear Stereo
+B89D1F	AUDIO	GrandSun	233621 ® Hush
+B8A25C	AUDIO	Skullcandy	HESH 360
+B8DDE4	AUDIO	Marshall	MINOR III
+B8E600	AUDIO	Beyerdynamic GmbH & Co. KG	Amion 200
+B91EF3	TRACKER	Beijing Zizai	BOOMCARD
+B920A0	AUDIO	Harman	JBL Tune 780NC
+B93114	TRACKER	Shenzhen Lunci	NOVA - OneTag
+B93EA8	AUDIO	Harman	JBL VIBE FLEX
+B94426	AUDIO	Harman	JBL Tour Pro 3
+B9717C	AUDIO	Harman	JBL Sense Pro
+B97ABB	AUDIO	Harman	JBL TUNE660NC
+B9979C	AUDIO	realme	realme Buds Wireless 3 Neo
+B9A24B	AUDIO	Google	GID8
+B9C29B	AUDIO	Sony	WH-H910N (h.ear)
+B9C79E	AUDIO	Skullcandy	HESH 540 ANC
+B9CEBB	AUDIO	GuangDong Oppo Mobile Telecommunications	OPPO Enco Lion
+BA2B3D	AUDIO	Sony	WH-1000XM4
+BA33FA	VEHICLE	VW	VW
+BA3A3A	AUDIO	OnePlus Electronics (Shenzhen)	OnePlus Buds 4
+BA4E05	AUDIO	POGS B.V	POGS The Gecko 2 rGreen
+BA523B	AUDIO	Marshall	WILLEN
+BA5D56	AUDIO	realme	realme Buds Air 2
+BA6072	AUDIO	Sony	WF-SP800N
+BA6858	AUDIO	Sony	LinkBuds UC
+BA9AEF	AUDIO	PEAG, LLC dba JLab Audio	JLab Studio Wireless+
+BAA5F2	WEARABLE	Google	Google Pixel Watch
+BACEB2	AUDIO	Harman	JBL Clip 5
+BAD847	AUDIO	Sony	WF-H800 (h.ear)
+BAF2BF	VEHICLE	MOTREX	Hyundai
+BB0219	AUDIO	Harman	JBL LIVE220BT
+BB3FE9	AUDIO	GuangDong Oppo Mobile Telecommunications	OPPO Enco X3s
+BB4D49	AUDIO	Sony	WH-H810 (h.ear)
+BB937C	AUDIO	realme	realme Buds Air 3S
+BB98C8	WEARABLE	Fitbit	Fitbit Versa 4
+BB9EF2	AUDIO	Logitech	Zone 950
+BBB613	AUDIO	NOTHING	Neckband Pro
+BBCED4	AUDIO	Harman	JBL JR460NC
+BBE0D0	TRACKER	Shenzhen Lunci	MiTag
+BC2E45	AUDIO	Harman	JBL Grip
+BC35FD	AUDIO	Bowers & Wilkins	Px7 S2e
+BC512B	AUDIO	Harman	JBL Clip 5
+BC53BE	AUDIO	audio-technica	ATH-CK1TW
+BC5996	AUDIO	Audio-Technica	ATH-SQ1TW2
+BC629F	AUDIO	Sony	LinkBuds S
+BC7A1B	AUDIO	Harman	JBL TUNE225TWS
+BC7EF1	AUDIO	Harman	UA Project Rock TW X
+BC8B0F	AUDIO	Sony	YY7862E
+BC9091	AUDIO	Harman	JBL Charge 6
+BC9193	AUDIO	Harman	JBL Tour Pro 3
+BC972F	AUDIO	Anker Innovations	Anker PowerConf S3
+BC9A7F	AUDIO	Harman	JBL Sense Lite
+BCB20B	AUDIO	Bose	Bose Ultra Open Earbuds
+BCB237	AUDIO	Anker Innovations	soundcore Boom 3i
+BCD8E5	TRACKER	Beijing Zizai	Boomtag Luggage
+BCF5B2	AUDIO	Imagine Marketing	Rockerz 650 Pro
+BD193B	AUDIO	Harman	JBL TUNE125TWS
+BD2222	VEHICLE	Google	Connect to your car
+BD2A4B	AUDIO	Imagine Marketing	Rockerz 255 ANC
+BD4324	AUDIO	Bang & Olufsen	Bang & Olufsen Cisco 980
+BD55AD	AUDIO	Harman	JBL Sense Pro
+BD60B5	AUDIO	Harman	JBL Grip
+BD6256	AUDIO	MMD Hong Kong Holding	Philips Fidelio L4
+BD69CD	AUDIO	Wonders	Nokia T2000
+BD8E97	AUDIO	Xiaomi	Redmi Buds 6 Lite
+BDA989	WEARABLE	Xiaomi	Xiaomi Watch 2
+BDAF52	TRACKER	InPlay	Tagigo
+BDB433	AUDIO	Harman	JBL TUNE130NC TWS
+BDCE54	AUDIO	Skullcandy	Dime Evo
+BDDC2A	WEARABLE	GuangDong Oppo Mobile Telecommunications	OPPO Watch X2
+BDE1CC	AUDIO	Sony	WH-XB910N
+BE0463	TRACKER	InPlay	UGREEN FineTrack G
+BE17EC	AUDIO	audio-technica	ATH-M50xBT2
+BE1C59	AUDIO	Harman	JBL Flip 7
+BE35D3	PHONE	Samsung	Galaxy Note20 Ultra
+BE62D1	AUDIO	Harman	JBL Clip 5
+BE63AA	AUDIO	Skullcandy	Dime Evo
+BE7ABE	AUDIO	Sony	WI-1000XM2
+BE8318	AUDIO	Anker Innovations	soundcore Boom 2
+BE8AB9	VEHICLE	Google	TestNullSafety2
+BEB6AD	AUDIO	Zound Industries International AB	WILLEN II
+BEBAAA	AUDIO	Sony	WF-1000XM5
+BEBCF8	AUDIO	Harman	JBL Flip 7
+BF0AF0	AUDIO	Xiaomi	Xiaomi OpenWear Stereo
+BF40F1	AUDIO	POGS B.V	POGS The Turtle Pink
+BF630D	AUDIO	Harman	JBL TUNE 720BT
+BF7D2F	AUDIO	Sony	SRS-XB100
+BF8B29	AUDIO	Anker	soundcore Motion 300
+BF92B2	AUDIO	Dancing Tech	Wyze Buds Pro
+BFC135	AUDIO	Zound Industries International AB	EMBERTON III
+BFD081	AUDIO	Harman	JBL LIVE FREE 2 TWS
+BFE058	AUDIO	Zound Industries International AB	EMBERTON III
+BFE98F	TRACKER	Shenzhen Lunci	W Tag
+C030AA	WEARABLE	Google	Pixel Watch 3
+C080F0	AUDIO	GuangDong Oppo Mobile Telecommunications	OPPO Enco Air4
+C0A2C0	AUDIO	LG	LG HBS-PL7
+C0C7B6	AUDIO	Harman	JBL PartyBox Club 120
+C0E623	AUDIO	Harman	JBL Vibe Buds 2
+C0FFB5	AUDIO	Earfun Technology (HK)	EarFun Air Pro 4+AI
+C11103	AUDIO	Harman	JBL WAVE BEAM
+C11959	AUDIO	TPV	Philips PN505
+C14FE5	AUDIO	SB C&S	GLIDiC TW-4100
+C18B0D	AUDIO	Imagine Marketing	Nirvana Ion ANC
+C193F7	AUDIO	Google	Pixel Buds Pro 2
+C19ECD	AUDIO	NOTHING	Nothing Headphone (1)
+C1BE6A	TRACKER	Shenzhen Lunci	Loshall Ring
+C1CFF6	AUDIO	Harman	JBL TUNE BEAM
+C1D1D2	AUDIO	Harman	JBL VIBE BUDS
+C1D6E1	AUDIO	JBL	JBL LIVE FREE NC+ TWS
+C1E2B1	AUDIO	realme	realme Buds Wireless 2
+C1EBFD	AUDIO	NOTHING	Feraligatr
+C24EA0	AUDIO	Harman	JBL Tune 135BT
+C25965	TRACKER	Shenzhen Lunci	Life Tag
+C27BB6	AUDIO	LG	TONE-T80Q
+C2A0D2	AUDIO	Sony	WH-CH520
+C2AA45	AUDIO	Logitech	WONDERBOOM 3
+C2B3E8	AUDIO	Harman	JBLGo4DuoL
+C30F0B	TRACKER	Shenzhen Lunci	SSTS3 A1
+C31020	TRACKER	Shenzhen Lunci	LocaTag
+C3326F	AUDIO	Harman	AKG N5 Hybrid
+C336A1	AUDIO	Xiaomi	Redmi Buds 6
+C34F3B	AUDIO	NOTHING	Nothing Ear (a)
+C35057	AUDIO	Harman	JBL Tune Flex 2
+C35B00	AUDIO		Panasonic RP-HD610N
+C35D82	AUDIO	Skullcandy	Dime Evo
+C365E0	AUDIO	GuangDong Oppo Mobile Telecommunications	OPPO Enco Air4
+C3732D	AUDIO	Zound Industries International AB	KILBURN III
+C37E18	AUDIO	Harman	JBL LIVE FLEX
+C37F14	AUDIO	Sony	LinkBuds Open
+C39CD7	AUDIO	vivo	vivo TWS 2
+C3E69A	AUDIO	LG	LG-TONE-FP7
+C3ED83	AUDIO	Sony	WF-H800 (h.ear)
+C40890	AUDIO	Bang & Olufsen	Beosound Explore
+C4109C	AUDIO	Sony	YY2963
+C42BA9	PHONE	Google	My Awesome Device One
+C434D2	TRACKER	Shenzhen Lunci	TRACY TAG
+C44A46	AUDIO	JVC KENWOOD	JVC HA-Z76N
+C476CD	AUDIO	Test	My speaker 1
+C47DF3	TRACKER	ALOGIC CORPORATION	LOC8 Finder Tag Universal
+C4837A	AUDIO	Sony	WH-1000XM5
+C4B9E7	VEHICLE	MOTREX	IVECO
+C4CD34	AUDIO	Harman	JBL PartyBox Club 120
+C50943	TRACKER	SHENZHEN DNS INDUSTRIES	NOVOO Smart Card
+C511D8	AUDIO	Marshall Group	MAJOR V
+C5378A	AUDIO	realme	realme Buds Wireless 3
+C54A93	AUDIO	JBL	JBL CLUB950NC
+C55C79	AUDIO	Google	Pixel Buds Pro 2
+C591CC	TRACKER	Anker	eufy SmartTrack Link
+C598DB	AUDIO	Zound Industries International AB	EMBERTON III
+C59F53	AUDIO	Harman	JBL LIVE460NC
+C5A272	AUDIO	MMD Hong Kong Holding	Philips Fidelio L3
+C5E4A2	TRACKER	InPlay	SeekTag
+C5F455	AUDIO	Imagine Marketing Pvt	boAt Rockerz 355 (White)
+C5FF12	AUDIO	Harman	UA | JBL True Wireless Flash X
+C6422A	AUDIO	Harman	JBL LIVE770NC
+C65C51	AUDIO	Jabra	Jabra Elite 3
+C6936A	AUDIO	JBL	JBL LIVE PRO+ TWS
+C69AFD	AUDIO	Sony	WF-H800 (h.ear)
+C6ABEA	AUDIO	JBL	UA | JBL True Wireless Flash X
+C6EC5F	AUDIO	Sony	SRS-XE300
+C71A00	AUDIO	GN Netcom	Jabra Elite 4 Gen 2
+C771CC	AUDIO	Anker Innovations	soundcore Liberty Buds
+C7736C	AUDIO	Philips	Philips PH805
+C79B91	AUDIO	Jabra	Jabra Evolve2 75
+C7A267	INPUT	Daniel C	Fake Test Mouse
+C7AAA5	AUDIO	JVC KENWOOD	Victor HA-FX550T
+C7B7E3	AUDIO	Sony	ULT FIELD 1
+C7D620	AUDIO	JBL	JBL Pulse 5
+C7FBCC	AUDIO	JBL	JBL VIBE FLEX
+C8162A	AUDIO	Sony	LinkBuds S
+C839EF	WEARABLE	Montblanc	SUMMIT
+C843B8	AUDIO	Lautsprecher Teufel	ROCKSTER 2 Channel 2
+C85D7A	AUDIO	JBL	JBL ENDURANCE PEAK II
+C86454	WEARABLE	GuangDong Oppo Mobile Telecommunications	OPPO Watch X
+C8777E	AUDIO	Jaybird	Jaybird Vista 2
+C878AA	AUDIO	Sony	SRS-XV800
+C8B613	AUDIO	Imagine Marketing Pvt	Airdopes Prime 412
+C8C641	AUDIO	Xiaomi	Redmi Buds 4 Lite
+C8D335	AUDIO	Sony	WF-1000XM4
+C8E228	AUDIO	Google	Pixel Buds Pro
+C9186B	AUDIO	Sony	WF-1000XM4
+C9214F	AUDIO	Harman	JBL Go 4
+C938D5	AUDIO	Bang & Olufsen	Beosound A1 3rd Gen
+C9836A	AUDIO	JBL	JBL Xtreme 4
+C9B95C	TRACKER	Shenzhen Lunci	LocaCard
+C9F120	TRACKER	TELE System Communications Pte	Triton
+CA0C42	AUDIO	Harman	JBL PartyBox 520
+CA36A6	AUDIO	NOTHING	CMF Buds Pro 2
+CA3839	AUDIO	TPV	Philips TAT5000
+CA7030	AUDIO	Audio-Technica	ATH-TWX7
+CAB6B8	AUDIO	Audio-Technica	ATH-M20xBT
+CAB7C4	AUDIO	LG	xboom Buds Lite
+CAF511	AUDIO	Jaybird	Jaybird Vista 2
+CB093B	AUDIO	Urbanears	Urbanears Juno
+CB0D90	AUDIO	Shenzhen DOKE Electronic	AirBuds 30
+CB12DB	AUDIO	Xiaomi	Redmi Buds 6 Play
+CB2FE7	AUDIO	Anker	soundcore Motion X500
+CB529D	AUDIO	Anker	soundcore Glow
+CB8273	AUDIO	Logitech International SA	Logi Zone Wireless 2 ES
+CBCB44	WEARABLE	Google	Google Pixel Watch 2
+CBD6E2	AUDIO	Harman	JBL Tune Flex 2
+CBD894	AUDIO	Lautsprecher Teufel	REAL BLUE NC 3
+CBEA32	AUDIO	Earfun Technology (HK)	EarFun OpenJump
+CBF1AF	AUDIO	Harman	JBL Live Buds 3
+CC0759	TRACKER	Beijing Zizai	BOOMTAG
+CC2859	AUDIO	Sony	WH-1000XM6
+CC3444	AUDIO	NOTHING	Nothing Ear (open)
+CC3F08	AUDIO	Zound Industries International AB	EMBERTON III
+CC438E	AUDIO	Sony	WH-1000XM4
+CC4FD6	WEARABLE	Google	Google Pixel Watch 2
+CC5226	AUDIO	Motorola	moto buds bass
+CC5C3C	WEARABLE	Google	Pixel Watch 4
+CC5F29	AUDIO	JBL	JBL TUNE660NC
+CC6408	AUDIO	OnePlus Electronics (Shenzhen)	OnePlus Nord Buds 3 Pro
+CC6EFA	TRACKER	ALOGIC CORPORATION	Loc8 Laptop Sleeve Universal
+CC754F	AUDIO	Sony	YY2963
+CC76E0	AUDIO	Sony	WH-CH720N
+CC93A5	AUDIO	Lincoln	Sync
+CC93A6	AUDIO	Sony	WF-C510
+CCA34C	AUDIO	GN Netcom	Jabra Elite 10 Gen 2
+CCBB7E	AUDIO	Marshall	MIDDLETON
+CCE9D5	AUDIO	Sony	LinkBuds Fit
+CD2320	AUDIO	Realme Chongqing Mobile Telecommunicatio	realme Buds T200
+CD401B	AUDIO	GN Netcom	Jabra Elite 8 Active Gen 2
+CD815A	AUDIO	Harman	JBL Tune 235BT
+CD8256	AUDIO	Bose	Bose NC 700
+CDA925	AUDIO	Sony	LinkBuds S
+CDBD18	AUDIO	Sony	WI-1000XM2
+CDE6A3	AUDIO	Harman	JBL Horizon 3
+CDF233	AUDIO	Zound Industries International AB	EMBERTON III
+CDFA4D	WEARABLE	Xiaomi	Xiaomi Watch 2
+CE4640	AUDIO	Sony	WF-H800 (h.ear)
+CE4B9A	AUDIO	JVC	JVC HA-S100N
+CE700E	AUDIO	LG	LG HBS-FN5U
+CE9C29	AUDIO	Anker	soundcore Liberty 4 NC
+CEB0DF	AUDIO	Sony	LinkBuds Fit
+CF18F6	AUDIO	Harman	JBL TUNE ANC
+CF34C3	AUDIO	Harman	JBL Go 4
+CF3B5A	AUDIO	Google	Nest Hub (2nd Gen)
+CF3CB8	AUDIO	Anker Innovations	soundcore Space A40
+CF588C	AUDIO	Harman	JBL Soundgear Frames
+CF6A7F	AUDIO	Harman	JBL REFLECT AERO
+CF7126	AUDIO	Bowers & Wilkins	Pi6
+CF853E	AUDIO	Imagine Marketing Pvt	Rockerz Prime 415
+CF8E40	AUDIO	Sony	WF-1000XM4
+CFAD55	UNKNOWN	Muzik	Muzik LTD
+CFBD10	AUDIO	Sony	WH-XB910N
+CFC266	AUDIO	DSEA	ADAPT E1 Scandinavian Black
+CFC499	AUDIO	Audeze	Audeze Filter
+CFF121	AUDIO	Imagine Marketing Pvt	boAt Rockerz 255 Pro+
+D00CCF	TRACKER	Shenzhen Lunci	HPrime Tag
+D0101D	AUDIO	Bowers & Wilkins	Px8
+D0396B	AUDIO	audio-technica	ATH-CC500BT
+D068A7	WEARABLE	GuangDong Oppo Mobile Telecommunications	OPPO Watch X2
+D0A72C	AUDIO		Nothing Ear (a)
+D0ACAC	AUDIO	Marshall	ACTON III
+D0DAA4	AUDIO	Sony	ULT TOWER 9AC
+D1040B	AUDIO	Xiaomi	Redmi Buds 6 Active
+D107E1	AUDIO	Anker Innovations	soundcore Boom 2 Plus
+D1209B	AUDIO	Harman	JBL ENDURANCE PEAK II
+D12D7F	AUDIO	Harman	JBL Live Flex 3
+D15920	TRACKER	Shenzhen Lunci	LiTag
+D17E15	AUDIO	Harman	JBL Vibe Buds 2
+D1D1E3	WEARABLE	Google	Pixel Watch 4
+D1DC5F	AUDIO	PEAG, LLC dba JLab Audio	JLab Flex
+D1E4E3	AUDIO	Anker	soundcore Liberty 4 NC
+D206C5	AUDIO	Sony	YY7862E
+D20F3D	AUDIO	Harman	JBL Endurance Zone
+D21161	TRACKER	InPlay	Tagigo G
+D222D4	AUDIO	Harman	JBL Tune 530BT
+D23406	AUDIO	OnePlus	OnePlus Buds Pro 2
+D28FB3	AUDIO	PEAG, LLC dba JLab Audio	JLab GO Pods ANC
+D2C8F9	AUDIO	PEAG, LLC dba JLab Audio	JLab JBuds Open Sport
+D2CB82	AUDIO	Marshall	WOBURN III
+D2DA37	AUDIO	JVC KENWOOD	JVC HA-NP1T
+D2E465	AUDIO	Harman	JBL Clip 5
+D31E78	AUDIO	Marshall	ACTON III
+D3544F	AUDIO	Market Maker Music	dB-Pulse
+D35E18	AUDIO	NOTHING	CMF Buds
+D362FE	PHONE	Google	Pixel 8
+D3AD70	AUDIO	GuangDong Oppo Mobile Telecommunications	OPPO Enco X3s
+D3CA14	AUDIO	Harman	JBL Boombox 4
+D3EA6B	AUDIO	GuangDong Oppo Mobile Telecommunications	OPPO Enco Raman
+D40F65	AUDIO	Harman	JBL VIBE FLEX
+D41CF3	AUDIO	Anker Innovations	soundcore Boom 2 Plus
+D421C6	AUDIO	Bowers & Wilkins	Bowers & Wilkins PI7
+D446A7	AUDIO	Sony	Sony XM5
+D446F9	AUDIO		Jabra Elite 8 Active
+D4542D	AUDIO	Sony	WF-SP800N
+D45F03	AUDIO	Harman	JBL Xtreme 4
+D46C23	AUDIO	Google	Pixel Buds
+D48C2E	WEARABLE	Google	Google Pixel Watch
+D4AB4C	AUDIO	beyerdynamic GmbH & Co. KG	SPACE MAX
+D4CC7B	AUDIO	Bang & Olufsen	Beoplay H100
+D4E76A	AUDIO	GuangDong Oppo Mobile Telecommunications	OPPO Enco Air4 Pro
+D4F700	AUDIO		Smart Setup
+D54D15	WEARABLE	Hublot	Big Bang e Gen 3
+D55624	AUDIO	Harman	JBL x TOMORROWLAND
+D55BE5	AUDIO	audio-technica	ATH-S220BT
+D56698	UNKNOWN	Google Smartsetup	Set up your device
+D5A095	AUDIO	Skullcandy	SKDY Terrain XL 2
+D5A59E	AUDIO	Jabra	Jabra Elite Speaker
+D5B5F7	AUDIO	Motorola	MOTO BUDS 600 ANC
+D5B69E	TRACKER	SHENZHEN REFLYING ELECTRONIC	boAt Tag
+D5BC6B	AUDIO		Sony WH-1000XM6
+D5C6CE	AUDIO	Realme	realme TechLife Buds T100
+D5CF84	AUDIO	Harman	JBL Go 4
+D60C1B	AUDIO	Masimo	AH-C500W
+D654CD	AUDIO	JBL	JBL Xtreme 4
+D65F4E	AUDIO	Philips	Philips Fidelio T2
+D68353	TRACKER	Chipolo	Chipolo POP
+D69B2B	AUDIO	LG	TONE-T80S
+D6C195	AUDIO	LG	LG HBS-SL5
+D6E870	AUDIO	Bang & Olufsen	Beoplay EX
+D6EE84	AUDIO	Imagine Marketing India	Rockerz 255 Max
+D7102F	AUDIO	audio-technica	ATH-SQ1TW SVN
+D7A820	AUDIO	Harman	JBL Endurance Pace
+D7B995	AUDIO	Harman	JBL Tune 135BT
+D7E3EB	AUDIO	Cleer	Cleer HALO
+D8058C	AUDIO	Marshall	MOTIF II A.N.C.
+D815F2	TRACKER	Chipolo	Chipolo LOOP
+D817C3	AUDIO	Skullcandy	SKDY Terrain Mini 2
+D820EA	AUDIO	Sony	WH-XB910N
+D83BE1	AUDIO	Harman	JBL Tune Beam 2
+D86E65	AUDIO	Earfun Technology (HK)	EarFun Air Pro 4+
+D87A3E	AUDIO	Google	Pixel Buds Pro
+D87C41	AUDIO	Sony	WH-1000XM6
+D8A72E	AUDIO	Realme Chongqing Mobile Telecommunicatio	realme Buds T01
+D8B8EA	AUDIO	Xiaomi	Redmi Buds 6 Play
+D8DC4F	AUDIO	Sony	LinkBuds Open
+D8E382	AUDIO	Sony	WF-C710N
+D8F3BA	AUDIO	Sony	WH-1000XM5
+D8F4E8	AUDIO	Realme	realme Buds T100
+D8F581	AUDIO	JVC KENWOOD	JVC HA-S95N
+D90361	AUDIO	Meizhou Guo Wei	MOTO BUDS 125
+D90617	AUDIO	Xiaomi	Redmi Buds 4 Active
+D933A7	AUDIO	JBL	JBL ENDURANCE PEAK 3
+D934F1	WEARABLE	Google	Pixel Watch 3
+D9414F	AUDIO	JBL	JBL SOUNDGEAR SENSE
+D96C95	AUDIO	Earfun Technology (HK)	EarFun Air Pro 4i
+D96FDB	AUDIO	Sony	ULT FIELD 1
+D97EBA	AUDIO	JBL	JBL TUNE125TWS
+D98387	AUDIO	Harman	JBL Tune 730BT
+D9964B	AUDIO	JBL	JBL TUNE670NC
+D9996F	TRACKER	TELE System Communications Pte	Zeus
+D99CA1	AUDIO		Flipper Zero
+D9AB5D	AUDIO	NOTHING	CMF Buds 2
+D9C869	AUDIO	Imagine Marketing	Airdopes Prime 511
+D9D434	AUDIO	GuangDong Oppo Mobile Telecommunications	OPPO Enco Lion
+DA0F83	AUDIO	beyerdynamic GmbH & Co. KG	SPACE
+DA2DB1	AUDIO	Google	Pixel Buds Pro 2
+DA2DF1	AUDIO	Walmart	onn On-Ear
+DA3F22	AUDIO	Harman	JBL Wave Buds 2
+DA4577	AUDIO	Jabra	Jabra Elite 4 Active
+DA4E76	AUDIO	Anker Innovations	soundcore Liberty 5
+DA5200	AUDIO	blackbox	blackbox TRIP II
+DAA53F	AUDIO	Harman	JBL Endurance Peak 4
+DAD3A6	AUDIO	Jabra	Jabra Elite 10
+DADE43	AUDIO	Google	Chromebox
+DAE096	AUDIO	adidas	adidas RPT-02 SOL
+DAEAC3	AUDIO	Harman	JBL Tune 530BT
+DB0327	TRACKER	Beijing Zizai	Noise Tag 1
+DB0F78	AUDIO	Pegasus	BONX Stick
+DB1CDD	AUDIO	Sony	LinkBuds Fit
+DB8AC7	AUDIO	LG	LG TONE-FREE
+DB8E47	AUDIO	Harman	JBL Live Flex 3
+DBC355	AUDIO	Anker Innovations	soundcore P40i
+DBE5B1	AUDIO	Sony	WF-1000XM4
+DC23A6	AUDIO	OnePlus Electronics (Shenzhen)	OnePlus Nord Buds 3
+DC51FB	AUDIO	Earfun Technology (HK)	EarFun Air 2 NC
+DC5249	AUDIO	Sony	WH-H810 (h.ear)
+DC5F8C	TRACKER	Beijing Zizai	Noise Tag 1
+DC60B7	AUDIO	realme	realme Buds Air 6
+DCE90F	AUDIO	Logitech International SA	WONDERBOOM 4
+DCE9EA	AUDIO		Rickroll
+DCF31D	AUDIO	Harman	JBL Sense Pro
+DCF33C	AUDIO	JBL	JBL REFLECT MINI NC
+DD4959	AUDIO	Harman	JBL Live 775NC
+DD4EC0	AUDIO	Oppo	OPPO Enco Air3 Pro
+DD9DDF	AUDIO	Harman	JBL Horizon 3
+DDBE9C	AUDIO	Edifier	EDIFIER LolliClip
+DDCAE5	AUDIO	Sony	WH-1000XM6
+DDDB83	WEARABLE	Google	Pixel Watch 4
+DDE00C	AUDIO	Logitech International SA	WONDERBOOM 4
+DE215D	AUDIO	Sony	WF-C500
+DE577F	AUDIO	Teufel	Teufel AIRY TWS 2
+DEB32F	AUDIO	Audio-Technica	ATH-SQ1TW2
+DEC04C	AUDIO	Montblanc	SUMMIT
+DECFB9	AUDIO	Skullcandy	Icon ANC
+DED458	AUDIO	701x	Noise Buds 1
+DEDD6F	AUDIO	Anker	soundcore Space One
+DEE8C0	AUDIO	NOTHING	Ear (2)
+DEEA86	AUDIO	Xiaomi	Xiaomi Buds 4 Pro
+DEF234	AUDIO	Sony	WH-H810 (h.ear)
+DF01E3	AUDIO	Lincoln	Sync
+DF271C	AUDIO	Hublot	Big Bang e Gen 3
+DF42DE	TRACKER	TAG Heuer	TAG Heuer Calibre E4 42mm
+DF4B02	AUDIO	Sony	SRS-XB13
+DF80A6	AUDIO	Sony	LinkBuds Open
+DF9BA4	AUDIO	Bose	Bose NC 700 Headphones
+DFB2C5	AUDIO	OnePlus Electronics (Shenzhen)	OnePlus Bullets Wireless Z3
+DFD433	AUDIO	JBL	JBL REFLECT AERO
+DFDDBC	AUDIO	Audio-Technica	ATH-CKS30TW+
+E01516	AUDIO	SB C&S	GLIDiC TW-5300
+E020C1	AUDIO	Anker	soundcore Motion 300
+E06116	AUDIO	Sony	LinkBuds S
+E07634	AUDIO	OnePlus	OnePlus Buds Z
+E09172	AUDIO	JBL	JBL TUNE BEAM
+E114F4	AUDIO	Xiaomi	Xiaomi OpenWear Stereo Pro
+E11F7A	AUDIO	Walmart	onn TWS Open-Ear Pro
+E1770F	WEARABLE	Google	Pixel Watch 4
+E19581	AUDIO	Bose	Bose QC Ultra Headphones
+E1BE45	AUDIO	NOTHING	CMF Buds Pro 2
+E1C70C	AUDIO	Earfun Technology (HK)	EarFun Clip
+E1DD91	AUDIO	Harman	JBL TUNE125TWS
+E1EC0C	AUDIO	LG	LG-TONE-TFP7
+E217AC	TRACKER	InPlay	Tagigo G
+E243B3	AUDIO	Harman	JBL Go 4
+E28D78	AUDIO	Earfun Technology (HK)	EarFun Air 2 NC
+E2A7A5	AUDIO	Harman	Harman Kardon Aura Studio 5
+E2D0D0	AUDIO	LG	LG-TONE-TFP5
+E2F78A	AUDIO	Sony	WF-H800 (h.ear)
+E3009F	AUDIO	realme	realme Buds Wireless Pro
+E3139F	AUDIO	Imagine Marketing India	Airdopes Flex 454 ANC
+E32351	AUDIO	Earfun Technology (HK)	EarFun Air Pro 4+ AI
+E329F2	WEARABLE	Google	Pixel Watch 3
+E3365F	AUDIO	Teufel	AIRY TWS PRO
+E368FF	UNKNOWN	Plantronics	PLT 8200 Series
+E37DA4	AUDIO	Audio Partnership Plc	Melomania A100
+E37FE1	AUDIO	Xiaomi	Redmi Buds 4 Active
+E3AA16	AUDIO	Zound Industries International AB	WILLEN II
+E3DCA7	AUDIO	PEAG, LLC dba JLab Audio	JLab GO Pop ANC
+E40E2D	WEARABLE	Mobvoi Information Technology Company Li	TicWatch Pro 5
+E42439	AUDIO	vivo Mobile	vivo TWS Air2
+E42C3C	AUDIO	Sony	LinkBuds Open
+E46184	AUDIO	701x	Noise Buds 1
+E49B83	SMART_HOME	FUJIFILM	instax mini Link 3
+E4C993	AUDIO	Sony	WF-C700N
+E4CF21	AUDIO	Harman	JBL REFLECT MINI NC
+E4E457	AUDIO	Samsung	Galaxy S20 5G
+E53DD0	WEARABLE	Google	Pixel Watch 4
+E5440B	TRACKER	TAG Heuer	TAG Heuer Calibre E4 45mm
+E54A27	WEARABLE	Meta Platforms	Meta Quest 3S Xbox Edition
+E56F24	AUDIO	Harman	JBL PartyBox Club 120
+E57363	AUDIO	Oladance	Oladance Wearable Stereo
+E57B57	AUDIO	Guugul	Super Device
+E5B4B0	AUDIO	Sony	WF-1000XM5
+E5B91B	AUDIO	Sony	SRS-XB33
+E5C543	AUDIO	Realme Chongqing Mobile Telecommunicatio	realme Buds Air7 Pro
+E5E1F9	AUDIO	Harman	JBL Flip 7
+E5E2E9	AUDIO	Logitech	Zone Wireless 2
+E6032D	AUDIO	Marshall Group	MAJOR V
+E60625	AUDIO	Harman	JBL Tune Buds 2
+E64613	AUDIO	JBL	JBL WAVE BEAM
+E649F1	AUDIO	Panasonic Holdings	RB-M600B
+E64CC6	PHONE	Google	Set up your new Pixel 3 XL
+E65313	AUDIO	Earfun Technology (HK)	EarFun Air 2 NC
+E69877	AUDIO	JBL	JBL REFLECT AERO
+E69CD7	AUDIO	Harman	JBL Grip
+E6D806	TRACKER	SHENZHEN DNS INDUSTRIES	Kogan Smart Tag
+E6E37E	AUDIO	Realme	realme Buds Air 5 Pro
+E6E771	AUDIO	audio-technica	ATH-CKS50TW
+E6E8A9	VEHICLE	Hyundai Motor Company	Kia
+E6E8B8	AUDIO	Xiaomi	POCO Pods
+E750CE	AUDIO	Jabra	Jabra Evolve2 75
+E7596A	AUDIO	Sony	LinkBuds S
+E76163	AUDIO	Meizhou Guo Wei Electronics (HK)	MOTO BUDS 105
+E76F1C	AUDIO	Sony	LinkBuds Fit
+E79487	AUDIO	Harman	JBL TUNE 525BT
+E7A7DB	AUDIO	Harman	JBL PartyBox Stage 320
+E7B6BC	AUDIO	Motorola	moto buds
+E7C26C	AUDIO	Harman	JBL Xtreme 4
+E7CAD6	AUDIO	Harman	JBL LIVE670NC
+E829FB	AUDIO	Jabra	Jabra Elite 3
+E842EC	AUDIO	GuangDong Oppo Mobile Telecommunications	OPPO Enco Air4 Pro
+E84478	AUDIO	PEAG, LLC dba JLab Audio	JLab GO Party
+E86D7B	AUDIO	Harman	JBL WAVE BEAM
+E88BD4	AUDIO	Harman	JBL ENDURANCE RUN 2 WIRELESS
+E89F07	AUDIO	realme	realme Buds Wireless 3 Neo
+E8B089	AUDIO	Sony	ULT WEAR
+E91E15	AUDIO	OnePlus Electronics (Shenzhen)	OnePlus Buds 4
+E922EB	AUDIO	Xiaomi	Redmi Buds 5
+E92390	AUDIO	Zound Industries International AB	EMBERTON III
+E9316C	COMPUTER	Google	Chromebase
+E9431A	AUDIO	Earfun Technology (HK)	EarFun Air Pro 4i
+E94DA2	AUDIO	Harman	JBL JR460NC
+E94FDD	AUDIO	Earfun Technology (HK)	Steren AUD-AE-600NE
+E96E89	AUDIO	TCL COMMUNICATION EQUIPMENT	TCL MOVEAUDIO Go
+E9879C	TRACKER	Shenzhen Lunci	Boomtag Car Charger
+E988F7	AUDIO	JVC KENWOOD	Victor HA-A30T2
+E99712	AUDIO	Dancing Tech	Wyze Buds Pro
+E9AC17	AUDIO	Goog	New buds Z
+E9BB8F	AUDIO	Anker	soundcore Liberty 4 NC
+E9D489	AUDIO	Anker Innovations	soundcore P40i
+E9D4E4	TRACKER	Chipolo	Chipolo LOOP
+E9E1AF	PHONE	Samsung	Samsung Galaxy S22
+E9F82F	AUDIO	Earfun Technology (HK)	EarFun Air Pro 4i
+EA03AD	AUDIO	Walmart	onn On-Ear
+EA1F7B	AUDIO	Skullcandy	Dime Evo
+EA3F99	AUDIO	Harman	JBL TOUR ONE M2
+EA59A0	AUDIO	Harman	JBL Wave Buds 2
+EA6DA4	AUDIO	Audio Partnership Plc	Melomania A100
+EA7B1F	AUDIO	Harman	JBL Grip
+EAB5B9	AUDIO	Dreamus Company	AK UW100MKII
+EABD5E	AUDIO	Jabra	Jabra Elite 3
+EAD966	AUDIO	Anker Innovations	soundcore Liberty Buds
+EB01C0	AUDIO	Harman	JBL TUNE230NC TWS
+EB1F1F	AUDIO	Xiaomi	Redmi Buds 5A
+EB72E9	AUDIO	Skullcandy	Dime Evo
+EB8048	AUDIO	Zound Industries International AB	EMBERTON III
+EB9AC6	TRACKER	SGV Group Holding GmbH & Co. KG	Maginon Smart Tag Duo
+EB9C59	AUDIO	Marshall Group	MAJOR V
+EBA939	AUDIO	PEAG, LLC dba JLab Audio	JLab GO Lux ANC
+EBCFE1	AUDIO	Anker	soundcore Motion X600
+EBD278	AUDIO	701x	Air Buds Pro 4
+EBD394	SMART_HOME	FUJIFILM	instax mini Link+
+EBE3D7	AUDIO	Cleer	Cleer HALO
+EC1974	AUDIO	Marshall	MOTIF II A.N.C.
+EC2250	AUDIO	Koppo	Ice Drop TWS-817K
+EC4A0C	AUDIO	Sony	WH-H810 (h.ear)
+EC5311	AUDIO	Teufel	AIRY TWS 2
+EC8020	AUDIO	Harman	JBL PartyBox Club 120
+EC8C33	AUDIO	OnePlus Electronics (Shenzhen)	OnePlus Nord Buds 3
+ECED46	AUDIO	Skullcandy	Dime Evo
+ECEE93	AUDIO	HMD Global Oy	HMD DUB X50 TWS
+ECF4AC	AUDIO	realtek	RTL8773C-rws
+ECF4AD	AUDIO	Harman	JBL Grip
+ED173B	AUDIO	GuangDong Oppo Mobile Telecommunications	OPPO Enco Buds3 Pro+
+ED2435	AUDIO	vivo	vivo TWS 2e
+ED2934	AUDIO	Harman	JBL VIBE FLEX
+ED2964	AUDIO	Sony	WH-1000XM5
+ED5412	AUDIO	NOTHING	CMF Buds 2a
+ED5EEE	AUDIO	Philips	Philips TAT8506
+ED65F2	AUDIO	Harman	JBL Sense Pro
+ED7E00	TRACKER	Chipolo	Chipolo CARD
+EDC923	AUDIO	Harman	JBL Flip 7
+EDF8A8	AUDIO	Harman	JBL LIVE460NC
+EE050B	TRACKER	InPlay	Tagigo
+EE0586	AUDIO	Harman	JBL TUNE ANC
+EE19DF	AUDIO	ambie	ambie AM-TW02
+EE2768	AUDIO	Harman	JBL Vibe Flex 2
+EE2831	AUDIO	audio-technica	ATH-SQ1TW
+EE45B4	AUDIO	Harman	JBL Boombox 4
+EE59AE	AUDIO	Harman	JBL VIBE BUDS
+EE7854	AUDIO	realme	realme Buds Air 5 Pro
+EE98D7	AUDIO	Sony	SRS-XE300
+EEA602	AUDIO	Harman	JBL TUNE230NC TWS
+EEBED0	AUDIO	16Lab	Buds X Ultra
+EECB9C	WEARABLE	GuangDong Oppo Mobile Telecommunications	OPPO Watch 4X
+EED42A	AUDIO	Harman	JBL Wave Beam 2
+EEFCB2	TRACKER	InPlay	Carbon Finder
+EFA762	AUDIO	Imagine Marketing	Rockerz 255 Z Plus
+EFCA78	AUDIO	TRANSSION HOLDINGS	oraimo OpenCirclet 2
+EFDADB	AUDIO	Anker Innovations	soundcore Boom 3i
+F00000	AUDIO	Bose	Bose QuietComfort 35 II 2
+F00001	AUDIO	Bose	Bose QuietComfort 35 II
+F00002	AUDIO		Goodyear
+F00200	AUDIO	JBL	JBL Everest 110GA
+F00201	AUDIO	JBL	JBL Everest 110GA
+F00202	AUDIO	JBL	JBL Everest 110GA
+F00203	AUDIO	JBL	JBL Everest 310GA
+F00204	AUDIO	JBL	JBL Everest 310GA
+F00205	AUDIO	JBL	JBL Everest 310GA
+F00206	AUDIO	JBL	JBL Everest 310GA
+F00207	AUDIO	JBL	JBL Everest 710GA
+F00208	AUDIO	JBL	JBL Everest 710GA
+F00209	AUDIO	JBL	JBL LIVE400BT
+F0020A	AUDIO	JBL	JBL LIVE400BT
+F0020B	AUDIO	JBL	JBL LIVE400BT
+F0020C	AUDIO	JBL	JBL LIVE400BT
+F0020D	AUDIO	JBL	JBL LIVE400BT
+F0020E	AUDIO	JBL	JBL LIVE500BT
+F0020F	AUDIO	JBL	JBL LIVE500BT
+F00210	AUDIO	JBL	JBL LIVE500BT
+F00211	AUDIO	JBL	JBL LIVE500BT
+F00212	AUDIO	JBL	JBL LIVE500BT
+F00213	AUDIO	JBL	JBL LIVE650BTNC
+F00214	AUDIO	JBL	JBL LIVE650BTNC
+F00215	AUDIO	JBL	JBL LIVE650BTNC
+F00300	AUDIO	LG	LG HBS-835S
+F00301	AUDIO	LG	LG HBS-835
+F00302	AUDIO	LG	LG HBS-830
+F00303	AUDIO	LG	LG HBS-930
+F00304	AUDIO	LG	LG HBS-1010
+F00305	AUDIO	LG	LG HBS-1500
+F00306	AUDIO	LG	LG HBS-1700
+F00307	AUDIO	LG	LG HBS-1120
+F00308	AUDIO	LG	LG HBS-1125
+F00309	AUDIO	LG	LG HBS-2000
+F00400	AUDIO	Google	T10
+F00E97	AUDIO	JBL	JBL VIBE BEAM
+F01011	AUDIO	SB C&S	GLIDiC TW-5300
+F02050	AUDIO	Zound Industries International AB	MIDDLETON II
+F045BA	AUDIO	Skullcandy	AVIATOR 900 ANC
+F05A88	AUDIO	Harman	JBL Boombox 4
+F05B61	AUDIO	POGS B.V	POGS The Turtle Green
+F080AB	AUDIO	Earfun Technology (HK)	EarFun Air 3 NC
+F0A633	AUDIO	vivo	vivo TWS 3
+F0B77F	AUDIO		soundcore Liberty 4 NC
+F0D030	PHONE	Google	Set up your new Pixel 4 XL
+F0E18C	AUDIO	Sony	WF-C500
+F0F936	AUDIO	Realme Chongqing Mobile Telecommunicatio	realme Buds T200
+F1128C	AUDIO	Harman	JBL Flip 6
+F11A4C	AUDIO	LG	LG-TONE-FP3
+F12D3D	AUDIO	Sony	ULT WEAR
+F14411	WEARABLE	Meta Platforms	Quest 3S
+F16697	AUDIO	Harman	JBL LIVE670NC
+F16F1F	AUDIO	Marshall	MOTIF
+F1748C	AUDIO	vivo Mobile	iQOO TWS 1e
+F18F30	AUDIO	Harman	JBL Tune 680NC
+F1C49E	AUDIO	Harman	JBL Endurance Zone
+F1D441	WEARABLE	Google	Pixel Watch 4
+F1E726	AUDIO	Sony	WH-1000XM4
+F1F283	AUDIO	GuangDong Oppo Mobile Telecommunications	OPPO Enco Buds3 Pro
+F2020E	AUDIO	Google	Pixel Buds Pro
+F20FCE	TRACKER	Shenzhen Lunci	World Tag
+F24BFB	AUDIO	Imagine Marketing Pvt	boAt Airdopes 381 / 383
+F29566	AUDIO	NOTHING	CMF Buds Pro 2
+F2BC1E	AUDIO	Harman	JBL Tune 530BT
+F2EA90	AUDIO	Harman	JBL Tour One M3
+F2FCC5	AUDIO	Harman	JBL TUNE760NC
+F2FDF7	AUDIO	Logitech International SA	WONDERBOOM 4
+F30A76	AUDIO	Panasonic Holdings	Technics EAH-AZ100
+F31E34	TRACKER	Chipolo	Chipolo POP
+F3294E	AUDIO	Harman	JBL TUNE225TWS
+F33120	WEARABLE	GuangDong Oppo Mobile Telecommunications	OPPO Watch X2 Mini
+F33254	AUDIO	OnePlus Electronics (Shenzhen)	OnePlus Buds 3
+F34497	AUDIO	Harman	JBL Tune 730BT
+F35367	AUDIO	realme	realme Buds Wireless 3 Neo
+F35DFF	AUDIO	Motorola	moto buds bass
+F3622C	AUDIO	Sony	WH-1000XM4
+F36A9A	AUDIO	Sony	WH-XB910N
+F376F1	TRACKER	Chipolo	Chipolo CARD Point
+F3906B	AUDIO	Logitech	Zone Wireless 2
+F3B448	AUDIO	Audio-technica	ATH-SPORT5TW
+F3D6B4	AUDIO	NOTHING	Espeon
+F3D9B4	AUDIO	Earfun Technology (HK)	EarFun Air Pro 4
+F3E470	AUDIO	Imagine Marketing	Nirvana Crystl
+F3E5E1	AUDIO	Poly	Poly VFree 60 Series
+F3E6FC	AUDIO	Harman	JBL Vibe Flex 2
+F3E8C5	AUDIO	audio-technica	ATH-CKS50TW
+F40D8E	WEARABLE	Fitbit	Fitbit Charge 5
+F42307	AUDIO	Sony	SRS-XE200
+F42FF7	AUDIO	Skullcandy	HESH 360
+F42FFC	AUDIO	Sony	WH-CH720N
+F43E93	AUDIO	Harman	JBL Boombox 3
+F452A1	TRACKER	ALOGIC CORPORATION	Loc8 Laptop Sleeve Universal
+F45564	TRACKER	ALOGIC CORPORATION	Loc8 Urban Key Organiser Universal
+F46384	AUDIO	Sony	LinkBuds Fit
+F47744	AUDIO	Sony	ULT FIELD 3
+F4CC75	AUDIO	Logitech	WONDERBOOM 3
+F4CC89	AUDIO	Sony	WF-H800 (h.ear)
+F52319	AUDIO	Jabra	Jabra Evolve2 55
+F52494	AUDIO	JBL	JBL Buds Pro
+F54EC0	AUDIO	HMD Global Oy	Nokia TWS-852W
+F56633	AUDIO	Harman	JBL Live Beam 3
+F57B63	AUDIO	Harman	JBL Clip 5
+F58DE7	AUDIO	Google	Pixel Buds Pro
+F5AB56	AUDIO	Audio Partnership Plc	Melomania P100 SE
+F5AC08	AUDIO	Harman	JBL Clip 5
+F5CC39	AUDIO	TCL	TCL MOVEAUDIO S600
+F5CEC7	AUDIO	Sony	SRS-XB13
+F5DF5B	AUDIO	Harman	JBL Vibe Flex 2
+F5E238	AUDIO	Harman	JBL Tune Buds 2
+F61BAC	AUDIO	Harman	JBL TUNE670NC
+F6380F	AUDIO	Earfun Technology (HK)	EarFun Air Pro 4i
+F64B80	AUDIO	realme Buds Wireless 2S	realme Buds Wireless 2S
+F66D44	AUDIO	Realme Chongqing Mobile Telecommunicatio	realme Buds T200x
+F67DC7	AUDIO	Realme Chongqing Mobile Telecommunicatio	realme Buds T200
+F69D03	AUDIO	Jabra	Jabra Elite 4 Active
+F6B47A	AUDIO	Zound Industries International AB	KILBURN III
+F71385	AUDIO	Anker Innovations	soundcore Liberty 4 Pro
+F720C9	AUDIO	PEAG, LLC dba JLab Audio	JLab Epic Open Sport
+F7402F	AUDIO	Sony	ULT WEAR
+F78624	AUDIO	realme	realme Buds Air 5 Pro
+F7A453	AUDIO	Harman	JBL Wave Flex 2
+F7CE62	AUDIO	Goog	Test Device
+F8013A	AUDIO	Harman	JBL LIVE PRO+ TWS
+F823ED	AUDIO	Sony	WF-1000XM5
+F83932	AUDIO	Anker Innovations	soundcore Boom 3i
+F84E9B	AUDIO	Harman	Harman Kardon Aura Studio 5
+F84FEF	AUDIO	Harman	JBL TOUR ONE
+F85450	AUDIO	realme	realme Buds Air Neo
+F85B7B	AUDIO	Harman	JBL TUNE BUDS
+F86789	AUDIO	realme	realme Buds T110
+F881D3	AUDIO	realme	realme Buds Wireless 3 Neo
+F8A8C9	AUDIO	Realme	Sanju's buds
+F8D57D	AUDIO	ASUSTek Computer	ROG CETRA TWS SN
+F92D30	UNKNOWN	Muzik	Muzik LUX
+F95715	AUDIO	realme	realme Buds Wireless 3
+F958BC	AUDIO	Imagine Marketing	boAt Airdopes 172
+F97622	AUDIO	Zound Industries International AB	KILBURN III
+F98405	AUDIO	Zound Industries International AB	EMBERTON III
+F98C75	AUDIO	Status Audio	Pro X
+F99C8D	AUDIO	DONGGUAN HELE	QCY MeloBuds N70
+F9A631	AUDIO	Zound Industries International AB	WILLEN II
+F9C818	AUDIO	Bose	Bose QC Ultra 2 Earbuds
+F9E4E6	AUDIO	Bose	Bose SoundLink Micro (2nd Gen)
+F9FDCA	AUDIO	LG	LG HBS-TFN6
+FA0496	AUDIO	Sony	LinkBuds Open
+FA0723	PHONE	vivo Mobile	iQOO 13
+FA3F72	AUDIO	Earfun Technology (HK)	EarFun Air Pro 4i
+FA4EB6	WEARABLE	TAG Heuer	TAG Heuer Calibre E4 42mm
+FA809A	TRACKER	ALOGIC CORPORATION	Loc8 Laptop Sleeve Universal
+FAA6C3	AUDIO	Harman	JBL TUNE225TWS
+FABD2C	AUDIO	Jabra	Jabra Evolve2 55
+FAE5D7	AUDIO	PEAG, LLC dba JLab Audio	JLab Epic Party
+FAF88D	AUDIO	锐飞（深圳）智慧科技有限公司	DIZO Wireless Dash
+FB19ED	AUDIO	Google	Pixel Buds Pro 2
+FB3285	AUDIO	GuangDong Oppo Mobile Telecommunications	OPPO Enco Raman
+FB402F	AUDIO	Sony	WH-CH520
+FB4614	AUDIO	Qualcomm Technologies International, Ltd	QCC Earbud (LEA,SASS)
+FB55E8	TRACKER	Shenzhen Lunci	Mtag
+FB5DB0	PHONE	Samsung	Galaxy S21 Ultra 5G
+FB87BB	TRACKER	Shenzhen Lunci	Loshall Tag
+FB9B72	AUDIO	Xiaomi	Redmi Buds 6 Play
+FC0B22	AUDIO	Edifier	EDIFIER NeoBuds Pro 3
+FC106D	AUDIO	Harman	JBL Endurance Run 3 Wireless
+FC3AAF	AUDIO	NOTHING	Nothing Ear (open)
+FC4094	AUDIO	Anker Innovations	soundcore Motion X500
+FC4FA2	TRACKER	Beijing Zizai	Noise Tag 1
+FC52A5	AUDIO	Sony	WF-H800 (h.ear)
+FC5B26	AUDIO	Audio-Technica	ATH-CKS30TW+
+FC6550	AUDIO	Sony	SRS-XP500
+FC6893	UNKNOWN	233621	233621 TRIP II
+FC7A72	AUDIO	Sony	LinkBuds Fit
+FCE663	TRACKER	Beijing Zizai	Noise Tag 1
+FD17F0	TRACKER	GEARBAC	Bikebac Tracker
+FD4386	AUDIO	Harman	JBL LIVE PRO 2 TWS
+FD5717	AUDIO	Harman	JBL Tour One M3
+FD5F58	WEARABLE	Mobvoi Information Technology Company Li	TicWatch Atlas
+FD6D61	AUDIO	EDIFIER	EDIFIER WH950NB
+FD8B82	AUDIO	Harman	JBL BandBox Trio
+FD97B2	AUDIO	Bose	Bose QC Ultra 2 Earbuds
+FDA95A	AUDIO	Imagine Marketing	Airdopes Ultra Pro
+FDAF9E	AUDIO	701x	Noise Buds 1
+FE9C28	AUDIO	Harman	JBL RACE TWS
+FEA253	AUDIO	Skullcandy	Sesh ANC Active
+FEB1C7	AUDIO	NOTHING	Nothing Ear
+FEB209	TRACKER	Shenzhen Lunci	FnR 6ATAG61
+FEE030	AUDIO	Imagine Marketing	Nirvana Iris
+FF0211	AUDIO	Harman	JBL LIVE460NC
+FF1B63	AUDIO	Harman	JBL TUNE125TWS
+FF2AB0	AUDIO	NOTHING	CMF Buds 2
+FF3EEC	AUDIO	Masimo	Px7 S3
+FF4FA5	AUDIO	Earfun Technology (HK)	EarFun Air Pro 4i
+FF546C	AUDIO	Harman	JBL Sense Pro
+FF5508	AUDIO	JVC KENWOOD	Victor HA-S99N
+FF5699	AUDIO	Skullcandy	SKDY Terrain 2
+FF9A44	AUDIO	Xiaomi	Redmi Buds 5C
+FFB35B	AUDIO	Sony	SRS-XB13
+FFE695	AUDIO	Nexxbase Marketing Pvt	Buds Play

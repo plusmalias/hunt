@@ -1,0 +1,1981 @@
+# Hunt fingerprint rules — hand-curated, every row sourced. build_db.py validates and expands this file.
+#
+# type        value                         meaning of value
+#   ble_cid     0xNNNN                        Bluetooth SIG company ID in manufacturer data (validated against ref/company_identifiers.yaml)
+#   ble_svc16   0xNNNN                        16-bit service UUID / service data (validated against ref/member_uuids.yaml unless note says unregistered)
+#   ble_svc128  xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx  128-bit service UUID (lowercase RFC 4122)
+#   ble_svc_combo 0xA|0xB|...;N               at least N of these 16-bit service UUIDs advertised together
+#   ble_name    regex (case-insensitive)      advertised local name
+#   wifi_ssid   regex (case-insensitive)      access-point network name
+#   mac_oui     XX:XX:XX                      MAC prefix (Wi-Fi BSSID, or a public BLE address)
+#   mac_vendor  regex (exact IEEE name)       expanded to every MA-L the IEEE registered to that vendor
+#
+# grade
+#   ALERT   specific to the category: may alert (Hunt still applies proximity/time rules per category)
+#   NOTICE  identified, but the maker also sells everyday gear: shown + logged, never flashes
+#   SUPPORT generic (chip/module makers, shared names): context only, never shown as a finding on its own
+#
+# Sources: SIG = Bluetooth SIG assigned numbers; IEEE = IEEE MA-L register; AG = seemoo-lab AirGuard (GPL-3.0);
+#   SQ = SquachWatch-CYD (Apache-2.0); FY = colonelpanichacks/flock-you (GPL-3.0); FYA = Flock-You-Android (MIT);
+#   FW = OffGridPete/Fieldwatch (MIT); NG = yjeanrenaud/yj_nearbyglasses; RID = ASTM F3411; HUNT = Hunt's own analysis.
+#
+# type	value	category	label	grade	source	note
+# ----------------------------------------------------------------- police / public safety
+ble_cid	0x034D	police	Axon (TASER) police equipment	ALERT	SIG,SQ	Axon body cameras, Tasers, Signal devices
+ble_svc16	0xFC81	police	Axon device	ALERT	SIG,SQ	member UUID registered to Axon Enterprise
+ble_svc16	0xFE6B	police	Axon (TASER) device	ALERT	SIG,SQ	member UUID registered to TASER International
+ble_svc16	0xFE6C	police	Axon (TASER) device	ALERT	SIG,SQ	member UUID registered to TASER International
+mac_vendor	^Axon Enterprise, Inc\.$	police	Axon equipment	ALERT	IEEE
+mac_oui	00:25:DF	police	Axon (TASER) equipment	ALERT	IEEE,HUNT	TASER International block
+ble_name	^(axon(?![ _-]?dock)|taser)([ _-]|$)	police	Axon / TASER device	ALERT	FYA,SQ
+ble_name	^(axon[ _-]?)?(body|flex)[ _-]?[234]([ _-]|$)	police	Axon body camera	ALERT	FYA	requires a model digit (Body 2/3/4, Flex 2)
+ble_name	^ab[234][ _-]	police	Axon body camera	ALERT	FYA,SQ
+wifi_ssid	^ab[234]-	police	Axon body camera Wi-Fi	ALERT	SQ
+wifi_ssid	^axon-	police	Axon device Wi-Fi	ALERT	SQ
+ble_name	^signal[ _-]?(sidearm|vehicle|performance)	police	Axon Signal (auto-starts body cams)	ALERT	FYA	bare "signal" is too generic: model word required
+ble_name	^taser[ _-]?(7|10|x2|x26)	police	Axon TASER conducted energy weapon	ALERT	HUNT	handles no-space TASER7/TASER10/X26P names
+ble_name	^axon[ _-]?fleet	police	Axon Fleet in-car ALPR / video	ALERT	HUNT
+wifi_ssid	^(axon[ _-]?fleet|fleet[ _-]?[23]-)	police	Axon Fleet in-car Wi-Fi	ALERT	HUNT
+ble_name	^fleet[ _-]?[23]([ _-]|$)	police	Axon Fleet in-car camera	NOTICE	FYA
+ble_name	^evidence[ _-]	police	Axon Evidence sync device	SUPPORT	FYA
+ble_cid	0x04EC	public_safety	Motorola Solutions radio / body camera	ALERT	SIG	police, fire, ambulance radios; also security & transport
+ble_svc16	0xFD8E	public_safety	Motorola Solutions device	ALERT	SIG	member UUID registered to Motorola Solutions
+ble_svc16	0xFE04	public_safety	Motorola Solutions device	ALERT	SIG	member UUID registered to Motorola Solutions
+mac_vendor	^Motorola Solutions	public_safety	Motorola Solutions equipment	ALERT	IEEE	not Motorola Mobility (consumer phones)
+mac_vendor	^Motorola Inc Business Light Radios$	public_safety	Motorola commercial / safety radio	NOTICE	IEEE
+ble_name	^apx([ _-]|[0-9n]|$)	public_safety	Motorola APX P25 radio	ALERT	FYA
+ble_name	^(moto|si)[ _-]?v[0-9]{3}	public_safety	Motorola body camera (Si/V-series)	ALERT	FYA
+ble_name	^(vb400|si500|lex[ _-]?l11)([ _-]|$)	public_safety	Motorola body camera / LEX	ALERT	HUNT
+ble_name	^(v700|m500|mxp600|srx2200|xpr[ _-]?[0-9]|dp4[0-9]{3})([ _-]|$)	public_safety	Motorola Solutions radio / bodycam	ALERT	HUNT	V700/M500/MXP600/APX/DP4xxx police & P25/TETRA gear
+wifi_ssid	^(apx[0-9]|v700|m500|vb400)[_-]	public_safety	Motorola Solutions bodycam / radio Wi-Fi	ALERT	HUNT
+ble_name	^v[ _-]?[35]00([ _-]|$)	public_safety	Motorola V300/V500 body camera	NOTICE	FYA	short name, could collide
+ble_cid	0x088F	public_safety	Tait two-way radio	ALERT	SIG	Tait P25 radios: AU/NZ emergency services, also utilities & mining
+mac_vendor	^Tait Electronics$	public_safety	Tait two-way radio	ALERT	IEEE
+ble_name	^t[pm]9[0-9]{3}	public_safety	Tait TP/TM9000 P25 radio	ALERT	HUNT	AU/NZ police, fire, SES & ambulance P25 radios
+mac_vendor	^Simoco Ltd\.$	public_safety	Simoco P25 / DMR radio	ALERT	IEEE,HUNT	AU police, CFA, RFS & SES radio infrastructure
+mac_vendor	^Team Simoco Ltd$	public_safety	Simoco P25 / DMR radio	ALERT	IEEE,HUNT
+mac_vendor	^Omnitronics Pty Ltd$	public_safety	Omnitronics dispatch RoIP	NOTICE	IEEE,HUNT	Perth AU police & emergency radio dispatch
+mac_vendor	^Positron Public Safety Systems inc\.$	public_safety	Positron public-safety dispatch	NOTICE	IEEE,HUNT
+mac_vendor	^Airbus Defence and Space	public_safety	Airbus TETRA / P25 radio	NOTICE	IEEE,HUNT
+mac_vendor	^Domo Tactical Communications$	public_safety	DTC covert video / tactical mesh	ALERT	IEEE,HUNT	covert law-enforcement & military COFDM links
+mac_vendor	^D-Fend Solutions A\.D Ltd$	public_safety	D-Fend EnforceAir counter-drone RF sensor	ALERT	IEEE,HUNT	C-UAS RF takeover & detection system
+# Military, defence, government equipment & weapon / ballistic RF optics
+ble_cid	0x025F	police	Yardarm firearm holster telemetry sensor	ALERT	SIG,HUNT	police sidearm unholster & discharge BLE sensor
+mac_vendor	^International Police Technologies, Inc\.$	police	International Police Technologies patrol gear	ALERT	IEEE,HUNT
+ble_cid	0x0B17	public_safety	SIG SAUER BDX firearm optic / rangefinder	ALERT	SIG,HUNT	Bluetooth riflescope, KILO laser rangefinder & thermal sight
+ble_cid	0x0AF0	public_safety	Leupold ballistic riflescope / rangefinder	ALERT	SIG,HUNT
+ble_svc16	0xFCF9	public_safety	Leupold ballistic optic / rangefinder	ALERT	SIG,HUNT
+ble_svc16	0xFCFA	public_safety	Leupold ballistic optic / rangefinder	ALERT	SIG,HUNT
+ble_cid	0x04CA	public_safety	Steiner-Optik tactical scope / laser optic	ALERT	SIG,HUNT
+ble_cid	0x0308	public_safety	SureFire tactical weapon light / switch	ALERT	SIG,HUNT
+ble_cid	0x0761	public_safety	MantisX rail-mounted firearm sensor	NOTICE	SIG,HUNT	firearm dry/live-fire shot telemetry sensor
+ble_cid	0x0F45	public_safety	Tactica Defense firearm holster / gear	NOTICE	SIG,HUNT
+ble_cid	0x00EA	public_safety	Kestrel (Nielsen-Kellerman) ballistics meter	NOTICE	SIG,HUNT
+ble_name	^(sig[ _-]?(bdx|kilo|sierra|echo)|mantisx|atn[ _-]?(thor|x-?sight|binox|mars)|kestrel[ _-]?5[0-9]{3}|yardarm|garmin[ _-]?xero[ _-]?c1)	public_safety	Firearm optic / ballistic / holster sensor	NOTICE	HUNT
+ble_name	^(vaultek|lifepod|securam|prologic|safelogic|lockdown[ _-]?puck|hornady[ _-]?rapid|safeelert)([ _-]|$)	identity	Smart safe / gun safe	INFO	HUNT	biometric / Bluetooth smart safe or safe monitor
+mac_vendor	^BAE Systems Australia	military	BAE Systems Australia defence electronics	ALERT	IEEE,HUNT	Australian defence prime
+mac_vendor	^Boeing Defence Australia$	military	Boeing Defence Australia tactical / C4ISR	ALERT	IEEE,HUNT	Australian defence prime
+mac_vendor	^BAE Systems$	military	BAE Systems defence / EW gear	ALERT	IEEE,HUNT
+mac_vendor	^BAE Systems, Inc$	military	BAE Systems defence / EW gear	ALERT	IEEE,HUNT
+mac_vendor	^General Dynamics	military	General Dynamics military / mission systems	ALERT	IEEE,HUNT
+mac_vendor	^Lockheed Martin Tactical Systems$	military	Lockheed Martin tactical military system	ALERT	IEEE,HUNT
+mac_vendor	^Lockheed - Sanders$	military	Lockheed Sanders military EW / SIGINT	ALERT	IEEE,HUNT
+mac_vendor	^Northrop Grumman Systems Corp\.$	military	Northrop Grumman military / C4ISR system	ALERT	IEEE,HUNT
+mac_vendor	^Raytheon	military	Raytheon (RTX) defence / tactical system	ALERT	IEEE,HUNT
+mac_vendor	^Boeing Defense & Space$	military	Boeing Defense & Space military system	ALERT	IEEE,HUNT
+mac_vendor	^THALES Elektronik Systeme GmbH$	military	Thales military tactical electronics	ALERT	IEEE,HUNT
+mac_vendor	^Thales Communications Inc$	military	Thales military tactical radio / comms	ALERT	IEEE,HUNT
+mac_vendor	^THALES AVS France$	military	Thales military avionics / optronics	ALERT	IEEE,HUNT
+mac_vendor	^Samsung Thales$	military	Hanwha / Thales defence system	ALERT	IEEE,HUNT
+ble_cid	0x0D46	military	Thales Simulation & Training defence gear	ALERT	SIG,HUNT
+mac_vendor	^Thales UK Limited$	military	Thales UK defence / aerospace gear	NOTICE	IEEE,HUNT
+mac_vendor	^Thales Canada Inc\.$	military	Thales Canada defence / aerospace gear	NOTICE	IEEE,HUNT
+mac_vendor	^Thales Alenia Space$	military	Thales Alenia Space satcom / defence	NOTICE	IEEE,HUNT
+mac_vendor	^Rafael Ltd\.$	military	Rafael military defence / C-UAS / EW	ALERT	IEEE,HUNT
+mac_vendor	^Rheinmetall Canada Inc\.$	military	Rheinmetall military defence system	ALERT	IEEE,HUNT
+mac_vendor	^Hensoldt South Africa \(Pty\) Ltd$	military	Hensoldt (GEW) military EW / DF monitor	ALERT	IEEE,HUNT
+mac_vendor	^MBDA Deutschland GmbH$	military	MBDA defence missile / sensor system	ALERT	IEEE,HUNT
+mac_vendor	^Diehl BGT Defence	military	Diehl Defence military electronics	ALERT	IEEE,HUNT
+mac_vendor	^Aselsan A\.S$	military	Aselsan military comms / EW system	ALERT	IEEE,HUNT
+mac_vendor	^Kongsberg Defence & Aerospace$	military	Kongsberg Defence & Aerospace system	ALERT	IEEE,HUNT
+mac_vendor	^DRS Tactical Systems Inc\.$	military	Leonardo DRS tactical military system	ALERT	IEEE,HUNT
+mac_vendor	^Leonardo UK Ltd$	military	Leonardo defence radar / comms	NOTICE	IEEE,HUNT
+mac_vendor	^Selex Communications$	military	Selex (Leonardo) tactical comms	NOTICE	IEEE,HUNT
+mac_vendor	^L-3 Communications Infrared Products$	military	L3Harris military thermal / night-vision EO	ALERT	IEEE,HUNT
+mac_vendor	^L-3 Sonoma EO$	military	L3Harris airborne EO/IR surveillance turret	ALERT	IEEE,HUNT
+mac_vendor	^L-3 Linkabit$	military	L3Harris military tactical satcom / crypto	ALERT	IEEE,HUNT
+mac_vendor	^L-3 Communications East$	military	L3Harris military tactical comms / crypto	ALERT	IEEE,HUNT
+mac_vendor	^Targa Systems Div L-3 Communications$	military	L3Harris military tactical system	ALERT	IEEE,HUNT
+mac_vendor	^L-3 Communications Geneva Aerospace$	military	L3Harris military UAS / avionics	ALERT	IEEE,HUNT
+mac_vendor	^L3 Communications - Telemetry West$	military	L3Harris military RF telemetry	ALERT	IEEE,HUNT
+mac_vendor	^Ultra Electronics Command & Control Systems$	military	Ultra Electronics military C2 system	ALERT	IEEE,HUNT
+mac_vendor	^Ultra Electronics - TCS	military	Ultra TCS military tactical radio link	ALERT	IEEE,HUNT
+mac_vendor	^CRFS Limited$	military	CRFS RFeye SIGINT / spectrum monitor	ALERT	IEEE,HUNT
+mac_vendor	^PLATH Signal Products	military	PLATH military COMINT / RF direction finder	ALERT	IEEE,HUNT
+mac_vendor	^Ticom Geomatics, Inc\.$	military	Ticom (CACI) RF geolocation / SIGINT	ALERT	IEEE,HUNT
+ble_cid	0x0ACF	military	CACI Technologies military / intel RF gear	ALERT	SIG,HUNT
+mac_vendor	^Rinicom Holdings$	military	Rinicom covert COFDM video / SkyPatriot C-UAS	ALERT	IEEE,HUNT
+mac_vendor	^Amesys Defense$	military	Amesys Defense military electronics / SIGINT	ALERT	IEEE,HUNT
+mac_vendor	^Cogent Defence & Security Networks	military	Cogent Defence encrypted military comms	ALERT	IEEE,HUNT
+mac_vendor	^Intracom Defense S\.A\.$	military	Intracom Defense tactical C4I comms	ALERT	IEEE,HUNT
+mac_vendor	^Tactical Communications$	military	Tactical Communications military radio	ALERT	IEEE,HUNT
+mac_vendor	^Klas Ltd$	military	Klas Voyager deployable tactical comms	ALERT	IEEE,HUNT
+mac_vendor	^PacStar Corp\.$	military	PacStar tactical battlefield network	ALERT	IEEE,HUNT
+mac_vendor	^Reutech Radar Systems	military	Reutech military / perimeter radar	ALERT	IEEE,HUNT
+mac_vendor	^INVISIO Communications$	military	INVISIO military / SOF tactical comms headset	ALERT	IEEE,HUNT
+ble_cid	0x0B47	military	Gentex / Ops-Core tactical helmet comms	ALERT	SIG,HUNT
+mac_vendor	^Gentex Corporation/Electro-Acoustic Products$	military	Gentex / Ops-Core tactical helmet comms	ALERT	IEEE,HUNT
+mac_vendor	^Peltor Ab$	public_safety	Peltor ComTac tactical headset	NOTICE	IEEE,HUNT
+mac_vendor	^Us Army Electronic$	military	US Army Electronics military gear	ALERT	IEEE,HUNT
+mac_vendor	^Space & Naval Warfare Systems$	military	US Navy SPAWAR tactical C4ISR	ALERT	IEEE,HUNT
+mac_vendor	^Naval Research Laboratory$	military	Naval Research Laboratory RF system	ALERT	IEEE,HUNT
+mac_vendor	^NL Ministry of Defense$	military	Ministry of Defense military gear	ALERT	IEEE,HUNT
+mac_vendor	^Military Communication Institute$	military	Military Communication Institute radio	ALERT	IEEE,HUNT
+mac_vendor	^Department Of Foreign Affairs$	public_safety	Government Foreign Affairs equipment	ALERT	IEEE,HUNT
+mac_vendor	^Sentrus Government Systems Division	public_safety	Sentrus Government Systems RF gear	ALERT	IEEE,HUNT
+mac_vendor	^West Australian Department$	public_safety	WA Government agency equipment	NOTICE	IEEE,HUNT
+ble_cid	0x0A51	public_safety	CSIRO Australian federal research sensor	NOTICE	SIG,HUNT
+mac_vendor	^Commonwealth Scientific and Industrial Research	public_safety	CSIRO Australian federal research gear	NOTICE	IEEE,HUNT
+mac_vendor	^QinetiQ	military	QinetiQ defence & security gear	NOTICE	IEEE,HUNT
+mac_vendor	^Mercury Systems	military	Mercury Systems military mission compute	NOTICE	IEEE,HUNT
+mac_vendor	^Curtiss[- ]Wright Controls	military	Curtiss-Wright defence rugged electronics	NOTICE	IEEE,HUNT
+mac_vendor	^Cubic Defense	military	Cubic Defense tactical / C4ISR system	NOTICE	IEEE,HUNT
+mac_vendor	^Kratos EPD$	military	Kratos Defense tactical / UAS electronics	NOTICE	IEEE,HUNT
+mac_vendor	^Indra Sistemas, S\.A\.$	military	Indra military radar / C4I system	NOTICE	IEEE,HUNT
+mac_vendor	^Quickset Defense Technologies	military	Quickset Defense surveillance pan-tilt	NOTICE	IEEE,HUNT
+mac_vendor	^LSY Defense, LLC\.$	military	LSY Defense tactical gear	NOTICE	IEEE,HUNT
+mac_vendor	^Owl Cyber Defense Solutions	military	Owl Cyber Defense cross-domain guard	NOTICE	IEEE,HUNT
+mac_vendor	^AirDefense, Inc\.$	public_safety	AirDefense wireless IDS / WIPS sensor	NOTICE	IEEE,HUNT
+mac_vendor	^Bruker Instruments Inc\.$	public_safety	Bruker CBRN / chemical & radiation detector	NOTICE	IEEE,HUNT
+# Directed energy (HPM / HEL laser / C-UAS / LRAD) supporting subsystems — radar, optronics, microwave & laser modules
+mac_vendor	^Weibel Scientific A/S$	military	Weibel Doppler tracking radar (C-UAS / DEW)	ALERT	IEEE,HUNT	target acquisition & tracking radar
+mac_vendor	^Simrad Optronics ASA$	military	Simrad Optronics military fire-control / laser	ALERT	IEEE,HUNT	Kongsberg/Rheinmetall RWS & laser rangefinder optronics
+mac_vendor	^Electro-Optical Imaging, Inc\.$	military	EO/IR target tracking processor (HEL / weapon)	ALERT	IEEE,HUNT	precision optical target tracker for directed energy & turrets
+mac_vendor	^Broadcast Microwave Services, Inc$	military	BMS tactical airborne COFDM microwave downlink	ALERT	IEEE,HUNT
+mac_vendor	^IPG Laser GmbH$	military	IPG Photonics high-power fiber laser controller	NOTICE	IEEE,HUNT	high-power fiber laser used in HEL systems & industrial cutting
+mac_vendor	^TRUMPF Laser GmbH \+ Co\. KG$	military	TRUMPF high-power laser controller	NOTICE	IEEE,HUNT	industrial & directed-energy solid-state laser
+mac_vendor	^Coherent$	military	Coherent high-power laser / defense optics	NOTICE	IEEE,HUNT
+mac_vendor	^SPI Lasers Ltd$	military	SPI Lasers fiber laser module	NOTICE	IEEE,HUNT
+mac_vendor	^Ophir Optronics Ltd$	military	Ophir IR optics / high-power laser meter	NOTICE	IEEE,HUNT	military thermal optics & HEL beam diagnostics
+mac_vendor	^Arab International Optronics$	military	Military electro-optics / laser rangefinder	NOTICE	IEEE,HUNT
+mac_vendor	^Southwest Microwave, Inc$	military	Southwest Microwave perimeter radar sensor	NOTICE	IEEE,HUNT
+mac_vendor	^s\.m\.s smart microwave sensors GmbH$	military	Smart Microwave 24/79 GHz tracking radar	NOTICE	IEEE,HUNT
+mac_vendor	^Tokyo Radar Corporation$	military	Tokyo Radar surveillance system	NOTICE	IEEE,HUNT
+mac_vendor	^Tadiran Microwave Networks$	military	Elbit / Tadiran tactical microwave link	NOTICE	IEEE,HUNT
+mac_vendor	^TRAK Microwave$	military	TRAK Microwave defence / EW timing & RF	NOTICE	IEEE,HUNT
+mac_vendor	^Hittite Microwave Corporation$	military	Hittite Microwave RF / radar amplifier module	NOTICE	IEEE,HUNT
+mac_vendor	^Midwest Microwave Solutions Inc\.$	military	Midwest Microwave tactical RF subsystem	NOTICE	IEEE,HUNT
+mac_vendor	^Work Microwave GmbH$	military	Work Microwave defense / satcom RF converter	NOTICE	IEEE,HUNT
+mac_vendor	^Anaren Microwave, Inc\.$	military	Anaren defense radar / beamforming RF module	NOTICE	IEEE,HUNT
+mac_vendor	^Dowkey Microwave$	military	Dow-Key high-power RF / microwave switch	NOTICE	IEEE,HUNT
+ble_name	^(epirus|leonidas|droneshield|dronegun|rfpatrol|echodyne|echoguard|echoshield|blighter|dedrone|skypatriot|lrad[ _-]?[0-9]|genasys|hyperspike|eos[ _-]?slinger)	military	C-UAS / directed-energy / acoustic hailing system	NOTICE	HUNT
+wifi_ssid	^(epirus|leonidas|droneshield|dronegun|rfpatrol|echodyne|echoguard|echoshield|blighter|dedrone|skypatriot|lrad[ _-]?[0-9]|genasys|hyperspike)	military	C-UAS / directed-energy / radar Wi-Fi	NOTICE	HUNT
+mac_vendor	^Bittium Wireless Ltd$	military	Bittium tactical SDR / gov comms	ALERT	IEEE,HUNT
+ble_cid	0x0019	military	Rohde & Schwarz RF monitoring / DF gear	ALERT	SIG,HUNT
+mac_vendor	^Rohde & Schwarz Gmbh & Co\. Kg$	military	Rohde & Schwarz RF monitoring / DF gear	NOTICE	IEEE,HUNT
+mac_vendor	^Elbit Systems	military	Elbit Systems tactical / UAS gear	ALERT	IEEE,HUNT
+mac_vendor	^Cobham plc$	military	Cobham tactical / satcom RF gear	ALERT	IEEE,HUNT
+ble_cid	0x0BBE	military	Saab defense / sensor system	ALERT	SIG,HUNT
+mac_vendor	^Saab AB \(publ\)$	military	Saab defense / sensor system	NOTICE	IEEE,HUNT
+ble_cid	0x0EFA	military	Sensear tactical comms headset	NOTICE	SIG,HUNT	Perth AU high-noise tactical & industrial radio headset
+mac_vendor	^Sensear Pty Ltd$	military	Sensear tactical comms headset	NOTICE	IEEE,HUNT
+ble_cid	0x0CCC	military	Kord Defence tactical controller	ALERT	SIG,HUNT	Canberra AU tactical comms controller
+mac_vendor	^Sepura Limited$	public_safety	Sepura TETRA radio	NOTICE	IEEE
+ble_cid	0x0A5F	ambulance	Stryker ambulance / medical equipment	ALERT	SIG	stretchers, LUCAS, LIFEPAK (also hospitals)
+ble_svc16	0xFC6E	ambulance	Stryker ambulance / medical equipment	ALERT	SIG	member UUID registered to Stryker
+mac_vendor	^Stryker Corporation$	ambulance	Stryker ambulance / medical equipment	ALERT	IEEE
+mac_vendor	^Physio-Control	ambulance	Physio-Control LIFEPAK defibrillator	ALERT	IEEE
+ble_svc16	0xFE22	ambulance	ZOLL defibrillator / patient monitor	ALERT	SIG	X Series / AED (also clinics)
+ble_svc16	0xFE23	ambulance	ZOLL defibrillator / patient monitor	ALERT	SIG
+mac_vendor	^ZOLL Lifecor Corporation$	ambulance	ZOLL cardiac / EMS equipment	ALERT	IEEE,HUNT
+ble_cid	0x01CA	ambulance	Laerdal Medical EMS equipment	ALERT	SIG,HUNT	ambulance / paramedic training & resuscitation
+ble_svc16	0xFCD0	ambulance	Laerdal Medical EMS equipment	ALERT	SIG,HUNT
+mac_vendor	^Laerdal Medical$	ambulance	Laerdal Medical EMS equipment	ALERT	IEEE,HUNT
+ble_cid	0x01A4	fire_rescue	MSA firefighter SCBA / gas detector	ALERT	SIG	G1 SCBA, LUNAR, ALTAIR
+mac_vendor	^MSA Auer$	fire_rescue	MSA firefighter SCBA / gas detector	ALERT	IEEE,HUNT
+mac_vendor	^MSA Innovation$	fire_rescue	MSA firefighter SCBA / gas detector	ALERT	IEEE,HUNT
+ble_cid	0x04BC	fire_rescue	Dräger firefighter SCBA / gas detector	ALERT	SIG	PSS SCBA, X-am (also hospital gear)
+ble_svc16	0xFCDA	fire_rescue	Dräger SCBA / gas detector	ALERT	SIG
+mac_vendor	^Draeger	fire_rescue	Dräger equipment	ALERT	IEEE
+mac_vendor	^Drägerwerk AG & Co\. KG aA$	fire_rescue	Dräger equipment	ALERT	IEEE,HUNT
+ble_cid	0x0AE9	public_safety	FLIR thermal imaging camera	NOTICE	SIG	firefighting K-series & trades
+mac_vendor	^FLIR	public_safety	FLIR thermal imaging camera	NOTICE	IEEE
+mac_vendor	^Hytera Communications	two_way_radio	Hytera two-way radio	NOTICE	IEEE
+ble_cid	0x0475	two_way_radio	Icom radio	NOTICE	SIG	marine, amateur, business & some public-safety radios
+mac_vendor	^Icom Inc\.$	two_way_radio	Icom radio	NOTICE	IEEE
+ble_cid	0x0D10	two_way_radio	JVC Kenwood device	SUPPORT	SIG	also consumer audio/car stereos
+mac_vendor	^Harris Corporation$	two_way_radio	Harris (L3Harris) radio	NOTICE	IEEE
+mac_vendor	^Harris Government Communications$	two_way_radio	L3Harris government radio	NOTICE	IEEE,HUNT
+mac_vendor	^Codan Limited$	two_way_radio	Codan radio	NOTICE	IEEE
+mac_vendor	^Daniels Electronics Ltd\. dba Codan Radio	two_way_radio	Codan / Daniels land-mobile radio	NOTICE	IEEE,HUNT
+mac_vendor	^GME Standard Communications P/L$	two_way_radio	GME UHF/VHF radio	NOTICE	IEEE,HUNT	AU UHF CB, marine & emergency radio
+mac_vendor	^Yaesu Musen Co\., Ltd\.$	two_way_radio	Yaesu two-way radio	NOTICE	IEEE,HUNT
+mac_vendor	^Persistent Systems, LLC$	two_way_radio	Persistent Systems MPU5 tactical MANET	NOTICE	IEEE,HUNT
+mac_vendor	^Rajant Corporation$	two_way_radio	Rajant Kinetic Mesh tactical / mining radio	NOTICE	IEEE,HUNT
+mac_vendor	^TrellisWare Technologies, Inc\.$	two_way_radio	TrellisWare military tactical MANET radio	ALERT	IEEE,HUNT	TW-950 Shadow tactical mesh (ADF / US SOF)
+mac_vendor	^Vertex Standard LMR, Inc\.$	two_way_radio	Vertex Standard LMR two-way radio	NOTICE	IEEE,HUNT
+ble_name	^(l3harris|xg[ _-]?[0-9]{2,}|xl[ _-]?200|xl[ _-]?185)	two_way_radio	L3Harris radio	NOTICE	FYA,HUNT
+ble_name	^(simoco|sepura|hytera|codan|barrett)([ _-]|$)	two_way_radio	Professional two-way radio	NOTICE	HUNT
+ble_name	^(gme[ _-]|xrs-)	two_way_radio	GME XRS Connect UHF CB radio	NOTICE	HUNT	AU Bluetooth UHF CB
+ble_svc128	6ba1b218-15a8-461f-9fa8-5dcae273eafd	two_way_radio	Meshtastic LoRa mesh radio	NOTICE	FW	off-grid LoRa mesh transceiver
+ble_svc128	1276aaee-df5e-11e6-bf01-fe55135034f3	two_way_radio	goTenna mesh radio	NOTICE	FW
+ble_svc128	f0abaaee-ebfa-f96f-28da-076c35a521db	two_way_radio	goTenna mesh radio	NOTICE	FW
+ble_svc128	f47b5e2d-4a9e-4c5a-9b3f-8e1d2c3a4b5c	two_way_radio	Bitchat BLE mesh node	NOTICE	FW
+ble_svc128	00000001-ba2a-46c9-ae49-01b0961f68bb	two_way_radio	BLE KISS TNC radio	NOTICE	FW
+ble_svc128	2320ae58-8394-4652-95f7-0a872ac0958f	two_way_radio	Blu-PTT radio button	NOTICE	FW
+ble_name	^(meshtastic|meshcore|gotenna)([ _-]|$)	two_way_radio	Off-grid mesh radio	NOTICE	FW
+ble_name	^rnode[ _-][0-9a-f]{4}	two_way_radio	Reticulum RNode radio	NOTICE	FW
+ble_name	^watchguard[ _-]?(4re|v300|vista|cam)	police	WatchGuard body/dash camera	ALERT	FYA,HUNT	bare "watchguard" is also a firewall brand
+wifi_ssid	^(watchguard[ _-]?4re|4re-)	police	WatchGuard 4RE in-car camera Wi-Fi	ALERT	HUNT
+mac_vendor	^WatchGuard Video$	police	WatchGuard Video police camera	ALERT	IEEE,FW	excludes WatchGuard firewall OUIs
+ble_name	^(bc-0[234]|vr-x20|getac[ _-]?video)	police	Getac police body/in-car camera	ALERT	HUNT
+wifi_ssid	^(getac[ _-]?video|vr-x20)	police	Getac police video Wi-Fi	ALERT	HUNT
+ble_name	^(digital[ _-]?ally|firstvu|vulink)	police	Digital Ally body/dash camera	ALERT	FYA,FW
+mac_vendor	^Digital Ally, Inc\.$	police	Digital Ally camera	ALERT	IEEE
+mac_vendor	^Utility, Inc$	police	Utility Inc BodyWorn / RocketIoT	ALERT	IEEE,FW
+ble_name	^(bodyworn|rocketiot)([ _-]|$)	police	Utility BodyWorn police camera	ALERT	FW
+ble_name	^reveal[ _-]?(media|d[0-9]|k[567])	police	Reveal Media body camera	ALERT	FW,HUNT
+ble_name	^wolfcom	police	Wolfcom body/in-car camera	ALERT	FW
+mac_vendor	^i-PRO Co\., Ltd\.$	police	Panasonic i-PRO / Arbitrator video	NOTICE	IEEE,FW
+ble_name	^(i-pro|arbitrator)([ _-]|$)	police	Panasonic i-PRO / Arbitrator camera	NOTICE	FW
+mac_vendor	^Decatur Electronics$	police	Decatur police speed radar	ALERT	IEEE,HUNT
+ble_name	^(prolaser|truspeed|genesis[ _-]?ii)	police	Police speed radar / lidar	NOTICE	HUNT
+mac_vendor	^Redflex	alpr_camera	Redflex traffic-enforcement camera	ALERT	IEEE,HUNT	AU speed / red-light / ANPR camera
+mac_vendor	^Gatsometer$	alpr_camera	Sensys Gatso speed / ALPR camera	ALERT	IEEE,HUNT	AU & global speed / red-light / ANPR camera
+mac_vendor	^Sensys Traffic AB$	alpr_camera	Sensys Gatso speed / ALPR camera	ALERT	IEEE,HUNT	AU & global speed / red-light / ANPR camera
+ble_name	^acusensus	alpr_camera	Acusensus AI enforcement camera	ALERT	HUNT	AU mobile-phone / seatbelt / speed / ANPR trailer
+wifi_ssid	^acusensus	alpr_camera	Acusensus AI enforcement camera Wi-Fi	ALERT	HUNT	AU mobile-phone / seatbelt / speed / ANPR trailer
+wifi_ssid	^(redflex|gatso|sensys[ _-]?gatso)	alpr_camera	Road-enforcement camera Wi-Fi	ALERT	HUNT	AU speed / red-light / ANPR camera
+mac_vendor	^Jenoptik	alpr_camera	Jenoptik traffic-enforcement camera	NOTICE	IEEE,HUNT
+mac_vendor	^Kapsch	alpr_camera	Kapsch TrafficCom camera / tolling	NOTICE	IEEE,HUNT
+ble_cid	0x0388	alpr_camera	Kapsch TrafficCom device	NOTICE	SIG,HUNT
+mac_vendor	^Idemia Public Security	alpr_camera	IDEMIA traffic-enforcement camera	NOTICE	IEEE,HUNT
+# ----------------------------------------------------------------- emergency vehicles (lightbar / siren controllers)
+ble_cid	0x104F	emergency_vehicle	Safety Lighting Research emergency lightbar	ALERT	SIG,HUNT	Australian emergency-vehicle lightbar / siren controller
+ble_name	^whelen	emergency_vehicle	Whelen lightbar/siren controller	ALERT	FYA	police, fire & ambulance vehicles
+ble_name	^(cencom|wecan)	emergency_vehicle	Whelen CenCom/WeCAN vehicle controller	ALERT	FYA
+ble_name	^federal[ _-]?signal	emergency_vehicle	Federal Signal lightbar/siren	ALERT	FYA
+ble_name	^code[ _-]?3([ _-]|$)	emergency_vehicle	Code 3 lightbar	ALERT	FYA
+ble_name	^soundoff	emergency_vehicle	SoundOff Signal lighting	ALERT	FYA
+ble_name	^(valor|integrity|allegiant)([ _-]|$)	emergency_vehicle	Federal Signal lightbar (by model name)	SUPPORT	FYA	common words: context only
+mac_vendor	^CradlePoint, Inc$	fleet_modem	Cradlepoint in-vehicle router	SUPPORT	IEEE,FYA	police cars, ambulances — but also buses, trucks, shops
+mac_vendor	^Sierra Wireless	fleet_modem	Sierra Wireless vehicle/IoT modem	SUPPORT	IEEE,FYA
+mac_vendor	^Peplink	fleet_modem	Peplink / Pepwave vehicle router	SUPPORT	IEEE,FW
+ble_cid	0x02DB	fleet_modem	Digi International cellular / traffic modem	SUPPORT	SIG,HUNT
+mac_vendor	^Iridium Satellite LLC$	fleet_modem	Iridium satellite phone / covert SBD modem	NOTICE	IEEE,HUNT	off-grid satellite backhaul / tracker
+mac_vendor	^Inmarsat$	fleet_modem	Inmarsat satellite transceiver	NOTICE	IEEE,HUNT
+mac_vendor	^Viasat, Incorporated$	fleet_modem	Viasat military / tactical satellite terminal	NOTICE	IEEE,HUNT
+ble_cid	0x0591	fleet_modem	Viasat vehicle / satellite telematics	NOTICE	SIG,HUNT
+mac_vendor	^Comtech EF Data Corp\.$	fleet_modem	Comtech tactical satellite modem	NOTICE	IEEE,HUNT
+mac_vendor	^Paradise Datacom Ltd\.$	fleet_modem	Paradise Datacom military satcom modem	NOTICE	IEEE,HUNT
+mac_vendor	^Itronix Corporation$	fleet_modem	General Dynamics Itronix rugged field laptop	SUPPORT	IEEE,HUNT
+mac_vendor	^GL Technologies \(Hong Kong\) Limited$	fleet_modem	GL.iNet mini travel / drop-box router	SUPPORT	IEEE,HUNT
+mac_vendor	^Guangzhou Robustel Technologies	fleet_modem	Robustel industrial cellular modem	SUPPORT	IEEE,HUNT
+mac_vendor	^InHand Networks, INC\.$	fleet_modem	InHand industrial cellular modem	SUPPORT	IEEE,HUNT
+mac_vendor	^Beijing InHand Networking	fleet_modem	InHand industrial cellular modem	SUPPORT	IEEE,HUNT
+mac_vendor	^Multitech Systems, Inc\.$	fleet_modem	MultiTech industrial cellular / LoRa gateway	SUPPORT	IEEE,HUNT
+mac_vendor	^BandRich Inc\.$	fleet_modem	BandRich cellular router	SUPPORT	IEEE,HUNT
+ble_name	^(getac|toughbook)	fleet_modem	Rugged laptop (often patrol cars)	SUPPORT	FYA
+# ----------------------------------------------------------------- fleet / vehicle GPS trackers
+ble_cid	0x089A	fleet_tracker	Teltonika vehicle GPS tracker	NOTICE	SIG,HUNT	vehicle/asset GPS telematics
+mac_vendor	^Teltonika	fleet_tracker	Teltonika vehicle GPS tracker	NOTICE	IEEE,HUNT
+mac_vendor	^UAB "Teltonika Telematics"$	fleet_tracker	Teltonika vehicle GPS tracker	NOTICE	IEEE,HUNT
+mac_vendor	^Uab Teltonika Networks$	fleet_tracker	Teltonika fleet cellular gateway	NOTICE	IEEE,HUNT
+ble_cid	0x064F	fleet_tracker	Digital Matter GPS / fleet tracker	NOTICE	SIG,HUNT	Perth AU asset & vehicle GPS trackers
+mac_vendor	^MTData Developments Pty\. Ltd\.$	fleet_tracker	MTData fleet GPS tracker	NOTICE	IEEE,HUNT	Melbourne AU bus, taxi & commercial fleet telematics
+mac_vendor	^Navman New Zealand$	fleet_tracker	Navman Wireless fleet tracker	NOTICE	IEEE,HUNT	AU/NZ commercial fleet GPS telematics
+mac_vendor	^Calamp Wireless Networks Inc$	fleet_tracker	CalAmp vehicle telematics tracker	NOTICE	IEEE,HUNT
+ble_cid	0x0B6B	fleet_tracker	Samsara fleet GPS tracker	NOTICE	SIG,FW
+ble_svc16	0xFC86	fleet_tracker	Samsara fleet GPS tracker	NOTICE	SIG,HUNT
+ble_svc16	0xFC87	fleet_tracker	Samsara fleet GPS tracker	NOTICE	SIG,HUNT
+ble_svc16	0xFCE4	fleet_tracker	Samsara fleet GPS tracker	NOTICE	SIG,HUNT
+ble_svc16	0xFCE5	fleet_tracker	Samsara fleet GPS tracker	NOTICE	SIG,HUNT
+ble_svc16	0xFE9B	fleet_tracker	Samsara fleet GPS tracker	NOTICE	SIG,HUNT
+mac_vendor	^Samsara Networks	fleet_tracker	Samsara fleet gateway	NOTICE	IEEE,HUNT
+ble_cid	0x0275	fleet_tracker	Geotab fleet GPS tracker	NOTICE	SIG,HUNT
+ble_cid	0x0E61	fleet_tracker	Queclink vehicle GPS tracker	NOTICE	SIG,HUNT
+mac_vendor	^Queclink	fleet_tracker	Queclink vehicle GPS tracker	NOTICE	IEEE,HUNT
+ble_cid	0x0E5F	fleet_tracker	Ruptela vehicle GPS tracker	NOTICE	SIG,HUNT
+ble_cid	0x0FC3	fleet_tracker	Jimi IoT / Concox GPS tracker	NOTICE	SIG,HUNT
+mac_vendor	^Shenzhen Concox Information Technology	fleet_tracker	Concox / Jimi IoT covert GPS tracker	NOTICE	IEEE,HUNT
+ble_cid	0x0FC1	fleet_tracker	Air Automotive vehicle GPS tracker	NOTICE	SIG,HUNT
+ble_cid	0x0128	fleet_tracker	GPSI Group AU GPS fleet tracker	NOTICE	SIG,HUNT	Australian fleet GPS telematics
+ble_cid	0x1152	fleet_tracker	Sfera Telematics vehicle GPS tracker	NOTICE	SIG,HUNT
+ble_cid	0x0576	fleet_tracker	Globalstar / SPOT satellite GPS tracker	NOTICE	SIG,HUNT
+mac_vendor	^Globalstar Inc\.$	fleet_tracker	Globalstar / SPOT satellite GPS tracker	NOTICE	IEEE,HUNT
+mac_vendor	^LoJack Corporation$	fleet_tracker	LoJack vehicle GPS tracker	NOTICE	IEEE,HUNT
+mac_vendor	^Katch Asset Tracking Pty Limited$	fleet_tracker	Katch AU asset GPS tracker	NOTICE	IEEE,HUNT	Australian GPS asset tracker
+mac_vendor	^Vodafone Automotive S\.p\.A\.$	fleet_tracker	Vodafone Automotive GPS tracker	NOTICE	IEEE,HUNT
+mac_vendor	^Verizon Connect$	fleet_tracker	Verizon Connect fleet GPS tracker	NOTICE	IEEE,HUNT
+mac_vendor	^Suntech International Ltd\.$	fleet_tracker	Suntech vehicle GPS tracker	NOTICE	IEEE,HUNT
+ble_cid	0x036E	fleet_tracker	Motive (KeepTruckin) vehicle dashcam / tracker	NOTICE	SIG,HUNT
+ble_svc16	0xFC6D	fleet_tracker	Motive (KeepTruckin) vehicle tracker	NOTICE	SIG,HUNT
+ble_svc16	0xFC70	fleet_tracker	Motive (KeepTruckin) vehicle tracker	NOTICE	SIG,HUNT
+ble_cid	0x06DB	fleet_tracker	Automatic Labs OBD-II vehicle tracker	NOTICE	SIG,HUNT
+ble_svc16	0xFDC5	fleet_tracker	Automatic Labs OBD-II vehicle tracker	NOTICE	SIG,HUNT
+mac_vendor	^Pointer Telocation Ltd$	fleet_tracker	Pointer vehicle GPS tracker	NOTICE	IEEE,HUNT
+mac_vendor	^Netstar$	fleet_tracker	Netstar stolen-vehicle GPS tracker	NOTICE	IEEE,HUNT
+mac_vendor	^Netstar, Inc\.$	fleet_tracker	Netstar stolen-vehicle GPS tracker	NOTICE	IEEE,HUNT
+mac_vendor	^Masternaut$	fleet_tracker	Masternaut fleet GPS tracker	NOTICE	IEEE,HUNT
+mac_vendor	^Zonar Systems$	fleet_tracker	Zonar fleet telematics tracker	NOTICE	IEEE,HUNT
+ble_cid	0x0BD3	fleet_tracker	Procon vehicle telematics tracker	NOTICE	SIG,FW
+ble_name	^(teltonika|samsara|geotab|queclink|concox|invoxia|landairsea|spytec|bouncie|vyncs|lojack|sinotrack|tkstar|coban|meitrack|gt06|wanway|topfly|atrack|suntech|gosafe|eelink|brickhouse|americaloc|spot[ _-]?trace|monimoto|paj[ _-]?gps)([ _-]|$)	fleet_tracker	Vehicle / covert GPS tracker	NOTICE	HUNT
+ble_name	^(obdlink|veepeak|vlinker|vgate|carista|obdeleven|fixd|bluedriver|gofar|konnwei|obdii|obd2|elm327|v-link|ios-vlink|bimmercode|unicarscan)	fleet_tracker	OBD-II vehicle port dongle / tracker	NOTICE	HUNT	vehicle-sweep OBD-II port detection
+wifi_ssid	^(wifi_obdii|v-link|obdii|obd2|elm327|konnwei|vgate|carista|obdlink)	fleet_tracker	Wi-Fi OBD-II vehicle port adapter	NOTICE	HUNT
+# ----------------------------------------------------------------- ALPR / gunshot sensors
+mac_vendor	^Flock Safety$	alpr_camera	Flock Safety ALPR camera	ALERT	IEEE,FY	Flock's own registered OUI
+mac_oui	B4:1E:52	alpr_camera	Flock Safety ALPR camera	ALERT	FY
+wifi_ssid	^flock[ _-]	alpr_camera	Flock camera setup Wi-Fi	ALERT	FY,SQ	"Flock-" + last 6 MAC hex
+wifi_ssid	^flock camera	alpr_camera	Flock camera Wi-Fi	ALERT	SQ
+wifi_ssid	^pigvision	alpr_camera	Flock / Pigvision camera Wi-Fi	ALERT	FY,FW
+ble_name	^(penguin[ _-][0-9]|fs ext battery)	alpr_camera	Flock camera battery pack	ALERT	FY	from Flock firmware dump
+ble_name	^flock([ _-]|$)	alpr_camera	Flock camera BLE setup	ALERT	FYA,SQ
+ble_name	^pigvision	alpr_camera	Flock / Pigvision camera BLE	ALERT	FY,FW
+ble_cid	0x09C8	alpr_camera	XUNTONG BLE radio (used in Flock gear)	SUPPORT	FY,SIG	module supplier: other products too
+ble_name	^(falcon|sparrow|condor)[ _-]	alpr_camera	Flock ALPR model name	SUPPORT	FYA	common words
+wifi_ssid	^(alpr|lpr[ _-]?cam)	alpr_camera	License-plate reader Wi-Fi	NOTICE	FYA
+wifi_ssid	^(autovu|genetec)	alpr_camera	Genetec AutoVu ALPR	NOTICE	FYA
+mac_vendor	^GENETEC	alpr_camera	Genetec AutoVu ALPR	ALERT	IEEE,FW
+mac_vendor	^Elsag	alpr_camera	Elsag / Leonardo ALPR	ALERT	IEEE,HUNT
+mac_vendor	^Neology$	alpr_camera	Neology ALPR / tolling	ALERT	IEEE,HUNT
+mac_vendor	^Tattile SRL$	alpr_camera	Tattile ALPR camera	ALERT	IEEE,FW
+mac_vendor	^Miovision Technologies Incorporated$	alpr_camera	Miovision traffic / ALPR camera	ALERT	IEEE,HUNT
+mac_vendor	^Echodyne Corp$	alpr_camera	Echodyne perimeter / counter-drone radar	NOTICE	IEEE,HUNT
+ble_cid	0x06EB	alpr_camera	Houston Radar speed / traffic radar	NOTICE	SIG,HUNT
+ble_name	^(tattile|rekor|hayden[ _-]?ai|miovision|motorola[ _-]?vigilant|vigilant[ _-]?solutions)	alpr_camera	Roadside ALPR / traffic camera	NOTICE	FW
+wifi_ssid	^(lvt[-_ ]|liveview|skywatch)	alpr_camera	Mobile surveillance trailer Wi-Fi	NOTICE	FW,HUNT
+ble_name	^(lvt[-_ ]|liveview)	alpr_camera	LVT LiveView surveillance trailer	NOTICE	FW
+ble_svc_combo	0x3100|0x3200|0x3300|0x3400|0x3500;2	gunshot_sensor	Raven gunshot/audio sensor (Flock)	ALERT	FYA,FY	needs 2+ of Raven's custom services together
+mac_vendor	^ShotSpotter, Inc\.$	gunshot_sensor	ShotSpotter acoustic gunshot sensor	ALERT	IEEE,HUNT
+ble_name	^(raven|shotspotter|soundthinking)[ _-]	gunshot_sensor	Acoustic gunshot sensor	ALERT	FYA
+# ----------------------------------------------------------------- camera glasses / AI recording wearables
+ble_cid	0x0D53	camera_glasses	Ray-Ban / Oakley Meta camera glasses (Luxottica)	ALERT	SIG,SQ	Luxottica only ships BLE in smart glasses
+mac_vendor	^Luxottica	camera_glasses	Luxottica smart glasses	ALERT	IEEE
+mac_vendor	^Essilor$	camera_glasses	EssilorLuxottica smart glasses	ALERT	IEEE,HUNT
+ble_name	^(ray-?ban|oakley[ _-]?meta)	camera_glasses	Ray-Ban / Oakley Meta smart glasses	ALERT	NG,FW
+ble_svc16	0xFD5F	camera_glasses	Meta wearable (Ray-Ban Meta glasses or Quest)	NOTICE	SIG,SQ	registered to Meta Platforms Technologies
+ble_cid	0x058E	camera_glasses	Meta Platforms Technologies device (glasses / Quest)	NOTICE	SIG
+ble_cid	0x01AB	camera_glasses	Meta Platforms device	SUPPORT	SIG,SQ	phones running Meta apps can also use it
+ble_svc16	0xFEB7	camera_glasses	Meta Platforms service	SUPPORT	SIG,SQ
+ble_svc16	0xFEB8	camera_glasses	Meta Platforms service	SUPPORT	SIG,SQ
+ble_cid	0x03C2	camera_glasses	Snap Spectacles (camera glasses)	NOTICE	SIG,SQ
+ble_svc16	0xFE45	camera_glasses	Snap device (Spectacles)	NOTICE	SIG,SQ
+ble_cid	0x060C	camera_glasses	Vuzix smart glasses	NOTICE	SIG,SQ
+mac_vendor	^Vuzix	camera_glasses	Vuzix smart glasses	NOTICE	IEEE
+mac_vendor	^Magic Leap, Inc\.$	camera_glasses	Magic Leap AR camera glasses	NOTICE	IEEE,HUNT
+ble_cid	0x112B	camera_glasses	IXI Eyewear smart glasses	NOTICE	SIG,HUNT
+ble_cid	0x10F9	camera_glasses	Even Realities smart glasses (G1/G2)	ALERT	SIG,FW	Even Realities only makes smart glasses
+ble_svc128	00002760-08c2-11e1-9073-0e8ac72e0001	camera_glasses	Even Realities G1 smart glasses	ALERT	FW
+ble_svc128	00002760-08c2-11e1-9073-0e8ac72e0000	camera_glasses	Even Realities G2 smart glasses	ALERT	FW
+ble_name	^even[ _-]?g[12]([ _-]|$)	camera_glasses	Even Realities smart glasses	NOTICE	FW
+ble_svc128	7a230001-5475-a6a4-654c-8431f6ad49c4	camera_glasses	Brilliant Labs Frame / Halo camera glasses	ALERT	FW
+ble_svc128	7905fff0-b5ce-4e99-a40f-4b1e122d00d0	camera_glasses	HeyCyan smart AI glasses	ALERT	NG
+ble_name	^(heycyan|rayneo|mentra[ _-]?live|openglass|rokid|solos[ _-]?airgo|lucyd|halliday|spectacles|meta[ _-]?glasses)	camera_glasses	Smart camera glasses	NOTICE	FW,NG,HUNT
+ble_name	^(xreal|nreal)([ _-]|$)	camera_glasses	XREAL AR glasses	NOTICE	HUNT
+ble_cid	0x0FB2	camera_glasses	PLAUD Note / NotePin AI voice recorder	ALERT	SIG,HUNT	Plaud only ships covert pin/magnetic AI audio recorders
+mac_vendor	^PLAUD Inc\.$	camera_glasses	PLAUD Note / NotePin AI voice recorder	ALERT	IEEE,HUNT
+mac_vendor	^Humane$	camera_glasses	Humane AI Pin wearable camera / recorder	ALERT	IEEE,HUNT
+ble_svc128	03d5d5c4-a86c-11ee-9d89-8f2089a49e7e	camera_glasses	Bee Pioneer AI recording pendant	ALERT	FW	wearable audio recorder
+ble_name	^bee[ _-]?pioneer	camera_glasses	Bee Pioneer AI recording pendant	NOTICE	FW
+ble_svc128	632de001-604c-446b-a80f-7963e950f3fb	camera_glasses	Limitless AI recording pendant	ALERT	FW	wearable audio recorder
+ble_name	^limitless([ _-]|$)	camera_glasses	Limitless AI recording pendant	NOTICE	FW
+ble_svc128	1a3fd0e7-b1f3-ac9e-2e49-b647b2c4f8da	camera_glasses	Friend AI recording pendant	ALERT	FW	wearable audio recorder
+ble_name	^friend[ _-]?pendant	camera_glasses	Friend AI recording pendant	NOTICE	FW
+ble_svc128	23ba7924-0000-1000-7450-346eac492e92	camera_glasses	Omi / OpenGlass AI wearable	ALERT	FW	wearable audio/camera recorder
+ble_svc128	19b10000-e8f2-537e-4f6c-d104768a1214	camera_glasses	Omi AI recording pendant	ALERT	HUNT	BasedHardware/omi primary BLE service
+ble_name	^(plaud|fieldy|omi([ _-]|$)|compass[ _-]?ai|rewind[ _-]?pendant|humane[ _-]?pin)	camera_glasses	AI voice recorder wearable (Plaud / Omi / Fieldy)	NOTICE	FW,HUNT
+# ----------------------------------------------------------------- cameras (IP / home / hidden / trail / dash / thermal)
+mac_vendor	^Hangzhou Hikvision Digital Technology	camera	Hikvision camera	ALERT	IEEE
+mac_vendor	^Prama Hikvision	camera	Hikvision camera	ALERT	IEEE
+ble_cid	0x0E25	camera	Hikvision camera / DVR	ALERT	SIG
+mac_vendor	^Hangzhou Microimage Software Co\., Ltd$	camera	HIKMICRO thermal surveillance camera	ALERT	IEEE,HUNT
+mac_vendor	^Zhejiang Dahua	camera	Dahua camera	ALERT	IEEE
+mac_vendor	^Hangzhou Huacheng Network Technology	camera	Imou (Dahua) Wi-Fi camera	ALERT	IEEE,HUNT	consumer Wi-Fi camera brand
+mac_vendor	^Hangzhou Ezviz Software	camera	Ezviz camera	ALERT	IEEE
+mac_vendor	^Zhejiang Uniview Technologies	camera	Uniview camera	ALERT	IEEE
+mac_vendor	^Axis Communications AB$	camera	Axis network camera	ALERT	IEEE
+ble_cid	0x0D5B	camera	Axis network camera	ALERT	SIG,HUNT
+mac_vendor	^Verkada Inc$	camera	Verkada cloud / LPR camera	ALERT	IEEE,FW
+ble_svc16	0xFC2C	camera	Verkada cloud / LPR camera	ALERT	SIG,HUNT
+ble_svc16	0xFD3A	camera	Verkada cloud / LPR camera	ALERT	SIG,HUNT
+ble_svc16	0xFD3B	camera	Verkada cloud / LPR camera	ALERT	SIG,HUNT
+mac_vendor	^Rhombus Systems$	camera	Rhombus cloud camera	ALERT	IEEE,FW
+ble_cid	0x075D	camera	Rhombus cloud / LPR camera	ALERT	SIG,HUNT
+ble_svc16	0xFDA9	camera	Rhombus cloud / LPR camera	ALERT	SIG,HUNT
+mac_vendor	^Avigilon	camera	Motorola Avigilon camera / LPR	ALERT	IEEE,FW
+mac_vendor	^TKH Security	camera	TKH Security CCTV camera	ALERT	IEEE,HUNT
+ble_cid	0x0B20	camera	TKH Security CCTV camera	ALERT	SIG,HUNT
+ble_svc16	0xFCE7	camera	TKH Security CCTV camera	ALERT	SIG,HUNT
+mac_vendor	^IRay Technology Co\., Ltd\.$	camera	InfiRay thermal surveillance camera	ALERT	IEEE,HUNT
+mac_vendor	^iRay Technology Company Limited$	camera	InfiRay thermal surveillance camera	ALERT	IEEE,HUNT
+ble_cid	0x09EC	camera	Yukon / Pulsar thermal & night-vision scope	NOTICE	SIG,HUNT
+wifi_ssid	^(atn[_ -]?(thor|xsight|x-sight|binox|mars|abl)|pulsar[_ -](thermion|talion|helion|axion|krypton|telos|merger)|infiray[_ -]|nocpix[_ -])	camera	Thermal / night-vision weapon scope Wi-Fi	NOTICE	HUNT
+mac_vendor	^Honeywell Video Systems$	camera	Honeywell CCTV surveillance camera	ALERT	IEEE,HUNT
+mac_vendor	^Honeywell Security \(China\)	camera	Honeywell Security CCTV camera	ALERT	IEEE,HUNT
+mac_vendor	^Vicon Industries Inc\.$	camera	Vicon enterprise / government CCTV camera	ALERT	IEEE,HUNT
+mac_vendor	^Luminator Technology Group Global LLC$	camera	Luminator transit / fleet onboard CCTV	NOTICE	IEEE,HUNT
+ble_cid	0x05A1	camera	Yi / Kami IP camera	ALERT	SIG,HUNT
+mac_vendor	^Shanghai Xiaoyi Technology Co\., Ltd\.$	camera	Yi / Kami IP camera	ALERT	IEEE,HUNT
+mac_vendor	^Canary Connect, Inc\.$	camera	Canary security camera	ALERT	IEEE,HUNT
+mac_vendor	^Netvue	camera	Netvue IP / security camera	ALERT	IEEE,HUNT
+mac_vendor	^Night Owl SP$	camera	Night Owl CCTV / NVR	ALERT	IEEE,HUNT
+mac_vendor	^Suntek Technology Int'L$	camera	Suntek / GardePro trail camera	ALERT	IEEE,HUNT
+mac_vendor	^Shenzhen Reecam Tech\.Ltd\.$	camera	Reecam IP / covert camera	ALERT	IEEE,HUNT
+mac_vendor	^Sunell Electronics Co\.$	camera	Sunell CCTV camera	ALERT	IEEE,HUNT
+mac_vendor	^Wireless CCTV Ltd$	camera	WCCTV mobile surveillance camera	ALERT	IEEE,HUNT
+mac_vendor	^StreamCCTV, LLC$	camera	StreamCCTV surveillance camera	ALERT	IEEE,HUNT
+mac_vendor	^Concept Pro Surveillance$	camera	Concept Pro CCTV camera	ALERT	IEEE,HUNT
+mac_vendor	^Surveillance Pro Corporation$	camera	Surveillance Pro CCTV camera	ALERT	IEEE,HUNT
+mac_vendor	^Cctv Neotech$	camera	CCTV Neotech surveillance camera	ALERT	IEEE,HUNT
+mac_vendor	^Gkb Cctv Co\., Ltd\.$	camera	GKB CCTV camera	ALERT	IEEE,HUNT
+mac_vendor	^Kingtek Cctv Alliance Co\., Ltd\.$	camera	Kingtek CCTV camera	ALERT	IEEE,HUNT
+mac_vendor	^Shanghai Surveillance Technology Co,Ltd$	camera	Surveillance IP camera	ALERT	IEEE,HUNT
+mac_vendor	^Multivision Intelligent Surveillance	camera	Multivision surveillance camera	ALERT	IEEE,HUNT
+mac_vendor	^Verint Loronix Video Solutions$	camera	Verint surveillance video	ALERT	IEEE,HUNT
+mac_vendor	^Finest Security Systems Co\., Ltd$	camera	Finest Security CCTV camera	ALERT	IEEE,HUNT
+mac_vendor	^Samsung Techwin Co\.,Ltd$	camera	Samsung Techwin / Wisenet CCTV camera	ALERT	IEEE,HUNT
+ble_cid	0x0DE8	camera	Vivint security camera / hub	NOTICE	SIG,FW
+mac_vendor	^Vivint	camera	Vivint security camera / hub	NOTICE	IEEE,FW
+ble_cid	0x06B1	camera	SimpliSafe alarm / camera	NOTICE	SIG,HUNT
+mac_vendor	^SimpliSafe$	camera	SimpliSafe alarm / camera	NOTICE	IEEE,HUNT
+ble_cid	0x06C1	camera	Alarm.com security camera / panel	NOTICE	SIG,HUNT
+mac_vendor	^Alarm\.com$	camera	Alarm.com security camera / panel	NOTICE	IEEE,HUNT
+mac_vendor	^Ajax Systems DMCC$	camera	Ajax security hub / MotionCam	NOTICE	IEEE,HUNT
+ble_cid	0x0E9F	camera	Owlet baby monitor camera	NOTICE	SIG,HUNT
+mac_vendor	^Udisense Dba Nanit$	camera	Nanit smart baby monitor camera	NOTICE	IEEE,HUNT
+mac_vendor	^Minut AB$	camera	Minut rental room noise / motion sensor	NOTICE	IEEE,HUNT
+mac_vendor	^Kandao lightforge Co\., Ltd\.$	camera	Kandao 360 camera	NOTICE	IEEE,HUNT
+ble_cid	0x0F30	camera	Opal smart webcam	NOTICE	SIG,HUNT
+ble_cid	0x02F2	camera	GoPro action camera	NOTICE	SIG,FW
+ble_svc16	0xFEA5	camera	GoPro action camera	NOTICE	SIG,FW
+ble_svc16	0xFEA6	camera	GoPro action camera	NOTICE	SIG,FW
+ble_svc128	b5f90001-aa8d-11e3-9046-0002a5d5c51b	camera	GoPro BLE control service	NOTICE	HUNT
+ble_svc128	b5f90090-aa8d-11e3-9046-0002a5d5c51b	camera	GoPro BLE network service	NOTICE	HUNT
+mac_vendor	^GoPro$	camera	GoPro action camera	NOTICE	IEEE,FW
+ble_cid	0x0A65	camera	Lytx DriveCam AI fleet dashcam	NOTICE	SIG,HUNT
+mac_vendor	^Lytx$	camera	Lytx DriveCam AI fleet dashcam	NOTICE	IEEE,HUNT
+ble_cid	0x0862	camera	SmartDrive fleet video dashcam	NOTICE	SIG,HUNT
+mac_vendor	^SmartDrive Systems Inc\.$	camera	SmartDrive fleet video dashcam	NOTICE	IEEE,HUNT
+ble_cid	0x04EB	camera	DoorBird IP video intercom camera	ALERT	SIG,HUNT
+mac_vendor	^Bird Home Automation GmbH$	camera	DoorBird IP video intercom camera	ALERT	IEEE,HUNT
+ble_cid	0x07B3	camera	2N IP video intercom camera	ALERT	SIG,HUNT
+mac_vendor	^2N TELEKOMUNIKACE a\.s\.$	camera	2N IP video intercom camera	ALERT	IEEE,HUNT
+ble_cid	0x0C20	camera	Comelit video door intercom	NOTICE	SIG,HUNT
+mac_vendor	^Aiphone co\.,Ltd$	camera	Aiphone video intercom	NOTICE	IEEE,HUNT
+mac_vendor	^Akuvox \(Xiamen\) Networks	camera	Akuvox IP video intercom	NOTICE	IEEE,HUNT
+mac_vendor	^Bticino Spa$	camera	Bticino video door intercom	NOTICE	IEEE,HUNT
+mac_vendor	^Xovis AG$	camera	Xovis 3D overhead people-counter sensor	NOTICE	IEEE,HUNT	mall / airport / retail optical people counter
+mac_vendor	^Xovis Germany GmbH$	camera	Xovis 3D overhead people-counter sensor	NOTICE	IEEE,HUNT
+mac_vendor	^RetailNext$	camera	RetailNext in-store shopper tracking sensor	NOTICE	IEEE,HUNT	optical + Wi-Fi/BLE venue tracking
+mac_vendor	^ShopperTrak RCT Corporation$	camera	ShopperTrak foot-traffic counter	NOTICE	IEEE,HUNT
+ble_cid	0x10D7	camera	Insta360 camera (incl. GO thumb cam)	NOTICE	SIG,FW
+ble_svc16	0xFC2D	camera	Insta360 camera	NOTICE	SIG,HUNT
+ble_svc16	0xFC2E	camera	Insta360 camera	NOTICE	SIG,HUNT
+ble_svc16	0xFC2F	camera	Insta360 camera	NOTICE	SIG,HUNT
+ble_svc16	0xFC30	camera	Insta360 camera	NOTICE	SIG,HUNT
+mac_vendor	^Arashi Vision Inc\.$	camera	Insta360 camera	NOTICE	IEEE,FW
+ble_cid	0x0909	camera	70mai dashcam	NOTICE	SIG,HUNT
+ble_svc16	0xFD4D	camera	70mai dashcam	NOTICE	SIG,HUNT
+ble_svc16	0xFD4E	camera	70mai dashcam	NOTICE	SIG,HUNT
+mac_vendor	^70mai Co\.,Ltd\.$	camera	70mai dashcam	NOTICE	IEEE,HUNT
+mac_vendor	^Pittasoft$	camera	BlackVue dashcam	NOTICE	IEEE,HUNT
+mac_vendor	^Thinkware Co\. Ltd\.$	camera	Thinkware dashcam	NOTICE	IEEE,HUNT
+ble_name	^uvc[ _-]?g[3456]	camera	UniFi Protect camera	NOTICE	FW
+ble_name	^(blackvue|thinkware|viofo|nextbase|70mai|ddpai|redtiger|vantrue)	camera	Dashcam BLE	NOTICE	HUNT
+ble_name	^(gardepro|gcbt[0-9]{2}|tactacam|spypoint|campark|suntek|trail[ _-]?cam)	camera	Trail / wildlife camera BLE	NOTICE	HUNT
+ble_name	^(boblov|lawmate|camscura|insta360[ _-]?go|sjcam|akaso|v380|lookcam|hdwificam)	camera	Mini / covert / action camera BLE	NOTICE	HUNT
+wifi_ssid	^(blackvue|thinkware|viofo|nextbase|70mai|ddpai|redtiger|vantrue|rexing|iroad)[ _-]	camera	Dashcam Wi-Fi	NOTICE	HUNT
+wifi_ssid	^(tactacam|spypoint|bushnell[ _-]?wifi|gardepro|campark|suntek|winghome|moultrie|cuddeback|reconyx)	camera	Trail / covert outdoor camera Wi-Fi	ALERT	HUNT
+wifi_ssid	^reveal$	camera	Tactacam Reveal trail camera setup Wi-Fi	NOTICE	HUNT
+wifi_ssid	^(boblov|lawmate|insta360|gopro|sjcam|akaso|osmo[ _-]?(action|pocket))[ _-]	camera	Action / wearable camera Wi-Fi	NOTICE	HUNT
+mac_vendor	^Hanwha Vision	camera	Hanwha (Wisenet) camera	ALERT	IEEE
+mac_vendor	^Reolink Innovation	camera	Reolink camera	ALERT	IEEE
+mac_vendor	^Vivotek, Inc\.$	camera	Vivotek camera	ALERT	IEEE
+mac_vendor	^Mobotix AG$	camera	Mobotix camera	ALERT	IEEE
+mac_vendor	^Bosch Security Systems	camera	Bosch security camera	ALERT	IEEE,HUNT
+mac_vendor	^March Networks	camera	March Networks surveillance camera	ALERT	IEEE,HUNT
+mac_vendor	^Arecont Vision$	camera	Arecont Vision IP camera	ALERT	IEEE,HUNT
+mac_vendor	^GeoVision Inc\.$	camera	GeoVision IP camera	ALERT	IEEE,HUNT
+mac_vendor	^ACTi Corporation$	camera	ACTi IP camera	ALERT	IEEE,HUNT
+mac_vendor	^Amcrest Technologies$	camera	Amcrest camera	ALERT	IEEE
+mac_vendor	^Lorex Technology	camera	Lorex camera	ALERT	IEEE
+mac_vendor	^Swann communications	camera	Swann camera	ALERT	IEEE
+mac_vendor	^Tiandy Technologies	camera	Tiandy camera	ALERT	IEEE
+mac_vendor	^Arlo Technology$	camera	Arlo camera	ALERT	IEEE
+ble_cid	0x0C19	camera	Arlo camera	ALERT	SIG
+mac_vendor	^Blink by Amazon$	camera	Blink camera	ALERT	IEEE
+mac_vendor	^Ring LLC$	camera	Ring doorbell / camera / alarm	NOTICE	IEEE	Ring also sells alarm hubs
+mac_vendor	^Wyze Labs	camera	Wyze camera / smart-home device	NOTICE	IEEE	Wyze also sells plugs, bulbs, locks
+ble_cid	0x0870	camera	Wyze device	NOTICE	SIG
+ble_cid	0x03D5	camera	Wyzelink camera / IoT device	NOTICE	SIG,HUNT
+ble_svc16	0xFD7B	camera	Wyze camera / IoT device	NOTICE	SIG,HUNT
+mac_vendor	^Nest Labs Inc\.$	camera	Google Nest (camera / thermostat)	SUPPORT	IEEE
+ble_cid	0x0CC2	camera	Anker / Eufy device	SUPPORT	SIG	mostly chargers & audio
+mac_vendor	^Xiamen Milesight	camera	Milesight camera / IoT	SUPPORT	IEEE
+ble_cid	0x01F8	camera	Anyka IP-camera SoC (budget mini-cams)	SUPPORT	SIG,HUNT	chip supplier used in white-label mini-cams
+mac_vendor	^Sigmastar Technology Ltd\.$	camera	SigmaStar IP-camera SoC	SUPPORT	IEEE,HUNT
+mac_vendor	^Xiamen Sigmastar Technology Ltd\.$	camera	SigmaStar IP-camera SoC	SUPPORT	IEEE,HUNT
+mac_vendor	^Hunan Goke Microelectronics	camera	Goke IP-camera SoC	SUPPORT	IEEE,HUNT
+wifi_ssid	^(ipc|ipcam|ip[ _-]?cam(era)?)[ _-]?[0-9a-f]*$	hidden_camera	IP camera setup network	ALERT	FYA,HUNT
+wifi_ssid	^(wifi[ _-]?cam|wificam)[ _-]?[0-9a-f]*$	hidden_camera	Wi-Fi camera setup network	ALERT	FYA
+wifi_ssid	^p2p[ _-]?[0-9a-f]{4,}$	hidden_camera	P2P camera network	ALERT	FYA
+wifi_ssid	^(spy|nanny|hidden|covert|pinhole)[ _-]?cam	hidden_camera	Spy / hidden camera network	ALERT	FYA
+wifi_ssid	^(clock|smoke|outlet|charger|usb)[ _-]?cam	hidden_camera	Disguised camera network	ALERT	FYA
+wifi_ssid	^(v380|hdwificam|icsee|yoosee|lookcam|camhi|cloudcam|minicam|p2pcam|gwipc|bvcam|jxlcam|smartcam|little elf|iwfcam|tinycam|littlestars|a9mini|cams_|hcam-|accq-|bccq-|xccq-|sccq-|fccq-|gccq-|carecam|vi365|hdminicam|hdsmartipc|homeeye|fhdcam|eyespy|minidv|mini-dv|md80|sq1[123]|sq23|camscura)	hidden_camera	Cheap Wi-Fi / spy camera app network	ALERT	HUNT	camera app default AP names
+wifi_ssid	^mv[0-9]{7,10}$	hidden_camera	V380 hidden / mini Wi-Fi camera AP	ALERT	HUNT	V380 direct-AP mode (MV + digits)
+wifi_ssid	^cam_[0-9a-f]{8,}$	hidden_camera	White-label Wi-Fi / trail / mini camera AP	ALERT	HUNT	GardePro / Suntek / budget spy-cam AP
+wifi_ssid	^[a-z]{3,4}-[0-9]{6}-[a-z]{5}$	hidden_camera	P2P UID hidden-camera AP pattern	NOTICE	HUNT	LookCam / HDWifiCamPro / iWFCam / A9 UID AP
+wifi_ssid	^(hap-|mv_)[0-9a-f]	hidden_camera	Camera direct-connect network	NOTICE	HUNT
+wifi_ssid	^(ezviz|hik|dahua|imou|wyze|reolink|tapo_cam|eufy|arlo|blink|foscam|amcrest|annke|zosi|lorex|swann|wansview|blurams|netvue|sricam|vstarcam|meari|nanit|cuboai|owlet|yi_cam|kami)[ _-]	camera	Camera brand setup network	ALERT	HUNT
+# ----------------------------------------------------------------- trackers (full logic in code, per AirGuard)
+ble_svc16	0xFCB2	tracker	Tracker in unwanted-tracking (separated) mode	ALERT	SIG,SQ	DULT standard: advertised when away from owner
+ble_svc16	0xFD44	tracker	Apple Find My network accessory	NOTICE	SIG,FW	Find My network accessory service
+ble_svc128	7dfc9000-7d1c-4951-86aa-8d9728f8d66c	tracker	Apple Find My network accessory	NOTICE	FYA
+ble_svc16	0xFEED	tracker	Tile tracker	NOTICE	SIG,AG
+ble_svc16	0xFEEC	tracker	Tile tracker	NOTICE	SIG,SQ
+ble_svc16	0xFD84	tracker	Tile tracker	NOTICE	SIG,SQ
+ble_cid	0x067C	tracker	Tile tracker	NOTICE	SIG
+ble_svc16	0xFE33	tracker	Chipolo tracker	NOTICE	SIG,AG	separated bit: service data byte 1 bit 0 (firmware <= D8)
+ble_svc16	0xFE65	tracker	Chipolo tracker	NOTICE	SIG,SQ
+ble_cid	0x08C3	tracker	Chipolo tracker	NOTICE	SIG
+ble_svc16	0xFD5A	tracker	Samsung SmartTag	NOTICE	SIG,AG	state: service data byte 0 low 3 bits (3 = separated)
+ble_svc16	0xFD59	tracker	Samsung SmartTag	NOTICE	SIG
+ble_svc16	0xFA25	tracker	Pebblebee tracker	NOTICE	AG	not in SIG member list; per AirGuard
+ble_cid	0x036D	tracker	AirBolt GPS / BLE tracker & lock	NOTICE	SIG,HUNT	Melbourne AU smart travel tracker & lock
+ble_cid	0x0A45	tracker	3SI Security covert GPS / asset tracker	NOTICE	SIG,HUNT
+ble_cid	0x10B1	tracker	Senops asset tracker	NOTICE	SIG,HUNT
+ble_svc16	0xFC27	tracker	Fi / Barking Labs GPS collar tracker	NOTICE	SIG,HUNT
+mac_vendor	^Whistle Labs, Inc\.$	tracker	Whistle GPS tracker	NOTICE	IEEE,HUNT
+mac_vendor	^Invoxia$	tracker	Invoxia covert GPS tracker	NOTICE	IEEE,HUNT
+mac_vendor	^Alcohol Monitoring Systems$	tracker	SCRAM ankle / compliance monitor	NOTICE	IEEE,HUNT
+ble_cid	0x00C7	tracker	Quuppa AoA people / asset tracking locator	NOTICE	SIG,HUNT	sub-metre BLE Angle-of-Arrival RTLS
+ble_svc16	0xFD03	tracker	Quuppa AoA people / asset tracking tag	NOTICE	SIG,HUNT
+ble_cid	0x0757	tracker	ELA Innovation industrial RTLS tag	NOTICE	SIG,HUNT
+mac_vendor	^Ela Innovation$	tracker	ELA Innovation industrial RTLS tag	NOTICE	IEEE,HUNT
+ble_cid	0x0859	tracker	BlueUp RTLS / AoA tracking beacon	NOTICE	SIG,HUNT
+ble_cid	0x0A62	tracker	MokoSmart BLE tracking beacon / badge	NOTICE	SIG,HUNT
+mac_vendor	^MOKO TECHNOLOGY Ltd$	tracker	MokoSmart BLE tracking beacon	NOTICE	IEEE,HUNT
+ble_cid	0x0104	tracker	PLUS Location Systems AU RTLS tracker	NOTICE	SIG,HUNT	AU/EU UWB & BLE RTLS tracking
+ble_svc16	0xFEC4	tracker	PLUS Location Systems AU RTLS tracker	NOTICE	SIG,HUNT
+ble_cid	0x03A7	tracker	AeroScout enterprise RTLS tag	NOTICE	SIG,HUNT
+mac_vendor	^Aeroscout Ltd\.$	tracker	AeroScout enterprise RTLS tag	NOTICE	IEEE,HUNT
+ble_cid	0x1074	tracker	CenTrak room-level RTLS tracking tag	NOTICE	SIG,HUNT
+mac_vendor	^Centrak, Inc\.$	tracker	CenTrak room-level RTLS tracking tag	NOTICE	IEEE,HUNT
+ble_cid	0x0928	tracker	AiRISTA Flow RTLS tracking tag	NOTICE	SIG,HUNT
+mac_vendor	^Airista Flow, Inc\.$	tracker	AiRISTA Flow RTLS tracking tag	NOTICE	IEEE,HUNT
+ble_cid	0x09AE	tracker	Pozyx UWB / BLE RTLS tracker	NOTICE	SIG,HUNT
+ble_cid	0x0B16	tracker	Guard RFID security / people tracker	NOTICE	SIG,HUNT
+ble_svc16	0xFCE6	tracker	Guard RFID security / people tracker	NOTICE	SIG,HUNT
+ble_cid	0x0E1B	tracker	Time Location Systems RTLS tag	NOTICE	SIG,HUNT
+ble_svc16	0xFC5B	tracker	Time Location Systems RTLS tag	NOTICE	SIG,HUNT
+mac_vendor	^Wirepas Oy$	tracker	Wirepas mesh RTLS tracking node	NOTICE	IEEE,HUNT
+mac_vendor	^Ubisense Limited$	tracker	Ubisense UWB RTLS tracking node	NOTICE	IEEE,HUNT
+mac_vendor	^Blyott NV$	tracker	Blyott BLE RTLS tracking tag	NOTICE	IEEE,HUNT
+mac_vendor	^Midmark RTLS$	tracker	Midmark RTLS tracking sensor	NOTICE	IEEE,HUNT
+ble_cid	0x0639	tracker	Minew BLE beacon / asset tag	SUPPORT	SIG,HUNT	commercial tags & DIY trackers
+ble_svc16	0xFC58	tracker	Minew BLE beacon / asset tag	SUPPORT	SIG,HUNT
+mac_vendor	^Shenzhen Minew	tracker	Minew BLE beacon / asset tag	SUPPORT	IEEE,HUNT
+ble_cid	0x0F7E	tracker	Holyiot compact BLE beacon / tag module	SUPPORT	SIG,HUNT
+ble_name	^(pebblebee|moto[ _-]?tag|smarttrack|mitag|airbolt|atuvos|seinxon|aircard|rolling[ _-]?square|reyke|orbit[ _-]?card|keysmart|ekster|knog[ _-]?scout|jiobit|tractive|tracki|itag|nutale)([ _-]|$)	tracker	Item / covert tracker	NOTICE	FW,HUNT
+ble_svc16	0xFEAA	tracker	Google Find My Device network tag	SUPPORT	SIG,AG	only frame 0x40/0x41 is a tracker (0x41 = separated > 4 h); FEAA is also Eddystone
+ble_svc16	0xFE2C	tracker	Google Fast Pair device	SUPPORT	SIG	earbuds etc., not a tracker by itself
+# ----------------------------------------------------------------- drones
+ble_svc16	0xFFFA	drone	Drone Remote ID (ASTM F3411)	ALERT	RID
+ble_cid	0x08AA	drone	DJI device (drone, controller, gimbal or camera)	NOTICE	SIG
+ble_cid	0x09F3	drone	HoverAir autonomous camera drone	ALERT	SIG,HUNT	Beijing Zero Zero Infinity Technology
+mac_vendor	^Sz Dji Technology	drone	DJI drone / controller Wi-Fi	ALERT	IEEE
+mac_vendor	^SZ DJI Ronin Technology	drone	DJI Ronin gimbal	SUPPORT	IEEE
+mac_vendor	^DJI Osmo Technology	drone	DJI Osmo camera	SUPPORT	IEEE
+mac_vendor	^Dji Baiwang Technology	drone	DJI device	NOTICE	IEEE
+mac_vendor	^Skydio Inc\.$	drone	Skydio drone	ALERT	IEEE	police & military drone maker
+mac_vendor	^Parrot Sa$	drone	Parrot drone / SkyController	NOTICE	IEEE,HUNT
+mac_vendor	^Teal Drones	drone	Teal public-safety / tactical drone	ALERT	IEEE,HUNT
+mac_vendor	^Shield AI$	drone	Shield AI tactical autonomous drone	ALERT	IEEE,HUNT
+mac_vendor	^Freefly Systems Inc$	drone	Freefly enterprise / cinema drone	ALERT	IEEE,HUNT
+mac_vendor	^Xag$	drone	XAG heavy-lift / agricultural drone	ALERT	IEEE,HUNT
+mac_vendor	^Zipline International Inc\.$	drone	Zipline autonomous UAS	ALERT	IEEE,HUNT
+mac_vendor	^uAvionix Corporation$	drone	uAvionix drone Remote ID / transponder	ALERT	IEEE,HUNT
+mac_vendor	^Futaba Corporation$	drone	Futaba RC drone / aircraft transmitter	NOTICE	IEEE,HUNT
+mac_vendor	^Hangzhou Zero Zero Technology	drone	HoverAir drone	ALERT	IEEE,HUNT
+mac_vendor	^Powervision Tech	drone	PowerVision drone	NOTICE	IEEE,HUNT
+mac_vendor	^Holy Stone Ent\.	drone	Holy Stone drone	NOTICE	IEEE,HUNT
+mac_vendor	^AeroVIronment	drone	AeroVironment UAS / device	ALERT	IEEE,HUNT
+mac_vendor	^Prox Dynamics AS$	drone	Black Hornet military nano-reconnaissance UAV	ALERT	IEEE,HUNT	used by ADF, US Army & NATO
+mac_vendor	^Mobilicom LTD$	drone	Mobilicom military drone / robotics mesh link	ALERT	IEEE,HUNT	SkyHopper tactical UAS datalink
+wifi_ssid	^(dji|mavic|spark|tello|anafi|autel|skydio|fimi|potensic|holystone|hubsan|hoverair|hover[ _-]?x1|yuneec|typhoon|breeze|sjrc|mjx|bugs[0-9]|ruko|bwine|dreamer[ _-]?[0-9]|zino|syma|eachine|betafpv|caddx|runcam|hdzero|walksnail|o3_air|o4_air|fpv|uav|drone|hs[0-9]{3}[a-z]?|expresslrs|tbs_xf_ap)[ _-]	drone	Drone / FPV Wi-Fi network	ALERT	HUNT,FW
+ble_name	^(dji[ _-]?(mini|mavic|air|avata|fpv|neo|flip|matrice|inspire|rc)|hoverair|hover[ _-]?x1|skydio|autel[ _-]?evo|potensic|fimi[ _-]?x8|yuneec|parrot[ _-]?anafi|betafpv|radiomaster|tbs[ _-]?crossfire|expresslrs|hdzero|walksnail)	drone	Drone / FPV controller BLE	NOTICE	HUNT
+# ----------------------------------------------------------------- hacking / forensic tools (counter-surveillance awareness)
+ble_cid	0x0E29	hacking_tool	Flipper Zero	NOTICE	SIG,SQ
+ble_svc16	0x3080	hacking_tool	Flipper Zero BLE service	NOTICE	FW	unregistered Flipper Zero service
+ble_svc16	0x3081	hacking_tool	Flipper Zero BLE service	NOTICE	FW
+ble_svc16	0x3082	hacking_tool	Flipper Zero BLE service	NOTICE	FW
+ble_svc16	0x3083	hacking_tool	Flipper Zero BLE service	NOTICE	FW
+ble_svc128	8fe5b3d5-2e7f-4a98-2a48-7acc60fe0000	hacking_tool	Flipper Zero serial BLE service	NOTICE	HUNT
+mac_vendor	^Flipper Devices	hacking_tool	Flipper Zero	NOTICE	IEEE
+ble_name	^flipper[ _-]	hacking_tool	Flipper Zero	NOTICE	FYA
+ble_name	^(marauder|esp32[ _-]?marauder|ghostesp|brucenet|bruce-|m5porkchop|m5nemo|evilcardputer|cardputer|pwnagotchi|chameleonultra|chameleonlite|proxmark|pm3_rdv|hackrf|portapack|ubertooth|deauther|wardriver)	hacking_tool	Wireless / RFID security tool	NOTICE	FW,HUNT
+wifi_ssid	^pineapple[ _-]	hacking_tool	Wi-Fi Pineapple (rogue access point tool)	NOTICE	FYA,SQ
+wifi_ssid	^(pwned|brucenet|ghostnet|marauderap|esp32marauder|m5porkchop|m5nemo|pwnagotchi|o\.?mg|deauther|evilportal|hak5|bashbunny|sharkjack|lanturtle|wardriver)	hacking_tool	Wireless security / attack-lab AP	NOTICE	SQ,FW,HUNT
+mac_vendor	^CelleBrite	forensics	Cellebrite phone-forensics device	NOTICE	IEEE
+ble_name	^(cellebrite|ufed|graykey|grayshift|msab|xry|magnet[ _-]?axiom|oxygen[ _-]?forensic)	forensics	Phone-forensics device	NOTICE	FYA,HUNT
+# ----------------------------------------------------------------- skimmers (classic-BT / bare UART module names & OUIs; RFWatch SkimmerScorer / Bluetana USENIX 2019; context only)
+ble_name	^(hc-0[3-8]\b|linvor|rn42|rnbt-[0-9a-f]{4}|bt0[4-6](-a)?|mlt-bt05|jdy-(08|10|18|23|3[0-4])|hmsoft|hm-1[01]|cc41-a|cc2541|spp-ca|ble-spp|bolutek|zs-040|at-09|fsc-bt[0-9a-z]*|dsd[ _-]?tech)$	skimmer	Bare Bluetooth serial module (card-skimmer favourite)	SUPPORT	SQ,FW,RFW,HUNT	also hobby electronics
+ble_cid	0x0A2D	skimmer	Feasycom Bluetooth serial module (skimmer / implant class)	SUPPORT	SIG,HUNT	also hobby/industrial UART
+mac_vendor	^Shenzhen Feasycom	skimmer	Feasycom Bluetooth serial module (skimmer class)	SUPPORT	IEEE,HUNT
+mac_oui	98:D3:31	skimmer	Shenzhen Bolutek HC-05/06 serial module (skimmer class)	SUPPORT	RFW	Bluetana USENIX 2019; also hobby electronics
+mac_oui	00:06:66	skimmer	Roving Networks RN-41/42 serial module (skimmer class)	SUPPORT	RFW	Bluetana USENIX 2019; also hobby electronics
+# ----------------------------------------------------------------- everyday device identity labels (INFO only — never alert)
+# Smart locks & physical access control
+ble_cid	0x012E	identity	ASSA ABLOY smart lock / access control	INFO	SIG,FW
+ble_svc16	0xFCBF	identity	ASSA ABLOY smart lock	INFO	SIG,FW
+ble_svc128	00009800-0000-1000-8000-00177a000002	identity	ASSA ABLOY Seos access reader	INFO	FW
+mac_vendor	^Assa Abloy	identity	ASSA ABLOY access control	INFO	IEEE,FW
+ble_cid	0x0124	identity	HID Global access control	INFO	SIG,FW
+ble_cid	0x0BDE	identity	Yale smart lock	INFO	SIG,FW
+ble_cid	0x01D1	identity	August smart lock	INFO	SIG,FW
+ble_svc16	0xFE24	identity	August smart lock	INFO	SIG,FW
+mac_vendor	^August Home, Inc\.$	identity	August smart lock	INFO	IEEE,FW
+ble_cid	0x013B	identity	Schlage / Allegion smart lock	INFO	SIG,FW
+ble_svc16	0xFCF4	identity	Schlage / Allegion smart lock	INFO	SIG,FW
+mac_vendor	^Allegion PLC$	identity	Allegion / Schlage smart lock	INFO	IEEE,FW
+ble_cid	0x0199	identity	SALTO electronic lock	INFO	SIG,FW
+mac_vendor	^Salto Systems	identity	SALTO electronic lock	INFO	IEEE,FW
+ble_cid	0x014B	identity	Master Lock Bluetooth padlock	INFO	SIG,FW
+ble_cid	0x0196	identity	Paxton access control	INFO	SIG,FW
+mac_vendor	^Paxton Access Ltd$	identity	Paxton access control	INFO	IEEE,FW
+ble_cid	0x0C64	identity	dormakaba electronic lock	INFO	SIG,FW
+mac_vendor	^dormakaba	identity	dormakaba electronic lock	INFO	IEEE,FW
+ble_cid	0x0725	identity	Tedee smart lock	INFO	SIG,FW
+ble_cid	0x05BA	identity	igloohome smart lock	INFO	SIG,FW
+ble_cid	0x015E	identity	Kevo / UniKey smart lock	INFO	SIG,FW
+ble_cid	0x0878	identity	Chamberlain / myQ garage controller	INFO	SIG,FW
+ble_svc128	26d91a37-c279-4d0f-96a1-532ce41ce0f6	identity	myQ garage controller	INFO	FW
+ble_svc128	a92ee000-5501-11e4-916c-0800200c9a66	identity	Nuki smart lock	INFO	FW
+ble_svc128	a92ee100-5501-11e4-916c-0800200c9a66	identity	Nuki smart lock (pairing)	INFO	FW
+ble_svc128	a92ee200-5501-11e4-916c-0800200c9a66	identity	Nuki smart lock	INFO	FW
+ble_svc128	a92ee300-5501-11e4-916c-0800200c9a66	identity	Nuki smart lock	INFO	FW
+ble_svc128	a92ae200-5501-11e4-916c-0800200c9a66	identity	Nuki Opener	INFO	FW
+mac_vendor	^Nuki Home Solutions	identity	Nuki smart lock	INFO	IEEE,FW
+# Vehicles, TPMS & radar detectors
+ble_cid	0x022B	identity	Tesla vehicle BLE	INFO	SIG,FW
+ble_svc16	0xFE96	identity	Tesla vehicle BLE	INFO	SIG,FW
+ble_svc16	0xFE97	identity	Tesla vehicle BLE	INFO	SIG,FW
+ble_svc128	00000211-b2d1-43f0-9b88-960cebf8b91e	identity	Tesla vehicle BLE	INFO	FW
+ble_cid	0x0723	identity	Ford vehicle BLE	INFO	SIG,FW
+ble_cid	0x0977	identity	Toyota / Lexus vehicle BLE	INFO	SIG,FW
+ble_cid	0x05EB	identity	BMW vehicle BLE	INFO	SIG,FW
+ble_cid	0x011F	identity	Volkswagen vehicle BLE	INFO	SIG,FW
+ble_svc16	0xFE30	identity	Volkswagen vehicle BLE	INFO	SIG,FW
+ble_svc16	0xFE31	identity	Volkswagen vehicle BLE	INFO	SIG,FW
+ble_cid	0x010E	identity	Audi vehicle BLE	INFO	SIG,FW
+ble_cid	0x017C	identity	Mercedes-Benz vehicle BLE	INFO	SIG,FW
+ble_cid	0x0915	identity	Honda / Acura vehicle BLE	INFO	SIG,FW
+ble_cid	0x0826	identity	Hyundai / Genesis vehicle BLE	INFO	SIG,FW
+ble_cid	0x0BA6	identity	Nissan / Infiniti vehicle BLE	INFO	SIG,FW
+ble_cid	0x0A10	identity	Subaru vehicle BLE	INFO	SIG,FW
+ble_cid	0x0120	identity	Porsche vehicle BLE	INFO	SIG,FW
+ble_cid	0x0941	identity	Rivian vehicle BLE	INFO	SIG,FW
+ble_cid	0x0C34	identity	BYD vehicle BLE	INFO	SIG,FW
+ble_cid	0x020B	identity	Jaguar Land Rover vehicle BLE	INFO	SIG,FW
+ble_cid	0x0068	identity	GM vehicle BLE	INFO	SIG,FW
+ble_svc16	0xFE48	identity	GM Phone-as-Key	INFO	SIG,FW
+ble_cid	0x0601	identity	Schrader TPMS tire sensor	INFO	SIG,FW
+ble_cid	0x0B99	identity	Goodyear TPMS tire sensor	INFO	SIG,FW
+ble_cid	0x0E32	identity	Pacific TPMS tire sensor	INFO	SIG,FW
+ble_cid	0x0127	identity	FOBO TPMS tire sensor	INFO	SIG,FW
+ble_cid	0x0BA2	identity	TireCheck TPMS tire sensor	INFO	SIG,FW
+ble_svc128	2a668fa4-2902-4468-8568-3ebe69a930a0	identity	Cobra radar detector	INFO	FW
+ble_svc128	b5e22de9-31ee-42ab-be6a-9be0837aa344	identity	Escort radar detector	INFO	FW
+# Medical, wearables, audio, beacons & smart home sensors
+ble_cid	0x020E	identity	Omron blood-pressure / health monitor	INFO	SIG,FW
+ble_cid	0x038D	identity	ResMed CPAP / sleep therapy device	INFO	SIG,FW
+ble_cid	0x0089	identity	GN Hearing / Jabra hearing aid	INFO	SIG,FW
+ble_svc16	0xFEFE	identity	GN Hearing / Jabra hearing aid	INFO	SIG,FW
+ble_svc16	0xFDFB	identity	Tandem insulin pump	INFO	SIG,FW
+ble_svc128	c5163c4b-9b63-570d-a3a8-407716f04276	identity	Owlet baby monitor	INFO	FW
+ble_cid	0x0087	identity	Garmin wearable / GPS	INFO	SIG,FW
+ble_cid	0x006B	identity	Polar fitness wearable	INFO	SIG,FW
+ble_cid	0x02B2	identity	Oura smart ring	INFO	SIG,FW
+ble_cid	0x0157	identity	Huami / Amazfit wearable	INFO	SIG,FW
+ble_cid	0x0057	identity	Harman / JBL audio device	INFO	SIG,FW
+ble_cid	0x009E	identity	Bose audio device	INFO	SIG,FW
+ble_cid	0x05A7	identity	Sonos speaker	INFO	SIG,FW
+ble_cid	0x0494	identity	Sennheiser audio device	INFO	SIG,FW
+ble_cid	0x01DA	identity	Logitech peripheral	INFO	SIG,FW
+ble_cid	0x0499	identity	Ruuvi environmental sensor	INFO	SIG,FW
+ble_cid	0x0969	identity	SwitchBot smart-home device	INFO	SIG,FW
+ble_cid	0x02E1	identity	Victron solar / battery monitor	INFO	SIG,FW
+ble_cid	0x07D0	identity	Tuya smart-home device	INFO	SIG,FW
+ble_cid	0x07D6	identity	ecobee smart thermostat	INFO	SIG,FW
+ble_cid	0x01B5	identity	Google Nest device	INFO	SIG,FW
+ble_cid	0x0600	identity	iRobot vacuum	INFO	SIG,FW
+ble_cid	0x015D	identity	Estimote proximity beacon	INFO	SIG,FW
+ble_cid	0x01FD	identity	Kontakt.io proximity beacon	INFO	SIG,FW
+ble_svc16	0xFCD2	identity	BTHome environmental sensor	INFO	SIG,FW
+ble_svc16	0xFE95	identity	Xiaomi MiBeacon sensor	INFO	SIG,FW
+ble_svc16	0xFEA0	identity	Google Cast receiver	INFO	SIG,FW
+ble_svc16	0xFEB9	identity	LG webOS smart TV	INFO	SIG,FW
+ble_svc16	0xFE79	identity	Zebra commercial scanner / printer	INFO	SIG,FW
+ble_svc128	e63215e5-7003-49d8-96b0-b024798fb901	identity	RadiaCode radiation detector	INFO	FW
+ble_svc128	ef090000-11d6-42ba-93b8-9dd7ec090aa9	identity	SensorPush environmental sensor	INFO	FW
+ble_svc128	ef090000-11d6-42ba-93b8-9dd7ec090ab0	identity	SensorPush environmental sensor	INFO	FW
+ble_svc128	e0fc1000-1fb1-4168-96df-b3f057a86e01	identity	Haiku smart fan	INFO	FW
+ble_svc128	06aa1910-f22a-11e3-9daa-0002a5d5c51b	identity	Nespresso coffee machine	INFO	FW
+ble_svc128	96600100-526e-4676-a11a-af1eb848165b	identity	Nespresso Vertuo machine	INFO	FW
+ble_svc128	138c35b6-0000-1000-8000-00805f9b34fb	identity	Pokemon GO Plus wearable	INFO	FW
+ble_svc128	21c50462-67cb-63a3-5c4c-82b5b9939aeb	identity	Pokemon GO Plus+ wearable	INFO	FW
+# Orca BrandDatabase SIG-verified company IDs & Home Assistant / Theengs 128-bit service UUIDs (INFO only — never alert)
+ble_cid	0x00DC	identity	Oral-B smart toothbrush	INFO	SIG,ORCA
+ble_cid	0x0BA9	identity	Shelly smart-home device	INFO	SIG,ORCA
+ble_cid	0x0A12	identity	Dyson appliance	INFO	SIG,ORCA
+ble_cid	0x0155	identity	Netatmo weather / thermostat	INFO	SIG,ORCA
+ble_cid	0x00CE	identity	Eve Systems HomeKit accessory	INFO	SIG,ORCA
+ble_cid	0x0334	identity	Airthings air-quality monitor	INFO	SIG,ORCA
+ble_cid	0x0C7C	identity	Mopeka tank level sensor	INFO	SIG,ORCA
+ble_cid	0x0133	identity	Blue Maestro environmental sensor	INFO	SIG,ORCA
+ble_cid	0x06D5	identity	Sensirion air-quality sensor	INFO	SIG,ORCA
+ble_cid	0x01BB	identity	Cochlear implant processor	INFO	SIG,ORCA
+ble_cid	0x0497	identity	Cochlear implant processor	INFO	SIG,ORCA
+ble_cid	0x00D0	identity	Dexcom continuous glucose monitor	INFO	SIG,ORCA
+ble_cid	0x01F9	identity	Medtronic insulin pump / CGM	INFO	SIG,ORCA
+ble_cid	0x00BA	identity	Starkey hearing aid	INFO	SIG,ORCA
+ble_cid	0x001B	identity	Signia hearing aid	INFO	SIG,ORCA
+ble_cid	0x0243	identity	Masimo pulse oximeter	INFO	SIG,ORCA
+ble_cid	0x009F	identity	Suunto sports watch	INFO	SIG,ORCA
+ble_cid	0x01FC	identity	Wahoo Fitness cycling / HR sensor	INFO	SIG,ORCA
+ble_cid	0x03FF	identity	Withings health wearable	INFO	SIG,ORCA
+ble_cid	0x094A	identity	Zwift smart trainer	INFO	SIG,ORCA
+ble_cid	0x0768	identity	Peloton fitness equipment	INFO	SIG,ORCA
+ble_cid	0x0103	identity	Bang & Olufsen audio	INFO	SIG,ORCA
+ble_cid	0x065A	identity	Marshall audio	INFO	SIG,ORCA
+ble_cid	0x07C9	identity	Skullcandy audio	INFO	SIG,ORCA
+ble_cid	0x0618	identity	Audio-Technica headphones	INFO	SIG,ORCA
+ble_cid	0x04AD	identity	Shure audio / microphone	INFO	SIG,ORCA
+ble_cid	0x06A1	identity	Cardo motorcycle intercom	INFO	SIG,ORCA
+ble_cid	0x0960	identity	Sena motorcycle intercom	INFO	SIG,ORCA
+ble_cid	0x011E	identity	Skoda vehicle BLE	INFO	SIG,ORCA
+ble_cid	0x07FC	identity	Renault vehicle BLE	INFO	SIG,ORCA
+ble_cid	0x1048	identity	Ferrari vehicle BLE	INFO	SIG,ORCA
+ble_cid	0x10BC	identity	Harley-Davidson motorcycle	INFO	SIG,ORCA
+ble_cid	0x044A	identity	Shimano e-bike / Di2	INFO	SIG,ORCA
+ble_cid	0x0933	identity	SRAM AXS cycling component	INFO	SIG,ORCA
+ble_cid	0x0A4F	identity	VanMoof e-bike	INFO	SIG,ORCA
+ble_cid	0x0C2E	identity	Easee EV charger	INFO	SIG,ORCA
+ble_cid	0x0A7E	identity	Keba EV charger	INFO	SIG,ORCA
+ble_cid	0x0A79	identity	Webasto EV charger / heater	INFO	SIG,ORCA
+ble_cid	0x0043	identity	Parrot drone / audio	INFO	SIG,ORCA
+ble_cid	0x0553	identity	Nintendo Switch / controller	INFO	SIG,ORCA
+ble_cid	0x055D	identity	Valve Steam Deck / VR	INFO	SIG,ORCA
+ble_cid	0x068E	identity	Razer gaming peripheral	INFO	SIG,ORCA
+ble_cid	0x0111	identity	SteelSeries gaming audio	INFO	SIG,ORCA
+ble_cid	0x0399	identity	Nikon camera	INFO	SIG,ORCA
+ble_cid	0x04D8	identity	Fujifilm camera / instax	INFO	SIG,ORCA
+ble_cid	0x051A	identity	Leica camera	INFO	SIG,ORCA
+ble_cid	0x07A2	identity	Roku streaming player	INFO	SIG,ORCA
+ble_cid	0x0058	identity	Vizio TV / soundbar	INFO	SIG,ORCA
+ble_cid	0x0F29	identity	Trezor hardware wallet	INFO	SIG,ORCA
+ble_cid	0x0AEB	identity	Square / Block POS reader	INFO	SIG,HUNT	0x0AEB = Square, Inc. (fixed from 0x0625 Square Panda)
+ble_cid	0x025E	identity	Fluke test instrument	INFO	SIG,ORCA
+ble_cid	0x030C	identity	Hilti power tool	INFO	SIG,ORCA
+ble_cid	0x0643	identity	Makita power tool	INFO	SIG,ORCA
+ble_svc128	00000001-3731-3032-494d-484f42525554	identity	Specialized Turbo e-bike	INFO	ORCA
+ble_svc128	00000002-3731-3032-494d-484f42525554	identity	Specialized Turbo e-bike	INFO	ORCA
+ble_svc128	00000003-3731-3032-494d-484f42525554	identity	Specialized Turbo e-bike	INFO	ORCA
+ble_svc128	00467768-6228-2272-4663-277478268000	identity	Improv Wi-Fi setup device	INFO	ORCA
+ble_svc128	39b31fec-b63a-4ef7-b163-a7317872007f	identity	Medcom radiation detector	INFO	ORCA
+ble_svc128	47e9ee00-47e9-11e4-8939-164230d1df67	identity	Eurotronic Comet Blue thermostat	INFO	ORCA
+ble_svc128	729f0608-496a-47fe-a124-3a62aaa3fbc0	identity	SNOOZ white-noise machine	INFO	ORCA
+ble_svc128	77a2bd49-1e5a-4961-bba1-21f34fa4bc7b	identity	Fjäråskupan range hood	INFO	ORCA
+ble_svc128	8d96a001-0002-64c2-0001-9acc4838521c	identity	Kuler Sky smart light	INFO	ORCA
+ble_svc128	98bd0001-0b0e-421a-84e5-ddbf75dc6de4	identity	Gardena / Husqvarna Automower	INFO	ORCA
+ble_svc128	99fa0001-338a-1024-8a49-009c0215f78a	identity	IKEA IDÅSEN standing desk	INFO	ORCA
+ble_svc128	9eae1000-9d0d-48c5-aa55-33e27f9bc533	identity	IronOS / Pinecil soldering iron	INFO	ORCA
+ble_svc128	b42e1c08-ade7-11e4-89d3-123b93f75cba	identity	Airthings air-quality / radon monitor	INFO	ORCA
+ble_svc128	b42e1f6e-ade7-11e4-89d3-123b93f75cba	identity	Airthings air-quality / radon monitor	INFO	ORCA
+ble_svc128	b42e3882-ade7-11e4-89d3-123b93f75cba	identity	Airthings air-quality / radon monitor	INFO	ORCA
+ble_svc128	b42e4a8e-ade7-11e4-89d3-123b93f75cba	identity	Airthings air-quality / radon monitor	INFO	ORCA
+ble_svc128	b42e90a2-ade7-11e4-89d3-123b93f75cba	identity	Airthings air-quality / radon monitor	INFO	ORCA
+ble_svc128	cba20d00-224d-11e6-9fb8-0002a5d5c51b	identity	SwitchBot smart-home device	INFO	ORCA
+ble_svc128	e7a60000-6639-429f-94fd-86de8ea26897	identity	dormakaba dKey smart lock	INFO	ORCA
+ble_svc128	e7a60001-6639-429f-94fd-86de8ea26897	identity	dormakaba dKey smart lock	INFO	ORCA
+ble_svc128	f0cd1400-95da-4f4b-9ac8-aa55d312af0c	identity	Aranet CO2 / air monitor	INFO	ORCA
+ble_svc128	f815e810-456c-6761-746f-4d756e696368	identity	Elgato Avea smart bulb	INFO	ORCA
+# ----------------------------------------------------------------- Australian & global-in-AU expansion (INFO only — never alert)
+# Health & medical (AU/NZ & global SIG-verified)
+ble_svc16	0xFD56	identity	ResMed CPAP / sleep therapy device	INFO	SIG,HUNT	Sydney AU
+ble_cid	0x059F	identity	Fisher & Paykel Healthcare CPAP / medical	INFO	SIG,HUNT	NZ/AU
+ble_svc16	0xFCD3	identity	Fisher & Paykel Healthcare medical device	INFO	SIG,HUNT
+ble_cid	0x09F2	identity	Audeara hearing headphones	INFO	SIG,HUNT	Brisbane AU
+ble_cid	0x05A2	identity	Adherium Hailie asthma inhaler sensor	INFO	SIG,HUNT	NZ/AU
+ble_svc16	0xFDFE	identity	Adherium Hailie asthma inhaler sensor	INFO	SIG,HUNT
+ble_cid	0x06D6	identity	JCT Healthcare nurse-call / aged-care	INFO	SIG,HUNT	Adelaide AU
+ble_cid	0x0A81	identity	Universal Biosensors medical meter	INFO	SIG,HUNT	Melbourne AU
+ble_svc16	0xFEBC	identity	Dexcom continuous glucose monitor	INFO	SIG,HUNT
+ble_cid	0x03BB	identity	Abbott FreeStyle Libre CGM	INFO	SIG,HUNT
+ble_cid	0x03C5	identity	Abbott medical sensor	INFO	SIG,HUNT
+ble_svc16	0xFD86	identity	Abbott medical sensor	INFO	SIG,HUNT
+ble_svc16	0xFDE3	identity	Abbott FreeStyle Libre CGM	INFO	SIG,HUNT
+ble_svc16	0xFE72	identity	Abbott medical sensor	INFO	SIG,HUNT
+ble_svc16	0xFE73	identity	Abbott medical sensor	INFO	SIG,HUNT
+ble_svc16	0xFCA8	identity	Medtronic insulin pump / CGM	INFO	SIG,HUNT
+ble_svc16	0xFCA9	identity	Medtronic insulin pump / CGM	INFO	SIG,HUNT
+ble_svc16	0xFE81	identity	Medtronic insulin pump / CGM	INFO	SIG,HUNT
+ble_svc16	0xFE82	identity	Medtronic insulin pump / CGM	INFO	SIG,HUNT
+ble_cid	0x0360	identity	Insulet Omnipod insulin pump	INFO	SIG,HUNT
+ble_svc16	0xFD75	identity	Insulet Omnipod insulin pump	INFO	SIG,HUNT
+ble_svc16	0xFD76	identity	Insulet Omnipod insulin pump	INFO	SIG,HUNT
+ble_cid	0x059D	identity	Tandem Diabetes insulin pump	INFO	SIG,HUNT
+ble_svc16	0xFDFA	identity	Tandem Diabetes insulin pump	INFO	SIG,HUNT
+ble_cid	0x02D5	identity	Omron health monitor	INFO	SIG,HUNT
+ble_svc16	0xFCB4	identity	Omron health monitor	INFO	SIG,HUNT
+ble_svc16	0xFCB5	identity	Omron health monitor	INFO	SIG,HUNT
+ble_svc16	0xFCB6	identity	Omron health monitor	INFO	SIG,HUNT
+ble_svc16	0xFCC4	identity	Omron health monitor	INFO	SIG,HUNT
+ble_svc16	0xFCC5	identity	Omron health monitor	INFO	SIG,HUNT
+ble_svc16	0xFCD4	identity	Omron health monitor	INFO	SIG,HUNT
+ble_svc16	0xFE4A	identity	Omron health monitor	INFO	SIG,HUNT
+ble_cid	0x0282	identity	Sonova / Phonak hearing aid	INFO	SIG,HUNT
+ble_cid	0x0BA3	identity	Sonova / Phonak hearing aid	INFO	SIG,HUNT
+ble_svc16	0xFCFE	identity	Sonova / Phonak hearing aid	INFO	SIG,HUNT
+ble_cid	0x0107	identity	Demant / Oticon hearing aid	INFO	SIG,HUNT
+ble_cid	0x112E	identity	Demant / Oticon hearing aid	INFO	SIG,HUNT
+ble_cid	0x0067	identity	GN Hearing / ReSound hearing aid	INFO	SIG,HUNT
+ble_svc16	0xFD20	identity	GN Hearing / ReSound hearing aid	INFO	SIG,HUNT
+ble_svc16	0xFD71	identity	GN Hearing / ReSound hearing aid	INFO	SIG,HUNT
+ble_cid	0x01E0	identity	WS Audiology / Signia hearing aid	INFO	SIG,HUNT
+ble_cid	0x0295	identity	Sivantos / Signia hearing aid	INFO	SIG,HUNT
+ble_cid	0x0611	identity	Beurer health monitor	INFO	SIG,HUNT
+ble_svc16	0xFD77	identity	Withings health monitor	INFO	SIG,HUNT
+ble_svc16	0xFD78	identity	Withings health monitor	INFO	SIG,HUNT
+ble_svc16	0xFD79	identity	Withings health monitor	INFO	SIG,HUNT
+ble_svc16	0xFD7A	identity	Withings health monitor	INFO	SIG,HUNT
+ble_cid	0x0170	identity	Roche Accu-Chek glucose meter	INFO	SIG,HUNT
+ble_cid	0x0069	identity	A&D Medical blood-pressure monitor	INFO	SIG,HUNT
+ble_cid	0x0F02	identity	GE HealthCare medical monitor	INFO	SIG,HUNT
+ble_cid	0x0C94	identity	Baxter medical device	INFO	SIG,HUNT
+ble_cid	0x0E2E	identity	Nihon Kohden patient monitor	INFO	SIG,HUNT
+# Locks & access control (AU/NZ & global)
+ble_cid	0x0AB3	identity	Inner Range Integriti / Inception access control	INFO	SIG,HUNT	Melbourne AU commercial security
+mac_vendor	^Inner Range Pty\. Ltd\.$	identity	Inner Range access control	INFO	IEEE,HUNT
+ble_cid	0x03C9	identity	Gallagher security access reader	INFO	SIG,HUNT	NZ/AU commercial & govt security
+mac_vendor	^Gallagher Group Limited$	identity	Gallagher security access control	INFO	IEEE,HUNT
+ble_cid	0x10A3	identity	BQT Solutions access reader / lock	INFO	SIG,HUNT	NZ/AU biometric & smart-card reader
+ble_cid	0x0E62	identity	Goki smart hotel / hostel lock	INFO	SIG,HUNT	Sydney AU
+ble_cid	0x0A5B	identity	LEGIC access credential reader	INFO	SIG,HUNT
+ble_svc16	0xFE88	identity	SALTO electronic lock	INFO	SIG,HUNT
+ble_svc16	0xFC53	identity	LEGIC access reader	INFO	SIG,HUNT
+ble_svc16	0xFD17	identity	LEGIC access reader	INFO	SIG,HUNT
+ble_svc16	0xFD18	identity	LEGIC access reader	INFO	SIG,HUNT
+ble_svc16	0xFC5A	identity	Last Lock smart commercial lock	INFO	SIG,HUNT
+ble_svc16	0xFC5E	identity	Kubu smart door lock sensor	INFO	SIG,HUNT
+ble_svc16	0xFCAA	identity	Spintly BLE access control reader	INFO	SIG,HUNT
+ble_svc16	0xFCBA	identity	BlueID mobile access controller	INFO	SIG,HUNT
+# Retail, EFTPOS, supermarkets & ESLs (AU & global)
+ble_svc16	0xFC44	identity	Square / Block POS reader	INFO	SIG,HUNT
+mac_vendor	^Square Inc\.$	identity	Square / Block POS terminal	INFO	IEEE,HUNT
+ble_cid	0x0200	identity	Verifone EFTPOS terminal	INFO	SIG,HUNT
+mac_vendor	^Verifone, Inc\.$	identity	Verifone EFTPOS terminal	INFO	IEEE,HUNT
+mac_vendor	^Ingenico	identity	Ingenico EFTPOS terminal	INFO	IEEE,HUNT
+mac_vendor	^PAX Computer Technology	identity	PAX EFTPOS terminal	INFO	IEEE,HUNT
+mac_vendor	^Castles Technology	identity	Castles EFTPOS terminal	INFO	IEEE,HUNT
+mac_vendor	^Shanghai Sunmi Technology	identity	SUNMI POS terminal	INFO	IEEE,HUNT
+ble_cid	0x01F1	identity	Zebra commercial scanner / printer	INFO	SIG,HUNT
+ble_svc16	0xFD66	identity	Zebra commercial scanner / printer	INFO	SIG,HUNT
+ble_cid	0x0D07	identity	Datalogic retail barcode scanner	INFO	SIG,HUNT
+ble_cid	0x0D08	identity	Datalogic retail barcode scanner	INFO	SIG,HUNT
+ble_cid	0x01B0	identity	Star Micronics POS receipt printer	INFO	SIG,HUNT
+ble_cid	0x0A23	identity	BIXOLON POS label / receipt printer	INFO	SIG,HUNT
+ble_cid	0x0A89	identity	VusionGroup electronic shelf label	INFO	SIG,HUNT	Coles AU digital shelf tags
+ble_svc16	0xFC8C	identity	VusionGroup electronic shelf label	INFO	SIG,HUNT
+mac_vendor	^VusionGroup$	identity	VusionGroup retail ESL gateway	INFO	IEEE,HUNT
+ble_cid	0x0B6D	identity	SoluM electronic shelf label	INFO	SIG,HUNT	Woolworths AU digital shelf tags
+mac_vendor	^Dongguan Solum Electronics	identity	SoluM retail ESL gateway	INFO	IEEE,HUNT
+mac_vendor	^solum$	identity	SoluM retail ESL gateway	INFO	IEEE,HUNT
+ble_cid	0x0CBD	identity	Pricer electronic shelf label	INFO	SIG,HUNT
+ble_cid	0x0F9B	identity	Hanshow electronic shelf label	INFO	SIG,HUNT
+mac_vendor	^Hanshow Technology	identity	Hanshow retail ESL gateway	INFO	IEEE,HUNT
+ble_cid	0x0500	identity	Wiliot battery-free IoT retail pixel	INFO	SIG,HUNT
+ble_svc16	0xFC90	identity	Wiliot IoT pixel tag	INFO	SIG,HUNT
+ble_svc16	0xFCC6	identity	Wiliot IoT pixel tag	INFO	SIG,HUNT
+ble_svc16	0xFDAF	identity	Wiliot IoT pixel tag	INFO	SIG,HUNT
+ble_cid	0x0ADB	identity	Reelables smart shipping label	INFO	SIG,HUNT
+ble_svc16	0xFC3D	identity	Reelables smart shipping label	INFO	SIG,HUNT
+ble_cid	0x0E4F	identity	eBet venue gaming system	INFO	SIG,HUNT	Australian hospitality / club gaming
+mac_vendor	^Cubic Transportation Systems Inc$	identity	Cubic transit ticketing reader	INFO	IEEE,HUNT	NSW Opal & QLD Smart Ticketing
+# Tools, trade, mining & agriculture (AU & global)
+ble_cid	0x0165	identity	Milwaukee ONE-KEY power tool	INFO	SIG,HUNT
+ble_svc16	0xFC3F	identity	Milwaukee ONE-KEY power tool	INFO	SIG,HUNT
+ble_svc16	0xFDF5	identity	Milwaukee ONE-KEY power tool	INFO	SIG,HUNT
+mac_vendor	^Milwaukee Tool$	identity	Milwaukee ONE-KEY gateway / tool	INFO	IEEE,HUNT
+ble_cid	0x02C3	identity	TTI / Ryobi / AEG power tool	INFO	SIG,HUNT
+ble_cid	0x00FE	identity	DeWalt / Stanley Black & Decker tool	INFO	SIG,HUNT
+mac_vendor	^Hilti Corporation$	identity	Hilti construction tool / scanner	INFO	IEEE,HUNT
+ble_cid	0x1114	identity	Metabo power tool	INFO	SIG,HUNT
+ble_svc16	0xFC35	identity	Metabo power tool	INFO	SIG,HUNT
+ble_cid	0x03DD	identity	Stihl outdoor power tool	INFO	SIG,HUNT
+ble_svc16	0xFE43	identity	Stihl outdoor power tool	INFO	SIG,HUNT
+mac_vendor	^ANDREAS STIHL	identity	Stihl connected outdoor equipment	INFO	IEEE,HUNT
+ble_cid	0x0426	identity	Husqvarna outdoor power equipment	INFO	SIG,HUNT
+ble_svc16	0xFD7F	identity	Husqvarna outdoor power equipment	INFO	SIG,HUNT
+ble_svc16	0xFD85	identity	Husqvarna outdoor power equipment	INFO	SIG,HUNT
+mac_vendor	^Husqvarna AB$	identity	Husqvarna Automower / equipment	INFO	IEEE,HUNT
+ble_cid	0x07E2	identity	Kärcher cleaning equipment	INFO	SIG,HUNT
+mac_vendor	^John Fluke Manufacturing	identity	Fluke test instrument	INFO	IEEE,HUNT
+mac_vendor	^Fluke Process Instruments	identity	Fluke test instrument	INFO	IEEE,HUNT
+ble_cid	0x0D84	identity	Testo HVAC / refrigeration meter	INFO	SIG,HUNT
+ble_svc16	0xFC7B	identity	Testo HVAC / refrigeration meter	INFO	SIG,HUNT
+mac_vendor	^Testo Ag$	identity	Testo HVAC / trade instrument	INFO	IEEE,HUNT
+ble_cid	0x0D09	identity	Leica Geosystems laser / survey tool	INFO	SIG,HUNT
+ble_cid	0x03FD	identity	Trimble survey / GPS tool	INFO	SIG,HUNT
+mac_vendor	^Trimble$	identity	Trimble survey / GNSS receiver	INFO	IEEE,HUNT
+ble_cid	0x008B	identity	Topcon survey / construction tool	INFO	SIG,HUNT
+ble_cid	0x07DF	identity	Snap-on diagnostic / torque tool	INFO	SIG,HUNT
+ble_cid	0x01DE	identity	Minelab metal detector	INFO	SIG,HUNT	Adelaide AU gold & metal detectors
+ble_cid	0x0A71	identity	Senquip industrial / mining telemetry	INFO	SIG,HUNT	Newcastle AU mining & heavy-equipment IoT
+ble_cid	0x0B61	identity	Sentek soil / agriculture sensor	INFO	SIG,HUNT	Adelaide AU precision agriculture
+ble_svc16	0xFC20	identity	PreStartGo fleet / mining inspection tag	INFO	SIG,HUNT	Australian industrial pre-start safety
+# Solar, 4WD battery, smart meters & EV chargers (AU & global)
+ble_cid	0x0B2D	identity	REDARC 4WD / caravan power system	INFO	SIG,HUNT	Adelaide AU RedVision / BCDC / Manager30
+mac_vendor	^Redarc Electronics$	identity	REDARC 4WD / caravan power system	INFO	IEEE,HUNT
+ble_cid	0x051F	identity	BMPRO / Setec caravan power system	INFO	SIG,HUNT	Melbourne AU BatteryPlus / SmartConnect
+ble_svc16	0xFE0E	identity	BMPRO / Setec caravan power system	INFO	SIG,HUNT
+ble_cid	0x0EC4	identity	Pacific Marine Batteries smart battery	INFO	SIG,HUNT	Brisbane AU lithium battery BMS
+ble_svc16	0xFCD7	identity	PowerPal AU smart energy monitor	INFO	SIG,HUNT	Melbourne AU smart-meter optical monitor
+ble_cid	0x07F1	identity	Zimi Powermesh smart switch / dimmer	INFO	SIG,HUNT	Perth AU electrical switches
+ble_cid	0x0AA8	identity	Zencontrol smart building lighting	INFO	SIG,HUNT	Brisbane AU DALI-2 lighting control
+ble_cid	0x02B6	identity	Schneider Electric / Clipsal Wiser	INFO	SIG,HUNT	Clipsal Wiser AU electrical & energy
+mac_vendor	^Clipsal Australia$	identity	Clipsal electrical / smart switch	INFO	IEEE,HUNT
+mac_vendor	^Schneider Electric \(Australia\)$	identity	Schneider Electric / Clipsal AU	INFO	IEEE,HUNT
+ble_cid	0x0586	identity	Legrand / HPM electrical device	INFO	SIG,HUNT	HPM Legrand AU
+ble_cid	0x0506	identity	Hager electrical / switchboard device	INFO	SIG,HUNT
+ble_cid	0x0D93	identity	Hager electrical / switchboard device	INFO	SIG,HUNT
+ble_cid	0x06BD	identity	ABB solar / EV / industrial drive	INFO	SIG,HUNT
+ble_cid	0x082E	identity	ABB solar / EV / industrial drive	INFO	SIG,HUNT
+ble_cid	0x08B7	identity	ABB solar / EV / industrial drive	INFO	SIG,HUNT
+ble_svc16	0xFD99	identity	ABB industrial / energy device	INFO	SIG,HUNT
+ble_cid	0x022E	identity	Siemens energy / building controller	INFO	SIG,HUNT
+ble_svc16	0xFE64	identity	Siemens energy / building controller	INFO	SIG,HUNT
+mac_vendor	^Victron Bv$	identity	Victron solar / inverter / GX	INFO	IEEE,HUNT
+ble_cid	0x097B	identity	CTEK battery / EV charger	INFO	SIG,HUNT
+ble_cid	0x01F2	identity	Itron utility smart meter	INFO	SIG,HUNT
+ble_cid	0x0D32	identity	Badger Meter smart water meter	INFO	SIG,HUNT
+ble_svc16	0xFC99	identity	Badger Meter smart water meter	INFO	SIG,HUNT
+ble_cid	0x0C60	identity	Keba EV charger	INFO	SIG,HUNT
+ble_cid	0x0B91	identity	Alfen EV charger	INFO	SIG,HUNT
+ble_svc16	0xFC60	identity	Ohme EV charger	INFO	SIG,HUNT
+mac_vendor	^Fronius Schweissmaschinen$	identity	Fronius solar inverter	INFO	IEEE,HUNT	major AU rooftop solar inverter
+mac_vendor	^SMA Solar Technology AG$	identity	SMA solar inverter	INFO	IEEE,HUNT	major AU rooftop solar inverter
+mac_vendor	^Enphase Energy$	identity	Enphase solar microinverter / gateway	INFO	IEEE,HUNT
+mac_vendor	^Sungrow Power Supply	identity	Sungrow solar inverter	INFO	IEEE,HUNT	top AU rooftop solar inverter
+mac_vendor	^GoodWe Technologies	identity	GoodWe solar inverter	INFO	IEEE,HUNT	top AU rooftop solar inverter
+mac_vendor	^SolarEdge Technologies$	identity	SolarEdge solar inverter	INFO	IEEE,HUNT
+mac_vendor	^Edmi$	identity	EDMI utility smart meter	INFO	IEEE,HUNT	Australian electricity smart meter
+mac_vendor	^EDMI Europe Ltd$	identity	EDMI utility smart meter	INFO	IEEE,HUNT
+mac_vendor	^Landis\+Gyr	identity	Landis+Gyr utility smart meter	INFO	IEEE,HUNT	AU/NZ electricity smart meter
+# Extra AU & global-in-AU consumer, audio, vehicle, marine & HVAC devices
+ble_cid	0x0A7D	identity	RØDE microphone / audio device	INFO	SIG,HUNT	Sydney AU (Freedman Electronics)
+ble_cid	0x0533	identity	Nura headphones	INFO	SIG,HUNT	Melbourne AU
+ble_svc16	0xFC8F	identity	Bose audio device	INFO	SIG,HUNT
+ble_svc16	0xFDD2	identity	Bose audio device	INFO	SIG,HUNT
+ble_svc16	0xFC6A	identity	Sonos speaker	INFO	SIG,HUNT
+ble_svc16	0xFC6B	identity	Sonos speaker	INFO	SIG,HUNT
+ble_svc16	0xFC39	identity	Harman / JBL audio device	INFO	SIG,HUNT
+ble_svc16	0xFC69	identity	Harman / JBL audio device	INFO	SIG,HUNT
+ble_svc16	0xFC7E	identity	Harman / JBL audio device	INFO	SIG,HUNT
+ble_svc16	0xFDDF	identity	Harman / JBL audio device	INFO	SIG,HUNT
+ble_svc16	0xFCE1	identity	Sony audio / device	INFO	SIG,HUNT
+ble_svc16	0xFD2A	identity	Sony audio / device	INFO	SIG,HUNT
+ble_svc16	0xFD82	identity	Sony audio / device	INFO	SIG,HUNT
+ble_svc16	0xFDCE	identity	Sennheiser audio device	INFO	SIG,HUNT
+ble_svc16	0xFD04	identity	Shure microphone / audio	INFO	SIG,HUNT
+ble_svc16	0xFC55	identity	BYD vehicle BLE	INFO	SIG,HUNT	popular AU EV
+ble_svc16	0xFC31	identity	Ford vehicle BLE	INFO	SIG,HUNT
+ble_svc16	0xFCB0	identity	Ford vehicle BLE	INFO	SIG,HUNT
+ble_svc16	0xFD93	identity	BMW vehicle BLE	INFO	SIG,HUNT
+ble_svc16	0xFE4C	identity	Volkswagen vehicle BLE	INFO	SIG,HUNT
+ble_svc16	0xFC63	identity	Volvo vehicle BLE	INFO	SIG,HUNT
+ble_svc16	0xFC64	identity	Volvo vehicle BLE	INFO	SIG,HUNT
+ble_svc16	0xFD57	identity	Volvo vehicle BLE	INFO	SIG,HUNT
+ble_svc16	0xFD58	identity	Volvo vehicle BLE	INFO	SIG,HUNT
+ble_svc16	0xFC92	identity	Furuno marine radar / chartplotter	INFO	SIG,HUNT
+ble_cid	0x0D3B	identity	Lone Star Marine winch / controller	INFO	SIG,HUNT	Melbourne AU marine
+ble_cid	0x0DE0	identity	Knog bike light / Scout alarm	INFO	SIG,HUNT	Melbourne AU cycling lights & Find My
+ble_cid	0x0955	identity	Breville kitchen appliance	INFO	SIG,HUNT	Sydney AU
+ble_cid	0x0E65	identity	Daikin air conditioner	INFO	SIG,HUNT	major AU split-system HVAC
+ble_cid	0x0014	identity	Mitsubishi Electric air conditioner	INFO	SIG,HUNT
+ble_svc16	0xFC34	identity	Mitsubishi Electric HVAC / device	INFO	SIG,HUNT
+ble_svc16	0xFC45	identity	Mitsubishi Electric HVAC / device	INFO	SIG,HUNT
+ble_cid	0x02EA	identity	Fujitsu air conditioner	INFO	SIG,HUNT
+ble_cid	0x0C81	identity	Carrier air conditioner	INFO	SIG,HUNT
+ble_cid	0x0D23	identity	Gree air conditioner	INFO	SIG,HUNT
+ble_svc16	0xFD24	identity	Midea smart appliance / HVAC	INFO	SIG,HUNT
+ble_svc16	0xFD25	identity	Midea smart appliance / HVAC	INFO	SIG,HUNT
+ble_svc16	0xFD54	identity	Haier / Fisher & Paykel appliance	INFO	SIG,HUNT
+ble_svc16	0xFC76	identity	Weber smart BBQ thermometer	INFO	SIG,HUNT
+ble_cid	0x05C8	identity	Somfy motorised blinds / shutters	INFO	SIG,HUNT
+ble_cid	0x0BE6	identity	Puratap water filter sensor	INFO	SIG,HUNT	Adelaide AU
+ble_cid	0x0E12	identity	Clever Logger cold-chain sensor	INFO	SIG,HUNT	Sydney AU temperature logger
+ble_cid	0x0D0F	identity	Timebirds workout timer	INFO	SIG,HUNT	Melbourne AU
+ble_cid	0x104E	identity	LSC Control stage lighting	INFO	SIG,HUNT	Melbourne AU
+ble_cid	0x0638	identity	LX Solutions IoT tracker / sensor	INFO	SIG,HUNT	Sydney AU
+ble_svc16	0xFDD4	identity	LX Solutions IoT tracker / sensor	INFO	SIG,HUNT
+ble_cid	0x0566	identity	CORE Transport cargo tracker	INFO	SIG,HUNT	NZ/AU logistics
+ble_svc16	0xFE05	identity	CORE Transport cargo tracker	INFO	SIG,HUNT
+# Venue analytics beacons, BLE location arrays & pro pocket audio recorders (INFO context)
+ble_cid	0x008C	identity	Gimbal proximity tracking beacon	INFO	SIG,HUNT
+ble_svc16	0xFEFC	identity	Gimbal proximity tracking beacon	INFO	SIG,HUNT
+ble_svc16	0xFEFD	identity	Gimbal proximity tracking beacon	INFO	SIG,HUNT
+mac_vendor	^Gimbal, Inc$	identity	Gimbal proximity tracking beacon	INFO	IEEE,HUNT
+ble_cid	0x0118	identity	Radius Networks proximity beacon	INFO	SIG,HUNT
+ble_svc16	0xFE6A	identity	Kontakt.io proximity beacon	INFO	SIG,HUNT
+mac_vendor	^Kontakt Micro-Location	identity	Kontakt.io proximity beacon	INFO	IEEE,HUNT
+ble_cid	0x0542	identity	Juniper Mist BLE location array AP	INFO	SIG,HUNT
+mac_vendor	^Mist Systems, Inc\.$	identity	Juniper Mist BLE location array AP	INFO	IEEE,HUNT
+ble_cid	0x06BA	identity	Beaconzone BLE beacon	INFO	SIG,HUNT
+ble_cid	0x06A0	identity	OBIQ Location BLE tracker	INFO	SIG,HUNT
+ble_cid	0x0C9C	identity	Sunstone-RTLS UWB tracker	INFO	SIG,HUNT
+ble_cid	0x043F	identity	Tentacle Sync Track E pocket audio recorder	INFO	SIG,HUNT
+ble_svc16	0xFDAC	identity	Tentacle Sync Track E pocket audio recorder	INFO	SIG,HUNT
+ble_cid	0x0EBE	identity	Deity PR-2 pocket audio recorder / wireless mic	INFO	SIG,HUNT
+ble_cid	0x0B38	identity	Wisycom RF wireless bodypack mic	INFO	SIG,HUNT
+ble_cid	0x0C77	identity	TEAC / Tascam pocket audio recorder	INFO	SIG,HUNT
+mac_vendor	^Sound Devices, LLC$	identity	Sound Devices A20-Mini wireless recorder	INFO	IEEE,HUNT
+mac_vendor	^Lectrosonics, Inc\.$	identity	Lectrosonics RF wireless bodypack mic	INFO	IEEE,HUNT
+# Household items — kitchen, appliances, cleaning, HVAC, lighting, garden/pool, pet, baby, bedding & home office (INFO only)
+ble_cid	0x0BC1	identity	Miele smart home appliance	INFO	SIG,HUNT
+mac_vendor	^Miele & Cie\. KG$	identity	Miele smart home appliance	INFO	IEEE,HUNT
+ble_cid	0x01CF	identity	BSH (Bosch / Siemens / Neff) smart appliance	INFO	SIG,HUNT
+mac_vendor	^BSH Hausgeräte GmbH$	identity	BSH (Bosch / Siemens / Neff) smart appliance	INFO	IEEE,HUNT
+ble_cid	0x0705	identity	Electrolux / Westinghouse smart appliance	INFO	SIG,HUNT
+mac_vendor	^Electrolux$	identity	Electrolux / Westinghouse smart appliance	INFO	IEEE,HUNT
+ble_cid	0x0DB2	identity	Whirlpool / KitchenAid smart appliance	INFO	SIG,HUNT
+mac_vendor	^Whirlpool Corporation$	identity	Whirlpool / KitchenAid smart appliance	INFO	IEEE,HUNT
+ble_cid	0x0929	identity	Haier / Fisher & Paykel smart appliance	INFO	SIG,HUNT
+mac_vendor	^Fisher & Paykel Production$	identity	Fisher & Paykel household appliance	INFO	IEEE,HUNT	AU/NZ kitchen & laundry appliances
+mac_vendor	^Haier$	identity	Haier household appliance	INFO	IEEE,HUNT
+mac_vendor	^Haier Group Technologies Ltd$	identity	Haier household appliance	INFO	IEEE,HUNT
+ble_cid	0x10D9	identity	Liebherr smart fridge / freezer	INFO	SIG,HUNT
+mac_vendor	^Liebherr - Elektronik GmbH$	identity	Liebherr smart fridge / freezer	INFO	IEEE,HUNT
+ble_cid	0x0C4F	identity	SharkNinja kitchen appliance / robot vacuum	INFO	SIG,HUNT
+ble_svc16	0xFCBB	identity	SharkNinja kitchen appliance / robot vacuum	INFO	SIG,HUNT
+mac_vendor	^SharkNinja	identity	SharkNinja kitchen appliance / robot vacuum	INFO	IEEE,HUNT
+ble_cid	0x086E	identity	Vorwerk Thermomix / Kobold appliance	INFO	SIG,HUNT
+ble_cid	0x0225	identity	Nespresso smart coffee machine	INFO	SIG,HUNT
+ble_cid	0x0C25	identity	JURA smart espresso machine	INFO	SIG,HUNT
+ble_cid	0x0DF2	identity	Weber smart BBQ / Connect	INFO	SIG,HUNT
+mac_vendor	^Weber-Stephen Products LLC$	identity	Weber smart BBQ / Connect	INFO	IEEE,HUNT
+ble_svc128	ada7590f-2e6d-469e-8f7b-1822b386a5e9	identity	Weber iGrill smart BBQ thermometer	INFO	HUNT
+ble_cid	0x037B	identity	MEATER wireless meat thermometer	INFO	SIG,HUNT
+ble_svc128	a75cc7fc-c956-488f-ac2a-2dbc08b63a04	identity	MEATER wireless meat thermometer	INFO	HUNT
+ble_cid	0x05D0	identity	Anova sous-vide smart cooker	INFO	SIG,HUNT
+ble_cid	0x03F1	identity	Hestan Cue smart cookware	INFO	SIG,HUNT
+ble_cid	0x0D50	identity	Fotile smart kitchen rangehood / cooktop	INFO	SIG,HUNT
+ble_svc16	0xFC84	identity	Fotile smart kitchen rangehood / cooktop	INFO	SIG,HUNT
+mac_vendor	^iRobot Corporation$	identity	iRobot Roomba robot vacuum	INFO	IEEE,HUNT
+mac_vendor	^Beijing Roborock Technology	identity	Roborock robot vacuum	INFO	IEEE,HUNT
+mac_vendor	^Dreame Technology \(Suzhou\) Limited$	identity	Dreame robot vacuum	INFO	IEEE,HUNT
+mac_vendor	^Dyson Limited$	identity	Dyson air purifier / vacuum / fan	INFO	IEEE,HUNT
+ble_cid	0x02B9	identity	Rinnai hot water / aircon system	INFO	SIG,HUNT	AU hot water & climate
+mac_vendor	^Rinnai$	identity	Rinnai hot water / aircon system	INFO	IEEE,HUNT
+ble_cid	0x0C56	identity	Rheem hot water system	INFO	SIG,HUNT
+mac_vendor	^Rheem Australia Pty Ltd$	identity	Rheem AU hot water system	INFO	IEEE,HUNT	Australian hot water systems
+ble_cid	0x06A8	identity	Midea smart aircon / appliance	INFO	SIG,HUNT
+mac_vendor	^Midea Group Co\., Ltd\.$	identity	Midea smart aircon / appliance	INFO	IEEE,HUNT
+mac_vendor	^Daikin	identity	Daikin split-system air conditioner	INFO	IEEE,HUNT
+mac_vendor	^Gree Electric Appliances	identity	Gree air conditioner	INFO	IEEE,HUNT
+mac_vendor	^Mitsubishi Electric Corporation$	identity	Mitsubishi Electric air conditioner	INFO	IEEE,HUNT
+ble_cid	0x0B01	identity	Resideo / Honeywell Home thermostat	INFO	SIG,HUNT
+ble_svc16	0xFEAF	identity	Google Nest smart home device	INFO	SIG,HUNT
+ble_svc16	0xFEB0	identity	Google Nest smart home device	INFO	SIG,HUNT
+mac_vendor	^ecobee inc$	identity	ecobee smart thermostat	INFO	IEEE,HUNT
+mac_vendor	^tado GmbH$	identity	tado smart thermostat	INFO	IEEE,HUNT
+mac_vendor	^Netatmo$	identity	Netatmo smart home weather / sensor	INFO	IEEE,HUNT
+ble_cid	0x060A	identity	IQAir smart air purifier / monitor	INFO	SIG,HUNT
+ble_cid	0x060E	identity	Blueair smart air purifier	INFO	SIG,HUNT
+ble_svc16	0xFE4F	identity	Molekule smart air purifier	INFO	SIG,HUNT
+ble_cid	0x060F	identity	Signify / Philips Hue & WiZ lighting	INFO	SIG,HUNT
+ble_svc16	0xFD8A	identity	Signify / Philips Hue smart light	INFO	SIG,HUNT
+ble_svc16	0xFE0F	identity	Philips Hue smart light	INFO	SIG,HUNT
+ble_svc16	0xFE4B	identity	Signify / Philips Hue smart light	INFO	SIG,HUNT
+mac_vendor	^Signify B\.V\.$	identity	Signify / Philips Hue smart bridge	INFO	IEEE,HUNT
+ble_cid	0x080B	identity	Nanoleaf smart lighting	INFO	SIG,HUNT
+mac_vendor	^Nanoleaf$	identity	Nanoleaf smart lighting	INFO	IEEE,HUNT
+mac_vendor	^Shenzhen Intellirocks Tech	identity	Govee smart lighting / home sensor	INFO	IEEE,HUNT
+ble_cid	0x0B27	identity	Aqara / Lumi smart home hub / sensor	INFO	SIG,HUNT
+ble_svc16	0xFCB9	identity	Aqara / Lumi smart home sensor	INFO	SIG,HUNT
+mac_vendor	^Lumi United Technology	identity	Aqara / Lumi smart home hub	INFO	IEEE,HUNT
+mac_vendor	^Woan Technology \(Shenzhen\)	identity	SwitchBot smart home device	INFO	IEEE,HUNT
+mac_vendor	^Shelly Europe LTD$	identity	Shelly smart relay / plug	INFO	IEEE,HUNT
+ble_svc16	0xFD50	identity	Tuya smart home device	INFO	SIG,HUNT
+ble_cid	0x0820	identity	Brilliant smart home wall controller	INFO	SIG,HUNT
+ble_cid	0x04DE	identity	Lutron smart dimmer / blinds	INFO	SIG,HUNT
+mac_vendor	^Lutron Electronics Co\., Inc\.$	identity	Lutron smart dimmer / bridge	INFO	IEEE,HUNT
+ble_cid	0x05BC	identity	Leviton smart switch / outlet	INFO	SIG,HUNT
+mac_vendor	^Somfy$	identity	Somfy motorised blinds / shutters	INFO	IEEE,HUNT
+ble_cid	0x0819	identity	Hunter Douglas smart blinds	INFO	SIG,HUNT
+ble_svc16	0xFDC0	identity	Hunter Douglas smart blinds	INFO	SIG,HUNT
+ble_svc16	0xFDC1	identity	Hunter Douglas smart blinds	INFO	SIG,HUNT
+mac_vendor	^Hunter Douglas$	identity	Hunter Douglas smart blinds	INFO	IEEE,HUNT
+ble_cid	0x0FBB	identity	Rollease Acmeda Automate smart blinds	INFO	SIG,HUNT	popular AU motorised blinds
+ble_cid	0x0F4E	identity	Dooya motorised blinds / curtains	INFO	SIG,HUNT
+ble_cid	0x0596	identity	My Smart Blinds motorised blinds	INFO	SIG,HUNT
+ble_cid	0x06E7	identity	VELUX smart roof window / blind	INFO	SIG,HUNT
+ble_cid	0x050C	identity	OSRAM smart lighting	INFO	SIG,HUNT
+ble_svc16	0xFDFF	identity	OSRAM smart lighting	INFO	SIG,HUNT
+ble_cid	0x052E	identity	LEDVANCE smart lighting	INFO	SIG,HUNT
+ble_cid	0x08B4	identity	Sengled smart light bulb	INFO	SIG,HUNT
+ble_cid	0x03C3	identity	Casambi BLE mesh lighting	INFO	SIG,HUNT
+ble_svc16	0xFE4D	identity	Casambi BLE mesh lighting	INFO	SIG,HUNT
+ble_cid	0x0527	identity	JUNG smart wall switch / home control	INFO	SIG,HUNT
+ble_cid	0x0584	identity	Gira smart wall switch / home control	INFO	SIG,HUNT
+ble_svc16	0xFDC9	identity	Busch-Jaeger smart wall switch	INFO	SIG,HUNT
+ble_cid	0x04BA	identity	Crestron whole-home automation	INFO	SIG,HUNT
+ble_cid	0x01D9	identity	Savant smart home controller	INFO	SIG,HUNT
+ble_svc16	0xFEA8	identity	Savant smart home controller	INFO	SIG,HUNT
+ble_svc16	0xFEA9	identity	Savant smart home controller	INFO	SIG,HUNT
+ble_cid	0x0346	identity	Acuity Brands smart lighting	INFO	SIG,HUNT
+ble_cid	0x07A5	identity	RAB smart lighting	INFO	SIG,HUNT
+ble_cid	0x0539	identity	OPPLE smart lighting	INFO	SIG,HUNT
+mac_vendor	^Whisker Labs - Ting$	identity	Ting home electrical fire sensor	INFO	IEEE,HUNT
+mac_vendor	^BQT Solutions \(Australia\)Pty Ltd$	identity	BQT Solutions AU access reader	INFO	IEEE,HUNT
+ble_cid	0x0374	identity	Holman Industries AU smart garden tap / weather	INFO	SIG,HUNT	Perth AU / Bunnings smart irrigation
+ble_cid	0x0D1B	identity	Rachio smart sprinkler controller	INFO	SIG,HUNT
+ble_cid	0x0D95	identity	Hunter Industries Hydrawise irrigation	INFO	SIG,HUNT
+ble_cid	0x0893	identity	Maytronics Dolphin robotic pool cleaner	INFO	SIG,HUNT
+mac_vendor	^Maytronics Ltd\.$	identity	Maytronics Dolphin robotic pool cleaner	INFO	IEEE,HUNT
+ble_cid	0x0CEA	identity	Hayward smart pool controller	INFO	SIG,HUNT
+ble_svc16	0xFCA5	identity	Hayward smart pool controller	INFO	SIG,HUNT
+ble_cid	0x0C0A	identity	Whisker Litter-Robot smart litter box	INFO	SIG,HUNT
+ble_cid	0x01FE	identity	PetSafe / Radio Systems smart pet feeder / door	INFO	SIG,HUNT
+ble_cid	0x0236	identity	PitPat dog activity / GPS collar	INFO	SIG,HUNT
+ble_cid	0x1147	identity	Purina Petivity smart pet monitor	INFO	SIG,HUNT
+ble_cid	0x05DC	identity	Petronics robotic pet toy	INFO	SIG,HUNT
+ble_cid	0x01CB	identity	Fetch My Pet smart pet collar	INFO	SIG,HUNT
+ble_cid	0x0A69	identity	Happiest Baby SNOO smart bassinet	INFO	SIG,HUNT
+ble_cid	0x0434	identity	Hatch Baby Rest smart sound machine	INFO	SIG,HUNT
+ble_cid	0x03A6	identity	Medela smart breast pump	INFO	SIG,HUNT
+ble_cid	0x0538	identity	Medela smart breast pump	INFO	SIG,HUNT
+ble_cid	0x1142	identity	Eight Sleep Pod smart mattress	INFO	SIG,HUNT
+ble_svc16	0xFC1F	identity	Eight Sleep Pod smart mattress	INFO	SIG,HUNT
+mac_vendor	^Eight Sleep$	identity	Eight Sleep Pod smart mattress	INFO	IEEE,HUNT
+mac_vendor	^Sleep Number$	identity	Sleep Number smart bed	INFO	IEEE,HUNT
+ble_cid	0x10CF	identity	Tempur-Pedic smart adjustable bed	INFO	SIG,HUNT
+ble_cid	0x00A4	identity	LINAK adjustable bed / standing desk	INFO	SIG,HUNT
+ble_cid	0x066B	identity	DewertOkin adjustable bed / recliner	INFO	SIG,HUNT
+ble_cid	0x0A8F	identity	TOTO Washlet smart toilet / bidet	INFO	SIG,HUNT
+ble_svc16	0xFCCB	identity	TOTO Washlet smart toilet / bidet	INFO	SIG,HUNT
+ble_cid	0x0594	identity	Kohler smart bathroom / shower fixture	INFO	SIG,HUNT
+ble_cid	0x038A	identity	Kohler Mira smart digital shower	INFO	SIG,HUNT
+ble_cid	0x0DF5	identity	Delta Faucet smart tap / kitchen faucet	INFO	SIG,HUNT
+ble_svc16	0xFE0C	identity	Oral-B / Procter & Gamble toothbrush	INFO	SIG,HUNT
+ble_svc16	0xFE0D	identity	Oral-B / Procter & Gamble toothbrush	INFO	SIG,HUNT
+ble_cid	0x01DD	identity	Philips Sonicare / personal care device	INFO	SIG,HUNT
+mac_vendor	^Peloton Interactive, Inc$	identity	Peloton smart exercise bike / treadmill	INFO	IEEE,HUNT
+ble_cid	0x01A5	identity	iFIT / NordicTrack home fitness equipment	INFO	SIG,HUNT
+ble_cid	0x0689	identity	Tacx smart indoor bike trainer	INFO	SIG,HUNT
+ble_svc16	0xFC82	identity	Zwift smart indoor trainer / hub	INFO	SIG,HUNT
+ble_cid	0x0755	identity	Brother printer / sewing machine	INFO	SIG,HUNT
+mac_vendor	^Brother Industries, LTD\.$	identity	Brother printer / label maker	INFO	IEEE,HUNT
+ble_cid	0x0040	identity	Epson printer / projector	INFO	SIG,HUNT
+ble_cid	0x01A9	identity	Canon printer / camera	INFO	SIG,HUNT
+ble_cid	0x025D	identity	Lexmark home / office printer	INFO	SIG,HUNT
+ble_cid	0x065F	identity	Ricoh office printer / copier	INFO	SIG,HUNT
+ble_cid	0x05ED	identity	Fuji Xerox printer / copier	INFO	SIG,HUNT
+ble_cid	0x0792	identity	Cricut smart craft cutting machine	INFO	SIG,HUNT
+mac_vendor	^Cricut Inc\.$	identity	Cricut smart craft cutting machine	INFO	IEEE,HUNT
+mac_vendor	^Prusa Research s\.r\.o\.$	identity	Prusa 3D printer	INFO	IEEE,HUNT
+mac_vendor	^Synology Incorporated$	identity	Synology home NAS storage	INFO	IEEE,HUNT
+mac_vendor	^QNAP Systems, Inc\.$	identity	QNAP home NAS storage	INFO	IEEE,HUNT
+ble_cid	0x0867	identity	Western Digital My Cloud / storage	INFO	SIG,HUNT
+mac_vendor	^Space Exploration Technologies$	identity	Starlink satellite Wi-Fi router	INFO	IEEE,HUNT
+ble_cid	0x094F	identity	MikroTik Wi-Fi router / AP	INFO	SIG,HUNT
+ble_cid	0x001F	identity	AVM FRITZ!Box home router	INFO	SIG,HUNT
+mac_vendor	^DrayTek Corp\.$	identity	DrayTek home / SMB router	INFO	IEEE,HUNT
+ble_cid	0x0FA6	identity	Ugreen NAS / charging hub	INFO	SIG,HUNT
+ble_svc16	0xFE07	identity	Sonos wireless home speaker	INFO	SIG,HUNT
+mac_vendor	^Sonos, Inc\.$	identity	Sonos wireless home speaker	INFO	IEEE,HUNT
+mac_vendor	^Sonos Inc\.$	identity	Sonos wireless home speaker	INFO	IEEE,HUNT
+mac_vendor	^Sound United LLC$	identity	Denon / Marantz AV receiver	INFO	IEEE,HUNT
+ble_cid	0x0A2A	identity	Yamaha AV receiver / MusicCast speaker	INFO	SIG,HUNT
+mac_vendor	^Yamaha Corporation$	identity	Yamaha AV receiver / MusicCast speaker	INFO	IEEE,HUNT
+ble_cid	0x062F	identity	Onkyo AV receiver / home theatre	INFO	SIG,HUNT
+ble_cid	0x0150	identity	Pioneer home theatre / audio	INFO	SIG,HUNT
+ble_cid	0x07FA	identity	Klipsch home speaker / soundbar	INFO	SIG,HUNT
+ble_cid	0x0258	identity	Devialet wireless home speaker	INFO	SIG,HUNT
+ble_cid	0x014A	identity	Tivoli Audio home radio / speaker	INFO	SIG,HUNT
+mac_vendor	^Bang & Olufsen A/S$	identity	Bang & Olufsen home speaker / TV	INFO	IEEE,HUNT
+ble_cid	0x0E59	identity	Loewe smart TV / audio	INFO	SIG,HUNT
+ble_cid	0x0381	identity	Sharp TV / household appliance	INFO	SIG,HUNT
+ble_cid	0x003A	identity	Panasonic TV / household appliance	INFO	SIG,HUNT
+ble_svc16	0xFD15	identity	Panasonic TV / household appliance	INFO	SIG,HUNT
+ble_svc16	0xFD49	identity	Panasonic TV / household appliance	INFO	SIG,HUNT
+ble_cid	0x0004	identity	Toshiba TV / household appliance	INFO	SIG,HUNT
+ble_svc16	0xFCBD	identity	Toshiba TV / household appliance	INFO	SIG,HUNT
+ble_svc16	0xFC52	identity	LG TV / ThinQ household appliance	INFO	SIG,HUNT
+ble_svc16	0xFC79	identity	LG TV / ThinQ household appliance	INFO	SIG,HUNT
+ble_svc16	0xFD31	identity	LG TV / ThinQ household appliance	INFO	SIG,HUNT
+ble_cid	0x0BC6	identity	TCL smart TV / household appliance	INFO	SIG,HUNT
+mac_vendor	^Hisense Home Appliances Group	identity	Hisense smart TV / fridge / aircon	INFO	IEEE,HUNT
+mac_vendor	^Tempo Australia Pty Ltd$	identity	Tempo AU (Aldi Bauhn / Stirling) appliance	INFO	IEEE,HUNT
+mac_vendor	^TEAC Australia Pty Ltd\.$	identity	TEAC Australia TV / audio	INFO	IEEE,HUNT
+# --- QLD / Australian Police & Roadside Enforcement (passive receive-only) ---
+ble_name	^(alcolizer|le5[ _-]?[0-9a-z])	police	Alcolizer LE5 police breathalyser	ALERT	HUNT	AU police BLE roadside breathalyser
+ble_name	^(kustom[ _-]?sig|stalker[ _-]?radar|prolaser)	police	Kustom / Stalker police traffic radar	ALERT	HUNT	Police speed radar / lidar BLE link
+ble_name	^(poliscan|vitronic)	alpr_camera	Vitronic Poliscan speed / ANPR camera	ALERT	HUNT	AU roadside laser speed & ANPR enforcement trailer
+wifi_ssid	^(poliscan|vitronic)	alpr_camera	Vitronic Poliscan enforcement camera Wi-Fi	ALERT	HUNT
+ble_name	^(sensys[ _-]?gatso|gatso[ _-])	alpr_camera	Sensys Gatso traffic enforcement camera	ALERT	HUNT
+ble_name	^(redflex|verra[ _-]?mob)	alpr_camera	Redflex / Verra Mobility enforcement camera	ALERT	HUNT
+ble_name	^hazard[ _-]sys	emergency_vehicle	Hazard Systems AU lightbar / siren	ALERT	HUNT	Australian emergency vehicle lighting controller
+# --- Expanded Bluetooth Fingerprinting DB (SIG-validated everyday identity across all categories) ---
+# Phones & tablets
+ble_cid	0x0CCB	identity	Nothing phone / Ear audio	INFO	SIG,HUNT
+ble_cid	0x072F	identity	OnePlus phone / accessory	INFO	SIG,HUNT
+ble_cid	0x079A	identity	OPPO phone / accessory	INFO	SIG,HUNT
+ble_svc16	0xFD70	identity	OPPO phone / accessory	INFO	SIG,HUNT
+ble_cid	0x0837	identity	vivo phone / accessory	INFO	SIG,HUNT
+ble_cid	0x08A4	identity	Realme phone / accessory	INFO	SIG,HUNT
+ble_cid	0x027D	identity	Huawei phone / wearable	INFO	SIG,HUNT
+ble_svc16	0xFE86	identity	Huawei phone / wearable	INFO	SIG,HUNT
+ble_svc16	0xFE35	identity	Huawei phone / wearable	INFO	SIG,HUNT
+ble_svc16	0xFE36	identity	Huawei phone / wearable	INFO	SIG,HUNT
+ble_svc16	0xFDEE	identity	Huawei phone / wearable	INFO	SIG,HUNT
+ble_cid	0x09C6	identity	Honor phone / wearable	INFO	SIG,HUNT
+ble_svc16	0xFCF7	identity	Honor phone / wearable	INFO	SIG,HUNT
+ble_svc16	0xFCF8	identity	Honor phone / wearable	INFO	SIG,HUNT
+ble_cid	0x10CA	identity	Fairphone smartphone	INFO	SIG,HUNT
+ble_svc16	0xFC7C	identity	Motorola Mobility phone / Moto Tag	INFO	SIG,HUNT
+ble_svc16	0xFEAB	identity	Nokia phone / accessory	INFO	SIG,HUNT
+ble_svc16	0xFEAC	identity	Nokia phone / accessory	INFO	SIG,HUNT
+ble_svc16	0xFEAD	identity	Nokia phone / accessory	INFO	SIG,HUNT
+ble_svc16	0xFEAE	identity	Nokia phone / accessory	INFO	SIG,HUNT
+# Computers, peripherals & networking
+ble_cid	0x02C5	identity	Lenovo PC / tablet	INFO	SIG,HUNT
+ble_svc16	0xFC9D	identity	Lenovo PC / tablet	INFO	SIG,HUNT
+ble_cid	0x041E	identity	Dell PC / monitor	INFO	SIG,HUNT
+ble_svc16	0xFC9E	identity	Dell PC / monitor	INFO	SIG,HUNT
+ble_cid	0x0E41	identity	ASUS PC / ROG device	INFO	SIG,HUNT
+ble_cid	0x10D1	identity	Acer PC / accessory	INFO	SIG,HUNT
+ble_svc16	0xFC4C	identity	HP printer / PC	INFO	SIG,HUNT
+ble_svc16	0xFCC3	identity	HP printer / PC	INFO	SIG,HUNT
+ble_svc16	0xFDB4	identity	HP printer / PC	INFO	SIG,HUNT
+ble_cid	0x0446	identity	NETGEAR router / mesh AP	INFO	SIG,HUNT
+ble_cid	0x0BEE	identity	Linksys router / mesh AP	INFO	SIG,HUNT
+ble_cid	0x021B	identity	Cisco network device	INFO	SIG,HUNT
+# Audio
+ble_cid	0x0CAC	identity	Shokz bone-conduction headphones	INFO	SIG,HUNT
+ble_svc16	0xFC4A	identity	Shokz bone-conduction headphones	INFO	SIG,HUNT
+ble_svc16	0xFCCD	identity	Marshall headphones / speaker	INFO	SIG,HUNT
+ble_cid	0x07E0	identity	Edifier headphones / speaker	INFO	SIG,HUNT
+ble_cid	0x00CC	identity	Beats audio	INFO	SIG,HUNT
+ble_cid	0x00D9	identity	Turtle Beach gaming headset	INFO	SIG,HUNT
+# Wearables & fitness
+ble_svc16	0xFDB0	identity	Oura smart ring	INFO	SIG,HUNT
+ble_svc16	0xFDB1	identity	Oura smart ring	INFO	SIG,HUNT
+ble_cid	0x0E7B	identity	Circular smart ring	INFO	SIG,HUNT
+ble_cid	0x0364	identity	Favero Assioma cycling power meter	INFO	SIG,HUNT
+# Input & gaming
+ble_cid	0x0A82	identity	Corsair gaming peripheral	INFO	SIG,HUNT
+ble_svc16	0xFD65	identity	Razer gaming peripheral	INFO	SIG,HUNT
+ble_svc16	0xFD72	identity	Logitech peripheral	INFO	SIG,HUNT
+ble_cid	0x057F	identity	SCUF gaming controller	INFO	SIG,HUNT
+# TV & media
+ble_cid	0x00C4	identity	LG smart TV / ThinQ device	INFO	SIG,HUNT
+# Smart home & appliances
+ble_cid	0x0B11	identity	ThermoWorks smart thermometer	INFO	SIG,HUNT
+ble_cid	0x02A6	identity	Bosch smart home / power tool	INFO	SIG,HUNT
+ble_svc16	0xFE02	identity	Bosch smart home / power tool	INFO	SIG,HUNT
+ble_svc16	0xFDE8	identity	Bosch smart home / power tool	INFO	SIG,HUNT
+ble_svc16	0xFC46	identity	Xiaomi smart-home device	INFO	SIG,HUNT
+ble_svc16	0xFC66	identity	Xiaomi smart-home device	INFO	SIG,HUNT
+ble_svc16	0xFC75	identity	Xiaomi smart-home device	INFO	SIG,HUNT
+ble_svc16	0xFCC0	identity	Xiaomi smart-home device	INFO	SIG,HUNT
+ble_svc16	0xFD2D	identity	Xiaomi smart-home device	INFO	SIG,HUNT
+ble_svc16	0xFCDC	identity	Amazon / Echo smart device	INFO	SIG,HUNT
+ble_svc16	0xFD41	identity	Amazon Lab126 smart device	INFO	SIG,HUNT
+ble_svc16	0xFE00	identity	Amazon / Echo smart device	INFO	SIG,HUNT
+ble_svc16	0xFE15	identity	Amazon / Echo smart device	INFO	SIG,HUNT
+# Solar & energy
+ble_cid	0x10AA	identity	Sigenergy solar / home battery	INFO	SIG,HUNT
+# Health & medical
+ble_svc16	0xFC83	identity	iHealth medical monitor	INFO	SIG,HUNT
+ble_cid	0x0F75	identity	Senseonics Eversense CGM	INFO	SIG,HUNT
+ble_cid	0x0CDC	identity	Ypsomed insulin pump	INFO	SIG,HUNT
+# Locks & access control
+ble_cid	0x0356	identity	Kwikset / Spectrum Brands smart lock	INFO	SIG,HUNT
+ble_svc16	0xFEA4	identity	Paxton access control	INFO	SIG,HUNT
+ble_svc16	0xFD5E	identity	Tapkey mobile access lock	INFO	SIG,HUNT
+ble_svc16	0xFD23	identity	DOM electronic lock	INFO	SIG,HUNT
+ble_svc16	0xFC37	identity	TANlock electronic rack lock	INFO	SIG,HUNT
+# Retail & POS
+ble_cid	0x0721	identity	Clover POS terminal	INFO	SIG,HUNT
+ble_svc16	0xFEBD	identity	Clover POS terminal	INFO	SIG,HUNT
+ble_svc16	0xFDBD	identity	Clover POS terminal	INFO	SIG,HUNT
+ble_svc16	0xFD6B	identity	rapitag smart retail security tag	INFO	SIG,HUNT
+# Tools & trade
+ble_cid	0x0695	identity	HiKOKI / Koki power tool	INFO	SIG,HUNT
+ble_cid	0x04DF	identity	Emerson / RIDGID trade tool	INFO	SIG,HUNT
+ble_svc16	0xFE20	identity	Emerson / RIDGID trade tool	INFO	SIG,HUNT
+ble_svc16	0xFDBC	identity	Emerson / RIDGID trade tool	INFO	SIG,HUNT
+ble_svc16	0xFD6A	identity	Emerson / RIDGID trade tool	INFO	SIG,HUNT
+# Vehicles, bikes, marine & asset trackers
+ble_cid	0x0F4A	identity	Mitsubishi Motors vehicle	INFO	SIG,HUNT
+ble_cid	0x0CA1	identity	Yamaha Motor vehicle	INFO	SIG,HUNT
+ble_cid	0x1047	identity	Yamaha e-bike system	INFO	SIG,HUNT
+ble_cid	0x0F1F	identity	Segway / Ninebot e-scooter	INFO	SIG,HUNT
+ble_cid	0x0F68	identity	Navico / Lowrance / Simrad marine	INFO	SIG,HUNT
+ble_svc16	0xFE51	identity	SRAM AXS cycling drivetrain	INFO	SIG,HUNT
+ble_svc16	0xFD37	identity	TireCheck TPMS tire sensor	INFO	SIG,HUNT
+ble_svc16	0xFE47	identity	General Motors vehicle	INFO	SIG,HUNT
+ble_cid	0x056F	identity	BikeFinder GPS bike tracker	INFO	SIG,HUNT
+ble_svc16	0xFC25	identity	Trackonomy cargo / parcel tracker	INFO	SIG,HUNT
+
+# --- Verbose expansion: safes/gun safes, shopping centres, retail POS/EAS/vending/elevators/parking, street/4WD/AU (INFO only) ---
+ble_cid	0x0D5A	identity	Gunnebo / Chubbsafes safe / vault lock	INFO	SIG,HUNT	
+ble_cid	0x0F85	identity	TTLock / Sciener smart lock or safe	INFO	SIG,HUNT	
+ble_cid	0x0176	identity	SentriLock real-estate BLE lockbox	INFO	SIG,HUNT	
+ble_cid	0x0608	identity	KeySafe-Cloud smart key safe	INFO	SIG,HUNT	
+ble_cid	0x0F73	identity	Keycafe smart key locker / cabinet	INFO	SIG,HUNT	
+ble_cid	0x0D64	identity	Southco electronic safe / cabinet lock	INFO	SIG,HUNT	
+ble_cid	0x0CC4	identity	ABUS smart padlock / bike lock / alarm	INFO	SIG,HUNT	
+ble_cid	0x02DE	identity	Samsung SDS smart door lock	INFO	SIG,HUNT	
+ble_cid	0x01C8	identity	Danalock / Poly-Control smart lock	INFO	SIG,HUNT	
+ble_cid	0x0869	identity	EVVA AirKey electronic door lock	INFO	SIG,HUNT	
+ble_cid	0x0B3E	identity	ISEO smart cylinder / door lock	INFO	SIG,HUNT	
+ble_cid	0x0543	identity	MIWA commercial / hotel door lock	INFO	SIG,HUNT	
+ble_cid	0x0333	identity	Mul-T-Lock electronic security lock	INFO	SIG,HUNT	
+ble_cid	0x0AC9	identity	Swedlock digital master-key lock	INFO	SIG,HUNT	
+ble_cid	0x0A7C	identity	Waferlock commercial smart lock	INFO	SIG,HUNT	
+ble_cid	0x0A4D	identity	Lockn smart door lock	INFO	SIG,HUNT	
+ble_cid	0x0E63	identity	Last Lock commercial smart lock	INFO	SIG,HUNT	
+ble_cid	0x09A5	identity	SES keyless vault / utility lock	INFO	SIG,HUNT	
+ble_cid	0x055A	identity	Sesame smart door lock	INFO	SIG,HUNT	
+ble_cid	0x0C6F	identity	Parakey BLE mobile access reader	INFO	SIG,HUNT	
+ble_cid	0x02A4	identity	Pacific Lock smart padlock	INFO	SIG,HUNT	
+ble_cid	0x09B4	identity	PentaLock smart bike lock	INFO	SIG,HUNT	
+ble_cid	0x0D38	identity	CycLock smart bike lock	INFO	SIG,HUNT	
+ble_cid	0x0C5A	identity	Lockswitch smart lock	INFO	SIG,HUNT	
+ble_cid	0x0B0E	identity	Minebea vehicle / door access system	INFO	SIG,HUNT	
+ble_cid	0x0F56	identity	Astute Access control reader	INFO	SIG,HUNT	
+ble_cid	0x0EC6	identity	AuthGate BLE access gate controller	INFO	SIG,HUNT	
+ble_cid	0x0EC1	identity	Crossdoor smart door access	INFO	SIG,HUNT	
+ble_cid	0x0ED9	identity	Overhead Door garage opener	INFO	SIG,HUNT	
+ble_cid	0x072B	identity	Bitkey smart door lock	INFO	SIG,HUNT	
+ble_cid	0x08D5	identity	KEYes smart key / lock	INFO	SIG,HUNT	
+ble_cid	0x0F18	identity	iKeyless vehicle / remote keyless module	INFO	SIG,HUNT	
+ble_cid	0x106A	identity	OSKEY smart security lock	INFO	SIG,HUNT	
+ble_cid	0x0BF3	identity	PONE biometric smart lock / access	INFO	SIG,HUNT	
+ble_cid	0x084D	identity	SafePort smart security enclosure	INFO	SIG,HUNT	
+ble_cid	0x0759	identity	InGeek digital car / door key	INFO	SIG,HUNT	
+ble_cid	0x0AB1	identity	InVue retail anti-theft display lock	INFO	SIG,HUNT	
+ble_cid	0x02AB	identity	BBPOS / Stripe EFTPOS card reader	INFO	SIG,HUNT	
+ble_cid	0x00F0	identity	PayPal / Zettle mobile POS reader	INFO	SIG,HUNT	
+ble_cid	0x034F	identity	Heartland payment / POS terminal	INFO	SIG,HUNT	
+ble_cid	0x0044	identity	Socket Mobile retail barcode scanner	INFO	SIG,HUNT	
+ble_cid	0x0D6B	identity	Crane vending / self-checkout validator	INFO	SIG,HUNT	
+ble_cid	0x0794	identity	Coca-Cola smart vending / Freestyle	INFO	SIG,HUNT	
+ble_cid	0x0A33	identity	WMF commercial cafe coffee machine	INFO	SIG,HUNT	
+ble_cid	0x0485	identity	SKIDATA car park gate / ticket kiosk	INFO	SIG,HUNT	
+ble_cid	0x0482	identity	POS Tuning retail shelf display	INFO	SIG,HUNT	
+ble_cid	0x09D1	identity	AblePay payment terminal	INFO	SIG,HUNT	
+ble_cid	0x049F	identity	Popper Pay POS terminal	INFO	SIG,HUNT	
+ble_cid	0x0A39	identity	BlueTicketing transit / venue validator	INFO	SIG,HUNT	
+ble_cid	0x0F89	identity	Storeio retail smart shelf / kiosk	INFO	SIG,HUNT	
+ble_cid	0x10C2	identity	SainStore retail POS / scanner	INFO	SIG,HUNT	
+ble_cid	0x0BFE	identity	Media-Cartec smart shopping trolley	INFO	SIG,HUNT	
+ble_cid	0x00F3	identity	Kent e-paper retail shelf display	INFO	SIG,HUNT	
+ble_cid	0x0D24	identity	Japan Display commercial signage	INFO	SIG,HUNT	
+ble_cid	0x108C	identity	Tiny Displays retail digital sign	INFO	SIG,HUNT	
+ble_cid	0x024C	identity	Blue Clover POS / barcode device	INFO	SIG,HUNT	
+ble_cid	0x10F0	identity	RFID N PRINT AU retail RFID printer	INFO	SIG,HUNT	
+ble_cid	0x06EA	identity	SafeLine elevator emergency intercom	INFO	SIG,HUNT	
+ble_cid	0x0D69	identity	Air Aroma AU retail scent diffuser	INFO	SIG,HUNT	
+ble_cid	0x042F	identity	Danfoss commercial HVAC / chiller	INFO	SIG,HUNT	
+ble_cid	0x0328	identity	Grundfos commercial building / pool pump	INFO	SIG,HUNT	
+ble_cid	0x0602	identity	Geberit commercial smart washroom	INFO	SIG,HUNT	
+ble_cid	0x0438	identity	Helvar commercial building lighting	INFO	SIG,HUNT	
+ble_cid	0x0136	identity	Silvair commercial BLE Mesh lighting	INFO	SIG,HUNT	
+ble_cid	0x0377	identity	Plejd smart dimmer / building lighting	INFO	SIG,HUNT	
+ble_cid	0x035C	identity	Eaton electrical / building power	INFO	SIG,HUNT	
+ble_cid	0x0526	identity	Honeywell commercial BMS / scanner / alarm	INFO	SIG,HUNT	
+ble_cid	0x00B9	identity	Johnson Controls / Tyco building BMS	INFO	SIG,HUNT	
+ble_cid	0x011B	identity	Aruba / HPE enterprise Wi-Fi & BLE AP	INFO	SIG,HUNT	
+ble_cid	0x0A1B	identity	Embrava AU office status / occupancy sensor	INFO	SIG,HUNT	
+ble_cid	0x0EE7	identity	Rickard commercial HVAC diffuser	INFO	SIG,HUNT	
+ble_cid	0x0845	identity	Dometic CFX3 / caravan fridge & RV	INFO	SIG,HUNT	
+ble_cid	0x0A88	identity	PSA Peugeot / Citroën vehicle BLE	INFO	SIG,HUNT	
+ble_cid	0x0B48	identity	NIO electric vehicle BLE	INFO	SIG,HUNT	
+ble_cid	0x0D7E	identity	Daihatsu vehicle BLE	INFO	SIG,HUNT	
+ble_cid	0x0EDE	identity	Sony Honda AFEELA EV BLE	INFO	SIG,HUNT	
+ble_cid	0x10DD	identity	Triumph motorcycle BLE	INFO	SIG,HUNT	
+ble_cid	0x083B	identity	Piaggio / Vespa smart mobility	INFO	SIG,HUNT	
+ble_cid	0x0CF7	identity	TVS motorcycle / scooter BLE	INFO	SIG,HUNT	
+ble_cid	0x10E6	identity	KYMCO scooter / Noodoe BLE	INFO	SIG,HUNT	
+ble_cid	0x10E9	identity	Hankook smart tire / TPMS	INFO	SIG,HUNT	
+ble_cid	0x10CD	identity	Kumho smart tire / TPMS	INFO	SIG,HUNT	
+ble_cid	0x0D04	identity	Bartec TPMS diagnostic tool / sensor	INFO	SIG,HUNT	
+ble_cid	0x0FD7	identity	Hondata vehicle ECU tuner	INFO	SIG,HUNT	
+ble_cid	0x0DA4	identity	HP Tuners OBD-II vehicle interface	INFO	SIG,HUNT	
+ble_cid	0x0DDC	identity	IGLA / Author-Alarm vehicle immobiliser	INFO	SIG,HUNT	
+ble_cid	0x0140	identity	Alpine car head unit / audio	INFO	SIG,HUNT	
+ble_cid	0x0272	identity	Alps Alpine automotive BLE module	INFO	SIG,HUNT	
+ble_cid	0x012F	identity	Clarion car / marine head unit	INFO	SIG,HUNT	
+ble_cid	0x0E9B	identity	Panasonic automotive infotainment	INFO	SIG,HUNT	
+ble_cid	0x0B86	identity	Trek smart bicycle / e-bike	INFO	SIG,HUNT	
+ble_cid	0x0EC7	identity	Canyon smart bicycle / e-bike	INFO	SIG,HUNT	
+ble_cid	0x05E8	identity	Cowboy connected e-bike	INFO	SIG,HUNT	
+ble_cid	0x0D6E	identity	Look cycling power meter / bike	INFO	SIG,HUNT	
+ble_cid	0x0F7F	identity	e-bike speed / motor module	INFO	SIG,HUNT	
+ble_cid	0x0FC9	identity	Zirbel wireless bike shifter	INFO	SIG,HUNT	
+ble_cid	0x0F08	identity	Lezyne smart bike light / GPS	INFO	SIG,HUNT	
+ble_cid	0x0D0A	identity	CATEYE cycling computer / light	INFO	SIG,HUNT	
+ble_cid	0x0E86	identity	Mercury Marine outboard / VesselView	INFO	SIG,HUNT	
+ble_cid	0x01E3	identity	Caterpillar heavy machinery telemetry	INFO	SIG,HUNT	
+ble_cid	0x0606	identity	John Deere agricultural / machinery BLE	INFO	SIG,HUNT	
+ble_cid	0x0B9C	identity	Komatsu heavy machinery / mining BLE	INFO	SIG,HUNT	
+ble_cid	0x113E	identity	Wabtec rail / locomotive telemetry	INFO	SIG,HUNT	
+ble_cid	0x0DFB	identity	Connected vehicle telematics	INFO	SIG,HUNT	
+ble_cid	0x0FC4	identity	Automotive cockpit / infotainment BLE	INFO	SIG,HUNT	
+ble_cid	0x0CCD	identity	Automotive dashboard / infotainment BLE	INFO	SIG,HUNT	
+ble_cid	0x0171	identity	Amazon Echo / Ring / Sidewalk device	INFO	SIG,HUNT	
+ble_cid	0x00E0	identity	Google / Android / Pixel / Nest device	INFO	SIG,HUNT	
+ble_cid	0x018E	identity	Google / Android / Nest device	INFO	SIG,HUNT	
+ble_cid	0x0958	identity	ZTE phone / mobile broadband modem	INFO	SIG,HUNT	
+ble_cid	0x02ED	identity	HTC VIVE VR / smartphone	INFO	SIG,HUNT	
+ble_cid	0x0001	identity	Nokia phone / accessory	INFO	SIG,HUNT	
+ble_cid	0x0008	identity	Motorola phone / radio accessory	INFO	SIG,HUNT	
+ble_cid	0x0024	identity	Alcatel phone / mobile modem	INFO	SIG,HUNT	
+ble_cid	0x0056	identity	Sony mobile / accessory	INFO	SIG,HUNT	
+ble_cid	0x005C	identity	Belkin Wemo / SoundForm / router	INFO	SIG,HUNT	
+ble_cid	0x083F	identity	D-Link Wi-Fi router / camera	INFO	SIG,HUNT	
+ble_cid	0x018B	identity	Konica Minolta office printer / copier	INFO	SIG,HUNT	
+ble_cid	0x0D8F	identity	Canon scanner / printer	INFO	SIG,HUNT	
+ble_cid	0x0A9D	identity	Canon ID card / label printer	INFO	SIG,HUNT	
+ble_cid	0x0B8A	identity	Seiko thermal receipt / label printer	INFO	SIG,HUNT	
+ble_cid	0x08EE	identity	Askey ISP Wi-Fi router / gateway	INFO	SIG,HUNT	
+ble_cid	0x04D0	identity	Olympus / OM System camera	INFO	SIG,HUNT	
+ble_cid	0x10D4	identity	Hasselblad medium-format camera	INFO	SIG,HUNT	
+ble_cid	0x0E18	camera	HIKMICRO thermal imaging camera	ALERT	SIG,HUNT	HIKMICRO thermal surveillance camera
+ble_cid	0x0E76	identity	Nanlite / Nanguang studio video light	INFO	SIG,HUNT	
+ble_cid	0x03A1	identity	Alpine Labs camera trigger / slider	INFO	SIG,HUNT	
+ble_cid	0x0055	identity	Poly / Plantronics headset	INFO	SIG,HUNT	
+ble_cid	0x0CE9	identity	JLab earbuds / headphones	INFO	SIG,HUNT	
+ble_cid	0x0F7C	identity	Polk Audio soundbar / speaker	INFO	SIG,HUNT	
+ble_cid	0x0EDF	identity	Dynaudio hi-fi wireless speaker	INFO	SIG,HUNT	
+ble_cid	0x0D68	identity	Status Audio headphones / earbuds	INFO	SIG,HUNT	
+ble_cid	0x105D	identity	Williams AV venue assistive listening	INFO	SIG,HUNT	
+ble_cid	0x075A	identity	Harman / JBL audio device	INFO	SIG,HUNT	
+ble_cid	0x104B	identity	Yoto Player kids audio player	INFO	SIG,HUNT	
+ble_cid	0x0E24	identity	Zildjian smart cymbals / drum audio	INFO	SIG,HUNT	
+ble_cid	0x0E00	identity	SoundPEATS wireless earbuds	INFO	SIG,HUNT	
+ble_cid	0x0178	identity	Casio G-Shock / Edifice Bluetooth watch	INFO	SIG,HUNT	
+ble_cid	0x02EE	identity	Citizen Bluetooth watch	INFO	SIG,HUNT	
+ble_cid	0x0CE7	identity	TAG Heuer Connected smartwatch	INFO	SIG,HUNT	
+ble_cid	0x0F9F	identity	Seiko Bluetooth watch	INFO	SIG,HUNT	
+ble_cid	0x0304	identity	Oura smart ring	INFO	SIG,HUNT	
+ble_cid	0x00D1	identity	Polar fitness watch / heart-rate strap	INFO	SIG,HUNT	
+ble_cid	0x0C1A	identity	Catapult AU athlete GPS wearable	INFO	SIG,HUNT	
+ble_cid	0x0C5C	identity	Spacetalk AU kids GPS watch	INFO	SIG,HUNT	
+ble_cid	0x1064	identity	Shearwater scuba dive computer	INFO	SIG,HUNT	
+ble_cid	0x1139	identity	NaturalCycles smart thermometer	INFO	SIG,HUNT	
+ble_cid	0x0183	identity	Disney MagicBand+ / smart toy	INFO	SIG,HUNT	
+ble_cid	0x0397	identity	LEGO Powered Up smart hub / toy	INFO	SIG,HUNT	
+ble_cid	0x1127	identity	Permobil smart power wheelchair	INFO	SIG,HUNT	
+ble_cid	0x0814	identity	Össur smart bionic prosthetic	INFO	SIG,HUNT	
+ble_cid	0x0ABA	identity	Open Bionics Hero Arm prosthetic	INFO	SIG,HUNT	
+ble_cid	0x0451	identity	Tunstall aged-care fall-alert pendant	INFO	SIG,HUNT	
+ble_cid	0x0C17	identity	SomnoMed AU sleep-apnea sensor	INFO	SIG,HUNT	
+ble_cid	0x0E10	identity	Eko smart digital stethoscope	INFO	SIG,HUNT	
+ble_cid	0x0647	identity	MED-EL cochlear implant processor	INFO	SIG,HUNT	
+ble_cid	0x016D	identity	OneTouch blood glucose meter	INFO	SIG,HUNT	
+ble_cid	0x0167	identity	Contour Next blood glucose meter	INFO	SIG,HUNT	
+ble_cid	0x10C8	identity	mylife YpsoPump insulin pump	INFO	SIG,HUNT	
+ble_cid	0x0979	identity	BIOTRONIK cardiac medical implant	INFO	SIG,HUNT	
+ble_cid	0x045D	identity	Boston Scientific medical implant	INFO	SIG,HUNT	
+ble_cid	0x00DB	identity	Snuza baby breathing monitor	INFO	SIG,HUNT	
+ble_cid	0x0BA7	identity	hearX digital audiometer / hearing	INFO	SIG,HUNT	
+ble_cid	0x0EEC	identity	Willow smart wearable breast pump	INFO	SIG,HUNT	
+ble_cid	0x0B26	identity	Baracoda smart toothbrush / mirror	INFO	SIG,HUNT	
+ble_cid	0x0C10	identity	COSMED cardiopulmonary monitor	INFO	SIG,HUNT	
+ble_cid	0x0BEB	identity	Luna Health insulin patch pump	INFO	SIG,HUNT	
+ble_cid	0x0BD4	identity	ndd EasyOne spirometer	INFO	SIG,HUNT	
+ble_cid	0x0D65	identity	Mölnlycke connected medical device	INFO	SIG,HUNT	
+ble_cid	0x0FA5	identity	Avanos medical pump / monitor	INFO	SIG,HUNT	
+ble_cid	0x0BF2	identity	AngelMed cardiac monitor	INFO	SIG,HUNT	
+ble_cid	0x0DD6	identity	Modular Medical insulin pump	INFO	SIG,HUNT	
+ble_cid	0x0E05	identity	SurePulse neonatal heart monitor	INFO	SIG,HUNT	
+ble_cid	0x0DCE	identity	Novafon vibration therapy device	INFO	SIG,HUNT	
+ble_cid	0x10CE	identity	Inito home fertility monitor	INFO	SIG,HUNT	
+ble_cid	0x0D9A	identity	Yeasound BLE hearing aid	INFO	SIG,HUNT	
+ble_cid	0x0D4B	identity	Soundwave OTC hearing aid	INFO	SIG,HUNT	
+ble_cid	0x0CAD	identity	Openhearing BLE hearing aid	INFO	SIG,HUNT	
+ble_cid	0x0F64	identity	SafeNow personal safety button	INFO	SIG,HUNT	
+ble_cid	0x0D03	identity	MakuSafe industrial safety wearable	INFO	SIG,HUNT	
+ble_cid	0x02D0	identity	3M Peltor / industrial PPE headset	INFO	SIG,HUNT	
+ble_cid	0x096D	public_safety	Gunwerks ballistic riflescope / rangefinder	NOTICE	SIG,HUNT	ballistic optic / rangefinder
+ble_cid	0x0EAB	identity	STEYR Sport electronic firearm trigger	INFO	SIG,HUNT	
+ble_cid	0x0DF4	identity	REEKON digital tape measure / tool	INFO	SIG,HUNT	
+ble_cid	0x0E5E	identity	Shaper Origin handheld CNC router	INFO	SIG,HUNT	
+ble_cid	0x0DE9	identity	General Laser survey / alignment tool	INFO	SIG,HUNT	
+ble_cid	0x0D91	identity	Beamex industrial calibration meter	INFO	SIG,HUNT	
+ble_cid	0x0D86	identity	Rockwell Automation industrial PLC	INFO	SIG,HUNT	
+ble_cid	0x01B7	identity	GE smart home appliance	INFO	SIG,HUNT	
+ble_cid	0x0F88	identity	Kohler smart home / bathroom device	INFO	SIG,HUNT	
+ble_cid	0x0CA4	identity	Mitsubishi Electric smart lighting	INFO	SIG,HUNT	
+ble_cid	0x072D	identity	Safera smart stove safety sensor	INFO	SIG,HUNT	
+ble_cid	0x070D	identity	SmartSnugg AU baby sleep sensor	INFO	SIG,HUNT	
+ble_cid	0x08DC	identity	AUKEY charger / smart accessory	INFO	SIG,HUNT	
+ble_cid	0x0E56	identity	Inepro EV / energy smart meter	INFO	SIG,HUNT	
+ble_cid	0x0C42	identity	Heath gas leak detector	INFO	SIG,HUNT	
+ble_cid	0x0C29	identity	DENSO HVAC / air conditioner	INFO	SIG,HUNT	
+ble_cid	0x0BF6	identity	CORE body-temperature sports sensor	INFO	SIG,HUNT	
+ble_cid	0x0BE0	identity	Koizumi smart lighting fixture	INFO	SIG,HUNT	
+ble_cid	0x0F6E	identity	iSi wearable airbag / safety vest	INFO	SIG,HUNT	
+ble_cid	0x0DB6	identity	Safeguard high-voltage proximity detector	INFO	SIG,HUNT	
+ble_cid	0x0BEF	identity	Safetytest electrical appliance tester	INFO	SIG,HUNT	
+ble_cid	0x0A35	identity	Safectory BLE indoor tracking beacon	INFO	SIG,HUNT	
+ble_cid	0x0771	identity	Corvex connected worker safety sensor	INFO	SIG,HUNT	
+ble_cid	0x0BB6	identity	Commercial cleaning / service robot	INFO	SIG,HUNT	
+ble_svc16	0xFCA3	identity	Gunnebo / Chubbsafes safe / vault lock	INFO	SIG,HUNT	
+ble_svc16	0xFD51	identity	Supra iBox BT lockbox / UTC security	INFO	SIG,HUNT	
+ble_svc16	0xFD52	identity	Supra iBox BT lockbox / UTC security	INFO	SIG,HUNT	
+ble_svc16	0xFEA7	identity	Supra iBox BT lockbox / UTC security	INFO	SIG,HUNT	
+ble_svc16	0xFD07	identity	Swedlock digital master-key lock	INFO	SIG,HUNT	
+ble_svc16	0xFC7F	identity	Southco electronic safe / cabinet lock	INFO	SIG,HUNT	
+ble_svc16	0xFC1D	identity	BKS commercial electronic door lock	INFO	SIG,HUNT	
+ble_svc16	0xFD81	identity	Sesame smart door lock	INFO	SIG,HUNT	
+ble_svc16	0xFE3F	identity	Friday smart deadbolt lock	INFO	SIG,HUNT	
+ble_svc16	0xFCC8	identity	Allthenticate BLE door access reader	INFO	SIG,HUNT	
+ble_svc16	0xFCF3	identity	Armatura biometric access reader	INFO	SIG,HUNT	
+ble_svc16	0xFDA0	identity	SecuGen biometric fingerprint reader	INFO	SIG,HUNT	
+ble_svc16	0xFCF0	identity	SES keyless vault / utility lock	INFO	SIG,HUNT	
+ble_svc16	0xFCF2	identity	Bitwards mobile access smart lock	INFO	SIG,HUNT	
+ble_svc16	0xFD2B	identity	Electronic door access lock	INFO	SIG,HUNT	
+ble_svc16	0xFD2C	identity	Electronic door access lock	INFO	SIG,HUNT	
+ble_svc16	0xFDE7	identity	SECOM commercial security / access	INFO	SIG,HUNT	
+ble_svc16	0xFCD5	identity	Nortek / Linear garage & alarm panel	INFO	SIG,HUNT	
+ble_svc16	0xFC47	identity	InGeek digital car / door key	INFO	SIG,HUNT	
+ble_svc16	0xFCEC	identity	Griffwerk smart door handle lock	INFO	SIG,HUNT	
+ble_svc16	0xFC1B	identity	InVue retail anti-theft display lock	INFO	SIG,HUNT	
+ble_svc16	0xFD9E	identity	Coca-Cola smart vending / Freestyle	INFO	SIG,HUNT	
+ble_svc16	0xFEF9	identity	PayPal / Zettle mobile POS reader	INFO	SIG,HUNT	
+ble_svc16	0xFEFA	identity	PayPal / Zettle mobile POS reader	INFO	SIG,HUNT	
+ble_svc16	0xFE42	identity	Nets EFTPOS payment terminal	INFO	SIG,HUNT	
+ble_svc16	0xFC50	identity	Alipay / Ant retail POS terminal	INFO	SIG,HUNT	
+ble_svc16	0xFC51	identity	Alipay / Ant retail POS terminal	INFO	SIG,HUNT	
+ble_svc16	0xFC59	identity	Alipay / Ant retail POS terminal	INFO	SIG,HUNT	
+ble_svc16	0xFEDB	identity	Perka retail loyalty POS beacon	INFO	SIG,HUNT	
+ble_svc16	0xFC1C	identity	DS TAGS electronic shelf label	INFO	SIG,HUNT	
+ble_svc16	0xFE40	identity	Inugo smart parking gate / barrier	INFO	SIG,HUNT	
+ble_svc16	0xFE41	identity	Inugo smart parking gate / barrier	INFO	SIG,HUNT	
+ble_svc16	0xFC78	identity	DHL smart parcel / logistics tracker	INFO	SIG,HUNT	
+ble_svc16	0xFEEA	identity	Swirl shopping-centre retail beacon	INFO	SIG,HUNT	
+ble_svc16	0xFEEB	identity	Swirl shopping-centre retail beacon	INFO	SIG,HUNT	
+ble_svc16	0xFE16	identity	Footmarks mall analytics beacon	INFO	SIG,HUNT	
+ble_svc16	0xFE83	identity	Blue Bite retail smart signage tag	INFO	SIG,HUNT	
+ble_svc16	0xFE9D	identity	Mobiquity shopping mall beacon	INFO	SIG,HUNT	
+ble_svc16	0xFE49	identity	Senion indoor venue positioning beacon	INFO	SIG,HUNT	
+ble_svc16	0xFDED	identity	Pole Star indoor venue beacon	INFO	SIG,HUNT	
+ble_svc16	0xFD4F	identity	Sonitor venue / hospital RTLS locator	INFO	SIG,HUNT	
+ble_svc16	0xFE9A	identity	Estimote proximity beacon	INFO	SIG,HUNT	
+ble_svc16	0xFD94	identity	Aruba / HPE enterprise Wi-Fi & BLE AP	INFO	SIG,HUNT	
+ble_svc16	0xFC23	identity	Helvar commercial building lighting	INFO	SIG,HUNT	
+ble_svc16	0xFEE6	identity	Silvair commercial BLE Mesh lighting	INFO	SIG,HUNT	
+ble_svc16	0xFC21	identity	Plejd smart dimmer / lighting	INFO	SIG,HUNT	
+ble_svc16	0xFCEB	identity	Avi-On commercial BLE lighting	INFO	SIG,HUNT	
+ble_svc16	0xFEB4	identity	WiSilica commercial smart lighting	INFO	SIG,HUNT	
+ble_svc16	0xFEB5	identity	WiSilica commercial smart lighting	INFO	SIG,HUNT	
+ble_svc16	0xFD38	identity	Danfoss supermarket chiller / HVAC	INFO	SIG,HUNT	
+ble_svc16	0xFE5D	identity	Grundfos commercial water / HVAC pump	INFO	SIG,HUNT	
+ble_svc16	0xFDD7	identity	Copeland supermarket cold-chain sensor	INFO	SIG,HUNT	
+ble_svc16	0xFD16	identity	Sensitech cold-chain freight logger	INFO	SIG,HUNT	
+ble_svc16	0xFD48	identity	Geberit commercial smart washroom	INFO	SIG,HUNT	
+ble_svc16	0xFDB6	identity	GWA smart sanitizer dispenser	INFO	SIG,HUNT	
+ble_svc16	0xFD3D	identity	SwitchBot smart-home device	INFO	SIG,HUNT	
+ble_svc16	0xFDCD	identity	Qingping temp / air quality sensor	INFO	SIG,HUNT	
+ble_svc16	0xFE87	identity	Yeelight smart lighting	INFO	SIG,HUNT	
+ble_svc16	0xFC98	identity	RuuviTag environmental sensor	INFO	SIG,HUNT	
+ble_svc16	0xFCE0	identity	Aranet / SAF Tehnika CO2 sensor	INFO	SIG,HUNT	
+ble_svc16	0xFE63	identity	pHin smart pool water monitor	INFO	SIG,HUNT	
+ble_svc16	0xFE92	identity	First Alert / Onelink smoke alarm	INFO	SIG,HUNT	
+ble_svc16	0xFD28	identity	Blum motorised kitchen cabinet	INFO	SIG,HUNT	
+ble_svc16	0xFD97	identity	June smart countertop oven	INFO	SIG,HUNT	
+ble_svc16	0xFE98	identity	Currant smart energy outlet	INFO	SIG,HUNT	
+ble_svc16	0xFE99	identity	Currant smart energy outlet	INFO	SIG,HUNT	
+ble_svc16	0xFE01	identity	Duracell Powermat / smart battery	INFO	SIG,HUNT	
+ble_svc16	0xFC96	identity	LEGO Powered Up smart hub	INFO	SIG,HUNT	
+ble_svc16	0xFD02	identity	LEGO Powered Up smart hub	INFO	SIG,HUNT	
+ble_svc16	0xFD8D	identity	quip smart electric toothbrush	INFO	SIG,HUNT	
+ble_svc16	0xFD08	identity	Bull smart power strip / switch	INFO	SIG,HUNT	
+ble_svc16	0xFD27	identity	Smart LED lighting fixture	INFO	SIG,HUNT	
+ble_svc16	0xFCD6	identity	Swissinno smart pest trap	INFO	SIG,HUNT	
+ble_svc16	0xFEE0	identity	Amazfit / Mi Band smartwatch	INFO	SIG,HUNT	
+ble_svc16	0xFEE1	identity	Amazfit / Mi Band smartwatch	INFO	SIG,HUNT	
+ble_svc16	0xFED9	identity	Pebble smartwatch	INFO	SIG,HUNT	
+ble_svc16	0xFD67	identity	Montblanc Summit smartwatch	INFO	SIG,HUNT	
+ble_svc16	0xFE54	identity	Motiv smart fitness ring	INFO	SIG,HUNT	
+ble_svc16	0xFE8D	identity	Muse EEG meditation headband	INFO	SIG,HUNT	
+ble_svc16	0xFD98	identity	Disney MagicBand+ wearable	INFO	SIG,HUNT	
+ble_svc16	0xFCEF	identity	Divesoft scuba dive computer	INFO	SIG,HUNT	
+ble_svc16	0xFCC9	identity	SkyCaddie golf GPS watch	INFO	SIG,HUNT	
+ble_svc16	0xFDDC	identity	4iiii cycling power meter	INFO	SIG,HUNT	
+ble_svc16	0xFD4A	identity	Sigma bike computer / sensor	INFO	SIG,HUNT	
+ble_svc16	0xFD6D	identity	Sigma bike computer / sensor	INFO	SIG,HUNT	
+ble_svc16	0xFDF3	identity	Suunto / Salomon sports wearable	INFO	SIG,HUNT	
+ble_svc16	0xFE46	identity	B&O Play headphones / speaker	INFO	SIG,HUNT	
+ble_svc16	0xFE89	identity	B&O Play headphones / speaker	INFO	SIG,HUNT	
+ble_svc16	0xFED5	identity	Poly / Plantronics headset	INFO	SIG,HUNT	
+ble_svc16	0xFEFF	identity	Jabra / GN Netcom headset	INFO	SIG,HUNT	
+ble_svc16	0xFDF6	identity	AIAIAI wireless headphones	INFO	SIG,HUNT	
+ble_svc16	0xFE3B	identity	Dolby audio device	INFO	SIG,HUNT	
+ble_svc16	0xFE7A	identity	Bragi wireless earbuds	INFO	SIG,HUNT	
+ble_svc16	0xFC5D	identity	KEF wireless hi-fi speaker	INFO	SIG,HUNT	
+ble_svc16	0xFDB3	identity	Audiodo personalised headphones	INFO	SIG,HUNT	
+ble_svc16	0xFC3B	identity	BONX outdoor voice earpiece	INFO	SIG,HUNT	
+ble_svc16	0xFE7B	identity	Orion push-to-talk badge	INFO	SIG,HUNT	
+ble_svc16	0xFC40	identity	Yoto Player kids audio	INFO	SIG,HUNT	
+ble_svc16	0xFC41	identity	Yoto Player kids audio	INFO	SIG,HUNT	
+ble_svc16	0xFCAE	identity	boAt headphones / smartwatch	INFO	SIG,HUNT	
+ble_svc16	0xFC9B	identity	Merry wireless headset	INFO	SIG,HUNT	
+ble_svc16	0xFE29	identity	Philips / Gibson audio speaker	INFO	SIG,HUNT	
+ble_svc16	0xFE0A	identity	Smart TV / set-top BLE remote	INFO	SIG,HUNT	
+ble_svc16	0xFE0B	identity	Smart TV / set-top BLE remote	INFO	SIG,HUNT	
+ble_svc16	0xFDE5	identity	Smart TV / media BLE remote	INFO	SIG,HUNT	
+ble_svc16	0xFC80	identity	Set-top box / smart TV device	INFO	SIG,HUNT	
+ble_svc16	0xFD47	identity	ISP cable gateway / set-top box	INFO	SIG,HUNT	
+ble_svc16	0xFD1E	identity	Plume mesh Wi-Fi pod	INFO	SIG,HUNT	
+ble_svc16	0xFE71	identity	Plume mesh Wi-Fi pod	INFO	SIG,HUNT	
+ble_svc16	0xFDA3	identity	Inseego MiFi 5G/LTE hotspot	INFO	SIG,HUNT	
+ble_svc16	0xFDA4	identity	Inseego MiFi 5G/LTE hotspot	INFO	SIG,HUNT	
+ble_svc16	0xFD60	identity	Sercomm ISP Wi-Fi router	INFO	SIG,HUNT	
+ble_svc16	0xFC91	identity	Samsung Galaxy / SmartThings service	INFO	SIG,HUNT	
+ble_svc16	0xFD1D	identity	Samsung Galaxy / SmartThings service	INFO	SIG,HUNT	
+ble_svc16	0xFD4B	identity	Samsung Galaxy / SmartThings service	INFO	SIG,HUNT	
+ble_svc16	0xFD69	identity	Samsung Galaxy / SmartThings service	INFO	SIG,HUNT	
+ble_svc16	0xFD6C	identity	Samsung Galaxy / SmartThings service	INFO	SIG,HUNT	
+ble_svc16	0xFD7E	identity	Samsung Galaxy / SmartThings service	INFO	SIG,HUNT	
+ble_svc16	0xFDDB	identity	Samsung Galaxy / SmartThings service	INFO	SIG,HUNT	
+ble_svc16	0xFC94	identity	Apple accessory / Continuity service	INFO	SIG,HUNT	
+ble_svc16	0xFCA0	identity	Apple accessory / Continuity service	INFO	SIG,HUNT	
+ble_svc16	0xFD43	identity	Apple accessory / Continuity service	INFO	SIG,HUNT	
+ble_svc16	0xFE13	identity	Apple accessory / Continuity service	INFO	SIG,HUNT	
+ble_svc16	0xFE08	identity	Microsoft Surface / PC accessory	INFO	SIG,HUNT	
+ble_svc16	0xFEB2	identity	Microsoft Surface / PC accessory	INFO	SIG,HUNT	
+ble_svc16	0xFC89	identity	Intel Evo / PC Bluetooth service	INFO	SIG,HUNT	
+ble_svc16	0xFC8A	identity	Intel Evo / PC Bluetooth service	INFO	SIG,HUNT	
+ble_svc16	0xFE66	identity	Intel PC / IoT device	INFO	SIG,HUNT	
+ble_svc16	0xFD35	identity	Tecno / Infinix / itel phone	INFO	SIG,HUNT	
+ble_svc16	0xFCA2	identity	Meizu smartphone / wearable	INFO	SIG,HUNT	
+ble_svc16	0xFC48	identity	Michelin smart tire / TPMS	INFO	SIG,HUNT	
+ble_svc16	0xFDA8	identity	PSA Peugeot / Citroën vehicle BLE	INFO	SIG,HUNT	
+ble_svc16	0xFCDF	identity	NIO electric vehicle BLE	INFO	SIG,HUNT	
+ble_svc16	0xFD0F	identity	Aeon smart scooter / motorcycle	INFO	SIG,HUNT	
+ble_svc16	0xFD10	identity	Aeon smart scooter / motorcycle	INFO	SIG,HUNT	
+ble_svc16	0xFDCA	identity	Fortin vehicle remote-start / immobiliser	INFO	SIG,HUNT	
+ble_svc16	0xFDE1	identity	Fortin vehicle remote-start / immobiliser	INFO	SIG,HUNT	
+ble_svc16	0xFD33	identity	DashLogic OBD-II vehicle monitor	INFO	SIG,HUNT	
+ble_svc16	0xFDD5	identity	Brompton Electric folding e-bike	INFO	SIG,HUNT	
+ble_svc16	0xFD3E	identity	Pure Watercraft electric boat	INFO	SIG,HUNT	
+ble_svc16	0xFDD3	identity	FUBA automotive antenna / module	INFO	SIG,HUNT	
+ble_svc16	0xFD1F	identity	3M Peltor / industrial PPE	INFO	SIG,HUNT	
+ble_svc16	0xFE53	identity	3M Peltor / industrial PPE	INFO	SIG,HUNT	
+ble_svc16	0xFD4C	identity	Würth trade power tool / smart storage	INFO	SIG,HUNT	
+ble_svc16	0xFE39	identity	Festool power tool / dust extractor	INFO	SIG,HUNT	
+ble_svc16	0xFE3A	identity	Festool power tool / dust extractor	INFO	SIG,HUNT	
+ble_svc16	0xFD1C	identity	Brady industrial label printer	INFO	SIG,HUNT	
+ble_svc16	0xFDE0	identity	John Deere agricultural / machinery BLE	INFO	SIG,HUNT	
+ble_svc16	0xFC93	identity	Komatsu heavy machinery / mining BLE	INFO	SIG,HUNT	
+ble_svc16	0xFDC8	identity	Hach water-quality lab / utility meter	INFO	SIG,HUNT	
+ble_svc16	0xFD9D	identity	Gastec industrial gas detector	INFO	SIG,HUNT	
+ble_svc16	0xFDEA	identity	RIDGID SeeSnake pipe camera / locator	INFO	SIG,HUNT	
+ble_svc16	0xFE11	identity	GMC-I electrical test meter	INFO	SIG,HUNT	
+ble_svc16	0xFDFC	identity	Optrel smart welding helmet	INFO	SIG,HUNT	
+ble_svc16	0xFC62	identity	SPRiNTUS commercial vacuum	INFO	SIG,HUNT	
+ble_svc16	0xFE91	identity	IMILAB / Xiaomi security camera	INFO	SIG,HUNT	
+ble_svc16	0xFEC3	identity	360fly 360-degree action camera	INFO	SIG,HUNT	
+ble_svc16	0xFDBB	identity	Profoto studio camera flash trigger	INFO	SIG,HUNT	
+ble_svc16	0xFDC6	identity	Eli Lilly connected insulin pen	INFO	SIG,HUNT	
+ble_svc16	0xFDC7	identity	Eli Lilly connected insulin pen	INFO	SIG,HUNT	
+ble_svc16	0xFD26	identity	NovoPen connected insulin pen	INFO	SIG,HUNT	
+ble_svc16	0xFE3D	identity	BD Medical infusion / injection device	INFO	SIG,HUNT	
+ble_svc16	0xFE3E	identity	BD Medical infusion / injection device	INFO	SIG,HUNT	
+ble_svc16	0xFCE3	identity	Smith & Nephew medical device	INFO	SIG,HUNT	
+ble_svc16	0xFD19	identity	Smith & Nephew medical device	INFO	SIG,HUNT	
+ble_svc16	0xFDB7	identity	LivaNova cardiac / neuromodulation device	INFO	SIG,HUNT	
+ble_svc16	0xFDB8	identity	LivaNova cardiac / neuromodulation device	INFO	SIG,HUNT	
+ble_svc16	0xFDCF	identity	Nalu neurostimulator implant	INFO	SIG,HUNT	
+ble_svc16	0xFDC4	identity	Simavita AU aged-care medical sensor	INFO	SIG,HUNT	
+ble_svc16	0xFCE2	identity	Baracoda smart toothbrush / health	INFO	SIG,HUNT	
+ble_svc16	0xFCCA	identity	COSMED cardiopulmonary monitor	INFO	SIG,HUNT	
+ble_svc16	0xFCCE	identity	Luna Health insulin patch pump	INFO	SIG,HUNT	
+ble_svc16	0xFE09	identity	Pillsy smart medication bottle	INFO	SIG,HUNT	
+ble_svc16	0xFE1A	identity	TytoCare telehealth medical exam kit	INFO	SIG,HUNT	
+ble_svc16	0xFE1B	identity	TytoCare telehealth medical exam kit	INFO	SIG,HUNT	
+ble_svc16	0xFD9F	identity	VitalTech patient health monitor	INFO	SIG,HUNT	
+ble_svc16	0xFD01	identity	Sanvita medical sensor	INFO	SIG,HUNT	
+ble_svc16	0xFC36	identity	PharmaSens insulin patch pump	INFO	SIG,HUNT	
+ble_svc16	0xFC38	identity	SetPoint bioelectronic implant	INFO	SIG,HUNT	
+ble_svc16	0xFE52	identity	SetPoint bioelectronic implant	INFO	SIG,HUNT	
+ble_svc16	0xFDA5	identity	Neurostim medical stimulator	INFO	SIG,HUNT	
+ble_svc16	0xFD1A	identity	CSIRO AU federal research sensor	INFO	SIG,HUNT	
+ble_svc16	0xFD5C	identity	React Mobile staff panic button	INFO	SIG,HUNT	
+ble_svc16	0xFCA6	identity	Hubble satellite-to-BLE tracker	INFO	SIG,HUNT	
+ble_svc16	0xFCA7	identity	Hubble satellite-to-BLE tracker	INFO	SIG,HUNT	
+ble_svc16	0xFD3F	identity	Cognosos RTLS asset tracker	INFO	SIG,HUNT	
+ble_svc16	0xFCDD	identity	Mobilaris mining / site tracker	INFO	SIG,HUNT	
+ble_svc16	0xFD0D	identity	Blecon BLE IoT logistics beacon	INFO	SIG,HUNT	
+ble_svc16	0xFD0E	identity	HerdDogg livestock smart ear-tag	INFO	SIG,HUNT	
+ble_svc16	0xFCFF	identity	701x livestock GPS / BLE ear-tag	INFO	SIG,HUNT	
+ble_svc16	0xFDE4	identity	JUUL connected vaporizer	INFO	SIG,HUNT	
+ble_svc16	0xFCC1	identity	Timecode Systems film sync unit	INFO	SIG,HUNT	
+ble_svc16	0xFC72	identity	iodyne Pro Data NVMe RAID drive	INFO	SIG,HUNT	
+mac_vendor	^Gunnebo Cash Automation AB$	identity	Gunnebo / Chubbsafes safe or cash vault	INFO	IEEE,HUNT	
+mac_vendor	^Chubb Electronic Security Systems Ltd$	identity	Chubb security alarm / safe controller	INFO	IEEE,HUNT	
+mac_vendor	^InVue$	identity	InVue retail anti-theft display lock	INFO	IEEE,HUNT	
+mac_vendor	^ABUS Security-Center GmbH & Co\. KG$	identity	ABUS smart security / lock / camera	INFO	IEEE,HUNT	
+mac_vendor	^Miwa Lock Co\.,Ltd\.$	identity	MIWA commercial / hotel door lock	INFO	IEEE,HUNT	
+mac_vendor	^Tomra Systems ASA$	identity	TOMRA reverse vending / recycling kiosk	INFO	IEEE,HUNT	
+mac_vendor	^Glory, Ltd\.$	identity	Glory retail cash recycler / safe	INFO	IEEE,HUNT	
+mac_vendor	^Ncr Corporation$	identity	NCR self-checkout POS / ATM	INFO	IEEE,HUNT	
+mac_vendor	^Diebold Nixdorf$	identity	Diebold Nixdorf ATM / self-checkout	INFO	IEEE,HUNT	
+mac_vendor	^Sensormatic Electronics LLC$	identity	Sensormatic retail anti-theft EAS gate	INFO	IEEE,HUNT	
+mac_vendor	^Checkpoint Systems, Inc\.$	identity	Checkpoint retail anti-theft EAS gate	INFO	IEEE,HUNT	
+mac_vendor	^Nedap N\.V\.$	identity	Nedap retail RFID / EAS gate	INFO	IEEE,HUNT	
+mac_vendor	^Impinj, Inc\.$	identity	Impinj retail RAIN RFID reader	INFO	IEEE,HUNT	
+mac_vendor	^BBPOS Limited$	identity	BBPOS / Stripe EFTPOS card reader	INFO	IEEE,HUNT	
+mac_vendor	^Clover Network, Inc\.$	identity	Clover retail POS terminal	INFO	IEEE,HUNT	
+mac_vendor	^Elo touch solutions$	identity	Elo self-order / POS touch kiosk	INFO	IEEE,HUNT	
+mac_vendor	^Posiflex Inc\.$	identity	Posiflex retail POS terminal	INFO	IEEE,HUNT	
+mac_vendor	^Otis Elevator Company$	identity	Otis elevator controller	INFO	IEEE,HUNT	
+mac_vendor	^Kone OYj$	identity	KONE elevator / escalator controller	INFO	IEEE,HUNT	
+mac_vendor	^Schindler - PORT Technology$	identity	Schindler PORT elevator controller	INFO	IEEE,HUNT	
+mac_vendor	^Schindler Elevator Ltd\.$	identity	Schindler elevator controller	INFO	IEEE,HUNT	
+mac_vendor	^ThyssenKrupp Elevator$	identity	TK / ThyssenKrupp elevator controller	INFO	IEEE,HUNT	
+mac_vendor	^BELIMO Automation AG$	identity	Belimo commercial mall HVAC actuator	INFO	IEEE,HUNT	
+mac_vendor	^Danfoss A/S$	identity	Danfoss supermarket chiller / HVAC	INFO	IEEE,HUNT	
+mac_vendor	^Danfoss Solar Inverters$	identity	Danfoss solar inverter	INFO	IEEE,HUNT	
+mac_vendor	^Grundfos Holding$	identity	Grundfos commercial building pump	INFO	IEEE,HUNT	
+mac_vendor	^Trane Technologies$	identity	Trane commercial building HVAC	INFO	IEEE,HUNT	
+mac_vendor	^Johnson Controls, Inc\.$	identity	Johnson Controls / Tyco building BMS	INFO	IEEE,HUNT	
+mac_vendor	^BrightSign LLC$	identity	BrightSign mall digital signage player	INFO	IEEE,HUNT	
+mac_vendor	^Skidata AG$	identity	SKIDATA car park gate / ticket kiosk	INFO	IEEE,HUNT	
+mac_vendor	^Scheidt & Bachmann GmbH$	identity	Scheidt & Bachmann car park / fare gate	INFO	IEEE,HUNT	
+mac_vendor	^myenergi Ltd$	identity	myenergi Zappi EV charger / Eddi solar	INFO	IEEE,HUNT	
+mac_vendor	^Kempower Oyj$	identity	Kempower EV DC fast charger	INFO	IEEE,HUNT	
+mac_vendor	^EVBox BV$	identity	EVBox smart EV charger	INFO	IEEE,HUNT	
+mac_vendor	^Raymarine UK Ltd$	identity	Raymarine marine chartplotter / radar	INFO	IEEE,HUNT	
+mac_vendor	^Navico Auckland Ltd$	identity	Navico / Lowrance / Simrad marine	INFO	IEEE,HUNT	
+mac_vendor	^Rain Bird Corporation$	identity	Rain Bird smart lawn irrigation	INFO	IEEE,HUNT	
+mac_vendor	^Orbit Irrigation$	identity	Orbit B-hyve smart irrigation	INFO	IEEE,HUNT	
+mac_vendor	^Cisco Meraki$	identity	Cisco Meraki enterprise Wi-Fi AP	INFO	IEEE,HUNT	
+mac_vendor	^Ruckus Wireless$	identity	Ruckus enterprise Wi-Fi AP	INFO	IEEE,HUNT	
+mac_vendor	^Ubiquiti Inc$	identity	Ubiquiti UniFi Wi-Fi AP / network	INFO	IEEE,HUNT	
+mac_vendor	^Fortinet, Inc\.$	identity	Fortinet FortiAP enterprise Wi-Fi	INFO	IEEE,HUNT	
+mac_vendor	^Cambium Networks Limited$	identity	Cambium wireless AP / bridge	INFO	IEEE,HUNT	
+mac_vendor	^eero inc\.$	identity	Amazon eero mesh Wi-Fi router	INFO	IEEE,HUNT	
+mac_vendor	^Telstra$	identity	Telstra AU network / gateway	INFO	IEEE,HUNT	
+mac_vendor	^Sagemcom Broadband SAS$	identity	Sagemcom ISP NBN gateway	INFO	IEEE,HUNT	
+mac_vendor	^Arcadyan Corporation$	identity	Arcadyan ISP NBN gateway	INFO	IEEE,HUNT	
+mac_vendor	^Konica Minolta Holdings, Inc\.$	identity	Konica Minolta office printer / copier	INFO	IEEE,HUNT	
+mac_vendor	^KYOCERA Document Solutions Inc\.$	identity	Kyocera office printer / copier	INFO	IEEE,HUNT	
+ble_svc128	00001910-0000-1000-8000-00805f9b34fb	identity	TTLock / Sciener Smart Lock or Safe	INFO	HUNT	
+ble_svc128	94e00000-5d5b-11e4-916c-0800200c9a66	identity	Master Lock Vault Bluetooth Lock / Safe	INFO	HUNT	
+ble_svc128	0000fe24-0000-1000-8000-00805f9b34fb	identity	August / Yale Smart Lock or Safe	INFO	HUNT	
+ble_svc128	b2300001-0000-1000-8000-00805f9b34fb	identity	Yale Smart Lock / Smart Safe	INFO	HUNT	
+ble_svc128	8e400001-f315-4f60-9fb8-838830daea50	identity	Kwikset Aura / Halo Smart Lock	INFO	HUNT	
+ble_svc128	f8c50001-23e8-4138-9a0b-508c7a3b1493	identity	Schlage Sense / Encode Smart Lock	INFO	HUNT	
+ble_svc128	175f8f23-a570-49bd-9627-815a6a27de2a	identity	Wallbox Pulsar EV Charger	INFO	HUNT	
+ble_svc128	0000ff00-0000-1000-8000-00805f9b34fb	identity	JBD Smart BMS / Bluetti Power Station	INFO	HUNT	
+ble_svc128	f000ffc0-0451-4000-b000-000000000000	identity	Texas Instruments BLE OAD Firmware Service	INFO	HUNT	
+ble_svc128	306d0001-b081-4037-83dc-e59fcc3cdfd0	identity	Victron Energy VE.Direct BLE	INFO	HUNT	
+ble_svc128	0000ffd0-0000-1000-8000-00805f9b34fb	identity	Renogy BT-1 / BT-2 Solar Controller	INFO	HUNT	
+ble_svc128	0000ff10-0000-1000-8000-00805f9b34fb	identity	Daly Smart Lithium BMS	INFO	HUNT	
+ble_svc128	932c32bd-0000-47a2-835a-a8d455b859dd	identity	Philips Hue BLE Light Control	INFO	HUNT	
+ble_svc128	00010203-0405-0607-0809-0a0b0c0d1910	identity	Govee Smart LED / Sensor	INFO	HUNT	
+ble_svc128	494e5445-4c4c-495f-524f-434b535f4857	identity	Govee Intellirocks BLE Sensor	INFO	HUNT	
+ble_svc128	a495ff10-c5b1-4b44-b512-1370f02d74de	identity	Tilt Wireless Hydrometer	INFO	HUNT	
+ble_svc128	ebe0ccb0-7a0a-4b0c-8a1a-6ff2997da3a6	identity	Xiaomi Mijia Temp/Humidity Sensor	INFO	HUNT	
+ble_svc128	00001530-1212-efde-1523-785feabcd123	identity	Nordic Legacy DFU Bootloader	INFO	HUNT	
+ble_svc128	8d53dc1d-1db7-4cd3-868b-8a527460aa84	identity	MCUmgr / Zephyr SMP BLE Device	INFO	HUNT	
+ble_svc128	38280001-5e6c-4e11-a053-8a1b710b6a6a	identity	Dyson Air Purifier / Appliance	INFO	HUNT	
+ble_svc128	a5ee0001-0000-1000-8000-00805f9b34fb	identity	iRobot Roomba BLE Setup	INFO	HUNT	
+ble_svc128	407eda40-0000-1000-8000-00805f9b34fb	identity	Oral-B Smart Toothbrush	INFO	HUNT	
+ble_svc128	a0f0ff00-5047-4d53-8208-4f72616c2d42	identity	Oral-B Smart Toothbrush Service	INFO	HUNT	
+ble_svc128	477ea600-a260-11e4-ae37-0002a5d5c51b	identity	LIFX Smart Light	INFO	HUNT	
+ble_svc128	00005000-0000-1000-8000-00805f9b34fb	identity	Nanoleaf Smart Light	INFO	HUNT	
+ble_svc128	58850001-3f55-43f6-a9b8-6f7a7c2c1234	identity	Bambu Lab 3D Printer Setup	INFO	HUNT	
+ble_svc128	f000aa00-0451-4000-b000-000000000000	identity	Texas Instruments SensorTag	INFO	HUNT	
+ble_svc128	00002080-0000-1000-8000-00805f9b34fb	identity	Anova Precision Sous-Vide Cooker	INFO	HUNT	
+ble_svc128	45534300-0000-1000-8000-00805f9b34fb	identity	TP-Link Tapo / Kasa BLE Setup	INFO	HUNT	
+ble_svc128	021a9004-0382-4aea-bff4-6b3f1c5adfb4	identity	ESP32 Wi-Fi Provisioning (BluFi/Protocomm)	INFO	HUNT	
+ble_svc128	d8da934c-3d8f-4bdf-9230-f61295b69570	identity	Zebra Commercial BLE Printer / Scanner	INFO	HUNT	
+ble_svc128	38eb4a80-c570-11e3-9507-0002a5d5c51b	identity	Zebra Print / Barcode Service	INFO	HUNT	
+ble_svc128	e5700001-7bac-429a-b4ce-57ff900f479d	identity	Square Reader BLE Service	INFO	HUNT	
+ble_svc128	00001000-0000-1000-8000-00805f9b34fb	identity	Estimote Telemetry / Location Beacon	INFO	HUNT	
+ble_svc128	b9403000-f5f8-466e-aff9-25556b57fe6d	identity	Estimote Connectivity Service	INFO	HUNT	
+ble_svc128	d00d8800-0000-1000-8000-00805f9b34fb	identity	Kontakt.io Smart Beacon Service	INFO	HUNT	
+ble_svc128	96cc203e-5068-46ad-b32d-e316f5e069ba	identity	Sony WH/WF Headphones BLE Control	INFO	HUNT	
+ble_svc128	956c7b26-d49a-4ba8-b03f-b17d393cb6e2	identity	Sony Audio Companion Service	INFO	HUNT	
+ble_svc128	0000febe-0000-1000-8000-00805f9b34fb	identity	Bose QuietComfort / SoundLink BLE	INFO	HUNT	
+ble_svc128	66666666-6666-6666-6666-666666666666	identity	Garmin Connect Wearable BLE	INFO	HUNT	
+ble_svc128	6a4e2401-667b-11e3-949a-0800200c9a66	identity	Garmin Multi-Link BLE Service	INFO	HUNT	
+ble_svc128	61080001-8d6d-82b8-614a-1c8cb0f8dcc6	identity	WHOOP Fitness Strap	INFO	HUNT	
+ble_svc128	98ed0001-a541-11e4-b6a0-0002a5d5c51b	identity	Oura Smart Ring BLE	INFO	HUNT	
+ble_svc128	f8083532-849e-531c-c594-30f1f86a4ea5	identity	Dexcom G6 / G7 Continuous Glucose Monitor	INFO	HUNT	
+ble_svc128	0000febc-0000-1000-8000-00805f9b34fb	identity	Dexcom Continuous Glucose Monitor	INFO	HUNT	
+ble_svc128	0000fde3-0000-1000-8000-00805f9b34fb	identity	Abbott FreeStyle Libre CGM	INFO	HUNT	
+ble_svc128	1a700001-0000-1000-8000-00805f9b34fb	identity	ResMed AirSense / AirMini CPAP	INFO	HUNT	
+ble_svc128	a026ee01-0a7d-4ab3-97fa-f1500f9feb8b	identity	Wahoo KICKR / ELEMNT Cycling Sensor	INFO	HUNT	
+ble_svc128	a026ee07-0a7d-4ab3-97fa-f1500f9feb8b	identity	Wahoo Fitness Trainer Control	INFO	HUNT	
+ble_svc128	000018ef-5348-494d-414e-4f5f424c4500	identity	Shimano STEPS / Di2 E-Bike	INFO	HUNT	
+ble_svc128	d973f2e0-b19e-11e2-9e96-0800200c9a66	identity	Withings Smart Health Device	INFO	HUNT	
+ble_svc128	0000fed0-0000-1000-8000-00805f9b34fb	identity	Pebble Smartwatch	INFO	HUNT	
+ble_svc128	0000fe96-0000-1000-8000-00805f9b34fb	identity	Tesla Vehicle BLE	INFO	HUNT	
+ble_svc128	0000fe97-0000-1000-8000-00805f9b34fb	identity	Tesla Vehicle BLE	INFO	HUNT	
+ble_svc128	0000fd5a-0000-1000-8000-00805f9b34fb	identity	Samsung SmartTag	INFO	HUNT	
+ble_svc128	0000feed-0000-1000-8000-00805f9b34fb	identity	Tile Item Tracker	INFO	HUNT	
+ble_svc128	0000fe33-0000-1000-8000-00805f9b34fb	identity	Chipolo Item Tracker	INFO	HUNT	
+ble_svc128	0000fcb2-0000-1000-8000-00805f9b34fb	identity	Unwanted-Tracking (DULT) Tag	INFO	HUNT	
+ble_svc128	0000fffa-0000-1000-8000-00805f9b34fb	identity	Drone Remote ID (ASTM F3411)	INFO	HUNT	
+ble_svc128	be800000-0000-1000-8000-00805f9b34fb	identity	Insta360 Camera BLE	INFO	HUNT	
+# ----------------------------------------------------------------- 2026-12-02 emergency / military / hub / drone / regional landscape
+ble_name	^(msa[ _-]?(m1|g1|lunar|altair|ev[0-9]|tic))	fire_rescue	MSA firefighter SCBA / telemetry	ALERT	HUNT	QFD/AU structural firefighting SCBA & PASS
+wifi_ssid	^(msa[ _-]?(m1|g1|lunar|altair))	fire_rescue	MSA firefighter SCBA / hub Wi-Fi	ALERT	HUNT
+ble_name	^(draeger|dräger)[ _-]?(pss|ucf|x-?am|fps|bg[ _-]?pro)	fire_rescue	Dräger firefighter SCBA / thermal	ALERT	HUNT
+wifi_ssid	^(draeger|dräger)[ _-]?(pss|ucf|x-?am)	fire_rescue	Dräger fire / hazmat Wi-Fi	ALERT	HUNT
+ble_name	^(scott[ _-]?(sight|air-?pak|safety|x3|epic))	fire_rescue	3M Scott firefighter SCBA / Sight	ALERT	HUNT
+ble_name	^rosenbauer	fire_rescue	Rosenbauer fire appliance telemetry	ALERT	HUNT
+wifi_ssid	^rosenbauer	fire_rescue	Rosenbauer fire truck EMEREC Wi-Fi	ALERT	HUNT
+ble_name	^bullard[ _-]?(txs|qxt|nxt|t[34]|ec|eclipse)	fire_rescue	Bullard firefighting thermal camera	ALERT	HUNT
+ble_name	^flir[ _-]?k[0-9]{2}	fire_rescue	FLIR K-series firefighting thermal camera	ALERT	HUNT
+ble_name	^(holmatro|pentheon|lukas[ _-]?e3|edraulic)	fire_rescue	Fire & rescue hydraulic extrication tool	ALERT	HUNT
+ble_name	^(qfd|qfes|rfsq)[ _-]	fire_rescue	Queensland Fire Department equipment	ALERT	HUNT
+wifi_ssid	^(qfd|qfes|rfsq)[ _-]	fire_rescue	Queensland Fire Department vehicle Wi-Fi	ALERT	HUNT
+mac_vendor	^Firepro Wireless$	fire_rescue	Firepro fire-ground wireless gear	NOTICE	IEEE,HUNT
+mac_vendor	^Weinmann Geräte	ambulance	Weinmann MEDUMAT / MEDUCORE ambulance EMS	ALERT	IEEE,HUNT
+ble_name	^(zoll[ _-]?(x|propaq|aed|autopulse|emv|r[ _-]?series)|xseries[ _-]?[0-9])	ambulance	ZOLL X Series / EMS defibrillator	ALERT	HUNT
+wifi_ssid	^(zoll[ _-]?(x|propaq|aed|autopulse)|xseries[ _-]?[0-9])	ambulance	ZOLL X Series ambulance Wi-Fi	ALERT	HUNT
+ble_name	^(lifepak[ _-]?(15|20|35|1000|cr)|power-?pro[ _-]?(xt|2)|power-?load|lucas[ _-]?[23])	ambulance	Stryker LIFEPAK / Power-PRO ambulance gear	ALERT	HUNT
+wifi_ssid	^(lifepak[ _-]?|power-?pro[ _-]?|stryker[ _-]?ems)	ambulance	Stryker ambulance equipment Wi-Fi	ALERT	HUNT
+ble_name	^(corpuls[ _-]?(1|3|aed|cpr|mission)|gs[ _-]?elektro)	ambulance	Corpuls ambulance monitor / defibrillator	ALERT	HUNT
+wifi_ssid	^corpuls	ambulance	Corpuls ambulance monitor Wi-Fi	ALERT	HUNT
+ble_name	^(weinmann[ _-]?|medumat|meducore|hamilton[ _-]?t1|ferno[ _-]?(inx|power))	ambulance	Ambulance ventilator / powered stretcher	ALERT	HUNT
+ble_name	^(qas[ _-]|ambulance[ _-]?[0-9]|ambo[ _-]?[0-9]|paramedic[ _-])	ambulance	Queensland Ambulance Service equipment	ALERT	HUNT
+wifi_ssid	^(qas[ _-]|ambulance[ _-]?[0-9]|ambo[ _-]?[0-9])	ambulance	Queensland Ambulance Service vehicle Wi-Fi	ALERT	HUNT
+ble_cid	0x08F9	identity	Spacelabs patient monitor	INFO	SIG,HUNT
+ble_cid	0x08FC	identity	Hill-Rom / Welch Allyn clinical monitor	INFO	SIG,HUNT
+ble_cid	0x02FB	identity	Clarius handheld ultrasound	INFO	SIG,HUNT
+mac_vendor	^Schiller Ag$	identity	Schiller ECG / defibrillator	INFO	IEEE,HUNT
+mac_vendor	^Spacelabs Medical$	identity	Spacelabs patient monitor	INFO	IEEE,HUNT
+mac_vendor	^Welch Allyn, Inc\.$	identity	Welch Allyn vital-signs monitor	INFO	IEEE,HUNT
+mac_vendor	^Nonin Medical Inc\.$	identity	Nonin pulse oximeter	INFO	IEEE,HUNT
+mac_vendor	^SonoSite, Inc\.$	identity	FUJIFILM SonoSite point-of-care ultrasound	INFO	IEEE,HUNT
+mac_vendor	^Verathon$	identity	Verathon GlideScope airway monitor	INFO	IEEE,HUNT
+mac_vendor	^Nihon Kohden America$	identity	Nihon Kohden patient monitor	INFO	IEEE,HUNT
+mac_vendor	^Mindray	identity	Mindray clinical patient monitor	INFO	IEEE,HUNT
+mac_vendor	^Philips Medical Systems	identity	Philips Medical cardiac monitor	INFO	IEEE,HUNT
+mac_vendor	^GE Healthcare$	identity	GE Healthcare clinical monitor	INFO	IEEE,HUNT
+ble_name	^(qps[ _-]|polair[ _-]|pollink|qlite[ _-])	police	Queensland Police Service equipment	ALERT	HUNT
+wifi_ssid	^(qps[ _-]|polair[ _-]|pollink|qlite[ _-])	police	Queensland Police Service Wi-Fi	ALERT	HUNT
+ble_name	^(axon[ _-]?(air|interview|auto-?tagger))	police	Axon police system	ALERT	HUNT
+ble_name	^(kustom[ _-]?(raptor|golden|prolaser|falcon)|stalker[ _-]?(dsr|patrol|lidar|dual|radar)|decatur[ _-]?genesis|mph[ _-]?(bee|python|enforcer))	police	Police speed radar / lidar	ALERT	HUNT
+ble_name	^(alcolizer[ _-]?(le[45]|hh[34]|centurion)|draeger[ _-]?alcotest|alcotest[ _-]?[579]|intoximeter|lifeloc[ _-]?fc)	police	Police roadside breathalyser	ALERT	HUNT
+ble_name	^(hazard[ _-]?sys|slr[ _-]?lightbar|safety[ _-]?lighting|redtronic|britax[ _-]?ae|code3[ _-]?matrix|whelen[ _-]?(core|carbide|cantrol|tracer|legacy|liberty))	emergency_vehicle	Emergency vehicle lightbar / siren controller	ALERT	HUNT
+wifi_ssid	^(whelen[ _-]|cencom[ _-]|federal[ _-]?signal|hazard[ _-]?sys)	emergency_vehicle	Emergency vehicle controller Wi-Fi	ALERT	HUNT
+ble_name	^(axon[ _-]?dock|evidence[ _-]?dock)	surveillance_hub	Axon Evidence Dock (police station)	ALERT	HUNT
+wifi_ssid	^(axon[ _-]?dock|evidence[ _-]?dock)	surveillance_hub	Axon Evidence Dock Wi-Fi	ALERT	HUNT
+ble_name	^(genetec|streamvault|synergis|milestone[ _-]?xprotect|xprotect[ _-]|avigilon[ _-]?(unity|acc|nvr|alta)|briefcam)	surveillance_hub	Surveillance hub VMS / server	ALERT	HUNT
+wifi_ssid	^(genetec|streamvault|synergis|milestone[ _-]?xprotect|xprotect[ _-]|avigilon[ _-]?(unity|acc|nvr|alta)|briefcam)	surveillance_hub	Surveillance hub VMS Wi-Fi	ALERT	HUNT
+ble_name	^(gallagher[ _-]?(cmd|command|t[12][05]|controller)|inner[ _-]?range|integriti[ _-]|lenel[ _-]?onguard|s2[ _-]?netbox)	surveillance_hub	High-security station access control	ALERT	HUNT
+wifi_ssid	^(gallagher[ _-]?(cmd|command|t[12][05]|controller)|inner[ _-]?range|integriti[ _-]|lenel[ _-]?onguard|s2[ _-]?netbox)	surveillance_hub	High-security station access Wi-Fi	ALERT	HUNT
+ble_name	^(addinsight|bliptrack|blip[ _-]?sensor|tmr[ _-]?wts)	surveillance_hub	Highway Bluetooth traffic surveillance probe	ALERT	HUNT	QLD TMR AddInsight / BlipTrack road MAC sensor
+wifi_ssid	^(addinsight|bliptrack|blip[ _-]?sensor|tmr[ _-]?wts)	surveillance_hub	Highway Bluetooth traffic surveillance probe Wi-Fi	ALERT	HUNT
+ble_name	^(wcctv[ _-]|bauwatch|skywatch[ _-]?tower|solar[ _-]?cctv[ _-]?tower)	surveillance_hub	Mobile surveillance tower	ALERT	HUNT
+wifi_ssid	^(wcctv[ _-]|bauwatch|skywatch[ _-]?tower|solar[ _-]?cctv[ _-]?tower)	surveillance_hub	Mobile surveillance tower Wi-Fi	ALERT	HUNT
+mac_vendor	^Genetec Inc\.$	surveillance_hub	Genetec Security Center / AutoVu hub	ALERT	IEEE,HUNT
+mac_vendor	^CelleBrite Mobile Synchronization$	surveillance_hub	Cellebrite station forensics terminal	ALERT	IEEE,HUNT
+mac_vendor	^Inner Range Pty\. Ltd\.$	surveillance_hub	Inner Range Integriti high-security access hub	NOTICE	IEEE,HUNT	Australian Class 5 station & government security
+mac_vendor	^Gallagher Group Limited$	surveillance_hub	Gallagher security / access controller	NOTICE	IEEE,HUNT	AU/NZ police & gov security (also smart fencing)
+mac_vendor	^S2 Security Corporation$	surveillance_hub	LenelS2 enterprise access control hub	NOTICE	IEEE,HUNT
+mac_vendor	^Crossmatch Technologies/HID Global$	surveillance_hub	HID Crossmatch biometric station terminal	NOTICE	IEEE,HUNT
+mac_vendor	^Integrated Control Technology	surveillance_hub	ICT Protege enterprise security controller	NOTICE	IEEE,HUNT
+mac_vendor	^GeoVision Inc\.$	surveillance_hub	GeoVision NVR / VMS surveillance server	NOTICE	IEEE,HUNT
+mac_vendor	^Chubb Electronic Security	surveillance_hub	Chubb Electronic Security station panel	NOTICE	IEEE,HUNT
+mac_vendor	^TransCore$	surveillance_hub	TransCore highway RFID / tolling surveillance	NOTICE	IEEE,HUNT
+mac_vendor	^Q-Free ASA$	surveillance_hub	Q-Free roadside ITS / ALPR controller	NOTICE	IEEE,HUNT
+mac_vendor	^Efkon Ag$	surveillance_hub	EFKON highway tolling / enforcement gantry	NOTICE	IEEE,HUNT
+mac_vendor	^TagMaster AB$	surveillance_hub	TagMaster ANPR / long-range vehicle reader	NOTICE	IEEE,HUNT
+mac_vendor	^Iteris, Inc\.$	surveillance_hub	Iteris traffic video / radar sensor	NOTICE	IEEE,HUNT
+mac_vendor	^Wavetronix$	surveillance_hub	Wavetronix highway radar traffic sensor	NOTICE	IEEE,HUNT
+mac_vendor	^Kongsberg Seatex AS$	military	Kongsberg maritime defence / positioning radar	ALERT	IEEE,HUNT
+mac_vendor	^Patria Ailon$	military	Patria military defence electronics	ALERT	IEEE,HUNT
+mac_vendor	^Saab Danmark A/S$	military	Saab naval / defence tactical comms	ALERT	IEEE,HUNT
+mac_vendor	^Harris Government Communications$	military	L3Harris tactical military radio	ALERT	IEEE,HUNT
+mac_vendor	^Viasat, Incorporated$	military	Viasat tactical / military satcom terminal	NOTICE	IEEE,HUNT
+ble_name	^(codan[ _-]?(sentry|envoy|2110|4140)|barrett[ _-]?(4050|4090|2050|prc))	military	ADF tactical HF/VHF radio (Codan / Barrett)	ALERT	HUNT
+wifi_ssid	^(codan[ _-]?(sentry|envoy|4140)|barrett[ _-]?(4050|4090))	military	ADF tactical radio Wi-Fi (Codan / Barrett)	ALERT	HUNT
+ble_name	^(silvus|streamcaster|sc4[24]00|mpu5[ _-]|persistent[ _-]?sys|trellisware|tw-?950|tw-?875)	military	Military tactical MANET mesh radio	ALERT	HUNT
+wifi_ssid	^(silvus|streamcaster|sc4[24]00|mpu5[ _-]|trellisware|tw-?950)	military	Military tactical MANET mesh Wi-Fi	ALERT	HUNT
+ble_name	^(an/?prc-?(117|148|152|160|163|167)|prc[ _-]?(152|163|167)|falcon[ _-]?(iii|iv)|thales[ _-]?(pr4g|squadnet|bushmaster|hawkei))	military	Military tactical SDR (L3Harris / Thales)	ALERT	HUNT
+ble_name	^(anduril|lattice[ _-]?os|ghost[ _-]?4|altius[ _-]?[67]00|sentry[ _-]?tower|cea[ _-]?radar|mildef[ _-])	military	Defence autonomous / radar / C4ISR system	ALERT	HUNT
+wifi_ssid	^(anduril|lattice[ _-]?os|ghost[ _-]?4|sentry[ _-]?tower|cea[ _-]?radar|mildef[ _-])	military	Defence autonomous / radar Wi-Fi	ALERT	HUNT
+ble_name	^(kord[ _-]?def|invisio[ _-]?[vx]|ops-?core[ _-]?amp|gentex[ _-]?amp|bittium[ _-]?tough)	military	Military tactical comms / helmet headset	ALERT	HUNT
+mac_vendor	^CubePilot Pty Ltd$	drone	CubePilot Australian UAS autopilot / HereLink	ALERT	IEEE,HUNT
+mac_vendor	^iFlight Technology Company Limited$	drone	iFlight FPV drone	ALERT	IEEE,HUNT
+mac_vendor	^Futaba-Kikaku$	drone	Futaba RC drone / aircraft transmitter	NOTICE	IEEE,HUNT
+wifi_ssid	^(dji[ _-]?agras|agras[ _-]?t[0-9]{2,3}|xag[ _-]?(p[0-9]{2,3}|v[0-9]{2}|r[0-9]{2}|m[0-9]{2}|acs|arc)|hylio[ _-]?ag)	drone	Agricultural spray drone (DJI Agras / XAG)	ALERT	HUNT	Heavy-lift crop-spraying UAV common in QLD sugar cane
+ble_name	^(dji[ _-]?agras|agras[ _-]?t[0-9]{2,3}|xag[ _-]?(p[0-9]{2,3}|v[0-9]{2}|r[0-9]{2}|m[0-9]{2}|acs|arc)|hylio[ _-]?ag)	drone	Agricultural spray drone (DJI Agras / XAG)	ALERT	HUNT
+wifi_ssid	^(brinc[ _-]?lemur|skydio[ _-]?x(2|10)|autel[ _-]?(evo[ _-]?max|dragonfish|alpha)|parrot[ _-]?anafi[ _-]?usa|matrice[ _-]?(30|300|350|400|4d)|dock[ _-]?[23][ _-]?dji|wingtra|quantum[ _-]?sys|trinity[ _-]?f90|draganfly|freefly[ _-]?(alta|astro)|swellpro|splashdrone|chasing[ _-]?m2|fifish|carbonix|swoop[ _-]?aero)	drone	Enterprise / tactical / marine UAV Wi-Fi	ALERT	HUNT
+ble_name	^(brinc[ _-]?lemur|skydio[ _-]?x(2|10)|autel[ _-]?(evo[ _-]?max|dragonfish|alpha)|parrot[ _-]?anafi[ _-]?usa|matrice[ _-]?(30|300|350|400|4d)|wingtra|quantum[ _-]?sys|draganfly|swellpro|splashdrone|carbonix|swoop[ _-]?aero)	drone	Enterprise / tactical / marine UAV BLE	ALERT	HUNT
+wifi_ssid	^(herelink|cubepilot|siyi[ _-]?(mk|hm|zr|a8)|holybro|cuav[ _-]|iflight|geprc|diatone)	drone	UAS telemetry / FPV ground-station Wi-Fi	ALERT	HUNT
+ble_name	^(herelink|cubepilot|siyi[ _-]?(mk|hm|zr|a8)|holybro|cuav[ _-]|iflight|geprc|diatone)	drone	UAS telemetry / FPV ground-station BLE	NOTICE	HUNT
+ble_cid	0x10D3	identity	AGCO / Fendt / Massey Ferguson tractor BLE	INFO	SIG,HUNT
+ble_cid	0x0903	identity	Datamars / Tru-Test livestock EID reader	INFO	SIG,HUNT
+mac_vendor	^John Deere Electronic Solutions$	identity	John Deere StarFire / JDLink precision ag	INFO	IEEE,HUNT
+mac_vendor	^Ag Leader Technology$	identity	Ag Leader precision farming display	INFO	IEEE,HUNT
+mac_vendor	^Trimble$	identity	Trimble precision GNSS / ag guidance	INFO	IEEE,HUNT
+mac_vendor	^Trimble Europe Bv$	identity	Trimble precision GNSS / ag guidance	INFO	IEEE,HUNT
+mac_vendor	^Caterpillar Trimble Control Technologies$	identity	Cat / Trimble grade-control GNSS	INFO	IEEE,HUNT
+mac_vendor	^Topcon Positioning Systems, Inc\.$	identity	Topcon precision ag / survey GNSS	INFO	IEEE,HUNT
+mac_vendor	^Topcon Corporation$	identity	Topcon precision ag / survey GNSS	INFO	IEEE,HUNT
+mac_vendor	^Kubota Corporation$	identity	Kubota agricultural machinery telemetry	INFO	IEEE,HUNT
+mac_vendor	^Kubota Corporation Electronic$	identity	Kubota agricultural machinery telemetry	INFO	IEEE,HUNT
+mac_vendor	^Netafim L$	identity	Netafim precision irrigation controller	INFO	IEEE,HUNT
+mac_vendor	^The Toro Company$	identity	Toro turf / irrigation controller	INFO	IEEE,HUNT
+mac_vendor	^Rain Bird Corporation$	identity	Rain Bird smart irrigation controller	INFO	IEEE,HUNT
+ble_cid	0x0278	identity	Johnson Outdoors / Minn Kota / Humminbird marine	INFO	SIG,HUNT
+ble_cid	0x105C	identity	Yanmar marine diesel / vessel telemetry	INFO	SIG,HUNT
+ble_cid	0x0A48	identity	JRC marine navigation / radar gateway	INFO	SIG,HUNT
+ble_svc16	0xFE1F	identity	Garmin Marine / ActiveCaptain device	INFO	SIG,HUNT
+mac_vendor	^Johnson Outdoors Marine Electronics	identity	Minn Kota / Humminbird marine sonar & trolling motor	INFO	IEEE,HUNT
+mac_vendor	^Raymarine UK Ltd$	identity	Raymarine Axiom / Element marine chartplotter	INFO	IEEE,HUNT
+mac_vendor	^Navico Auckland Ltd$	identity	Navico / Simrad / Lowrance / B&G marine MFD	INFO	IEEE,HUNT
+mac_vendor	^Lowrance Electronics, Inc\.$	identity	Lowrance fishfinder / chartplotter	INFO	IEEE,HUNT
+mac_vendor	^Simrad As$	identity	Simrad marine chartplotter / radar	INFO	IEEE,HUNT
+mac_vendor	^Furuno Electric Co\., Ltd\.$	identity	Furuno marine radar / fishfinder	INFO	IEEE,HUNT
+mac_vendor	^Furuno Systems Co\.,Ltd\.$	identity	Furuno marine wireless terminal	INFO	IEEE,HUNT
+mac_vendor	^BEP Marine$	identity	BEP Marine / CZone boat switching	INFO	IEEE,HUNT
+mac_vendor	^Seakeeper, Inc\.$	identity	Seakeeper marine gyro stabiliser	INFO	IEEE,HUNT
+mac_vendor	^Veratron AG$	identity	Veratron marine NMEA 2000 instrument	INFO	IEEE,HUNT
+mac_vendor	^Koden Electronics Co\., Ltd\.$	identity	Koden marine radar / sonar	INFO	IEEE,HUNT
+mac_vendor	^KVH Industries, Inc\.$	identity	KVH TracPhone / TracVision marine satcom	INFO	IEEE,HUNT
+mac_vendor	^Intellian Technologies, Inc\.$	identity	Intellian marine VSAT satellite dome	INFO	IEEE,HUNT
+ble_cid	0x00C5	identity	Onset HOBO weather / flood water-level logger	INFO	SIG,HUNT
+mac_vendor	^Campbell Scientific, Inc\.$	identity	Campbell Scientific flood gauge / weather station	INFO	IEEE,HUNT
+mac_vendor	^Xylem Water Solutions$	identity	Xylem / OTT Hydromet hydrology & flood sensor	INFO	IEEE,HUNT
+mac_vendor	^Onset Computer Corporation$	identity	Onset HOBO environmental / flood logger	INFO	IEEE,HUNT
+ble_cid	0x0F0C	identity	Hitachi Industrial Equipment drive / telemetry	INFO	SIG,HUNT
+ble_svc16	0xFC1A	identity	Hitachi Industrial Equipment controller	INFO	SIG,HUNT
+ble_cid	0x07EF	identity	Sandvik mining / heavy industrial tool	INFO	SIG,HUNT
+ble_cid	0x0829	identity	Hexagon survey / metrology instrument	INFO	SIG,HUNT
+ble_cid	0x0DAF	identity	Hexagon industrial / geospatial sensor	INFO	SIG,HUNT
+mac_vendor	^Caterpillar, Inc$	identity	Caterpillar heavy plant / earthmoving telematics	INFO	IEEE,HUNT
+mac_vendor	^Caterpillar Inc\.$	identity	Caterpillar heavy plant / earthmoving telematics	INFO	IEEE,HUNT
+mac_vendor	^Komatsu Ltd\.$	identity	Komatsu heavy plant / mining telematics	INFO	IEEE,HUNT
+mac_vendor	^Liebherr - Elektronik GmbH$	identity	Liebherr heavy machinery controller	INFO	IEEE,HUNT
+mac_vendor	^Modular Mining Systems, Inc\.$	identity	Modular Mining haul-fleet dispatch	INFO	IEEE,HUNT
+mac_vendor	^WABTEC Transit Division$	identity	Wabtec rail telemetry / signalling	INFO	IEEE,HUNT
+mac_vendor	^Alstom Transport$	identity	Alstom rail signalling / control	INFO	IEEE,HUNT
+mac_vendor	^Daktronics, Inc\.$	identity	Daktronics highway VMS / electronic sign	INFO	IEEE,HUNT
+mac_vendor	^Econolite Control Products, Inc\.$	identity	Econolite traffic-signal controller	INFO	IEEE,HUNT
+mac_vendor	^MTData Developments Pty\. Ltd\.$	identity	MTData AU heavy-transport fleet telemetry	INFO	IEEE,HUNT
+mac_vendor	^Navman New Zealand$	identity	Teletrac Navman AU/NZ fleet telematics	INFO	IEEE,HUNT

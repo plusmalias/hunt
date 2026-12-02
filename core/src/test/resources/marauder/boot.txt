@@ -1,0 +1,59 @@
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:1
+load:0x3fff0030,len:1100
+ho 0 tail 12 room 4
+load:0x40078000,len:12308
+load:0x40080400,len:3076
+entry 0x400805ec
+E (606) esp_core_dump_fl��h: No core dump partition found!
+E (606) esp_core_dump_flash: No core dump partition found!
+ESP-IDF version is: v5.5.1-710-g8410210c9a
+Using C5 SD configuration...
+Failed to mount SD Card
+SD Card NOT Supported
+Shutting down BLE
+Deinitializing NimBLE...
+Initializing WiFi...
+Setting MAC...
+Successfully set AP MAC: 02:00:00:00:04:10
+Successfully set STA MAC: 02:00:00:00:00:E1
+Shutting down WiFi...
+Could not detect GPS baudrate
+GPS Not Found
+0
+CLI Ready
+
+              @@@@@@                        
+              @@@@@@@@                      
+              @@@@@@@@@@@                   
+             @@@@@@  @@@@@@                 
+          @@@@@@@      @@@@@@@              
+        @@@@@@            @@@@@@            
+     @@@@@@@                @@@@@@@         
+   @@@@@@                      @@@@@@       
+@@@@@@@              @@@@@@@@@@@@@@@@       
+@@@@@                 @@@@@@@@@@@@@@@       
+@@@@@                   @@@@@@@             
+@@@@@                      @@@@@@           
+@@@@@@                       @@@@@@@        
+  @@@@@@                        @@@@@@@@@@@@
+    @@@@@@@                          @@@@@@ 
+       @@@@@@                     @@@@@@    
+         @@@@@@@                @@@@@@      
+            @@@@@@           @@@@@@         
+              @@@@@@@      @@@@@@           
+                 @@@@@@ @@@@@@              
+                   @@@@@@@@@                
+                      @@@@@@                
+                        @@@@                
+
+
+
+
+--------------------------------
+
+     

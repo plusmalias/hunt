@@ -1,0 +1,6 @@
+#btwardrive
+GPS Module not detected
+> #stopscan
+0
+Stopping WiFi tran/recv
+> 

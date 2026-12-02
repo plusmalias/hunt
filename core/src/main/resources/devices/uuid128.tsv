@@ -1,0 +1,140 @@
+# uuid128 (lowercase)	kind	brand	name — curated 128-bit BLE service UUIDs (Fieldwatch MIT, BasedHardware/omi, NearbyGlasses, AirGuard, Apple)
+03d5d5c4-a86c-11ee-9d89-8f2089a49e7e	CAMERA_IOT	Bee	Bee Pioneer AI Pendant
+632de001-604c-446b-a80f-7963e950f3fb	CAMERA_IOT	Limitless	Limitless AI Pendant
+1a3fd0e7-b1f3-ac9e-2e49-b647b2c4f8da	CAMERA_IOT	Friend	Friend AI Pendant
+23ba7924-0000-1000-7450-346eac492e92	CAMERA_IOT	Omi	Omi / OpenGlass AI Wearable
+19b10000-e8f2-537e-4f6c-d104768a1214	CAMERA_IOT	Omi	Omi AI Pendant
+7a230001-5475-a6a4-654c-8431f6ad49c4	CAMERA_IOT	Brilliant Labs	Brilliant Labs Frame / Halo Glasses
+7905fff0-b5ce-4e99-a40f-4b1e122d00d0	CAMERA_IOT	HeyCyan	HeyCyan Smart AI Glasses
+00002760-08c2-11e1-9073-0e8ac72e0001	WEARABLE	Even Realities	Even Realities G1 Smart Glasses
+00002760-08c2-11e1-9073-0e8ac72e0000	WEARABLE	Even Realities	Even Realities G2 Smart Glasses
+7dfc9000-7d1c-4951-86aa-8d9728f8d66c	TRACKER	Apple	Apple Find My Network
+15190001-12f4-c226-88ed-2ac5579f2a85	TRACKER	Google	Google Find My Device Sound Service
+8fe5b3d5-2e7f-4a98-2a48-7acc60fe0000	ATTACK_TOOL	Flipper	Flipper Zero Serial Service
+6ba1b218-15a8-461f-9fa8-5dcae273eafd	NETWORK	Meshtastic	Meshtastic LoRa Mesh Radio
+4fafc201-1fb5-459e-8fcc-c5c9c331914b	NETWORK	Meshtastic	Meshtastic / ESP32 BLE Radio
+1276aaee-df5e-11e6-bf01-fe55135034f3	NETWORK	goTenna	goTenna Mesh Radio
+f0abaaee-ebfa-f96f-28da-076c35a521db	NETWORK	goTenna	goTenna Mesh Radio
+f47b5e2d-4a9e-4c5a-9b3f-8e1d2c3a4b5c	NETWORK	Bitchat	Bitchat BLE Mesh
+00000001-ba2a-46c9-ae49-01b0961f68bb	NETWORK		BLE KISS TNC Radio
+2320ae58-8394-4652-95f7-0a872ac0958f	AUDIO		Blu-PTT Two-Way Radio Button
+a92ee000-5501-11e4-916c-0800200c9a66	LOCK	Nuki	Nuki Smart Lock
+a92ee100-5501-11e4-916c-0800200c9a66	LOCK	Nuki	Nuki Smart Lock Pairing
+a92ee200-5501-11e4-916c-0800200c9a66	LOCK	Nuki	Nuki Smart Lock Keyturner
+a92ee300-5501-11e4-916c-0800200c9a66	LOCK	Nuki	Nuki Smart Lock General
+a92ae200-5501-11e4-916c-0800200c9a66	LOCK	Nuki	Nuki Opener
+00009800-0000-1000-8000-00177a000002	LOCK	ASSA ABLOY	ASSA ABLOY Seos Access Control
+26d91a37-c279-4d0f-96a1-532ce41ce0f6	LOCK	Chamberlain	myQ Garage Controller
+00000211-b2d1-43f0-9b88-960cebf8b91e	VEHICLE	Tesla	Tesla Vehicle BLE
+2a668fa4-2902-4468-8568-3ebe69a930a0	VEHICLE	Cobra	Cobra Radar Detector
+b5e22de9-31ee-42ab-be6a-9be0837aa344	VEHICLE	Escort	Escort Radar Detector
+c5163c4b-9b63-570d-a3a8-407716f04276	HEALTH	Owlet	Owlet Baby Monitor
+e63215e5-7003-49d8-96b0-b024798fb901	SMART_HOME	RadiaCode	RadiaCode Radiation Detector
+ef090000-11d6-42ba-93b8-9dd7ec090aa9	SMART_HOME	SensorPush	SensorPush Sensor
+ef090000-11d6-42ba-93b8-9dd7ec090ab0	SMART_HOME	SensorPush	SensorPush Sensor
+e0fc1000-1fb1-4168-96df-b3f057a86e01	SMART_HOME	Big Ass Fans	Haiku Smart Fan
+7fc4c6d5-8fab-452a-9871-8d707c939a6f	SMART_HOME	Acuity	Acuity Commercial Lighting
+06aa1910-f22a-11e3-9daa-0002a5d5c51b	SMART_HOME	Nespresso	Nespresso Machine
+65241910-0253-11e7-93ae-92361f002671	SMART_HOME	Nespresso	Nespresso Machine
+96600100-526e-4676-a11a-af1eb848165b	SMART_HOME	Nespresso	Nespresso Vertuo
+56d63956-93e7-11ee-b9d1-0242ac120002	TV_MEDIA		Retail BLE LED Sign
+138c35b6-0000-1000-8000-00805f9b34fb	WEARABLE	Nintendo	Pokemon GO Plus
+21c50462-67cb-63a3-5c4c-82b5b9939aeb	WEARABLE	Nintendo	Pokemon GO Plus+
+6e400001-b5a3-f393-e0a9-e50e24dcca9e	UNKNOWN	Nordic	Nordic UART Service (NUS)
+7905f431-b5ce-4e99-a40f-4b1e122d00d0	PHONE	Apple	Apple Notification Center (ANCS)
+89d3502b-0f36-433a-8ef4-c502ad55f8dc	PHONE	Apple	Apple Media Service (AMS)
+d0611e78-bbb4-4591-a5f8-487910ae4366	PHONE	Apple	Apple Continuity Service
+# Verified Home Assistant / Theengs 128-bit service UUIDs (from Orca)
+00000001-3731-3032-494d-484f42525554	VEHICLE	Specialized	Specialized Turbo E-Bike
+00000002-3731-3032-494d-484f42525554	VEHICLE	Specialized	Specialized Turbo E-Bike
+00000003-3731-3032-494d-484f42525554	VEHICLE	Specialized	Specialized Turbo E-Bike
+00467768-6228-2272-4663-277478268000	SMART_HOME	Improv	Improv Wi-Fi Setup Device
+39b31fec-b63a-4ef7-b163-a7317872007f	SMART_HOME	Medcom	Medcom Radiation Detector
+47e9ee00-47e9-11e4-8939-164230d1df67	SMART_HOME	Eurotronic	Eurotronic Comet Blue Thermostat
+729f0608-496a-47fe-a124-3a62aaa3fbc0	SMART_HOME	SNOOZ	SNOOZ White-Noise Machine
+77a2bd49-1e5a-4961-bba1-21f34fa4bc7b	SMART_HOME	Fjäråskupan	Fjäråskupan Range Hood
+8d96a001-0002-64c2-0001-9acc4838521c	SMART_HOME	Kuler Sky	Kuler Sky Smart Light
+98bd0001-0b0e-421a-84e5-ddbf75dc6de4	TOOL	Husqvarna	Gardena / Husqvarna Automower
+99fa0001-338a-1024-8a49-009c0215f78a	SMART_HOME	IKEA	IKEA IDÅSEN Standing Desk
+9eae1000-9d0d-48c5-aa55-33e27f9bc533	TOOL	IronOS	Pinecil / IronOS Soldering Iron
+b42e1c08-ade7-11e4-89d3-123b93f75cba	SMART_HOME	Airthings	Airthings Air-Quality / Radon Monitor
+b42e1f6e-ade7-11e4-89d3-123b93f75cba	SMART_HOME	Airthings	Airthings Air-Quality / Radon Monitor
+b42e3882-ade7-11e4-89d3-123b93f75cba	SMART_HOME	Airthings	Airthings Air-Quality / Radon Monitor
+b42e4a8e-ade7-11e4-89d3-123b93f75cba	SMART_HOME	Airthings	Airthings Air-Quality / Radon Monitor
+b42e90a2-ade7-11e4-89d3-123b93f75cba	SMART_HOME	Airthings	Airthings Air-Quality / Radon Monitor
+cba20d00-224d-11e6-9fb8-0002a5d5c51b	SMART_HOME	SwitchBot	SwitchBot Smart Home Device
+e7a60000-6639-429f-94fd-86de8ea26897	LOCK	dormakaba	dormakaba dKey Smart Lock
+e7a60001-6639-429f-94fd-86de8ea26897	LOCK	dormakaba	dormakaba dKey Smart Lock
+f0cd1400-95da-4f4b-9ac8-aa55d312af0c	SMART_HOME	Aranet	Aranet CO2 / Air Monitor
+f815e810-456c-6761-746f-4d756e696368	SMART_HOME	Elgato	Elgato Avea Smart Bulb
+# Counter-surveillance, camera, OBD-II & serial-module 128-bit UUIDs
+b5f90001-aa8d-11e3-9046-0002a5d5c51b	CAMERA_IOT	GoPro	GoPro BLE Control Service
+b5f90090-aa8d-11e3-9046-0002a5d5c51b	CAMERA_IOT	GoPro	GoPro BLE Network Service
+000018f0-0000-1000-8000-00805f9b34fb	FLEET	Vgate	Vgate / vLinker OBD-II Adapter
+49535343-fe7d-4ae5-8fa9-9fafd205e455	UNKNOWN	Microchip	Microchip Transparent UART (RN4870 / BM70)
+0000ffe0-0000-1000-8000-00805f9b34fb	UNKNOWN	HM-10	HM-10 / CC2541 Transparent UART
+# Household cooking / smart BBQ 128-bit UUIDs
+a75cc7fc-c956-488f-ac2a-2dbc08b63a04	SMART_HOME	MEATER	MEATER Wireless Meat Thermometer
+ada7590f-2e6d-469e-8f7b-1822b386a5e9	SMART_HOME	Weber	Weber iGrill Smart BBQ Thermometer
+
+# Verbose expansion: safes, smart locks, EV/solar/BMS, shopping/POS, audio, wearables & health
+00001910-0000-1000-8000-00805f9b34fb	LOCK	TTLock	TTLock / Sciener Smart Lock or Safe
+94e00000-5d5b-11e4-916c-0800200c9a66	LOCK	Master Lock	Master Lock Vault Bluetooth Lock / Safe
+0000fe24-0000-1000-8000-00805f9b34fb	LOCK	August / Yale	August / Yale Smart Lock or Safe
+b2300001-0000-1000-8000-00805f9b34fb	LOCK	Yale	Yale Smart Lock / Smart Safe
+8e400001-f315-4f60-9fb8-838830daea50	LOCK	Kwikset	Kwikset Aura / Halo Smart Lock
+f8c50001-23e8-4138-9a0b-508c7a3b1493	LOCK	Schlage	Schlage Sense / Encode Smart Lock
+175f8f23-a570-49bd-9627-815a6a27de2a	ENERGY	Wallbox	Wallbox Pulsar EV Charger
+0000ff00-0000-1000-8000-00805f9b34fb	ENERGY	JBD / Bluetti	JBD Smart BMS / Bluetti Power Station
+f000ffc0-0451-4000-b000-000000000000	SMART_HOME	TI OAD	Texas Instruments BLE OAD Firmware Service
+306d0001-b081-4037-83dc-e59fcc3cdfd0	ENERGY	Victron	Victron Energy VE.Direct BLE
+0000ffd0-0000-1000-8000-00805f9b34fb	ENERGY	Renogy	Renogy BT-1 / BT-2 Solar Controller
+0000ff10-0000-1000-8000-00805f9b34fb	ENERGY	Daly	Daly Smart Lithium BMS
+932c32bd-0000-47a2-835a-a8d455b859dd	SMART_HOME	Philips Hue	Philips Hue BLE Light Control
+00010203-0405-0607-0809-0a0b0c0d1910	SMART_HOME	Govee	Govee Smart LED / Sensor
+494e5445-4c4c-495f-524f-434b535f4857	SMART_HOME	Govee	Govee Intellirocks BLE Sensor
+a495ff10-c5b1-4b44-b512-1370f02d74de	SMART_HOME	Tilt	Tilt Wireless Hydrometer
+ebe0ccb0-7a0a-4b0c-8a1a-6ff2997da3a6	SMART_HOME	Xiaomi	Xiaomi Mijia Temp/Humidity Sensor
+00001530-1212-efde-1523-785feabcd123	SMART_HOME	Nordic DFU	Nordic Legacy DFU Bootloader
+8d53dc1d-1db7-4cd3-868b-8a527460aa84	SMART_HOME	Zephyr	MCUmgr / Zephyr SMP BLE Device
+38280001-5e6c-4e11-a053-8a1b710b6a6a	SMART_HOME	Dyson	Dyson Air Purifier / Appliance
+a5ee0001-0000-1000-8000-00805f9b34fb	SMART_HOME	iRobot	iRobot Roomba BLE Setup
+407eda40-0000-1000-8000-00805f9b34fb	SMART_HOME	Oral-B	Oral-B Smart Toothbrush
+a0f0ff00-5047-4d53-8208-4f72616c2d42	HEALTH	Oral-B	Oral-B Smart Toothbrush Service
+477ea600-a260-11e4-ae37-0002a5d5c51b	SMART_HOME	LIFX	LIFX Smart Light
+00005000-0000-1000-8000-00805f9b34fb	SMART_HOME	Nanoleaf	Nanoleaf Smart Light
+58850001-3f55-43f6-a9b8-6f7a7c2c1234	SMART_HOME	Bambu Lab	Bambu Lab 3D Printer Setup
+f000aa00-0451-4000-b000-000000000000	SMART_HOME	TI SensorTag	Texas Instruments SensorTag
+00002080-0000-1000-8000-00805f9b34fb	SMART_HOME	Anova	Anova Precision Sous-Vide Cooker
+45534300-0000-1000-8000-00805f9b34fb	SMART_HOME	Kasa / Tapo	TP-Link Tapo / Kasa BLE Setup
+021a9004-0382-4aea-bff4-6b3f1c5adfb4	SMART_HOME	ESPHome	ESP32 Wi-Fi Provisioning (BluFi/Protocomm)
+d8da934c-3d8f-4bdf-9230-f61295b69570	RETAIL_POS	Zebra	Zebra Commercial BLE Printer / Scanner
+38eb4a80-c570-11e3-9507-0002a5d5c51b	RETAIL_POS	Zebra	Zebra Print / Barcode Service
+e5700001-7bac-429a-b4ce-57ff900f479d	RETAIL_POS	Square	Square Reader BLE Service
+00001000-0000-1000-8000-00805f9b34fb	BEACON	Estimote	Estimote Telemetry / Location Beacon
+b9403000-f5f8-466e-aff9-25556b57fe6d	BEACON	Estimote	Estimote Connectivity Service
+d00d8800-0000-1000-8000-00805f9b34fb	BEACON	Kontakt.io	Kontakt.io Smart Beacon Service
+96cc203e-5068-46ad-b32d-e316f5e069ba	AUDIO	Sony	Sony WH/WF Headphones BLE Control
+956c7b26-d49a-4ba8-b03f-b17d393cb6e2	AUDIO	Sony	Sony Audio Companion Service
+0000febe-0000-1000-8000-00805f9b34fb	AUDIO	Bose	Bose QuietComfort / SoundLink BLE
+66666666-6666-6666-6666-666666666666	WEARABLE	Garmin	Garmin Connect Wearable BLE
+6a4e2401-667b-11e3-949a-0800200c9a66	WEARABLE	Garmin	Garmin Multi-Link BLE Service
+61080001-8d6d-82b8-614a-1c8cb0f8dcc6	WEARABLE	Whoop	WHOOP Fitness Strap
+98ed0001-a541-11e4-b6a0-0002a5d5c51b	WEARABLE	Oura	Oura Smart Ring BLE
+f8083532-849e-531c-c594-30f1f86a4ea5	HEALTH	Dexcom	Dexcom G6 / G7 Continuous Glucose Monitor
+0000febc-0000-1000-8000-00805f9b34fb	HEALTH	Dexcom	Dexcom Continuous Glucose Monitor
+0000fde3-0000-1000-8000-00805f9b34fb	HEALTH	Abbott	Abbott FreeStyle Libre CGM
+1a700001-0000-1000-8000-00805f9b34fb	HEALTH	ResMed	ResMed AirSense / AirMini CPAP
+a026ee01-0a7d-4ab3-97fa-f1500f9feb8b	WEARABLE	Wahoo	Wahoo KICKR / ELEMNT Cycling Sensor
+a026ee07-0a7d-4ab3-97fa-f1500f9feb8b	WEARABLE	Wahoo	Wahoo Fitness Trainer Control
+000018ef-5348-494d-414e-4f5f424c4500	VEHICLE	Shimano	Shimano STEPS / Di2 E-Bike
+d973f2e0-b19e-11e2-9e96-0800200c9a66	HEALTH	Withings	Withings Smart Health Device
+0000fed0-0000-1000-8000-00805f9b34fb	WEARABLE	Pebble	Pebble Smartwatch
+0000fe96-0000-1000-8000-00805f9b34fb	VEHICLE	Tesla	Tesla Vehicle BLE
+0000fe97-0000-1000-8000-00805f9b34fb	VEHICLE	Tesla	Tesla Vehicle BLE
+0000fd5a-0000-1000-8000-00805f9b34fb	TRACKER	Samsung	Samsung SmartTag
+0000feed-0000-1000-8000-00805f9b34fb	TRACKER	Tile	Tile Item Tracker
+0000fe33-0000-1000-8000-00805f9b34fb	TRACKER	Chipolo	Chipolo Item Tracker
+0000fcb2-0000-1000-8000-00805f9b34fb	TRACKER	DULT	Unwanted-Tracking (DULT) Tag
+0000fffa-0000-1000-8000-00805f9b34fb	DRONE	ASTM	Drone Remote ID (ASTM F3411)
+be800000-0000-1000-8000-00805f9b34fb	CAMERA_IOT	Insta360	Insta360 Camera BLE

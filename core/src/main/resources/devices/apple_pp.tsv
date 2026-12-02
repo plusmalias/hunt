@@ -1,0 +1,33 @@
+# model	kind	name — Apple Continuity proximity-pairing model IDs (big-endian; furiousMAC/continuity + d4rken-org/capod)
+0030	TRACKER	Hermes AirTag
+0055	TRACKER	AirTag
+0220	AUDIO	AirPods
+0320	AUDIO	Powerbeats 3
+0520	AUDIO	Beats X
+0620	AUDIO	Beats Solo 3
+0920	AUDIO	Beats Studio 3
+0A20	AUDIO	AirPods Max
+0B20	AUDIO	Powerbeats Pro
+0C20	AUDIO	Beats Solo Pro
+0D20	AUDIO	Powerbeats 4
+0E20	AUDIO	AirPods Pro
+0F20	AUDIO	AirPods 2nd Gen
+1020	AUDIO	Beats Flex
+1120	AUDIO	Beats Studio Buds
+1220	AUDIO	Beats Fit Pro
+1320	AUDIO	AirPods 3rd Gen
+1420	AUDIO	AirPods Pro 2nd Gen
+1620	AUDIO	Beats Studio Buds+
+1720	AUDIO	Beats Studio Pro
+1920	AUDIO	AirPods 4
+1B20	AUDIO	AirPods 4 (ANC)
+1D20	AUDIO	Powerbeats Pro 2
+1F20	AUDIO	AirPods Max (USB-C)
+2420	AUDIO	AirPods Pro 2nd Gen (USB-C)
+2520	AUDIO	Beats Solo 4
+2620	AUDIO	Beats Solo Buds
+2720	AUDIO	AirPods Pro 3
+2D20	AUDIO	AirPods Max 2
+3020	AUDIO	AirPods 5 (Wireless Case)
+3620	AUDIO	AirPods 5
+3820	AUDIO	Beats 360

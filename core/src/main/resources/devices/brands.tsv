@@ -1,0 +1,1457 @@
+# brand	kind	product	prefixes	tokens	regexes	cids	svcs	conf — ported from Orca (iOS) BrandDatabase (SIG-validated)
+# --- QLD / AU Police & Roadside Enforcement + Expanded All-Category Bluetooth Brands ---
+# Verbose expansion: safes/gun safes, shopping centres, retail POS/ESLs/vending/elevators/parking, street/4WD/AU
+Toyota	VEHICLE	Car / head unit		toyota;toyota motor		0977		3
+Lexus	VEHICLE	Car / head unit		lexus				3
+Honda	UNKNOWN			honda;honda motor		0915		3
+Honda (car)	VEHICLE	Car / head unit	hondalink;honda hft	honda	^HONDA[ _-].*			3
+Acura	VEHICLE	Car / head unit		acura;acuralink				3
+Nissan	VEHICLE	Car / head unit		nissan;nissanconnect		0BA6		3
+Infiniti	VEHICLE	Car / head unit		infiniti				3
+Mazda	VEHICLE	Car / head unit		mazda				3
+Subaru	VEHICLE	Car / head unit		subaru;starlink subaru		0A10		3
+Mitsubishi Motors	VEHICLE	Car / head unit		mitsubishi motors		0F4A		3
+Suzuki	UNKNOWN			suzuki				3
+Isuzu	VEHICLE	Truck		isuzu				3
+Daihatsu	VEHICLE	Car		daihatsu		0D7E		3
+Hino	VEHICLE	Truck		hino;hino motors				3
+Mitsubishi Fuso	VEHICLE	Truck		mitsubishi fuso;fuso				3
+UD Trucks	VEHICLE	Truck		ud trucks				3
+Hyundai	UNKNOWN			hyundai		0826		3
+Hyundai (car)	VEHICLE	Car / head unit	hyundai bluelink	hyundai	^HYUNDAI.*			3
+Kia	VEHICLE	Car / head unit		kia;kia motors;kia connect				2
+Genesis Motor	VEHICLE	Car		genesis motor;genesis gv70;genesis gv80;genesis g80				3
+KG Mobility	VEHICLE	Car		kg mobility;ssangyong				3
+Ford	VEHICLE	Car / SYNC head unit	ford sync	ford	^FORD[ _-].*;^SYNC$			2
+Lincoln	VEHICLE	Car		lincoln;lincoln navigator;lincoln aviator				2
+Chevrolet	VEHICLE	Car / MyLink head unit		chevrolet;chevy;chevrolet mylink				3
+GMC	VEHICLE	Truck		gmc;gmc sierra;gmc yukon				3
+Buick	VEHICLE	Car		buick				3
+Cadillac	VEHICLE	Car		cadillac;cadillac cue				3
+General Motors	VEHICLE	Car maker		general motors;onstar		0068		3
+Jeep	VEHICLE	SUV		jeep				2
+Dodge	VEHICLE	Car		dodge				2
+Ram Trucks	VEHICLE	Truck		ram trucks;ram 1500				3
+Chrysler	VEHICLE	Car		chrysler;uconnect				3
+Tesla	VEHICLE	Electric vehicle		tesla	^S[0-9a-f]{16}[CDRP]$	022B		3
+Rivian	VEHICLE	Electric vehicle		rivian		0941		3
+Lucid Motors	VEHICLE	Electric vehicle		lucid motors;lucid air;lucid gravity				3
+Fisker	VEHICLE	Electric vehicle		fisker				3
+Polestar	VEHICLE	Electric vehicle		polestar				3
+VinFast	VEHICLE	Electric vehicle		vinfast				3
+Scout Motors	VEHICLE	Electric vehicle		scout motors				3
+Canoo	VEHICLE	Electric vehicle		canoo				3
+Faraday Future	VEHICLE	Electric vehicle		faraday future				3
+Freightliner	VEHICLE	Truck		freightliner				3
+Peterbilt	VEHICLE	Truck		peterbilt				3
+Kenworth	VEHICLE	Truck		kenworth				3
+Mack Trucks	VEHICLE	Truck		mack trucks				3
+Navistar International	VEHICLE	Truck		navistar international;navistar				3
+Western Star	VEHICLE	Truck		western star				3
+Blue Bird	VEHICLE	School bus		blue bird;blue bird bus				3
+Thomas Built Buses	VEHICLE	School bus		thomas built buses;thomas built				3
+Winnebago	VEHICLE	Motorhome		winnebago				3
+Thor Industries	VEHICLE	RV		thor industries;thor motor coach				3
+Airstream	VEHICLE	Travel trailer		airstream				3
+Jayco	VEHICLE	RV		jayco				3
+Forest River	VEHICLE	RV		forest river				3
+Nikola	VEHICLE	Electric truck		nikola;nikola tre				2
+Workhorse	VEHICLE	Electric truck		workhorse				2
+Harbinger	VEHICLE	Electric truck		harbinger				2
+Volkswagen	VEHICLE	Car / head unit	vw bt;vw radio	volkswagen	^VW[ _-].*;^VW$	011F		3
+Audi	VEHICLE	Car / MMI head unit		audi;audi mmi;audi connect		010E		3
+Skoda	VEHICLE	Car		skoda;škoda		011E		3
+SEAT	VEHICLE	Car		seat;seat leon;seat ibiza;seat ateca				3
+Cupra	VEHICLE	Car		cupra				3
+Porsche	VEHICLE	Car / PCM		porsche;porsche pcm		0120		3
+Bentley	VEHICLE	Car		bentley				3
+Lamborghini	VEHICLE	Car		lamborghini				3
+Bugatti	VEHICLE	Car		bugatti				3
+MAN Truck	VEHICLE	Truck		man truck				3
+Scania	VEHICLE	Truck		scania				3
+Mercedes-Benz	VEHICLE	Car / MBUX head unit	mb bluetooth;mercedes	mercedes-benz;mercedes benz;mbux;mercedes amg;maybach		017C		3
+smart (car)	VEHICLE	Electric car		smart fortwo;smart forfour;smart #1;smart 1				3
+BMW	VEHICLE	Car / iDrive head unit	bmw	bmw	^BMW ?[0-9]{5}$;^BMW[ _-].*			3
+MINI	VEHICLE	Car		mini cooper;mini countryman				3
+Rolls-Royce	VEHICLE	Car		rolls-royce;rolls royce				3
+Fiat	VEHICLE	Car		fiat				3
+Alfa Romeo	VEHICLE	Car		alfa romeo				3
+Maserati	VEHICLE	Car		maserati				3
+Abarth	VEHICLE	Car		abarth				3
+Lancia	VEHICLE	Car		lancia				3
+Peugeot	VEHICLE	Car		peugeot				3
+Citroën	VEHICLE	Car		citroën;citroen				3
+DS Automobiles	VEHICLE	Car		ds automobiles				3
+Opel	VEHICLE	Car		opel				3
+Vauxhall	VEHICLE	Car		vauxhall				3
+Renault	VEHICLE	Car / R-Link		renault;r-link;renault easy link		07FC		3
+Dacia	VEHICLE	Car		dacia				3
+Alpine (car)	VEHICLE	Sports car		alpine;alpine a110				3
+Volvo Cars	VEHICLE	Car / Sensus		volvo cars;sensus connect;volvo				3
+Volvo Trucks	VEHICLE	Truck		volvo trucks				3
+Jaguar	VEHICLE	Car		jaguar;jaguar incontrol;jaguar f-pace				2
+Land Rover	VEHICLE	SUV		land rover;range rover;incontrol				3
+Aston Martin	VEHICLE	Car		aston martin				3
+McLaren	VEHICLE	Car		mclaren				3
+Lotus	VEHICLE	Car		lotus;lotus emira;lotus eletre				2
+MG Motor	VEHICLE	Car		mg motor;mg zs;mg4;mg hs				3
+Morgan	VEHICLE	Car		morgan;morgan motor				2
+Ferrari	VEHICLE	Car		ferrari		1048		3
+Pagani	VEHICLE	Car		pagani				3
+Koenigsegg	VEHICLE	Car		koenigsegg				3
+Rimac	VEHICLE	Electric car		rimac				3
+DAF Trucks	VEHICLE	Truck		daf trucks				3
+Iveco	VEHICLE	Truck / van		iveco				3
+Ineos Automotive	VEHICLE	SUV		ineos automotive;ineos grenadier				3
+Togg	VEHICLE	Electric car		togg				3
+Tatra	VEHICLE	Truck		tatra				3
+Lada	VEHICLE	Car		lada;avtovaz				3
+GAZ	VEHICLE	Truck / van		gaz;gazelle next				3
+KAMAZ	VEHICLE	Truck		kamaz				3
+UAZ	VEHICLE	SUV		uaz				3
+BYD	VEHICLE	Electric vehicle		byd;build your dreams;byd atto;byd seal;byd dolphin;byd shark		0C34	FC55	3
+Denza	VEHICLE	Electric vehicle		denza				3
+Yangwang	VEHICLE	Electric vehicle		yangwang				3
+Fangchengbao	VEHICLE	Electric vehicle		fangchengbao				3
+Geely	VEHICLE	Car		geely				3
+Zeekr	VEHICLE	Electric vehicle		zeekr				3
+Lynk & Co	VEHICLE	Car		lynk & co;lynk co				3
+Great Wall Motor	VEHICLE	Car		great wall motor;gwm				3
+Haval	VEHICLE	SUV		haval				3
+Tank (GWM)	VEHICLE	SUV		tank;gwm tank;tank 300;tank 500				3
+Ora	VEHICLE	Electric car		ora;ora good cat;gwm ora				2
+Wey	VEHICLE	SUV		wey				2
+Chery	VEHICLE	Car		chery				3
+Omoda	VEHICLE	Car		omoda				3
+Jaecoo	VEHICLE	SUV		jaecoo				3
+SAIC Motor	VEHICLE	Car maker		saic motor				3
+Roewe	VEHICLE	Car		roewe				3
+GAC Motor	VEHICLE	Car		gac motor;gac aion;aion				3
+Dongfeng	VEHICLE	Car / truck		dongfeng				3
+Voyah	VEHICLE	Electric vehicle		voyah				3
+FAW	VEHICLE	Car maker		faw;faw group				3
+Hongqi	VEHICLE	Car		hongqi				3
+NIO	VEHICLE	Electric vehicle		nio				3
+XPeng	VEHICLE	Electric vehicle		xpeng				3
+Li Auto	VEHICLE	Electric vehicle		li auto;lixiang				3
+Leapmotor	VEHICLE	Electric vehicle		leapmotor				3
+Xiaomi SU7	VEHICLE	Electric vehicle		xiaomi su7;xiaomi yu7				3
+AITO	VEHICLE	Electric vehicle		aito;seres				3
+Avatr	VEHICLE	Electric vehicle		avatr				3
+Changan	VEHICLE	Car		changan				3
+BAIC	VEHICLE	Car		baic				3
+JAC Motors	VEHICLE	Car / truck		jac motors				3
+Foton	VEHICLE	Truck		foton				3
+Wuling	VEHICLE	Car		wuling				3
+Baojun	VEHICLE	Car		baojun				3
+Neta	VEHICLE	Electric car		neta;hozon				2
+Yutong	VEHICLE	Bus		yutong				3
+King Long	VEHICLE	Bus		king long				3
+Tata Motors	VEHICLE	Car / truck		tata motors;tata nexon;tata harrier				3
+Mahindra	VEHICLE	Car / SUV		mahindra				3
+Maruti Suzuki	VEHICLE	Car		maruti suzuki;maruti				3
+Ashok Leyland	VEHICLE	Truck / bus		ashok leyland				3
+Force Motors	VEHICLE	Van		force motors				3
+Eicher	VEHICLE	Truck		eicher				3
+Proton	VEHICLE	Car		proton				2
+Perodua	VEHICLE	Car		perodua				3
+Holden	VEHICLE	Car		holden				3
+Karma Automotive	VEHICLE	Car		karma automotive;karma revero				3
+ChargePoint	ENERGY	EV charger		chargepoint				3
+EVgo	ENERGY	EV charging network		evgo				3
+Electrify America	ENERGY	EV charging network		electrify america				3
+Tesla Wall Connector	ENERGY	EV charger		tesla wall connector;wall connector				3
+Wallbox	ENERGY	EV charger		wallbox;wallbox pulsar				3
+myenergi	ENERGY	EV charger		myenergi;zappi;eddi;libbi				3
+Easee	ENERGY	EV charger		easee		0C2E		3
+Pod Point	ENERGY	EV charger		pod point				3
+Ohme	ENERGY	EV charger		ohme			FC60	3
+Hypervolt	ENERGY	EV charger		hypervolt				3
+JuiceBox	ENERGY	EV charger		juicebox;enel x way				3
+Grizzl-E	ENERGY	EV charger		grizzl-e;grizzl e				3
+Emporia Energy	ENERGY	EV charger / energy monitor		emporia energy;emporia vue;emporia				3
+ABB E-mobility	ENERGY	EV charger		abb e-mobility;abb terra		06BD;082E;08B7	FD99	3
+Alfen	ENERGY	EV charger		alfen		0B91		3
+Kempower	ENERGY	EV charger		kempower				3
+Blink Charging	ENERGY	EV charger		blink charging				3
+Zaptec	ENERGY	EV charger		zaptec				3
+Keba	ENERGY	EV charger		keba;kecontact		0A7E;0C60		3
+Webasto	ENERGY	EV charger / heater		webasto		0A79		3
+Ionity	ENERGY	EV charging network		ionity				3
+Harley-Davidson	VEHICLE	Motorcycle		harley-davidson;harley davidson;livewire		10BC		3
+Indian Motorcycle	VEHICLE	Motorcycle		indian motorcycle				3
+Triumph Motorcycles	VEHICLE	Motorcycle		triumph motorcycles;triumph tft				3
+Ducati	VEHICLE	Motorcycle		ducati;ducati link				3
+Yamaha	UNKNOWN			yamaha		0A2A;0CA1;1047		3
+Yamaha Motor	VEHICLE	Motorcycle / outboard		yamaha motor;y-connect		0CA1;1047		3
+Kawasaki	VEHICLE	Motorcycle		kawasaki;rideology				3
+KTM	VEHICLE	Motorcycle		ktm				3
+Husqvarna Motorcycles	VEHICLE	Motorcycle		husqvarna motorcycles				3
+Aprilia	VEHICLE	Motorcycle		aprilia				3
+Piaggio	VEHICLE	Scooter / motorcycle		piaggio;vespa;piaggio mia		083B		3
+Moto Guzzi	VEHICLE	Motorcycle		moto guzzi				3
+Royal Enfield	VEHICLE	Motorcycle		royal enfield;tripper				3
+BMW Motorrad	VEHICLE	Motorcycle		bmw motorrad;bmw connected ride				3
+MV Agusta	VEHICLE	Motorcycle		mv agusta				3
+Zero Motorcycles	VEHICLE	Electric motorcycle		zero motorcycles				3
+Energica	VEHICLE	Electric motorcycle		energica				3
+Ather Energy	VEHICLE	Electric scooter		ather energy;ather 450;ather rizta				3
+Ola Electric	VEHICLE	Electric scooter		ola electric;ola s1				3
+Bajaj Auto	VEHICLE	Motorcycle		bajaj auto;bajaj;chetak				3
+TVS Motor	VEHICLE	Motorcycle		tvs motor;tvs connect;tvs iqube		0CF7		3
+Hero MotoCorp	VEHICLE	Motorcycle		hero motocorp;hero connect				3
+CFMoto	VEHICLE	Motorcycle		cfmoto				3
+Benelli	VEHICLE	Motorcycle		benelli				3
+Kymco	VEHICLE	Scooter		kymco				3
+SYM	VEHICLE	Scooter		sym;sym motor				3
+Gogoro	VEHICLE	Electric scooter		gogoro				3
+NIU	VEHICLE	Electric scooter		niu;niu scooter;niu nqi;niu mqi				3
+Yadea	VEHICLE	Electric scooter		yadea				3
+Super Soco	VEHICLE	Electric motorcycle		super soco				3
+Sur-Ron	VEHICLE	Electric motorbike		sur-ron;sur ron;surron				3
+Polaris	VEHICLE	Off-road vehicle		polaris;polaris ride command		0501		3
+Can-Am	VEHICLE	Off-road vehicle		can-am;can am;brp				3
+Arctic Cat	VEHICLE	Snowmobile / ATV		arctic cat				3
+Ski-Doo	VEHICLE	Snowmobile		ski-doo;ski doo				3
+Sea-Doo	VEHICLE	Personal watercraft		sea-doo;sea doo				3
+Segway-Ninebot	VEHICLE	E-scooter	nbscooter;ninebot	segway-ninebot;segway ninebot;ninebot;segway				3
+Xiaomi Electric Scooter	VEHICLE	E-scooter	miscooter	xiaomi electric scooter;mi electric scooter				3
+Lime	VEHICLE	Shared e-scooter / e-bike		lime;lime scooter;lime bike				2
+Bird	VEHICLE	Shared e-scooter		bird;bird scooter				1
+Voi	VEHICLE	Shared e-scooter		voi;voi scooter				3
+Tier	VEHICLE	Shared e-scooter		tier;tier scooter				2
+Dott	VEHICLE	Shared e-scooter		dott;dott scooter		0219		3
+Bolt	VEHICLE	Shared e-scooter		bolt;bolt scooter				1
+Inokim	VEHICLE	E-scooter		inokim				3
+Dualtron	VEHICLE	E-scooter		dualtron;minimotors				3
+Apollo Scooters	VEHICLE	E-scooter		apollo scooters;apollo scooter				3
+Unagi	VEHICLE	E-scooter		unagi;unagi scooter				3
+Gotrax	VEHICLE	E-scooter		gotrax				3
+Hiboy	VEHICLE	E-scooter		hiboy				3
+Kaabo	VEHICLE	E-scooter		kaabo				3
+Bosch eBike Systems	VEHICLE	E-bike drive	bosch ebike	bosch ebike systems;bosch ebike;kiox;nyon;smart system				3
+Shimano	VEHICLE	Bike components (STEPS / Di2)		shimano;shimano steps;shimano di2;e-tube		044A		3
+SRAM	VEHICLE	Bike components (AXS)		sram;sram axs		0933		3
+Specialized	VEHICLE	E-bike	specialized;wsbc	specialized;specialized turbo;mission control	^SPECIALIZED$		00000001-3731-3032-494d-484f42525554;00000002-3731-3032-494d-484f42525554;00000003-3731-3032-494d-484f42525554	3
+Trek	VEHICLE	Bicycle / e-bike		trek;trek bikes				2
+Giant	VEHICLE	Bicycle / e-bike		giant;giant ridecontrol;rideconnect				2
+Cannondale	VEHICLE	Bicycle		cannondale				3
+Rad Power Bikes	VEHICLE	E-bike		rad power bikes;rad power;radrunner;radwagon				3
+Cowboy	VEHICLE	E-bike		cowboy;cowboy bike				2
+VanMoof	VEHICLE	E-bike		vanmoof		0A4F		3
+Gazelle	VEHICLE	E-bike		gazelle				2
+Riese & Müller	VEHICLE	E-bike		riese & müller;riese muller;riese und muller				3
+Haibike	VEHICLE	E-bike		haibike				3
+Cube Bikes	VEHICLE	Bicycle / e-bike		cube bikes				3
+Stromer	VEHICLE	E-bike		stromer				3
+Aventon	VEHICLE	E-bike		aventon				3
+Lectric eBikes	VEHICLE	E-bike		lectric ebikes;lectric				3
+Super73	VEHICLE	E-bike		super73				3
+Brose	VEHICLE	E-bike drive		brose		0C45		3
+Fazua	VEHICLE	E-bike drive		fazua		0B06		3
+Bafang	VEHICLE	E-bike drive		bafang				3
+Brompton	VEHICLE	Folding bike		brompton				3
+Hammerhead	WEARABLE	Bike computer		hammerhead;hammerhead karoo;karoo				3
+Bryton	WEARABLE	Bike computer	bryton	bryton;rider 420;rider 750				3
+iGPSPORT	WEARABLE	Bike computer	igpsport;igs	igpsport				3
+Magene	SMART_HOME	Cycling sensor	magene	magene				3
+XOSS	WEARABLE	Bike computer	xoss	xoss				3
+ELM327 adapter	SMART_HOME	OBD-II adapter	obdii;obd2;obd-ii;elm327;v-link;vlink;ios-vlink;android-vlink	elm327 adapter;elm327				3
+Vgate	SMART_HOME	OBD-II adapter	vgate;icar pro	vgate;vgate icar				3
+Veepeak	SMART_HOME	OBD-II adapter	veepeak	veepeak				3
+OBDLink	SMART_HOME	OBD-II adapter	obdlink	obdlink;scantool				3
+BlueDriver	SMART_HOME	OBD-II adapter	bluedriver	bluedriver				3
+Carista	SMART_HOME	OBD-II adapter	carista	carista				3
+FIXD	SMART_HOME	OBD-II sensor	fixd	fixd				3
+Konnwei	SMART_HOME	OBD-II / battery tester	konnwei	konnwei				3
+Launch Tech	SMART_HOME	Car diagnostic tool	dbscar	launch tech;thinkcar;thinkdiag				2
+Autel	SMART_HOME	Car diagnostic / TPMS tool	autel	autel;maxisys;maxitpms				3
+Foxwell	SMART_HOME	Car diagnostic tool	foxwell	foxwell				3
+Topdon	SMART_HOME	Car diagnostic tool	topdon	topdon				3
+TPMS sensor	SMART_HOME	Tire pressure sensor		tpms sensor;tpms;tpms1_;tpms2_;tpms3_;tpms4_				3
+FOBO Tire	SMART_HOME	Tire pressure sensor	fobo	fobo tire				3
+Steelmate	SMART_HOME	Tire pressure / parking sensor	steelmate	steelmate				3
+Tymate	SMART_HOME	Tire pressure sensor	tymate	tymate				3
+BlackVue	CAMERA_IOT	Dashcam	blackvue	blackvue				3
+Thinkware	CAMERA_IOT	Dashcam	thinkware	thinkware				3
+Nextbase	CAMERA_IOT	Dashcam	nextbase	nextbase				3
+VIOFO	CAMERA_IOT	Dashcam	viofo	viofo				3
+70mai	CAMERA_IOT	Dashcam	70mai	70mai		0909	FD4D;FD4E	3
+Vantrue	CAMERA_IOT	Dashcam	vantrue	vantrue				3
+Rexing	CAMERA_IOT	Dashcam	rexing	rexing				3
+Miofive	CAMERA_IOT	Dashcam	miofive	miofive				3
+Garmin Dash Cam	CAMERA_IOT	Dashcam	garmin dash cam	garmin dash cam				3
+Cobra Electronics	CAMERA_IOT	Dashcam / radar detector		cobra electronics;cobra drive				3
+Escort Radar	SMART_HOME	Radar detector	escort	escort radar;escort max;escort redline				3
+Uniden	SMART_HOME	Radar detector / scanner		uniden				3
+Valentine One	SMART_HOME	Radar detector	v1connection;v1c-le	valentine one				3
+Pioneer	UNKNOWN			pioneer		0150		3
+Pioneer Car Audio	AUDIO	Car head unit	pioneer	pioneer car audio;dmh-;avh-;sph-da	^DMH-.*;^AVH-.*;^SPH-.*;^MVH-.*;^DEH-.*			3
+Alpine Electronics	AUDIO	Car head unit		alpine electronics;alpine ilx;alpine halo	^ALPINE[ _-].*	0140		3
+Kenwood	AUDIO	Car head unit	kenwood	kenwood				3
+JVC	AUDIO	Car head unit / headphones	jvc	jvc;jvc kenwood				3
+Clarion	AUDIO	Car head unit		clarion		012F		3
+Blaupunkt	AUDIO	Car head unit		blaupunkt				3
+Harman	UNKNOWN			harman;harman international		0057;075A		3
+Burmester	AUDIO	Car audio		burmester				3
+Mark Levinson	AUDIO	Car audio		mark levinson				3
+Bosch	SMART_HOME	Smart home / power tool / e-bike	nyon	bosch;robert bosch		02A6	FE02;FDE8	3
+Continental	UNKNOWN			continental;continental automotive				3
+Denso	UNKNOWN			denso		010D;08EC;0C29		3
+Aptiv	UNKNOWN			aptiv				3
+Visteon	UNKNOWN			visteon		00A7		3
+Hyundai Mobis	UNKNOWN			hyundai mobis;mobis				3
+Valeo	UNKNOWN			valeo		01EE;0C48		3
+Magna	UNKNOWN			magna;magna international				3
+ZF Friedrichshafen	UNKNOWN			zf friedrichshafen				3
+Marelli	UNKNOWN			marelli		00A9		3
+LG Innotek	UNKNOWN			lg innotek				3
+CalAmp	FLEET	Vehicle telematics		calamp				3
+Geotab	FLEET	Fleet telematics		geotab;go9;geotab go		0275		3
+Samsara	FLEET	Fleet telematics		samsara		0B6B		3
+Verizon Connect	FLEET	Fleet telematics		verizon connect				3
+Teltonika	FLEET	GPS tracker / IoT gateway	fmb;fmc;eye sensor;fmt100_	teltonika;teltonika eye				3
+Queclink	FLEET	GPS tracker		queclink		0E61		3
+Ruptela	FLEET	Fleet telematics		ruptela		0E5F		3
+Concox	FLEET	GPS tracker		concox				3
+Tracki	TRACKER	GPS tracker		tracki				3
+Spytec	TRACKER	GPS tracker		spytec				3
+Invoxia	TRACKER	GPS tracker		invoxia				3
+LandAirSea	TRACKER	GPS tracker		landairsea				3
+Vyncs	TRACKER	OBD GPS tracker		vyncs				3
+Zubie	TRACKER	OBD GPS tracker		zubie				3
+Bouncie	TRACKER	OBD GPS tracker		bouncie				3
+Garmin Marine	MARINE	ECHOMAP / GPSMAP / ActiveCaptain	activecaptain;echomap;gpsmap	garmin marine	^(ACTIVECAPTAIN|ECHOMAP|GPSMAP)		FE1F	3
+Raymarine	MARINE	Axiom / Element marine chartplotter	raymarine;axiom-	raymarine	^RAYMARINE			3
+Navico	VEHICLE	Marine electronics		navico;lowrance;simrad;b g		0F68		3
+Furuno	VEHICLE	Marine electronics		furuno			FC92	3
+Mercury Marine	MARINE	VesselView outboard gateway	vesselview;mercury-marine	mercury marine	^(VESSELVIEW|MERCURY[ _-]?MARINE)			3
+Victron Energy	ENERGY	Battery / solar controller	smartshunt;smartsolar;bluesolar;orion smart;phoenix smart;blue smart	victron energy;victron;cerbo gx;multiplus		02E1		3
+Renogy	ENERGY	Solar / battery	renogy;bt-th	renogy				3
+EcoFlow	ENERGY	Portable power station	ef-	ecoflow;delta pro;river pro				3
+Jackery	ENERGY	Portable power station		jackery				3
+Bluetti	ENERGY	Portable power station		bluetti				3
+Anker SOLIX	ENERGY	Portable power station		anker solix;solix				3
+Goal Zero	ENERGY	Portable power station		goal zero;yeti 1500				3
+Daly BMS	ENERGY	Battery management system	dl-	daly bms				3
+JK BMS	ENERGY	Battery management system	jk-b;jk_b	jk bms;jkbms				3
+JBD BMS	ENERGY	Battery management system	xiaoxiang;jbd-	jbd bms				3
+Battle Born	ENERGY	Lithium battery		battle born				3
+LiTime	ENERGY	Lithium battery		litime				3
+Dometic	SMART_HOME	RV / marine appliance		dometic		0845		3
+Truma	SMART_HOME	RV heater		truma		0C73		3
+Furrion	SMART_HOME	RV appliance		furrion				3
+Lippert	SMART_HOME	RV systems		lippert;onecontrol		05C7		3
+Cardo Systems	AUDIO	Motorcycle intercom	packtalk;freecom	cardo systems;cardo		06A1		3
+Sena	AUDIO	Motorcycle intercom	sena	sena;sena 50s;sena 10s;sena 20s		0960		3
+Interphone	AUDIO	Motorcycle intercom		interphone				3
+UCLEAR	AUDIO	Motorcycle intercom		uclear				3
+Livall	AUDIO	Smart helmet		livall				3
+Samsung	UNKNOWN			samsung;samsung electronics		0075;02DE		3
+Samsung TV	TV_MEDIA	Smart TV	[tv] samsung;[tv]samsung;samsung tv;[samsung]	samsung tv;tizen tv	^\[TV\].*			3
+Samsung Soundbar	AUDIO	Soundbar	[av] samsung;samsung soundbar;[av]samsung	samsung soundbar	^\[AV\].*;^HW-[A-Z0-9]+.*			3
+LG Electronics	UNKNOWN			lg electronics	^LG$;^LG[ _-].*	00C4		3
+LG TV	TV_MEDIA	Smart TV (webOS)	[lg] webos tv;lg webos tv;lg tv	lg tv;webos tv	^\[LG\].*			3
+LG XBOOM	AUDIO	Speaker / soundbar	lg xboom;lg-xboom	lg xboom;xboom				3
+Sony	UNKNOWN			sony;sony corporation		0056;012D;0EDE		3
+Sony BRAVIA	TV_MEDIA	Smart TV	bravia	sony bravia;bravia	^KD-[0-9]{2}[A-Z].*;^XR-[0-9]{2}[A-Z].*			3
+Panasonic	UNKNOWN			panasonic		003A;0E9B		3
+Panasonic Viera	TV_MEDIA	Smart TV	viera	panasonic viera;viera	^TX-[0-9]{2}.*;^TH-[0-9]{2}.*			3
+Philips TV	TV_MEDIA	Smart TV (Ambilight)	philips tv	philips tv;ambilight				3
+Sharp	UNKNOWN			sharp		0381		3
+Sharp Aquos	TV_MEDIA	Smart TV	aquos	sharp aquos;aquos				3
+Toshiba	UNKNOWN			toshiba		0004		3
+Toshiba TV	TV_MEDIA	Smart TV (Regza)	regza	toshiba tv;regza				3
+Hisense	TV_MEDIA	Smart TV (VIDAA)		hisense;vidaa				3
+TCL	TV_MEDIA	Smart TV		tcl;tcl tv;tcl google tv;tcl roku tv		0BC6		3
+Skyworth	TV_MEDIA	Smart TV		skyworth				3
+Haier	UNKNOWN			haier				3
+Xiaomi TV	TV_MEDIA	Smart TV / Mi Box	mi tv;xiaomi tv;mibox;mi box	xiaomi tv;mi tv stick;xiaomi tv box				3
+Vizio	TV_MEDIA	Smart TV / soundbar		vizio;smartcast		0058		3
+Roku	TV_MEDIA	Streaming player / Roku TV	roku	roku;roku ultra;roku express;roku streaming stick;roku tv		07A2		3
+Amazon Fire TV	TV_MEDIA	Fire TV / Fire TV Stick	fire tv;firetv	amazon fire tv;fire tv stick;fire tv cube;fire tv omni	^AFT[A-Z0-9]{1,6}$			3
+Amazon Voice Remote	INPUT	Fire TV remote	amazon remote;alexa voice remote	amazon voice remote;alexa voice remote				3
+Apple TV	TV_MEDIA	Apple TV	apple tv	apple tv;siri remote				3
+Google Chromecast	TV_MEDIA	Chromecast / Google TV	chromecast	google chromecast;chromecast;google tv streamer				3
+NVIDIA Shield	TV_MEDIA	Android TV box	shield	nvidia shield;shield tv				3
+Mecool	TV_MEDIA	Android TV box		mecool				3
+Ugoos	TV_MEDIA	Android TV box		ugoos				3
+Formuler	TV_MEDIA	IPTV box		formuler				3
+Zidoo	TV_MEDIA	Media player		zidoo				3
+Dreambox	TV_MEDIA	Satellite receiver		dreambox				3
+Humax	TV_MEDIA	Set-top box		humax				3
+TiVo	TV_MEDIA	DVR / streamer		tivo		0471		3
+DirecTV	TV_MEDIA	Satellite receiver		directv;directv genie				3
+DISH Network	TV_MEDIA	Satellite receiver		dish network;dish hopper;dish joey		0640		3
+Xfinity	TV_MEDIA	Cable box (X1)		xfinity;comcast x1				3
+Sky	TV_MEDIA	Sky Q / Sky Glass	sky q;sky glass;sky stream	sky q;sky glass;sky stream				3
+Foxtel	TV_MEDIA	Foxtel iQ		foxtel;foxtel iq				3
+Telstra TV	TV_MEDIA	Streaming box		telstra tv				3
+Virgin Media	TV_MEDIA	TV box		virgin media;virgin tv				3
+BT TV	TV_MEDIA	TV box		bt tv;ee tv				3
+Freeview	TV_MEDIA	Freeview box		freeview;freeview play				3
+Canal+	TV_MEDIA	Set-top box		canal+;canal plus				3
+Orange TV	TV_MEDIA	Set-top box		orange tv;livebox				3
+Movistar	TV_MEDIA	Set-top box		movistar;movistar plus				3
+MagentaTV	TV_MEDIA	Set-top box		magentatv;magenta tv				3
+Tata Play	TV_MEDIA	Set-top box		tata play;tata sky				3
+Airtel Xstream	TV_MEDIA	Set-top box		airtel xstream				3
+Grundig	TV_MEDIA	TV		grundig				3
+Loewe	TV_MEDIA	TV		loewe		0E59		3
+Metz	TV_MEDIA	TV		metz				3
+Bang & Olufsen	AUDIO	TV / speaker	beoplay;beosound;beolit;beovision	bang & olufsen;bang olufsen;b o play		0103		3
+Sagemcom	NETWORK	Set-top box / router		sagemcom				3
+Technicolor	NETWORK	Set-top box / router		technicolor;vantiva		02AF		3
+Arris	NETWORK	Cable modem / set-top box		arris;commscope				3
+Denon	AUDIO	AV receiver / HEOS speaker	denon	denon;denon heos;heos				3
+Marantz	AUDIO	AV receiver		marantz				3
+Onkyo	AUDIO	AV receiver		onkyo		062F		3
+Integra	AUDIO	AV receiver		integra				2
+Anthem	AUDIO	AV receiver		anthem;anthem av				2
+Arcam	AUDIO	AV amplifier		arcam				3
+NAD Electronics	AUDIO	Amplifier		nad electronics				3
+Rotel	AUDIO	Amplifier		rotel				3
+Sonos	AUDIO	Speaker / soundbar	sonos	sonos;sonos arc;sonos beam;sonos ray;sonos era;sonos move;sonos roam;sonos ace		05A7		3
+Polk Audio	AUDIO	Soundbar / speaker		polk audio;polk signa;polk magnifi		0F7C		3
+Klipsch	AUDIO	Soundbar / headphones		klipsch		07FA		3
+Nakamichi	AUDIO	Soundbar		nakamichi				3
+Epson	COMPUTER	Printer / projector		epson;seiko epson		0040		3
+Epson Projector	TV_MEDIA	Projector		epson projector;epson home cinema;epiqvision				3
+BenQ	TV_MEDIA	Projector / monitor		benq				3
+Optoma	TV_MEDIA	Projector		optoma				3
+ViewSonic	TV_MEDIA	Projector / display		viewsonic				3
+Anker Nebula	TV_MEDIA	Portable projector		anker nebula;nebula capsule;nebula mars;nebula cosmos				3
+XGIMI	TV_MEDIA	Projector		xgimi				3
+JMGO	TV_MEDIA	Projector		jmgo				3
+Wanbo	TV_MEDIA	Projector		wanbo				3
+Yaber	TV_MEDIA	Projector		yaber				3
+Samsung Freestyle	TV_MEDIA	Projector		samsung freestyle;the freestyle				3
+Logitech Harmony	INPUT	Universal remote	harmony	logitech harmony;harmony hub;harmony elite				3
+Flirc	INPUT	Media remote / receiver		flirc				3
+SMART Technologies	TV_MEDIA	Interactive display		smart technologies;smart board		0549;10E4		3
+Promethean	TV_MEDIA	Interactive display		promethean;activpanel		0126		3
+Clevertouch	TV_MEDIA	Interactive display		clevertouch				3
+Sony PlayStation	INPUT	PlayStation controller	wireless controller;dualsense	sony playstation;playstation;dualsense;dualshock;ps5;ps4;ps vr2;playstation portal				3
+Microsoft Xbox	INPUT	Xbox controller	xbox wireless controller;xbox elite	microsoft xbox;xbox;xbox wireless controller				3
+Nintendo	INPUT	Switch controller	pro controller;joy-con	nintendo;joy con;switch pro controller		0553		3
+Valve	INPUT	Steam Deck / controller	steam controller;steam deck	valve;steam deck;steam controller;valve index		055D		3
+Meta Quest	INPUT	VR headset	quest	meta quest;oculus quest;oculus				3
+HTC Vive	INPUT	VR headset		htc vive;vive pro;vive focus				3
+Pico	INPUT	VR headset		pico;pico 4;pico neo		03C4		3
+8BitDo	INPUT	Game controller	8bitdo	8bitdo				3
+Razer	UNKNOWN			razer		068E		3
+Razer Gaming	INPUT	Controller / headset	razer kishi;razer wolverine;razer barracuda;razer hammerhead;razer	razer gaming;razer kishi;razer wolverine				3
+GameSir	INPUT	Game controller	gamesir	gamesir				3
+Flydigi	INPUT	Game controller	flydigi	flydigi				3
+PowerA	INPUT	Game controller		powera				3
+Hori	INPUT	Game controller		hori;hori pad;horipad				3
+Nacon	INPUT	Game controller		nacon		0C82		3
+Backbone	INPUT	Phone game controller		backbone;backbone one		0421		3
+Turtle Beach	AUDIO	Gaming headset		turtle beach;stealth 600;stealth 700		00D9		3
+SteelSeries	AUDIO	Gaming headset / controller		steelseries;arctis;stratus		0111		3
+Logitech G	INPUT	Gaming peripheral		logitech g;g pro x;g435				3
+ASUS ROG	INPUT	Gaming device		asus rog;rog ally				3
+Lenovo Legion	INPUT	Gaming handheld		lenovo legion;legion go				3
+Anbernic	INPUT	Retro handheld		anbernic				3
+Ayaneo	INPUT	Gaming handheld		ayaneo				3
+Playdate	INPUT	Handheld console		playdate;panic playdate				3
+Sphero	INPUT	Robot toy	sphero	sphero;sphero bolt;sphero mini				3
+LEGO	INPUT	LEGO Powered Up / Technic hub	lego	lego;technic hub;powered up;lego boost				2
+Anki	INPUT	Robot toy (Cozmo/Vector)	cozmo;vector-	anki;anki cozmo;anki vector		05F8		3
+Wonder Workshop	INPUT	Robot toy		wonder workshop;dash robot				3
+GoPro	CAMERA_IOT	Action camera	gopro	gopro;hero12;hero13		02F2		3
+DJI	UNKNOWN			dji				3
+DJI Osmo	CAMERA_IOT	Action camera / gimbal	osmo	dji osmo;osmo action;osmo pocket;osmo mobile;dji mic;dji ronin				3
+DJI Drone	DRONE	Drone	dji-;mavic;dji mini;dji phantom;dji inspire;dji matrice	dji drone;dji mavic;dji mini;dji air;dji avata;dji neo;dji fpv;dji rc;dji phantom;dji inspire;dji matrice;dji spark;dji flip;dji agras				3
+Insta360	CAMERA_IOT	360 / action camera	insta360	insta360;ace pro;insta360 go;insta360 x3;insta360 x4;insta360 ace		10D7	FC2D;FC2E;FC2F;FC30	3
+Sony Alpha	CAMERA_IOT	Camera	ilce-	sony alpha;zv-e10;zv-1	^ILCE-[0-9A-Z]+.*;^ZV-.*;^DSC-.*			3
+Canon	UNKNOWN			canon		01A9;0A9D;0D8F		3
+Canon Camera	CAMERA_IOT	Camera	canon eos;eos r;eos-	canon camera;canon eos;eos r5;eos r6;canon camera connect;powershot				3
+Canon Printer	INPUT	Printer	canon mg;canon ts;canon pixma;canon g	canon printer;pixma;imageclass;selphy;canon ivy;zoemini				3
+Nikon	CAMERA_IOT	Camera	nikon	nikon;snapbridge;nikon z	^Z ?[5-9]_[0-9]+$;^D[0-9]{3,4}_[0-9]+$	0399		3
+Fujifilm	CAMERA_IOT	Camera / instax printer	fujifilm;x-t;x-s;x100;instax	fujifilm;instax		04D8		3
+Panasonic Lumix	CAMERA_IOT	Camera	lumix;dc-	panasonic lumix;lumix				3
+OM System	CAMERA_IOT	Camera		om system;olympus				3
+Leica	CAMERA_IOT	Camera		leica		051A;0D09		3
+Ricoh	CAMERA_IOT	Camera (GR / Theta)	theta	ricoh;ricoh theta;ricoh gr;pentax		065F		3
+Kodak	CAMERA_IOT	Camera / photo printer		kodak				3
+Polaroid	CAMERA_IOT	Instant camera / printer		polaroid;polaroid now;polaroid hi print				3
+Arlo	CAMERA_IOT	Security camera		arlo;arlo pro;arlo essential				2
+Ring	CAMERA_IOT	Doorbell / security camera	ring-;ring doorbell	ring doorbell;ring stick up cam;ring spotlight;ring floodlight;ring chime;ring alarm				1
+Blink	CAMERA_IOT	Security camera		blink;blink camera;blink mini;blink outdoor				1
+Wyze	CAMERA_IOT	Security camera / smart home		wyze;wyze cam;wyze lock		0870		3
+Eufy Security	CAMERA_IOT	Security camera / doorbell	eufy	eufy security;eufycam;eufy doorbell				3
+Google Nest Cam	CAMERA_IOT	Security camera		google nest cam;nest cam;nest doorbell				3
+Reolink	CAMERA_IOT	Security camera		reolink				3
+Hikvision	CAMERA_IOT	Security camera		hikvision;hik connect				3
+Dahua	CAMERA_IOT	Security camera		dahua;dahua technology				3
+Imou	CAMERA_IOT	Security camera		imou				3
+EZVIZ	CAMERA_IOT	Security camera		ezviz				3
+TP-Link Tapo	CAMERA_IOT	Camera / smart home	tapo	tp-link tapo;tapo				3
+YI Technology	CAMERA_IOT	Camera		yi technology;yi home;yi camera				3
+Lorex	CAMERA_IOT	Security camera		lorex				3
+Swann	CAMERA_IOT	Security camera		swann				3
+Amcrest	CAMERA_IOT	Security camera		amcrest				3
+Vivint	CAMERA_IOT	Security system		vivint		0DE8		3
+SimpliSafe	CAMERA_IOT	Security camera / alarm	simplisafe	simplisafe		06B1		3
+ADT	CAMERA_IOT	Security system		adt;adt pulse;adt plus				3
+Owlet	HEALTH	Baby monitor sock / cam		owlet		0E9F		3
+Nanit	CAMERA_IOT	Baby monitor		nanit				3
+Cubo Ai	CAMERA_IOT	Baby monitor		cubo ai				3
+Infant Optics	CAMERA_IOT	Baby monitor		infant optics				3
+Spypoint	CAMERA_IOT	Trail camera		spypoint				3
+Bushnell	CAMERA_IOT	Trail camera / rangefinder		bushnell				3
+Browning Trail Cameras	CAMERA_IOT	Trail camera		browning trail cameras;browning trail				3
+Autel Robotics	DRONE	Drone		autel robotics;autel evo				3
+Parrot	DRONE	Drone		parrot;parrot anafi;anafi		0043		3
+Skydio	DRONE	Drone		skydio				3
+Holy Stone	DRONE	Drone		holy stone				3
+Potensic	DRONE	Drone		potensic				3
+Hubsan	DRONE	Drone		hubsan				3
+Ryze Tello	DRONE	Drone	tello	ryze tello				3
+BetaFPV	DRONE	FPV drone		betafpv				3
+RadioMaster	DRONE	RC transmitter	radiomaster	radiomaster				3
+TBS Crossfire	DRONE	RC link		tbs crossfire;team blacksheep;crossfire				3
+FlySky	DRONE	RC transmitter		flysky				3
+Spektrum	DRONE	RC transmitter		spektrum				3
+Traxxas	DRONE	RC car		traxxas;traxxas link				3
+Arrma	DRONE	RC car		arrma				3
+Philips Hue	SMART_HOME	Smart light	hue bridge;hue color;hue white;hue ambiance;hue go;hue lightstrip;hue play;hue bulb;hue lamp;hue filament;hue bloom;hue iris;hue gradient	philips hue;signify		060F	FD8A;FE0F;FE4B	3
+WiZ	SMART_HOME	Smart light	wiz	wiz;wiz connected				2
+LIFX	SMART_HOME	Smart light	lifx	lifx				3
+Nanoleaf	SMART_HOME	Smart light	nanoleaf	nanoleaf		080B		3
+Govee	SMART_HOME	Smart light / sensor	govee_;gvh5;ihoment_;govee;gvh5106;b5178;gv5121;gv5122;gv5123;gv5124;gv5125;gv5126;gv5140;gv5179;gvh5110;gvh5127;gvh5130;gv5108;gvh5100;gvh5101;gvh5102;gvh5104;gvh5105;gvh5174;gvh5177;govee_h5074;govee_h5179;gvh5072;gvh5075	govee	^.*GV5140.*$			3
+Yeelight	SMART_HOME	Smart light	yeelight;yeelink	yeelight				3
+Twinkly	SMART_HOME	Smart light	twinkly	twinkly		0BDC		3
+Generic LED controller	SMART_HOME	Bluetooth LED strip controller	elk-bledom;bledom;melk-;triones;ledble;qhm-;duoco	generic led controller;elk bledom				2
+TP-Link Kasa	SMART_HOME	Smart plug / switch	kasa;hs1	tp-link kasa;tp link kasa				3
+Tuya / Smart Life	SMART_HOME	Tuya-based smart device	tuya	tuya / smart life;tuya;smart life				3
+SwitchBot	SMART_HOME	Smart home device	wohand;wocurtain;wosensor;womotion;wocontact;switchbot;woiosensorth;wosensorth	switchbot		0969	FD3D;cba20d00-224d-11e6-9fb8-0002a5d5c51b	3
+Aqara	SMART_HOME	Smart home sensor / hub	aqara;lumi.	aqara;lumi united		0B27	FCB9	3
+Xiaomi Mijia sensor	SMART_HOME	Thermometer / sensor	lywsd;mj_ht_;mho-c;cgg1;cgdk2;xmwsdj;miaomiaoce;qingping	xiaomi mijia sensor;mijia;qingping			FE95	3
+Sonoff	SMART_HOME	Smart switch	sonoff;ewelink	sonoff				3
+Shelly	SMART_HOME	Smart relay / sensor	shelly;sbbt-;sbdw-;sbmo-;sbht-	shelly		0BA9	FCD2	3
+IKEA Home smart	SMART_HOME	Smart home device	tradfri;dirigera;symfonisk;vindstyrka;ikea	ikea home smart;ikea tradfri;dirigera;symfonisk				3
+Amazon Echo	AUDIO	Smart speaker	echo dot;echo show;echo pop;echo studio;amazon echo	amazon echo;echo dot;echo show;alexa				3
+Google Nest	SMART_HOME	Smart speaker / thermostat	google nest;nest hub;nest mini;nest audio;nest thermostat;nest protect;google home	google nest;nest hub;google home				3
+Apple HomePod	AUDIO	Smart speaker	homepod	apple homepod;homepod				3
+Ecobee	SMART_HOME	Smart thermostat	ecobee	ecobee		07D6		3
+Honeywell Home	SMART_HOME	Thermostat / security		honeywell home;resideo;lyric				3
+tado	SMART_HOME	Smart thermostat	tado	tado				3
+Netatmo	SMART_HOME	Weather station / thermostat	netatmo	netatmo		0155		3
+Eve Systems	SMART_HOME	HomeKit accessory	eve door;eve motion;eve energy;eve room;eve weather;eve thermo;eve aqua;eve flare;eve button;eve light switch;eve water guard	eve systems		00CE		3
+Hive	SMART_HOME	Smart heating		hive;hive active heating				2
+Schlage	LOCK	Smart lock	schlage	schlage;schlage encode;allegion;schlage ease		013B	FCF4	3
+Yale	LOCK	Smart lock	yale	yale;yale assure;yale linus;yale unity		0BDE	FE24	3
+August	LOCK	Smart lock	august	august;august smart lock		01D1	FE24	1
+Level Lock	LOCK	Smart lock		level lock;level bolt				3
+Kwikset	LOCK	Smart lock	kwikset	kwikset		0356		3
+Ultraloq	LOCK	Smart lock	u-bolt;ultraloq	ultraloq;u tec				3
+Nuki	LOCK	Smart lock	nuki_;nuki	nuki				3
+tedee	LOCK	Smart lock	tedee	tedee		0725		3
+Lockly	LOCK	Smart lock	lockly	lockly				3
+Igloohome	LOCK	Smart lock	igloohome;igp	igloohome		05BA		3
+Master Lock	LOCK	Bluetooth padlock		master lock		014B		3
+SALTO	LOCK	Access control		salto;salto ks;salto systems		0199	FE88	3
+Danalock	LOCK	Smart lock	danalock	danalock				3
+Ajax Systems	SMART_HOME	Security system		ajax systems				3
+Chamberlain myQ	LOCK	Garage door opener	myq	chamberlain myq;chamberlain;liftmaster;myq;merlin myq		0878	26d91a37-c279-4d0f-96a1-532ce41ce0f6	3
+Rachio	SMART_HOME	Sprinkler controller	rachio	rachio		0D1B		3
+Orbit B-hyve	SMART_HOME	Hose / sprinkler timer	bhyve;b-hyve	orbit b-hyve;b hyve;orbit bhyve				3
+Rain Bird	SMART_HOME	Sprinkler controller		rain bird				3
+Gardena	SMART_HOME	Garden irrigation	gardena	gardena			98bd0001-0b0e-421a-84e5-ddbf75dc6de4	3
+Inkbird	SMART_HOME	Thermometer / controller	ibbq;ibs-th;ibs-p;inkbird;xbbq;ibs-p02b	inkbird	^IBS\-P02B$;^ITH\-11\-B$;^ITH\-13\-B$;^ITH\-21\-B$;^Ink@IAM\-T1$;^Ink@IAM\-T2$;^sps$;^tps$			3
+ThermoPro	SMART_HOME	Thermometer	tp35;tp39;tp90;tp96;tp97;tp350;tp357;tp358;tp359;tp393	thermopro				3
+MEATER	SMART_HOME	Wireless meat thermometer	meater	meater;apption labs		037B	a75cc7fc-c956-488f-ac2a-2dbc08b63a04	3
+Weber Connect	SMART_HOME	Smart BBQ / grill thermometer	igrill;weber	weber connect;weber igrill;weber-stephen		0DF2	FC76;ada7590f-2e6d-469e-8f7b-1822b386a5e9	3
+Ruuvi	SMART_HOME	RuuviTag sensor	ruuvi	ruuvi;ruuvitag		0499		3
+Airthings	SMART_HOME	Air quality monitor	airthings	airthings;airthings wave		0334	b42e1c08-ade7-11e4-89d3-123b93f75cba;b42e1f6e-ade7-11e4-89d3-123b93f75cba;b42e3882-ade7-11e4-89d3-123b93f75cba;b42e4a8e-ade7-11e4-89d3-123b93f75cba;b42e90a2-ade7-11e4-89d3-123b93f75cba	3
+SensorPush	SMART_HOME	Temp / humidity sensor	sensorpush	sensorpush	^s$		ef090000-11d6-42ba-93b8-9dd7ec090aa9	3
+Mopeka	SMART_HOME	Tank level sensor	mopeka	mopeka		0C7C		3
+Tilt Hydrometer	SMART_HOME	Brewing hydrometer	tilt hydrometer	tilt hydrometer				2
+Oral-B	SMART_HOME	Smart toothbrush	oral-b	oral-b;oral b;oral-b io		00DC		3
+Philips Sonicare	SMART_HOME	Smart toothbrush	philips sonicare;sonicare	philips sonicare;sonicare				3
+Dyson	SMART_HOME	Fan / purifier / vacuum	dyson	dyson		0A12		3
+iRobot	SMART_HOME	Robot vacuum	roomba;irobot	irobot;roomba		0600		3
+Roborock	SMART_HOME	Robot vacuum	roborock	roborock				3
+Ecovacs	SMART_HOME	Robot vacuum	ecovacs;deebot	ecovacs;deebot				3
+Dreame	SMART_HOME	Robot vacuum	dreame	dreame				3
+Ember	SMART_HOME	Smart mug	ember	ember;ember mug		03C1		3
+Withings Body	HEALTH	Smart scale	body+;body cardio	withings body				3
+Renpho	HEALTH	Smart scale	renpho;qn-scale	renpho				3
+Eufy Smart Scale	HEALTH	Smart scale	eufy t9	eufy smart scale				3
+Omron	HEALTH	Blood pressure monitor	blesmart_;omron	omron;omron connect		020E;02D5	FCB4;FCB5;FCB6;FCC4;FCC5;FCD4;FE4A	3
+Dexcom	HEALTH	Continuous glucose monitor	dexcom	dexcom;dexcom g6;dexcom g7;dexcom one		00D0	FEBC	3
+Abbott FreeStyle Libre	HEALTH	Glucose sensor		abbott freestyle libre;freestyle libre;librelink		03BB;03C5	FD86;FDE3;FE72;FE73	3
+Medtronic	HEALTH	Insulin pump / CGM		medtronic;minimed		01F9	FCA8;FCA9;FE81;FE82	3
+Omnipod	HEALTH	Insulin pump		omnipod;insulet		0360	FD75;FD76	3
+iHealth	HEALTH	Health monitor	ihealth	ihealth			FC83	3
+Wellue	HEALTH	Pulse oximeter / ECG	o2ring;checkme;wellue	wellue;viatom				3
+Masimo	HEALTH	Pulse oximeter		masimo;mightysat		0243		3
+Qardio	HEALTH	BP / ECG monitor	qardio	qardio				3
+ResMed	HEALTH	CPAP		resmed;airsense;airmini;aircurve		038D	FD56	3
+Apple AirPods	AUDIO	AirPods	airpods	apple airpods;airpods;airpods pro;airpods max				3
+Beats	AUDIO	Headphones / earbuds	beats;powerbeats	beats;beats studio;beats solo;beats fit pro;beats flex;powerbeats;beats pill		00CC		3
+Samsung Galaxy Buds	AUDIO	Galaxy Buds	galaxy buds	samsung galaxy buds;galaxy buds				3
+Sony Headphones	AUDIO	Headphones / earbuds	wh-1000xm;wf-1000xm;linkbuds;wh-ch;wf-c;wi-c;ult wear	sony headphones;linkbuds	^WH-.*;^WF-.*;^WI-.*;^MDR-.*			3
+Sony Speaker	AUDIO	Bluetooth speaker	srs-;ult field	sony speaker	^SRS-.*			3
+Bose	AUDIO	Headphones / speaker	bose;le-bose	bose;bose quietcomfort;bose soundlink;bose qc;bose ultra		009E		3
+Sennheiser	AUDIO	Headphones	momentum;sennheiser;cx plus;accentum	sennheiser		0494		3
+JBL	AUDIO	Speaker / headphones	jbl	jbl;jbl flip;jbl charge;jbl tune;jbl live;jbl go;jbl clip;jbl xtreme;jbl partybox;jbl boombox;jbl endurance;jbl reflect;jbl quantum				3
+Harman Kardon	AUDIO	Speaker	harman kardon	harman kardon				3
+AKG	AUDIO	Headphones	akg	akg				3
+Beyerdynamic	AUDIO	Headphones		beyerdynamic		0D81		3
+Audio-Technica	AUDIO	Headphones	ath-	audio-technica;audio technica		0618		3
+Shure	AUDIO	Earphones / microphone	shure	shure		04AD		3
+Jabra	AUDIO	Headset / earbuds	jabra	jabra;jabra elite;jabra evolve				3
+Poly	AUDIO	Headset	poly voyager;plt;voyager	poly;plantronics;poly voyager;backbeat				3
+Anker Soundcore	AUDIO	Earbuds / speaker	soundcore	anker soundcore;soundcore;liberty 4;life q30;space q45				3
+Skullcandy	AUDIO	Headphones	skullcandy	skullcandy;indy evo;crusher evo		07C9		3
+Marshall	AUDIO	Headphones / speaker	marshall;emberton;acton;stanmore;woburn;middleton;willen;major iv;motif	marshall		065A		3
+Bang & Olufsen Beoplay	AUDIO	Headphones / speaker	beoplay;beosound;beolit	bang & olufsen beoplay;beoplay				3
+Bowers & Wilkins	AUDIO	Headphones	px7;px8;pi7;pi5;zeppelin	bowers & wilkins;bowers wilkins				3
+Focal	AUDIO	Headphones		focal;focal bathys				2
+Edifier	AUDIO	Speaker / earbuds	edifier	edifier		07E0		3
+Creative	AUDIO	Speaker / earbuds	creative	creative;sound blaster;creative outlier				2
+Tribit	AUDIO	Speaker	tribit	tribit				3
+1MORE	AUDIO	Earbuds	1more	1more				3
+QCY	AUDIO	Earbuds	qcy	qcy				3
+SoundPEATS	AUDIO	Earbuds	soundpeats	soundpeats				3
+Haylou	AUDIO	Earbuds / watch	haylou	haylou				3
+Xiaomi Redmi Buds	AUDIO	Earbuds	redmi buds;mi true wireless;xiaomi buds	xiaomi redmi buds;redmi buds				3
+Huawei FreeBuds	AUDIO	Earbuds	huawei freebuds;freebuds;huawei freeclip	huawei freebuds;freebuds				3
+Honor Earbuds	AUDIO	Earbuds	honor earbuds;honor choice	honor earbuds				3
+OnePlus Buds	AUDIO	Earbuds	oneplus buds	oneplus buds				3
+OPPO Enco	AUDIO	Earbuds	oppo enco;enco	oppo enco				3
+realme Buds	AUDIO	Earbuds	realme buds	realme buds				3
+Nothing Ear	AUDIO	Earbuds / headphones	nothing ear;ear (;cmf buds;nothing headphone	nothing ear;cmf buds				3
+Google Pixel Buds	AUDIO	Earbuds	pixel buds	google pixel buds;pixel buds				3
+Amazon Echo Buds	AUDIO	Earbuds	echo buds	amazon echo buds;echo buds				3
+Master & Dynamic	AUDIO	Headphones	mw75;mw08;mh40	master & dynamic;master dynamic				3
+Technics	AUDIO	Earbuds / hi-fi	eah-;technics	technics				3
+JLab	AUDIO	Earbuds	jlab	jlab				3
+Raycon	AUDIO	Earbuds	raycon	raycon		10AE		3
+Ultimate Ears	AUDIO	Speaker	ue boom;ue megaboom;wonderboom;ue hyperboom;everboom	ultimate ears;wonderboom;megaboom				3
+Bluesound	AUDIO	Streamer / speaker	bluesound	bluesound				3
+Cambridge Audio	AUDIO	Hi-fi		cambridge audio				3
+KEF	AUDIO	Speaker	lsx;kef	kef;kef lsx				3
+Libratone	AUDIO	Speaker		libratone		034B		3
+Teufel	AUDIO	Speaker		teufel				3
+Cleer	AUDIO	Headphones		cleer;cleer audio		0A80		3
+Urbanears	AUDIO	Headphones		urbanears				3
+boAt	AUDIO	Earbuds / speaker	boat airdopes;airdopes;rockerz;boat stone;boat	boat;boat airdopes;airdopes;rockerz				3
+Noise	AUDIO	Earbuds	noise buds;noise air buds	noise;noise buds				2
+Boult	AUDIO	Earbuds	boult	boult				2
+pTron	AUDIO	Earbuds	ptron	ptron				3
+Rode	AUDIO	Wireless microphone	wireless go;rode	rode;rode wireless;rodecaster;wireless pro;wireless me		0A7D		3
+Hollyland	AUDIO	Wireless microphone	hollyland	hollyland				3
+Phonak	HEALTH	Hearing aid	phonak	phonak;phonak audeo;phonak lumity;sonova		0282;0BA3	FCFE	3
+Oticon	HEALTH	Hearing aid	oticon	oticon;oticon more;oticon intent;demant		0107;112E		3
+ReSound	HEALTH	Hearing aid	resound	resound;resound omnia;resound nexia;gn hearing		0067	FD20;FD71	3
+Signia	HEALTH	Hearing aid	signia	signia		001B;01E0;0295		3
+Widex	HEALTH	Hearing aid	widex	widex				3
+Starkey	HEALTH	Hearing aid	starkey	starkey;starkey genesis;starkey evolv		00BA		3
+Cochlear	HEALTH	Cochlear implant processor	nucleus;cochlear	cochlear;cochlear nucleus		01BB;0497		3
+Generic TWS earbuds	AUDIO	Unbranded earbuds	tws-;tws_;i12;i7s;i9s;inpods;macaron	generic tws earbuds;tws				1
+Apple Watch	WEARABLE	Apple Watch	apple watch	apple watch				3
+Samsung Galaxy Watch	WEARABLE	Galaxy Watch / Fit / Ring	galaxy watch;galaxy fit;galaxy ring;gear s	samsung galaxy watch;galaxy watch;galaxy ring				3
+Garmin	WEARABLE	Watch / fitness device	forerunner;fenix;vivoactive;venu;instinct;epix;enduro;descent;vivomove;vivosmart;approach s;hrm-pro;hrm-dual;hrm-fit;varia;index s2	garmin;forerunner;fenix;vivoactive;venu		0087		3
+Fitbit	WEARABLE	Fitness tracker / watch	charge 5;charge 6;versa;sense 2;inspire;luxe;ace 3	fitbit				3
+Google Pixel Watch	WEARABLE	Pixel Watch	pixel watch	google pixel watch;pixel watch				3
+Huawei Watch	WEARABLE	Watch / band	huawei watch;huawei band;watch gt;watch fit	huawei watch;huawei band				3
+Honor Band	WEARABLE	Watch / band	honor band;honor watch	honor band				3
+Xiaomi Smart Band	WEARABLE	Fitness band	mi band;mi smart band;xiaomi smart band;redmi watch;redmi band;xiaomi watch	xiaomi smart band;mi band				3
+Amazfit	WEARABLE	Watch / band	amazfit	amazfit;zepp;gtr;gts;bip;t-rex;helio ring				3
+Polar	WEARABLE	HR sensor / sports watch	polar h10;polar h9;polar oh1;polar verity;polar vantage;polar grit;polar pacer;polar ignite;polar	polar;polar electro		006B;00D1		3
+Suunto	WEARABLE	Sports watch	suunto	suunto		009F		3
+COROS	WEARABLE	Sports watch	coros	coros;coros pace;coros apex;coros vertix				3
+Wahoo Fitness	WEARABLE	HR strap / bike trainer / computer	tickr;kickr;elemnt;wahoo	wahoo fitness;wahoo		01FC		3
+WHOOP	WEARABLE	Fitness band	whoop	whoop				3
+Oura	WEARABLE	Smart ring	oura	oura;oura ring		02B2;0304		3
+Ultrahuman	WEARABLE	Smart ring	ultrahuman	ultrahuman;ultrahuman ring				3
+RingConn	WEARABLE	Smart ring	ringconn	ringconn				3
+Withings	WEARABLE	Watch / health device	withings;scanwatch;bpm core;body+	withings;scanwatch		03FF		3
+Fossil	WEARABLE	Smartwatch	fossil;skagen	fossil;fossil gen				3
+Mobvoi TicWatch	WEARABLE	Smartwatch	ticwatch	mobvoi ticwatch;ticwatch;mobvoi				3
+OnePlus Watch	WEARABLE	Smartwatch	oneplus watch	oneplus watch				3
+Casio G-Shock	WEARABLE	Connected watch	casio;g-shock;gbd-;gba-;gmw-b	casio g-shock;g shock;casio	^CASIO .*			3
+Timex	WEARABLE	Watch		timex		00D6		3
+Citizen	WEARABLE	Connected watch		citizen;citizen eco drive				2
+Stryd	WEARABLE	Running power meter	stryd	stryd				3
+Zwift	WEARABLE	Smart indoor bike trainer / hub	zwift;zwift hub;zwift click;zwift play	zwift;zwift hub;zwift click;zwift ride		094A	FC82	3
+Tacx	WEARABLE	Bike trainer	tacx	tacx;tacx neo;tacx flux		0689		3
+Elite Trainers	WEARABLE	Bike trainer	elite suito;elite direto	elite trainers;elite suito				3
+Favero	WEARABLE	Power meter	assioma	favero;favero assioma		0364		3
+Stages Cycling	WEARABLE	Power meter	stages	stages cycling				3
+Peloton	WEARABLE	Bike / treadmill	peloton	peloton		0768		3
+Concept2	WEARABLE	Rower (PM5)	pm5	concept2				3
+NordicTrack	WEARABLE	Fitness equipment	nordictrack;i_tl;i_bk	nordictrack;ifit				3
+Echelon	WEARABLE	Bike / rower	echelon	echelon				2
+Apple AirTag	TRACKER	AirTag	airtag	apple airtag;airtag				3
+Tile	TRACKER	Item tracker	tile	tile;tile mate;tile pro;tile slim;tile sticker			FEED;FEEC;FD84	3
+Samsung SmartTag	TRACKER	Galaxy SmartTag	smarttag;smart tag	samsung smarttag;galaxy smarttag			FD5A	3
+Chipolo	TRACKER	Item tracker	chipolo	chipolo		08C3		3
+Pebblebee	TRACKER	Item tracker	pebblebee	pebblebee				3
+Nut Find	TRACKER	Item tracker		nut find;nutale				2
+Eufy SmartTrack	TRACKER	Item tracker	smarttrack	eufy smarttrack				3
+Tractive	TRACKER	Pet GPS tracker	tractive	tractive				3
+Fi Collar	TRACKER	Pet GPS collar		fi collar				3
+Jiobit	TRACKER	Kid / pet tracker	jiobit	jiobit				3
+Garmin Bounce	TRACKER	Kids smartwatch		garmin bounce				3
+Ray-Ban Meta	WEARABLE	Smart glasses	ray-ban;rb meta	ray-ban meta;ray ban meta;ray ban stories				3
+Xreal	WEARABLE	AR glasses	xreal;nreal	xreal				3
+Snap Spectacles	WEARABLE	Smart glasses	spectacles	snap spectacles				3
+Apple	UNKNOWN			apple;apple inc		004C		3
+Apple iPhone	PHONE	iPhone	iphone	apple iphone;iphone				3
+Apple iPad	PHONE	iPad	ipad	apple ipad;ipad				3
+Apple Mac	COMPUTER	Mac	macbook;imac;mac mini;mac studio;mac pro	apple mac;macbook;imac;mac mini				3
+Samsung Galaxy	PHONE	Galaxy phone / tablet	galaxy s;galaxy a;galaxy z;galaxy note;galaxy tab	samsung galaxy;galaxy s24;galaxy s25;galaxy z fold;galaxy z flip;galaxy tab				3
+Google Pixel	PHONE	Pixel phone	pixel	google pixel				3
+OnePlus	PHONE	Phone	oneplus	oneplus		072F		3
+Xiaomi	SMART_HOME	Xiaomi / Mi smart device	atc	xiaomi;redmi;poco		038F	FE95;FCD2;FC46;FC66;FC75;FCC0;FD2D;FDAA;FDAB	3
+OPPO	PHONE	Phone	oppo	oppo;oppo find;oppo reno		079A	FD70	3
+vivo	PHONE	Phone		vivo;vivo x;iqoo		0837		2
+Motorola	PHONE	Phone	moto g;moto e;motorola edge;motorola razr	motorola;moto g;razr		0008		3
+Nokia	PHONE	Phone	nokia	nokia;hmd global		0001	FEAB;FEAC;FEAD;FEAE	3
+Microsoft	UNKNOWN			microsoft		0006		3
+Microsoft Surface	COMPUTER	Surface PC / accessory	surface	microsoft surface;surface pro;surface laptop;surface pen;surface keyboard;surface mouse				3
+Dell	COMPUTER	PC / laptop	dell;xps;latitude	dell;dell xps;dell latitude;alienware		041E	FC9E	3
+HP	COMPUTER	PC / printer	hp envy;hp deskjet;hp officejet;hp laserjet;hp smart tank	hewlett packard;deskjet;officejet;laserjet;hp envy	^HP[ _-].*			3
+Lenovo	COMPUTER	PC / tablet	lenovo;thinkpad;yoga;legion	lenovo;thinkpad		02C5	FC9D	3
+ASUS	COMPUTER	PC / router	asus;zenbook;vivobook	asus		0E41		3
+Acer	COMPUTER	PC	acer;predator;aspire	acer		10D1		3
+Logitech	INPUT	Keyboard / mouse	mx master;mx keys;mx anywhere;mx ergo;logi;k380;k780;m720;pop keys;pop mouse	logitech;logi		01DA		3
+Apple Magic accessories	INPUT	Magic Keyboard / Mouse / Trackpad	magic keyboard;magic mouse;magic trackpad	apple magic accessories;magic keyboard;magic mouse				3
+Keychron	INPUT	Keyboard	keychron	keychron				3
+Wacom	INPUT	Pen tablet	wacom	wacom;wacom intuos				3
+Raspberry Pi	COMPUTER	Single-board computer	raspberrypi;raspberry pi	raspberry pi		1040		3
+Espressif ESP32	COMPUTER	ESP32 dev board / DIY device	esp32;esp_;esp-	espressif esp32;esp32;espressif				3
+Nordic dev kit	COMPUTER	nRF dev kit / DIY device	nordic_;dfutarg;zephyr;mynewt	nordic dev kit;nordic uart				3
+Arduino	COMPUTER	Arduino board	arduino	arduino		09A3		3
+Adafruit	COMPUTER	Dev board	bluefruit;adafruit	adafruit;bluefruit		0822		3
+HM-10 / JDY module	COMPUTER	BLE serial module (DIY)	hmsoft;jdy-;bt05;mlt-bt05;hc-08;at-09	hm-10 / jdy module;hmsoft				2
+Flipper Zero	ATTACK_TOOL	Flipper Zero	flipper	flipper zero			3080;3081;3082;3083	3
+Ledger	INPUT	Hardware wallet	nano x;ledger	ledger;ledger nano				3
+Trezor	INPUT	Hardware wallet	trezor	trezor		0F29		3
+YubiKey	INPUT	Security key	yubikey	yubikey;yubico				3
+Epson Printer	INPUT	Printer	epson;xp-;et-	epson printer;epson ecotank;epson workforce				3
+Brother	INPUT	Printer / label maker	brother;pt-p;ql-	brother		0755		3
+Zebra Technologies	RETAIL_POS	Label printer / scanner	zebra	zebra technologies		01F1	FD66;FE79	3
+Phomemo	INPUT	Thermal printer	phomemo;m02;t02	phomemo				3
+Niimbot	INPUT	Label printer	niimbot;d11;b21	niimbot				3
+Kindle	PHONE	E-reader	kindle	kindle				3
+Kobo	PHONE	E-reader	kobo	kobo				3
+reMarkable	PHONE	E-paper tablet	remarkable	remarkable				3
+Ubiquiti	NETWORK	Network gear	unifi;ubnt	ubiquiti;unifi				3
+TP-Link	NETWORK	Router / Wi-Fi	tp-link;deco	tp-link;tp link;deco				3
+Netgear	NETWORK	Router / Wi-Fi	netgear;orbi	netgear;orbi;nighthawk		0446		3
+Linksys	NETWORK	Router / Wi-Fi	linksys;velop	linksys		0BEE		3
+eero	NETWORK	Mesh Wi-Fi	eero	eero				3
+Cisco	NETWORK	Network gear	cisco;meraki	cisco;meraki		021B		3
+Square	RETAIL_POS	Card reader	square reader	square;square reader;square terminal;square stand		0AEB	FC44	3
+Milwaukee Tool	TOOL	Power tool (ONE-KEY)	milwaukee;one-key	milwaukee tool;one key;milwaukee m18;milwaukee m12		0165	FC3F;FDF5	3
+DeWalt	TOOL	Power tool	dewalt	dewalt;dewalt tool connect		00FE		3
+Makita	TOOL	Power tool	makita	makita		0643		3
+Bosch Tools	TOOL	Power tool / measuring	bosch glm;bosch gcl;bosch professional	bosch tools;bosch professional				3
+Hilti	TOOL	Power tool	hilti	hilti		030C		3
+Fluke	TOOL	Test instrument	fluke	fluke		025E		3
+FLIR	CAMERA_IOT	Thermal camera	flir	flir		0AE9		3
+Leica DISTO	TOOL	Laser distance meter	disto	leica disto		0D09		3
+Acaia	SMART_HOME	Smart coffee scale	acaia;lunar-;pyxis-		^PROCHBT001$			3
+BLE LED controller	SMART_HOME	LED strip controller	ap-;ble-led;dream~;ledble;ledblue;lednet;qhm-;triones		^LD\-0003$			3
+Elgato Avea	SMART_HOME	Smart bulb	avea				f815e810-456c-6761-746f-4d756e696368	3
+eQ-3	SMART_HOME	Bluetooth radiator thermostat			^CC\-RT\-BLE$;^CC\-RT\-BLE\-EQ$;^CC\-RT\-M\-BLE$			3
+Eurotronic	SMART_HOME	Comet Blue radiator thermostat					47e9ee00-47e9-11e4-8939-164230d1df67	3
+Fjäråskupan	SMART_HOME	Kitchen hood fan					77a2bd49-1e5a-4961-bba1-21f34fa4bc7b	3
+Husqvarna Automower	TOOL	Robotic lawn mower		husqvarna;automower		0426	98bd0001-0b0e-421a-84e5-ddbf75dc6de4;FD7F;FD85	3
+IKEA IDÅSEN	SMART_HOME	Standing desk controller					99fa0001-338a-1024-8a49-009c0215f78a	3
+Kuler Sky	SMART_HOME	Smart light					8d96a001-0002-64c2-0001-9acc4838521c	3
+La Marzocco	SMART_HOME	Espresso machine	gs3_;gs3av_;gs3mp_;linea_;linear_;micra_;mini_					3
+Motionblinds	SMART_HOME	Motorized blind	motion_					3
+SNOOZ	SMART_HOME	White-noise machine	snooz				729f0608-496a-47fe-a124-3a62aaa3fbc0	3
+Improv Wi-Fi device	COMPUTER	Device awaiting Wi-Fi setup (Improv)					00467768-6228-2272-4663-277478268000	3
+Eufy Life	HEALTH	Smart scale			^eufy\ T9120$;^eufy\ T9130$;^eufy\ T9140$;^eufy\ T9146$;^eufy\ T9147$;^eufy\ T9148$;^eufy\ T9149$;^eufy\ T9150$			3
+dormakaba	LOCK	dKey smart lock		dormakaba		0C64	e7a60000-6639-429f-94fd-86de8ea26897;e7a60001-6639-429f-94fd-86de8ea26897	3
+April Brother	SMART_HOME	Thermo-hygrometer · N07	asensor_				FCD2	3
+Aranet	SMART_HOME	CO₂ / air-quality monitor					f0cd1400-95da-4f4b-9ac8-aa55d312af0c;FCE0	3
+Blue Maestro	SMART_HOME	Environment sensor / logger				0133		3
+BTHome device	SMART_HOME	BTHome open-standard sensor					FCD2	3
+CHEF iQ	SMART_HOME	Smart cooking thermometer				05CD		3
+ClearGrass	SMART_HOME	Air-quality monitor · Thermo-Hygrometer CO2 Detector	cgg;cgd;cgdk;cleargrass temp & rh;qingping temp & rh				FDCD;FE95	3
+HiLink LD2410	SMART_HOME	mmWave presence radar	hlk-ld2410_;hlk-ld2410b_					3
+Medcom	SMART_HOME	Radiation (Geiger) detector					39b31fec-b63a-4ef7-b163-a7317872007f	3
+Moat	SMART_HOME	Temperature sensor	moat_s					3
+Mobvoi	SMART_HOME	BLE device · TicWatch GTH (Pro)	ticwatch gth					3
+Oria	SMART_HOME	Thermo-hygrometer · TH Sensor	t201;t301					3
+Probe Plus	SMART_HOME	Food thermometer	fm2					3
+Qingping	SMART_HOME	Air monitor / thermo-hygrometer	lee guitars;qingping				FDCD	3
+Radioland	SMART_HOME	Thermo-hygrometer · RDL52832	rdl52832					3
+rbaron	SMART_HOME	Plant sensor · b-parasite			^.*prst.*$			3
+Sensirion	SMART_HOME	Air-quality / CO₂ gadget	myco2			06D5		3
+ThermoBeacon	SMART_HOME	Thermo-hygrometer			^ThermoBeacon$			3
+Tuya	SMART_HOME	Energy / battery monitor · Thermo-Hygrometer	bth01;th05f;thb1				FCD2	3
+IronOS	TOOL	Pinecil / soldering iron (IronOS)		pinecil			9eae1000-9d0d-48c5-aa55-33e27f9bc533	3
+iTAG	TRACKER	Item tracker · Smart Tracker	itag					3
+nut	TRACKER	Item tracker · Smart Tracker	nut;nutale					3
+Tag-It	TRACKER	Item tracker · Smart Tracker	tag-it					3
+BESEN	ENERGY	EV charger	acp#					3
+REDARC	ENERGY	4WD / caravan power system	redarc;redvision;bcdc;manager30;tvms	redarc;redvision;redarc electronics		0B2D		3
+BMPRO	ENERGY	Caravan power / battery system	bmpro;batteryplus;smartconnect;jhub	bmpro;setec;batteryplus;odyssey link		051F	FE0E	3
+PowerPal	ENERGY	AU smart energy monitor	powerpal	powerpal			FCD7	3
+Enerdrive	ENERGY	Lithium battery / DC power	enerdrive;epro	enerdrive;b-tec				3
+iTechworld	ENERGY	4WD lithium battery / BMS	itechworld;itech	itechworld				3
+KickAss	ENERGY	4WD battery / camp power	kickass	kickass;kickass 4wd				3
+Projecta	ENERGY	Intelli-Grid / battery charger	projecta;intelli-grid;intelli-rv	projecta;intelli-rv;intelli-grid				3
+Pacific Marine Batteries	ENERGY	Smart lithium battery BMS		pacific marine batteries		0EC4		3
+CTEK	ENERGY	Battery / EV charger	ctek	ctek;njord go		097B		3
+Zimi Powermesh	ENERGY	AU smart switch / energy	zimi;powermesh	zimi;powermesh		07F1		3
+Zencontrol	ENERGY	Smart building lighting / energy	zencontrol	zencontrol		0AA8		3
+Clipsal Wiser	ENERGY	AU smart switch / energy	clipsal;wiser	clipsal;clipsal wiser;schneider electric		02B6		3
+HPM Legrand	ENERGY	Electrical / smart switch	legrand	hpm legrand;legrand		0586		3
+Hager	ENERGY	Switchboard / energy controller	hager	hager		0506;0D93		3
+Siemens Energy	ENERGY	Energy / building controller		siemens		022E	FE64	3
+Itron	ENERGY	Utility smart meter	itron	itron		01F2		3
+Badger Meter	ENERGY	Smart water meter		badger meter		0D32	FC99	3
+Fronius	ENERGY	Solar inverter	fronius	fronius;symo;primo;gen24				3
+SMA Solar	ENERGY	Solar inverter	sma 	sma solar;sunny boy;sunny tripower				3
+Enphase	ENERGY	Solar microinverter / Envoy	enphase;envoy	enphase;enphase iq				3
+Sungrow	ENERGY	Solar inverter / battery	sungrow;sg-	sungrow;isolardcloud				3
+GoodWe	ENERGY	Solar inverter	goodwe;solar-wifi	goodwe				3
+SolarEdge	ENERGY	Solar inverter	solaredge	solaredge				3
+Growatt	ENERGY	Solar inverter / power station	growatt	growatt				3
+Tritium	ENERGY	AU DC fast EV charger	tritium	tritium;rtm75;pk350				3
+Evie Networks	ENERGY	AU EV fast charger	evie-	evie networks;evie charging				3
+Chargefox	ENERGY	AU EV charger	chargefox	chargefox				3
+JOLT Charge	ENERGY	AU EV charger	jolt-	jolt charge				3
+Ocular Charging	ENERGY	AU EV charger	ocular	ocular charging;ocular lte				3
+Inner Range	SURVEILLANCE_HUB	Integriti AU Class 5 access hub	innerrange;integriti	inner range	^(INNER[ _-]?RANGE|INTEGRITI)			3
+Gallagher	LOCK	Commercial / govt access reader	gallagher	gallagher;gallagher security		03C9		3
+ASSA ABLOY / Lockwood	LOCK	Smart lock / access control	lockwood;assa abloy	lockwood;assa abloy;seos		012E	FCBF;00009800-0000-1000-8000-00177a000002	3
+HID Global	LOCK	Mobile access card reader	hid 	hid global;hid signo;hid iclass		0124		3
+Paxton Access	LOCK	Access control reader	paxton	paxton;paxton10;net2		0196		3
+BQT Solutions	LOCK	Biometric / smart-card access reader	bqt-	bqt solutions;cobalt lock		10A3		3
+Goki	LOCK	AU smart hotel / access lock	goki	goki lock;goki smartdisk		0E62		3
+LEGIC	LOCK	Access credential reader	legic	legic		0A5B	FC53;FD17;FD18	3
+UniKey / Kevo	LOCK	Touch-to-open smart lock	kevo	unikey;kevo		015E		3
+Merlin / B&D Garage	LOCK	AU garage door opener	merlin;b&d 	merlin garage;b&d garage;securalift				3
+Gainsborough	LOCK	AU smart door lock	gainsborough;trilock	gainsborough;freestyle trilock				3
+Verifone	RETAIL_POS	EFTPOS terminal	verifone;vx520;vx690;v240;t650	verifone		0200		3
+Ingenico	RETAIL_POS	EFTPOS terminal	ingenico;move5000;desk5000;axium	ingenico				3
+Tyro	RETAIL_POS	AU EFTPOS terminal	tyro	tyro;tyro eftpos;tyro pro				3
+Zeller	RETAIL_POS	AU EFTPOS terminal	zeller	zeller;zeller terminal				3
+PAX Technology	RETAIL_POS	EFTPOS terminal	pax-a;pax_a	pax technology;pax a920				3
+SUNMI	RETAIL_POS	POS terminal / printer	sunmi	sunmi				3
+SumUp	RETAIL_POS	Card reader	sumup	sumup;sumup air;sumup solo				3
+VusionGroup	RETAIL_POS	Electronic shelf label (Coles AU)	vusion;ses-imagotag	vusiongroup;imagotag		0A89	FC8C	3
+SoluM	RETAIL_POS	Electronic shelf label (Woolworths AU)	solum;newton-esl	solum		0B6D		3
+Pricer	RETAIL_POS	Electronic shelf label	pricer	pricer		0CBD		3
+Hanshow	RETAIL_POS	Electronic shelf label	hanshow	hanshow		0F9B		3
+Datalogic	RETAIL_POS	Retail barcode scanner	datalogic;gryphon;quickscan	datalogic		0D07;0D08		3
+Star Micronics	RETAIL_POS	POS receipt printer	star micronics;tsp100;mc-print	star micronics		01B0		3
+BIXOLON	RETAIL_POS	POS label / receipt printer	bixolon;spp-r	bixolon		0A23		3
+Wiliot	RETAIL_POS	Battery-free retail IoT pixel	wiliot	wiliot		0500	FC90;FCC6;FDAF	3
+Reelables	RETAIL_POS	Smart shipping label	reelables	reelables		0ADB	FC3D	3
+eBet Gaming	RETAIL_POS	AU venue gaming terminal	ebet	ebet gaming		0E4F		3
+Ryobi / AEG (TTI)	TOOL	Power tool / battery	ryobi;aeg-	ryobi;techtronic;one+		02C3		3
+Ozito	TOOL	AU Bunnings power tool	ozito	ozito;ozito pxc				3
+Metabo	TOOL	Power tool	metabo	metabo;metabo cas		1114	FC35	3
+Festool	TOOL	Trade power tool / extractor	festool	festool				3
+Stihl	TOOL	Outdoor power equipment	stihl	stihl;stihl connected		03DD	FE43	3
+Kärcher	TOOL	Pressure washer / cleaning gear	karcher;kärcher	karcher;kärcher		07E2		3
+Testo	TOOL	HVAC / refrigeration instrument	testo	testo		0D84	FC7B	3
+Trimble	TOOL	Survey / GNSS receiver	trimble	trimble		03FD		3
+Topcon	TOOL	Survey / laser instrument	topcon	topcon		008B		3
+Snap-on	TOOL	Diagnostic / torque tool	snap-on;snapon	snap-on;snapon		07DF		3
+Minelab	TOOL	AU gold / metal detector	minelab;equinox;manticore;gpz;gpx	minelab;minelab electronics		01DE		3
+Senquip	TOOL	AU mining / industrial telemetry	senquip	senquip		0A71		3
+Sentek	ENVIRONMENT	AU soil-moisture & salinity probe	sentek	sentek	^SENTEK			3
+PreStartGo	TOOL	AU fleet / mining safety tag	prestartgo	prestartgo			FC20	3
+Fisher & Paykel Healthcare	HEALTH	CPAP / respiratory medical device	sleepstyle;myairvo	fisher & paykel healthcare;sleepstyle		059F	FCD3	3
+Audeara	HEALTH	AU personalised hearing headphones	audeara	audeara		09F2		3
+Adherium Hailie	HEALTH	Smart asthma inhaler sensor	hailie;adherium	adherium;hailie		05A2	FDFE	3
+JCT Healthcare	HEALTH	AU nurse-call / aged-care system	jct-	jct healthcare		06D6		3
+Universal Biosensors	HEALTH	AU medical diagnostic meter		universal biosensors		0A81		3
+Tandem Diabetes	HEALTH	Insulin pump (t:slim / Mobi)	tslim;t:slim;tandem	tandem diabetes;t:slim x2		059D	FDFA;FDFB	3
+Beurer	HEALTH	Blood pressure / health monitor	beurer;bm57;bm85;bf700;bf850	beurer		0611		3
+Roche Accu-Chek	HEALTH	Blood glucose meter	accu-chek;meter+	roche diabetes;accu-chek		0170		3
+A&D Medical	HEALTH	Blood pressure / health monitor	ua-651;ua-767;uc-352	a&d medical		0069		3
+GE HealthCare	HEALTH	Clinical patient monitor		ge healthcare		0F02		3
+Baxter Healthcare	HEALTH	Clinical medical device		baxter		0C94		3
+Nihon Kohden	HEALTH	Clinical patient monitor		nihon kohden		0E2E		3
+Safety Lighting Research	EMERGENCY	AU emergency vehicle lightbar		safety lighting research		104F		3
+Sensear	EMERGENCY	AU tactical comms headset	sensear;sm1p	sensear		0EFA		3
+Kord Defence	MILITARY	AU tactical comms controller	kord-	kord defence	^KORD[ _-]?DEF	0CCC		3
+Laerdal Medical	EMERGENCY	Ambulance / EMS resuscitation gear	laerdal;simman;little anne	laerdal		01CA	FCD0	3
+Tait Communications	EMERGENCY	AU/NZ P25 two-way radio	tp93;tp94;tp96;tm93;tm94	tait;tait communications;tait electronics		088F		3
+Simoco	EMERGENCY	AU P25 / DMR two-way radio	simoco;sdp6;sdm6;srp9	simoco;team simoco				3
+GME XRS	EMERGENCY	AU Bluetooth UHF CB radio	xrs-;gme 	gme xrs;gme standard				3
+Oricom	SMART_HOME	AU UHF CB / baby monitor	oricom	oricom				3
+Acusensus	CAMERA_IOT	AU AI road-enforcement / ANPR trailer	acusensus	acusensus				3
+Sensys Gatso	CAMERA_IOT	AU speed / red-light / ANPR camera	gatso	sensys gatso;gatsometer				3
+Redflex	CAMERA_IOT	AU traffic enforcement camera	redflex	redflex				3
+Rhombus Systems	CAMERA_IOT	Cloud / LPR security camera	rhombus	rhombus systems		075D	FDA9	3
+Digital Matter	FLEET	AU GPS / asset fleet tracker	digital matter;oyster3;yabby;remora	digital matter		064F		3
+MTData	FLEET	AU fleet / bus / taxi telematics	mtdata	mtdata				3
+LX Solutions	FLEET	AU IoT asset tracker		lx solutions		0638	FDD4	3
+CORE Transport	FLEET	AU/NZ cargo / logistics tracker		core transport		0566	FE05	3
+AirBolt	TRACKER	AU smart GPS / BLE tracker & lock	airbolt	airbolt		036D		3
+ARB 4x4	VEHICLE	AU 4WD LINX / compressor / fridge	arb-;arb 	arb linx;arb pressure;arb zero;arb fridge				3
+TJM 4x4	VEHICLE	AU 4WD accessory controller	tjm-	tjm 4x4;tjm airtec				3
+Ironman 4x4	VEHICLE	AU 4WD fridge / power	ironman4x4;ironman 4x4	ironman 4x4				3
+Adventure Kings	VEHICLE	AU 4WD fridge / camp battery	kings-	adventure kings;kings fridge				3
+Ultimate9 EVC	VEHICLE	AU throttle controller (EVC X)	evc x;ultimate9	ultimate9;evc x				3
+iDrive	VEHICLE	AU throttle controller	idrive-	idrive throttle				2
+Engel	VEHICLE	AU 4WD portable fridge	engel-	engel fridge;engel mt				3
+myCOOLMAN	VEHICLE	AU 4WD portable fridge	mycoolman	mycoolman				3
+Brass Monkey	VEHICLE	AU Jaycar 12V fridge	brass monkey	brass monkey				3
+LDV	VEHICLE	Ute / van / SUV	ldv-	ldv t60;ldv d90;ldv deliver;ldv mifa;ldv euniq				3
+Lone Star Marine	VEHICLE	AU boat drum winch / controller		lone star marine		0D3B		3
+Knog	VEHICLE	AU bike light / Scout Find My alarm	knog;scout bike	knog;knog scout		0DE0		3
+Neuron Mobility	VEHICLE	AU shared e-scooter / e-bike	neuron	neuron scooter;neuron mobility				3
+Beam Mobility	VEHICLE	AU shared e-scooter	beam_;beam-	beam scooter;beam mobility				3
+Breville	SMART_HOME	AU smart kitchen appliance	breville;joule	breville		0955		3
+Sunbeam	SMART_HOME	AU kitchen appliance	sunbeam	sunbeam				3
+Kogan SmarterHome	SMART_HOME	AU smart home / TV	kogan	kogan;smarterhome				3
+Arlec Grid Connect	SMART_HOME	AU Bunnings smart home	grid connect;arlec	arlec;grid connect				3
+Mirabella Genio	SMART_HOME	AU Kmart smart home	mirabella;genio	mirabella;mirabella genio				3
+Daikin	SMART_HOME	Air conditioner (split / ducted)	daikin	daikin;daikin mobile		0E65		3
+Mitsubishi Electric	SMART_HOME	Air conditioner / HVAC	melcloud	mitsubishi electric;melcloud		0014	FC34;FC45	3
+Fujitsu General	SMART_HOME	Air conditioner / HVAC	fglair	fujitsu general;fglair;anywair		02EA		3
+Carrier	SMART_HOME	Air conditioner / HVAC		carrier		0C81		3
+Gree	SMART_HOME	Air conditioner / HVAC	gree-	gree electric;gree+		0D23		3
+Midea	SMART_HOME	Smart appliance / HVAC	midea;net_ac	midea		06A8	FD24;FD25	3
+Haier / Fisher & Paykel	SMART_HOME	Smart home appliance	haier;smartq	haier;fisher & paykel		0929	FD54	3
+Somfy	SMART_HOME	Motorised blinds / shutters	somfy;tahoma	somfy		05C8		3
+Puratap	SMART_HOME	AU water filter sensor	puratap	puratap		0BE6		3
+Clever Logger	SMART_HOME	AU cold-chain temperature logger	clever logger	clever logger		0E12		3
+LSC Control	SMART_HOME	AU stage lighting controller		lsc control		104E		3
+Timebirds	WEARABLE	AU workout interval timer	timebirds	timebirds		0D0F		3
+Nura	AUDIO	AU adaptive headphones (Nuraphone)	nuraphone;nuraloop;nuratrue	nura;nuraphone;nuratrue		0533		3
+Blackmagic Design	CAMERA_IOT	AU cinema camera / ATEM switcher	bmpcc;atem;pyxis;ursa	blackmagic;blackmagic design				3
+Atomos	CAMERA_IOT	AU cinema monitor-recorder	atomos;ninja v;shogun	atomos				3
+NetComm Wireless	NETWORK	AU NBN router / 5G modem	netcomm	netcomm;netcomm wireless				3
+Telstra	NETWORK	AU Smart Modem / 5G gateway	telstra	telstra;telstra smart modem				3
+Optus	NETWORK	AU modem / 5G gateway	optus	optus;optus ultra				3
+PLAUD	CAMERA_IOT	Covert wearable AI voice recorder (Note / NotePin)	plaud;notepin	plaud;plaud note;plaud notepin		0FB2		3
+Humane AI Pin	CAMERA_IOT	Wearable AI camera / recorder pin	humane	humane pin;ai pin				3
+Rokid	CAMERA_IOT	AR / AI smart glasses	rokid	rokid;rokid max;rokid air				3
+RayNeo	CAMERA_IOT	AR / AI camera glasses	rayneo	rayneo;rayneo x2;rayneo air				3
+Solos AirGo	CAMERA_IOT	AI smart glasses	solos;airgo	solos airgo;solos glasses				3
+Lucyd	CAMERA_IOT	Bluetooth smart eyewear	lucyd	lucyd;lucyd lyte				3
+Halliday	CAMERA_IOT	Proactive AI smart glasses	halliday	halliday glasses				3
+IXI Eyewear	WEARABLE	Smart eyewear		ixi eyewear		112B		3
+Omi / OpenGlass	CAMERA_IOT	Wearable AI audio / camera pendant	omi-;omi 	omi pendant;openglass			23ba7924-0000-1000-7450-346eac492e92;19b10000-e8f2-537e-4f6c-d104768a1214	3
+Bee Pioneer	CAMERA_IOT	Wearable AI audio recorder	bee pioneer	bee pioneer			03d5d5c4-a86c-11ee-9d89-8f2089a49e7e	3
+Limitless Pendant	CAMERA_IOT	Wearable AI audio recorder	limitless	limitless pendant			632de001-604c-446b-a80f-7963e950f3fb	3
+Yi / Kami Camera	CAMERA_IOT	IP / home / action camera	yi_cam;kami_	yi camera;kami camera;xiaoyi		05A1		3
+DDPAI	CAMERA_IOT	Dashcam	ddpai	ddpai				3
+Redtiger	CAMERA_IOT	Dashcam	redtiger	redtiger				3
+HIKMICRO	CAMERA_IOT	Thermal surveillance camera / scope	hikmicro	hikmicro				3
+InfiRay	CAMERA_IOT	Thermal surveillance scope / camera	infiray	infiray;iray thermal				3
+Yukon / Pulsar Optics	CAMERA_IOT	Thermal / night-vision scope	pulsar;yukon	pulsar thermal;yukon optics		09EC		3
+TKH Security	CAMERA_IOT	Commercial CCTV camera		tkh security		0B20	FCE7	3
+Alarm.com	CAMERA_IOT	Security camera / alarm panel		alarm.com		06C1		3
+Minut	CAMERA_IOT	Rental room noise / motion sensor	minut	minut sensor;minut ab				3
+Opal Camera	CAMERA_IOT	Smart webcam	opal c1;opal tadpole	opal camera		0F30		3
+GardePro / Suntek	CAMERA_IOT	Wi-Fi / BLE trail camera	gardepro;gcbt	gardepro;suntek;trail cam				3
+Tactacam Reveal	CAMERA_IOT	Cellular / Wi-Fi trail camera	tactacam	tactacam;tactacam reveal				3
+LawMate / Boblov	CAMERA_IOT	Covert / mini body camera	lawmate;boblov;camscura	lawmate;boblov;camscura				3
+V380 / LookCam Mini	CAMERA_IOT	Budget Wi-Fi / hidden mini camera	v380;lookcam;hdwificam;iwfcam;littlestars;a9mini	v380;lookcam;hdwificam				3
+Houston Radar	CAMERA_IOT	Traffic speed radar / camera		houston radar		06EB		3
+HoverAir	DRONE	Autonomous flying camera drone	hoverair;hover x1;hover_x1	hoverair;zero zero		09F3		3
+FIMI	DRONE	Xiaomi ecosystem camera drone	fimi	fimi x8;fimi mini				3
+SJRC	DRONE	Consumer GPS camera drone	sjrc	sjrc				3
+Ruko / Bwine	DRONE	Consumer GPS camera drone	ruko;bwine	ruko drone;bwine				3
+Walksnail / Caddx	DRONE	Digital FPV camera / video link	walksnail;caddx	walksnail;caddx				3
+HDZero	DRONE	Digital FPV video link	hdzero	hdzero				3
+Freefly Systems	DRONE	Enterprise / cinema drone	freefly	freefly;alta x;astro drone				3
+uAvionix	DRONE	Drone Remote ID / transponder	uavionix	uavionix;pingrid				3
+3SI Security	TRACKER	Covert GPS bait / asset tracker		3si security		0A45		3
+Senops Tracker	TRACKER	Covert asset tracker	senops	senops tracker		10B1		3
+Atuvos	TRACKER	Apple Find My third-party tag	atuvos	atuvos				3
+Seinxon	TRACKER	Wallet Find My card tracker	seinxon	seinxon				3
+Rolling Square AirCard	TRACKER	Wallet Find My card tracker	aircard	rolling square;aircard				3
+SCRAM Monitor	TRACKER	Compliance / ankle monitor	scram-	alcohol monitoring systems				3
+Air Automotive Tracking	FLEET	Vehicle GPS tracker		air automotive tracking		0FC1		3
+GPSI Group AU	FLEET	AU fleet GPS telematics		gpsi group		0128		3
+Sfera Telematics	FLEET	Vehicle GPS tracker		sfera telematics		1152		3
+Globalstar / SPOT	FLEET	Satellite GPS tracker	spot trace;spot gen	globalstar;spot trace		0576		3
+Katch Asset Tracking	FLEET	AU GPS asset tracker	katch-	katch asset tracking				3
+LoJack	FLEET	Stolen-vehicle GPS tracker	lojack	lojack				3
+Monimoto	FLEET	Covert vehicle / moto GPS tracker	monimoto	monimoto				3
+Sinotrack / TKSTAR	FLEET	Budget magnetic covert GPS tracker	sinotrack;tkstar	sinotrack;tkstar;coban				3
+Minew	BEACON	Commercial BLE beacon / covert tag	minew	minew		0639	FC58	3
+Holyiot	BEACON	Compact nRF52 BLE beacon / tag	holyiot	holyiot		0F7E		3
+Feasycom	UNKNOWN	Bluetooth serial module (skimmer / UART class)	fsc-bt;feasycom	feasycom		0A2D		2
+Quuppa	TRACKER	Sub-metre BLE AoA people / asset locator	quuppa	quuppa		00C7	FD03	3
+ELA Innovation	TRACKER	Industrial BLE / Wirepas RTLS tag	ela 	ela innovation;blue puck;blue coin		0757		3
+BlueUp	TRACKER	Multi-standard RTLS / AoA beacon	blueup	blueup		0859		3
+MokoSmart	TRACKER	Workforce / asset BLE tracking beacon	mokosmart;mk-	mokosmart;moko technology		0A62		3
+PLUS Location Systems	TRACKER	AU/EU UWB & BLE RTLS tracker		plus location systems		0104	FEC4	3
+AeroScout	TRACKER	Enterprise Wi-Fi / BLE RTLS tag	aeroscout	aeroscout		03A7		3
+CenTrak	TRACKER	Room-level clinical / building RTLS tag	centrak	centrak		1074		3
+AiRISTA Flow	TRACKER	Enterprise RTLS tracking tag	airista	airista;airista flow		0928		3
+Pozyx	TRACKER	UWB / BLE indoor RTLS tracker	pozyx	pozyx		09AE		3
+Guard RFID	TRACKER	Security / wander-management RTLS tag		guard rfid		0B16	FCE6	3
+Time Location Systems	TRACKER	RTLS tracking tag		time location systems		0E1B	FC5B	3
+Gimbal	BEACON	Venue proximity tracking beacon	gimbal	gimbal		008C	FEFC;FEFD	3
+Radius Networks	BEACON	RadBeacon / AltBeacon tracker	radbeacon	radius networks;radbeacon		0118		3
+Kontakt.io	BEACON	Enterprise proximity / RTLS beacon	kontakt	kontakt.io;kontakt micro-location		01FD	FE6A	3
+Juniper Mist	BEACON	16-antenna BLE location array AP		mist systems;juniper mist		0542		3
+Beaconzone	BEACON	BLE tracking beacon	beaconzone	beaconzone		06BA		3
+Xovis	CAMERA_IOT	3D overhead optical people-counter	xovis	xovis				3
+RetailNext	CAMERA_IOT	In-store video + Wi-Fi/BLE shopper tracker	retailnext	retailnext				3
+Lytx DriveCam	CAMERA_IOT	Dual-facing AI fleet surveillance dashcam	lytx;drivecam	lytx;drivecam		0A65		3
+SmartDrive	CAMERA_IOT	Fleet video telematics dashcam		smartdrive		0862		3
+Motive (KeepTruckin)	FLEET	Commercial vehicle AI dashcam & GPS	motive;keeptruckin	motive technologies;keeptruckin		036E	FC6D;FC70	3
+Automatic Labs	FLEET	OBD-II connected-car GPS dongle	automatic	automatic labs		06DB	FDC5	3
+Vgate / vLinker	FLEET	OBD-II BLE vehicle adapter	vlinker;vgate;icar pro	vgate;vlinker			000018f0-0000-1000-8000-00805f9b34fb	3
+OBDeleven	FLEET	OBD-II BLE vehicle dongle	obdeleven	obdeleven;voltas it				3
+Gofar	FLEET	AU OBD-II car logbook / telemetry dongle	gofar	gofar				3
+Netstar	FLEET	Stolen-vehicle GPS tracker	netstar	netstar				3
+DoorBird	CAMERA_IOT	IP video door intercom camera	doorbird	doorbird;bird home automation		04EB		3
+2N Intercom	CAMERA_IOT	Axis / 2N IP video door intercom	2n 	2n telekomunikace;2n helios		07B3		3
+Comelit	CAMERA_IOT	Video door-entry intercom	comelit	comelit		0C20		3
+Aiphone	CAMERA_IOT	Video intercom camera	aiphone	aiphone				3
+Akuvox	CAMERA_IOT	IP video door intercom	akuvox	akuvox				3
+Tentacle Sync	AUDIO	Track E pocket 32-bit float audio recorder	tentacle;track e	tentacle sync		043F	FDAC	3
+Deity Microphones	AUDIO	PR-2 pocket audio recorder / wireless mic	deity;pr-2	deity acoustic;deity mic		0EBE		3
+Wisycom	AUDIO	RF wireless bodypack mic transmitter	wisycom	wisycom		0B38		3
+Tascam / TEAC	AUDIO	Pocket / field audio recorder	tascam;dr-10l;portacapture	tascam;teac		0C77		3
+Sound Devices	AUDIO	A20-Mini concealed wireless audio recorder	a20-mini;mixpre	sound devices				3
+Lectrosonics	AUDIO	Concealed RF wireless bodypack mic	lectrosonics	lectrosonics				3
+Domo Tactical (DTC)	EMERGENCY	Covert COFDM video / tactical mesh		domo tactical				3
+D-Fend Solutions	EMERGENCY	EnforceAir counter-drone RF sensor		d-fend solutions				3
+Persistent Systems	EMERGENCY	MPU5 Wave Relay tactical MANET radio	mpu5	persistent systems				3
+Rajant	EMERGENCY	Kinetic Mesh tactical / mining radio	rajant	rajant				3
+Rohde & Schwarz	EMERGENCY	RF monitoring / direction-finding gear		rohde & schwarz		0019		3
+Iridium Satellite	NETWORK	Satellite phone / off-grid SBD modem	iridium	iridium satellite				3
+GL.iNet	NETWORK	Mini travel / WireGuard drop-box router	gl-mt;gl-ax;gl-a1300;gl-sft;gl-inet	gl.inet;gl technologies				3
+Miele	SMART_HOME	Smart home appliance	miele	miele		0BC1		3
+BSH Appliances	SMART_HOME	Bosch / Siemens / Neff smart appliance	homeconnect;bsh-	bsh hausger;home connect		01CF		3
+Electrolux	SMART_HOME	Electrolux / Westinghouse / AEG appliance	electrolux;westinghouse	electrolux;westinghouse;kelvinator		0705		3
+Whirlpool	SMART_HOME	Whirlpool / KitchenAid smart appliance	whirlpool;kitchenaid	whirlpool;kitchenaid;maytag		0DB2		3
+Liebherr	INFRASTRUCTURE	Heavy crane / excavator telemetry	liebherr	liebherr	^LIEBHERR			3
+SharkNinja	SMART_HOME	Ninja kitchen / Shark robot vacuum	sharkninja;shark iq;shark ai;shark matrix;ninja 	sharkninja		0C4F	FCBB	3
+Vorwerk Thermomix	SMART_HOME	Thermomix kitchen / Kobold vacuum	thermomix;tm6;kobold	vorwerk;thermomix		086E		3
+Nespresso	SMART_HOME	Smart espresso / coffee machine	nespresso;vertuo;prodigio	nespresso		0225	06aa1910-f22a-11e3-9daa-0002a5d5c51b;65241910-0253-11e7-93ae-92361f002671;96600100-526e-4676-a11a-af1eb848165b	3
+JURA	SMART_HOME	Smart espresso machine	jura;smart connect	jura elektroapparate		0C25		3
+Anova Culinary	SMART_HOME	Sous-vide smart precision cooker	anova	anova culinary;anova applied		05D0		3
+Hestan Cue	SMART_HOME	Smart induction cookware	hestan	hestan cue;hestan smart cooking		03F1		3
+Fotile	SMART_HOME	Smart rangehood / kitchen cooktop	fotile	fotile		0D50	FC84	3
+Rinnai	SMART_HOME	AU hot water & aircon system	rinnai	rinnai		02B9		3
+Rheem	SMART_HOME	AU hot water system	rheem;econet	rheem		0C56		3
+Resideo / Honeywell Home	SMART_HOME	Smart thermostat / home security	resideo;t6 pro;t9	resideo;honeywell home		0B01		3
+IQAir	SMART_HOME	Smart air purifier / monitor	iqair;airvisual	iqair;airvisual		060A		3
+Blueair	SMART_HOME	Smart air purifier	blueair	blueair		060E		3
+Molekule	SMART_HOME	Smart air purifier	molekule	molekule			FE4F	3
+Brilliant Home	SMART_HOME	Smart home wall controller	brilliant	brilliant home technology		0820		3
+Lutron	SMART_HOME	Smart dimmer / motorized blinds	lutron;caseta	lutron		04DE		3
+Leviton	SMART_HOME	Smart switch / dimmer / outlet	leviton;decora	leviton		05BC		3
+Hunter Douglas	SMART_HOME	PowerView smart motorized blinds	powerview	hunter douglas		0819	FDC0;FDC1	3
+Rollease Acmeda	SMART_HOME	Automate AU smart motorized blinds	automate;acmeda	rollease acmeda		0FBB		3
+Dooya	SMART_HOME	Motorized smart blinds / curtains	dooya	dooya		0F4E		3
+My Smart Blinds	SMART_HOME	Motorized smart blinds	mysmartblinds	my smart blinds		0596		3
+VELUX	SMART_HOME	Smart roof window / blind	velux	velux		06E7		3
+OSRAM	SMART_HOME	Smart light bulb / strip	osram;lightify	osram		050C	FDFF	3
+LEDVANCE	SMART_HOME	Smart+ Wi-Fi / BLE light	ledvance;smart+	ledvance		052E		3
+Sengled	SMART_HOME	Smart LED light bulb	sengled	sengled		08B4		3
+Casambi	SMART_HOME	BLE mesh smart lighting	casambi	casambi		03C3	FE4D	3
+JUNG	SMART_HOME	Smart wall switch / home control	jung	albrecht jung		0527		3
+Gira	SMART_HOME	Smart wall switch / home control	gira	gira giersiepen		0584		3
+Busch-Jaeger	SMART_HOME	Smart wall switch / free@home	busch-jaeger	busch-jaeger			FDC9	3
+Crestron	SMART_HOME	Whole-home automation controller	crestron	crestron		04BA		3
+Savant	SMART_HOME	Smart home automation controller	savant	savant systems		01D9	FEA8;FEA9	3
+Acuity Brands	SMART_HOME	Smart architectural lighting	acuity;nlight	acuity brands		0346		3
+RAB Lighting	SMART_HOME	Smart indoor / outdoor lighting	lightcloud	rab lighting		07A5		3
+OPPLE Lighting	SMART_HOME	Smart ceiling / home light	opple	opple lighting		0539		3
+Holman Industries	SMART_HOME	AU smart garden tap timer / weather	holman;wx1;wx2;bx1;bx4	holman industries		0374		3
+Hunter Industries	SMART_HOME	Hydrawise smart irrigation controller	hydrawise	hunter industries		0D95		3
+Maytronics Dolphin	SMART_HOME	Dolphin robotic pool cleaner	dolphin;maytronics	maytronics		0893		3
+Hayward Pool	SMART_HOME	Smart pool pump / chlorinator	hayward;omnilogic	hayward industries		0CEA	FCA5	3
+Whisker Litter-Robot	SMART_HOME	Automatic smart cat litter box	litter-robot;feeder-robot	automated pet care;litter-robot		0C0A		3
+PetSafe	SMART_HOME	Smart pet feeder / flap / collar	petsafe;scoopfree	petsafe;radio systems		01FE		3
+PitPat	SMART_HOME	Dog activity / GPS collar	pitpat	pitpat;pitpatpet		0236		3
+Purina Petivity	SMART_HOME	Smart pet litter / weight monitor	petivity	purina petcare;petivity		1147		3
+Petronics	SMART_HOME	Robotic smart pet toy	mousr	petronics		05DC		3
+Happiest Baby SNOO	SMART_HOME	SNOO smart responsive bassinet	snoo	happiest baby;snoo		0A69		3
+Hatch Baby	SMART_HOME	Hatch Rest smart sound machine	hatch rest;hatch baby	hatch baby		0434		3
+Medela	HEALTH	Smart breast pump	medela;sonata;freestyle	medela		03A6;0538		3
+Eight Sleep	SMART_HOME	Pod smart cooling mattress	eight sleep;eightsleep	eight sleep		1142	FC1F	3
+Sleep Number	SMART_HOME	Smart adjustable bed	sleep number;sleepiq	sleep number				3
+Tempur-Pedic	SMART_HOME	Smart adjustable bed base	tempur;ergomotion	tempur world		10CF		3
+LINAK	SMART_HOME	Smart adjustable bed / standing desk	linak;desk 	linak		00A4		3
+DewertOkin	SMART_HOME	Smart adjustable bed / recliner	okin;dewert	dewertokin		066B		3
+TOTO Washlet	SMART_HOME	Smart bidet / toilet	washlet;neorest	toto ltd;washlet		0A8F	FCCB	3
+Kohler	SMART_HOME	Smart bathroom / shower / mirror	kohler;konnect	kohler		0594;038A		3
+Delta Faucet	SMART_HOME	Smart kitchen / bath tap	delta faucet;voiceiq	delta faucet		0DF5		3
+Philips Personal Care	HEALTH	Sonicare / Lumea / Philips personal care	sonicare;lumea	koninklijke philips;sonicare		01DD		3
+iFIT / NordicTrack	WEARABLE	Smart treadmill / exercise bike	ifit;nordictrack;proform	icon health;nordictrack		01A5		3
+Cricut	SMART_HOME	Smart craft cutting machine	cricut;maker 3;explore 3;joy xtra	cricut		0792		3
+Bambu Lab	SMART_HOME	Smart 3D printer	bambu;x1c;p1s;a1 mini	bambu lab				3
+Prusa Research	SMART_HOME	3D printer	prusa;prusamk	prusa research				3
+Lexmark	COMPUTER	Home / office printer	lexmark	lexmark		025D		3
+Fuji Xerox	COMPUTER	Office printer / multifunction	fujixerox;apeos	fuji xerox		05ED		3
+Western Digital	COMPUTER	My Cloud home NAS / storage	mycloud;wd 	western digital		0867		3
+Synology	COMPUTER	Home / SMB NAS storage	synology;diskstation	synology				3
+QNAP	COMPUTER	Home / SMB NAS storage	qnap	qnap				3
+Starlink	NETWORK	Satellite Wi-Fi router	starlink	starlink;space exploration				3
+MikroTik	NETWORK	Wi-Fi router / AP	mikrotik;hap 	mikrotik;mikrotikls		094F		3
+AVM FRITZ!Box	NETWORK	Home Wi-Fi router / repeater	fritz!box;fritzbox	avm berlin;fritz!box		001F		3
+Ugreen	COMPUTER	NASync / smart charging hub	ugreen;nasync	ugreen		0FA6		3
+Devialet	AUDIO	Phantom / Mania wireless speaker	devialet;phantom i;phantom ii;devialet mania	devialet		0258		3
+Tivoli Audio	AUDIO	Home smart radio / speaker	tivoli	tivoli audio		014A		3
+Yardarm	LAW_ENFORCEMENT	Police firearm holster draw / shot sensor	yardarm	yardarm technologies		025F		3
+SIG SAUER	EMERGENCY	BDX riflescope / KILO laser rangefinder	sig bdx;sig kilo;kilo1;kilo2;kilo3;kilo4;kilo5;kilo6;kilo8;kilo10;sierra3;sierra6;echo3	sig sauer		0B17		3
+Leupold	EMERGENCY	Ballistic riflescope / laser rangefinder	leupold;rx-	leupold & stevens		0AF0	FCF9;FCFA	3
+Steiner-Optik	EMERGENCY	Tactical riflescope / laser optic	steiner	steiner-optik		04CA		3
+SureFire	EMERGENCY	Tactical weapon-mounted light / switch	surefire	surefire		0308		3
+MantisX	EMERGENCY	Rail-mounted firearm shot sensor	mantisx	mantis tech;mantisx		0761		3
+Tactica Defense	EMERGENCY	Tactical firearm holster / gear	tactica	tactica defense		0F45		3
+Kestrel Ballistics	EMERGENCY	Ballistic weather / shooting meter	kestrel	nielsen-kellerman;kestrel		00EA		3
+Gentex / Ops-Core	EMERGENCY	Tactical military helmet comms	ops-core;gentex	gentex corporation		0B47		3
+INVISIO	EMERGENCY	Military / SOF tactical comms headset	invisio	invisio communications				3
+Thales Defence	MILITARY	Military tactical comms / optronics	thales-pr4g;squadnet	thales simulation;thales communications;thales elektronik	^THALES[ _-]?(PR4G|SQUADNET)	0D46		3
+CACI Technologies	EMERGENCY	Military / intelligence RF system	caci	caci technologies		0ACF		3
+BAE Systems	EMERGENCY	Military defence / EW system		bae systems				3
+Boeing Defence Australia	EMERGENCY	AU defence tactical / C4ISR		boeing defence australia				3
+Lockheed Martin	EMERGENCY	Military tactical / EW system		lockheed martin;lockheed - sanders				3
+Northrop Grumman	EMERGENCY	Military defence / C4ISR system		northrop grumman				3
+Raytheon	EMERGENCY	Defence / tactical RF system		raytheon				3
+General Dynamics	EMERGENCY	Military mission / land systems		general dynamics				3
+Rafael Defense	EMERGENCY	Military C-UAS / EW / defence system		rafael ltd				3
+Rheinmetall	EMERGENCY	Military defence system		rheinmetall				3
+Hensoldt	EMERGENCY	Military EW / DF spectrum monitor		hensoldt				3
+Kongsberg Defence	EMERGENCY	Defence & aerospace system		kongsberg defence				3
+TrellisWare	EMERGENCY	TW-950 military tactical MANET radio	tw-950;trellisware	trellisware				3
+Black Hornet UAV	DRONE	Prox Dynamics military nano-drone		prox dynamics;black hornet				3
+Mobilicom	DRONE	SkyHopper military drone mesh link	skyhopper	mobilicom				3
+CRFS RFeye	EMERGENCY	SIGINT / tactical spectrum monitor	rfeye	crfs limited				3
+PLATH	EMERGENCY	Military COMINT / RF direction finder		plath signal				3
+Viasat	FLEET	Military / tactical satellite terminal	viasat	viasat		0591		3
+CSIRO	EMERGENCY	Australian federal research sensor	csiro	csiro;commonwealth scientific		0A51		3
+Epirus Leonidas	EMERGENCY	High-power microwave (HPM) C-UAS system	epirus;leonidas	epirus;leonidas				3
+DroneShield	EMERGENCY	AU counter-drone RF / DroneGun system	droneshield;dronegun;rfpatrol	droneshield				3
+Echodyne	EMERGENCY	Metamaterial C-UAS / perimeter radar	echodyne;echoguard;echoshield	echodyne				3
+Weibel Radar	EMERGENCY	Doppler tracking radar (C-UAS / DEW)	weibel	weibel scientific				3
+Simrad Optronics	EMERGENCY	Military fire-control / laser optronics		simrad optronics				3
+Genasys LRAD	EMERGENCY	Long-range acoustic hailing device	lrad;genasys	genasys;lrad				3
+IPG Photonics	EMERGENCY	High-power fiber laser controller (HEL / industrial)		ipg laser;ipg photonics				3
+Ophir Optronics	EMERGENCY	Military IR optics / laser beam sensor		ophir optronics				3
+Alcolizer	LAW_ENFORCEMENT	LE5 police breathalyser	alcolizer;le5-;le5_	alcolizer				3
+Vitronic Poliscan	CAMERA_IOT	Poliscan speed / ANPR enforcement camera	poliscan;vitronic	poliscan;vitronic				3
+Hazard Systems	EMERGENCY	AU emergency lightbar / siren controller	hazard sys;hazard_sys	hazard systems				3
+Kustom Signals	LAW_ENFORCEMENT	Police traffic speed radar / lidar	kustom;prolaser	kustom signals;prolaser				3
+Stalker Radar	LAW_ENFORCEMENT	Police traffic speed radar	stalker radar	stalker radar				3
+Nothing	PHONE	Nothing Phone / Ear audio	nothing;cmf buds;cmf watch	nothing technology		0CCB		3
+Realme	PHONE	Realme smartphone / buds	realme	realme		08A4		3
+Honor	PHONE	Honor smartphone / watch	honor	honor device		09C6	FCF7;FCF8	3
+Fairphone	PHONE	Fairphone smartphone	fairphone	fairphone		10CA		3
+Shokz	AUDIO	Bone-conduction headphones	shokz;openrun;openfit;openswim;aftershokz	shokz;aftershokz		0CAC	FC4A	3
+Circular Ring	WEARABLE	Circular smart ring	circular ring	circular ring		0E7B		3
+Favero Assioma	WEARABLE	Assioma cycling power meter	assioma;favero	favero electronics		0364		3
+Corsair	INPUT	Gaming keyboard / mouse / headset	corsair;virtuoso;scimitar;harpoon	corsair		0A82		3
+SCUF Gaming	INPUT	Gaming controller	scuf	scuf gaming		057F		3
+Yubico	INPUT	YubiKey FIDO2 security key	yubikey	yubico				3
+Fetch TV	TV_MEDIA	AU Fetch TV set-top box	fetch tv;fetch mini;fetch mighty	fetch tv				3
+Hubbl	TV_MEDIA	AU Hubbl / Foxtel streaming box	hubbl	hubbl				3
+Advantage Air	SMART_HOME	AU MyAir / MyPlace ducted aircon	myair;myplace;advantage air	advantage air				3
+AirTouch	SMART_HOME	AU Polyaire AirTouch ducted aircon	airtouch	airtouch;polyaire				3
+ActronAir	SMART_HOME	AU ActronAir ducted aircon	actronair;que-	actronair				3
+ThermoWorks	SMART_HOME	Smart BBQ / probe thermometer	thermoworks;rfx	thermoworks		0B11		3
+Sigenergy	ENERGY	SigenStor solar / home battery	sigen;sigenergy	sigenergy		10AA		3
+Century Batteries	ENERGY	AU lithium / deep-cycle battery BMS	century li;century lithium	century yuasa				3
+Senseonics	HEALTH	Eversense implantable CGM	eversense;senseonics	senseonics		0F75		3
+Ypsomed	HEALTH	mylife YpsoPump insulin pump	ypsopump;ypsomed	ypsomed		0CDC		3
+AliveCor Kardia	HEALTH	KardiaMobile ECG monitor	kardia;alivecor	alivecor				3
+Tapkey	LOCK	Mobile access smart lock	tapkey	tapkey			FD5E	3
+DOM Security	LOCK	Electronic smart lock	dom eniq;dom tapkey	dom sicherheitstechnik			FD23	3
+B&D Garage	LOCK	AU B&D Smart Phone Control garage	b&d;bd smart	b&d garage				3
+ATA Garage	LOCK	AU Automatic Technology garage opener	ata smart;securalift	automatic technology				3
+Centurion Garage	LOCK	AU Centurion garage / gate controller	centurion	centurion garage				3
+Clover POS	RETAIL_POS	Clover EFTPOS / POS terminal	clover	clover network		0721	FEBD;FDBD	3
+rapitag	RETAIL_POS	Smart retail security tag	rapitag	rapitag			FD6B	3
+CommBank Albert	RETAIL_POS	AU CommBank Smart / Albert EFTPOS	commbank;albert pos	commbank				3
+Westpac Presto	RETAIL_POS	AU Westpac EFTPOS terminal	presto pos	westpac presto				3
+Smartpay	RETAIL_POS	AU Smartpay EFTPOS terminal	smartpay	smartpay				3
+HiKOKI	TOOL	HiKOKI / Hitachi cordless power tool	hikoki	koki holdings;hikoki		0695		3
+Emerson RIDGID	TOOL	RIDGID / Emerson trade tool	ridgid	emerson electric		04DF	FE20;FDBC;FD6A	3
+Segway Ninebot	VEHICLE	Ninebot / Segway e-scooter	ninebot;segway;nbscooter	ninebot		0F1F		3
+Navico Marine	VEHICLE	Lowrance / Simrad / B&G marine	lowrance;simrad;navico	navico		0F68		3
+BikeFinder	TRACKER	BikeFinder GPS bicycle tracker	bikefinder	bikefinder		056F		3
+Trackonomy	FLEET	Cargo / parcel BLE tracker	trackonomy	trackonomy			FC25	3
+BlueCats	BEACON	AU BlueCats BLE RTLS beacon	bluecats;bc-	bluecats				3
+Motorola Moto Tag	TRACKER	Moto Tag UWB / Find My tracker	moto tag	moto tag				3
+MiLi MiTag	TRACKER	MiLi MiTag Find My tracker	mitag	mili mitag				3
+Ugreen FineTrack	TRACKER	Ugreen FineTrack item finder	finetrack	ugreen finetrack				3
+Vaultek	LOCK	Biometric / Bluetooth gun safe	vaultek;vt20i;vt10i;vs20i;vs10i;mxi;rs500i;rs800i;lifepod	vaultek;lifepod;barikade	^(vaultek|vt[12]0i|vs[12]0i|rs[258]00i|lifepod)([ _-]|$)			3
+SecuRam	LOCK	Electronic / biometric safe lock	securam;prologic;safelogic;scanlogic	securam;prologic;safelogic;scanlogic	^(securam|prologic|safelogic|scanlogic)([ _-]|$)			3
+Lockdown	LOCK	Gun safe Wi-Fi / BLE monitor (The Puck)	lockdown	lockdown puck;lockdown logic	^lockdown([ _-]?(puck|logic|vault))?([ _-]|$)			3
+Gunnebo	LOCK	Gunnebo / Chubbsafes safe or vault lock	gunnebo;chubbsafe;chubbsafes	gunnebo;chubbsafe;chubbsafes		0D5A	FCA3	3
+Chubbsafes	LOCK	Chubbsafes / Chubb security safe	chubbsafe;chubb	chubbsafes;chubb security				3
+Liberty Safe	LOCK	Liberty gun safe / SafeElert monitor	liberty safe;safeelert;safelert	liberty safe;safeelert;safelert	^(liberty[ _-]?safe|safee?lert)			3
+Hornady Security	LOCK	Hornady RAPiD gun safe	hornady;rapid safe	hornady;rapid safe	^hornady([ _-]|$)			3
+SentrySafe	LOCK	SentrySafe biometric / fire safe	sentrysafe	sentrysafe	^sentry[ _-]?safe			3
+Sargent & Greenleaf	LOCK	S&G commercial / gun safe lock	sargent;s&g;nexusip	sargent greenleaf;nexusip				3
+La Gard	LOCK	La Gard commercial safe lock	lagard;la gard	lagard;la gard				3
+Spika	LOCK	Spika AU gun safe	spika	spika safe	^spika[ _-]?safe			2
+Lokaway	LOCK	Lokaway AU gun safe	lokaway	lokaway	^lokaway([ _-]|$)			3
+CMI Safe	LOCK	CMI AU safe / gun safe	cmi safe	cmi safe				2
+Guardall	LOCK	Guardall AU safe / gun safe	guardall	guardall	^guardall([ _-]|$)			3
+Browning Safe	LOCK	Browning ProSteel gun safe	browning safe;prosteel	browning safe;prosteel				2
+Awesafe	LOCK	Awesafe biometric gun safe	awesafe	awesafe	^awesafe			3
+RPNB	LOCK	RPNB biometric gun safe	rpnb	rpnb	^rpnb([ _-]|$)			3
+Billconch	LOCK	Billconch Bluetooth gun safe	billconch	billconch	^billconch			3
+ONNAIS	LOCK	ONNAIS smart biometric gun safe	onnais	onnais	^onnais			3
+Verifi Smart.Safe	LOCK	Verifi biometric smart safe	verifi safe;smart.safe	verifi safe				2
+TTLock	LOCK	TTLock / Sciener smart lock or safe	ttlock;sciener	ttlock;sciener	^(ttlock|sciener)	0F85	00001910-0000-1000-8000-00805f9b34fb	3
+SentriLock	LOCK	SentriLock real-estate BLE lockbox	sentrilock;sentrikey	sentrilock;sentrikey		0176		3
+Supra iBox	LOCK	Supra iBox BT real-estate lockbox	supra;ibox	supra ibox;supra ekey	^(supra[ _-]|ibox[ _-]?bt)		FD51;FD52;FEA7	3
+KeySafe-Cloud	LOCK	Smart key safe	keysafe	keysafe		0608		3
+Keycafe	LOCK	Smart key exchange locker	keycafe	keycafe		0F73		3
+Southco	LOCK	Electronic safe / enclosure lock	southco	southco		0D64	FC7F	3
+ABUS	LOCK	ABUS smart lock / padlock / alarm	abus	abus	^abus([ _-]|$)	0CC4		3
+Samsung SDS	LOCK	Samsung smart door lock	samsung sds;shs-;shp-	samsung sds	^sh[ps]-[a-z0-9]{3,}	02DE		3
+EVVA	LOCK	EVVA AirKey electronic lock	evva;airkey	evva;airkey		0869		3
+ISEO	LOCK	ISEO smart cylinder lock	iseo;argo	iseo serrature		0B3E		3
+MIWA Lock	LOCK	MIWA commercial / hotel door lock	miwa	miwa lock		0543		3
+Mul-T-Lock	LOCK	Mul-T-Lock electronic lock	mul-t-lock;multlock	mul-t-lock		0333		3
+Swedlock	LOCK	Swedlock digital master-key lock	swedlock	swedlock		0AC9	FD07	3
+Waferlock	LOCK	Waferlock commercial smart lock	waferlock	waferlock		0A7C		3
+CANDY HOUSE	LOCK	Sesame smart door lock	sesame	candy house	^sesame([ _-]|$)	055A	FD81	3
+Parakey	LOCK	Parakey BLE door access control	parakey	parakey		0C6F		3
+SECOM	LOCK	SECOM commercial security / access	secom	secom			FDE7	3
+BKS	LOCK	BKS commercial electronic door lock	bks 	bks gmbh			FC1D	3
+Allthenticate	LOCK	Allthenticate BLE door access	allthenticate	allthenticate			FCC8	3
+Armatura	LOCK	Armatura biometric access reader	armatura	armatura			FCF3	3
+SecuGen	LOCK	SecuGen biometric fingerprint reader	secugen	secugen			FDA0	3
+Overhead Door	LOCK	Overhead Door garage opener	overhead door	overhead door		0ED9		3
+Gliderol	LOCK	Gliderol AU garage door opener	gliderol	gliderol				3
+Merlin myQ	LOCK	Merlin AU smart garage opener	merlin	merlin myq	^merlin[ _-]			2
+InVue	RETAIL_POS	Retail anti-theft display lock / tether	invue	invue		0AB1	FC1B	3
+BBPOS	RETAIL_POS	BBPOS / Stripe EFTPOS card reader	bbpos;wisepad;chipper;stripe m2	bbpos;wisepad;chipper	^(bbpos|wisepad|chb[0-9]|str[0-9])	02AB		3
+Stripe Reader	RETAIL_POS	Stripe Terminal card reader	stripe reader;s700	stripe reader;stripe terminal				3
+PayPal Zettle	RETAIL_POS	PayPal / Zettle card reader	zettle;izettle;paypal here	zettle;izettle;paypal	^(zettle|izettle)	00F0	FEF9;FEFA	3
+Adyen	RETAIL_POS	Adyen EFTPOS payment terminal	adyen	adyen	^adyen([ _-]|$)			3
+Windcave	RETAIL_POS	Windcave AU/NZ EFTPOS terminal	windcave	windcave				3
+Nets Payment	RETAIL_POS	Nets EFTPOS payment terminal	nets 	nets payment			FE42	3
+Socket Mobile	RETAIL_POS	Retail Bluetooth barcode scanner	socket s7;socket chs;socket mobile	socket mobile	^socket[ _-]?(s[0-9]|chs|d[0-9])	0044		3
+Koamtac	RETAIL_POS	KDC retail Bluetooth barcode scanner	koamtac;kdc200;kdc280;kdc350	koamtac	^kdc[0-9]{3}			3
+CipherLab	RETAIL_POS	CipherLab retail barcode scanner	cipherlab	cipherlab				3
+Nayax	RETAIL_POS	Nayax cashless vending / kiosk terminal	nayax;vpos touch;onyx-	nayax	^nayax([ _-]|$)			3
+Cantaloupe	RETAIL_POS	Cantaloupe vending payment terminal	cantaloupe;eport	cantaloupe				3
+Crane Payment	RETAIL_POS	Crane vending / self-checkout validator	crane payment;cpi 	crane payment		0D6B		3
+Coca-Cola Vending	RETAIL_POS	Coca-Cola smart vending / Freestyle	coca-cola;coke freestyle	coca-cola		0794	FD9E	3
+TOMRA	RETAIL_POS	TOMRA reverse vending / recycling kiosk	tomra	tomra				3
+Glory Cash	RETAIL_POS	Glory retail cash recycler / safe	glory cash;cashinfinity	glory cash				3
+NCR	RETAIL_POS	NCR self-checkout POS / ATM	ncr 	ncr corporation				3
+Diebold Nixdorf	RETAIL_POS	Diebold Nixdorf ATM / self-checkout	diebold;nixdorf;wincor	diebold;nixdorf				3
+Elo Touch	RETAIL_POS	Elo self-order / POS touch kiosk	elo touch;elotouch	elo touch				3
+Posiflex	RETAIL_POS	Posiflex retail POS terminal	posiflex	posiflex				3
+Sensormatic	RETAIL_POS	Sensormatic retail anti-theft EAS gate	sensormatic	sensormatic				3
+Checkpoint EAS	RETAIL_POS	Checkpoint retail anti-theft EAS gate	checkpoint eas;checkpoint systems	checkpoint systems				3
+Nedap	RETAIL_POS	Nedap retail RFID / access reader	nedap	nedap				3
+Impinj	RETAIL_POS	Impinj retail RAIN RFID reader	impinj;speedway	impinj				3
+Displaydata	RETAIL_POS	Displaydata electronic shelf label	displaydata	displaydata				3
+Opticon ESL	RETAIL_POS	Opticon barcode scanner / ESL	opticon	opticon				3
+DS TAGS	RETAIL_POS	DS TAGS electronic shelf label	dstags	ds tags			FC1C	3
+SKIDATA	RETAIL_POS	SKIDATA car park gate / ticket kiosk	skidata	skidata		0485		3
+Inugo Parking	RETAIL_POS	Inugo AU/NZ smart parking gate	inugo	inugo			FE40;FE41	3
+Scheidt & Bachmann	RETAIL_POS	Car park gate / transit fare validator	scheidt;bachmann	scheidt bachmann				3
+ParkAssist	RETAIL_POS	Car park overhead bay camera / guidance	parkassist	parkassist				3
+Smart Parking	RETAIL_POS	Smart Parking AU/NZ bay sensor	smart parking	smart parking				3
+WMF Coffee	RETAIL_POS	WMF commercial cafe espresso machine	wmf 	wmf ag		0A33		3
+SafeLine	SMART_HOME	SafeLine elevator emergency intercom	safeline	safeline		06EA		3
+Otis Elevator	SMART_HOME	Otis elevator controller / IoT	otis	otis elevator				3
+KONE Elevator	SMART_HOME	KONE elevator / escalator controller	kone 	kone oyj;kone elevator				3
+Schindler Elevator	SMART_HOME	Schindler PORT elevator controller	schindler	schindler elevator				3
+TK Elevator	SMART_HOME	TK / ThyssenKrupp elevator controller	thyssenkrupp;tk elevator	thyssenkrupp elevator				3
+Belimo	SMART_HOME	Belimo commercial HVAC actuator	belimo	belimo				3
+Danfoss	SMART_HOME	Danfoss supermarket chiller / HVAC	danfoss	danfoss		042F	FD38	3
+Grundfos	SMART_HOME	Grundfos commercial water / HVAC pump	grundfos	grundfos		0328	FE5D	3
+Trane HVAC	SMART_HOME	Trane commercial building HVAC	trane	trane				3
+Johnson Controls	SMART_HOME	Johnson Controls / Metasys BMS	johnson controls;metasys	johnson controls		00B9		3
+Helvar	SMART_HOME	Helvar commercial building lighting	helvar	helvar		0438	FC23	3
+Silvair	SMART_HOME	Silvair commercial BLE Mesh lighting	silvair	silvair		0136	FEE6	3
+Plejd	SMART_HOME	Plejd smart building dimmer / light	plejd	plejd		0377	FC21	3
+Air Aroma	SMART_HOME	Air Aroma AU retail scent diffuser	air aroma;aromax	air aroma		0D69		3
+Geberit	SMART_HOME	Geberit commercial smart washroom	geberit	geberit		0602	FD48	3
+BrightSign	TV_MEDIA	BrightSign mall digital signage player	brightsign	brightsign				3
+Williams AV	AUDIO	Williams Sound venue hearing loop	williams sound;williams av	williams sound		105D		3
+Swirl Beacon	BEACON	Swirl shopping-centre retail beacon	swirl	swirl networks			FEEA;FEEB	3
+Footmarks	BEACON	Footmarks mall analytics beacon	footmarks	footmarks			FE16	3
+Senion	BEACON	Senion indoor venue beacon	senion	senionlab			FE49	3
+Pole Star	BEACON	Pole Star indoor venue beacon	polestar beacon	pole star			FDED	3
+Sonitor	BEACON	Sonitor hospital / venue RTLS beacon	sonitor	sonitor			FD4F	3
+Blue Bite	BEACON	Blue Bite retail smart signage tag	blue bite	blue bite			FE83	3
+Copeland Cold Chain	SMART_HOME	Copeland supermarket cold-chain sensor	copeland	copeland cold chain			FDD7	3
+Sensitech	FLEET	Sensitech cold-chain freight logger	sensitech;temptale	sensitech			FD16	3
+DHL SmartSensor	FLEET	DHL smart parcel tracker	dhl 	dhl			FC78	3
+Skyfii	NETWORK	Skyfii AU shopping-centre Wi-Fi analytics	skyfii	skyfii				3
+Westfield Wi-Fi	NETWORK	Westfield shopping centre Wi-Fi	westfield	westfield;scentre	^westfield			3
+Stockland Wi-Fi	NETWORK	Stockland shopping centre Wi-Fi	stockland	stockland	^stockland			3
+Vicinity Centres	NETWORK	Vicinity shopping centre Wi-Fi	vicinity	vicinity centres				3
+Woolworths Retail	RETAIL_POS	Woolworths AU supermarket infrastructure	woolworths;woolies	woolworths	^woolworths			3
+Coles Retail	RETAIL_POS	Coles AU supermarket infrastructure	coles	coles	^coles([ _-]|$)			3
+Bunnings Retail	RETAIL_POS	Bunnings AU warehouse infrastructure	bunnings	bunnings	^bunnings			3
+Kmart Retail	RETAIL_POS	Kmart AU retail infrastructure	kmart	kmart	^kmart([ _-]|$)			3
+JB Hi-Fi Retail	RETAIL_POS	JB Hi-Fi AU retail Wi-Fi / demo	jb hi-fi;jbhifi	jb hifi;jb hi-fi				3
+Harvey Norman	RETAIL_POS	Harvey Norman AU retail Wi-Fi	harvey norman	harvey norman				3
+Officeworks	RETAIL_POS	Officeworks AU retail / print kiosk	officeworks	officeworks				3
+Chemist Warehouse	RETAIL_POS	Chemist Warehouse AU retail Wi-Fi	chemist warehouse	chemist warehouse				3
+McDonald's Wi-Fi	NETWORK	McDonald's free guest Wi-Fi	mcdonalds;mcdonald's;maccas	mcdonalds	^mcdonald			3
+Australia Post Locker	RETAIL_POS	Australia Post parcel locker	auspost;parcel locker	australia post				3
+Amazon Locker	RETAIL_POS	Amazon Hub parcel locker	amazon locker;amazon hub	amazon locker				3
+Elecbrakes	VEHICLE	Elecbrakes AU BLE trailer brake controller	elecbrakes;eb2-	elecbrakes	^elecbrakes			3
+Engel Fridge	VEHICLE	Engel 12V 4WD camping fridge	engel	engel fridge	^engel[ _-]			2
+Ocular EV	ENERGY	Ocular AU EV home / commercial charger	ocular	ocular charging				2
+Evnex	ENERGY	Evnex AU/NZ smart EV charger	evnex	evnex	^evnex			3
+EVBox	ENERGY	EVBox smart EV charger	evbox	evbox				3
+Solis	ENERGY	Solis / Ginlong rooftop solar inverter	solis;ginlong	solis;ginlong	^solis[ _-]			3
+FoxESS	ENERGY	FoxESS solar inverter / battery	foxess	foxess	^foxess			3
+AlphaESS	ENERGY	AlphaESS home solar battery	alphaess	alphaess	^alphaess			3
+Redback Tech	ENERGY	Redback AU hybrid solar inverter	redback	redback tech				2
+Polyaire AirTouch	SMART_HOME	Polyaire AirTouch AU ducted HVAC	airtouch;polyaire	airtouch;polyaire	^airtouch			3
+AstralPool	SMART_HOME	AstralPool AU smart pool controller	astralpool;halo chlorinator	astralpool				3
+Pentair Pool	SMART_HOME	Pentair IntelliCenter pool controller	pentair	pentair	^pentair			3
+Casio Watch	WEARABLE	Casio G-Shock / Edifice Bluetooth watch	g-shock;casio;edifice;pro trek	casio	^(casio|g-?shock)	0178		3
+Citizen Watch	WEARABLE	Citizen Bluetooth watch	citizen eco	citizen		02EE		3
+TAG Heuer	WEARABLE	TAG Heuer Connected smartwatch	tag heuer	tag heuer		0CE7		3
+Seiko Watch	WEARABLE	Seiko Bluetooth watch	seiko	seiko		0F9F		3
+Spacetalk	WEARABLE	Spacetalk AU kids GPS watch	spacetalk	spacetalk;mgm wireless	^spacetalk	0C5C		3
+Catapult Sports	WEARABLE	Catapult AU athlete GPS wearable	catapult	catapult		0C1A		3
+Shearwater	WEARABLE	Shearwater scuba dive computer	shearwater;perdix;teric;peregrine	shearwater		1064		3
+Permobil	HEALTH	Permobil smart power wheelchair	permobil	permobil		1127		3
+Össur	HEALTH	Össur smart bionic prosthetic	ossur;össur	ossur		0814		3
+Tunstall	HEALTH	Tunstall aged-care fall-alert pendant	tunstall	tunstall		0451		3
+SomnoMed	HEALTH	SomnoMed AU sleep-apnea sensor	somnomed	somnomed		0C17		3
+Simavita	HEALTH	Simavita AU aged-care medical sensor	simavita	simavita			FDC4	3
+Eko Health	HEALTH	Eko digital stethoscope	eko core;eko duo	eko health		0E10		3
+MED-EL	HEALTH	MED-EL cochlear implant processor	med-el;sonnet;rondo	med-el		0647		3
+LifeScan OneTouch	HEALTH	OneTouch blood glucose meter	onetouch	lifescan;onetouch	^onetouch	016D		3
+Ascensia Contour	HEALTH	Contour Next blood glucose meter	contour	ascensia	^contour	0167		3
+Novo Nordisk	HEALTH	NovoPen connected insulin pen	novopen	novo nordisk			FD26	3
+Eli Lilly	HEALTH	Eli Lilly connected insulin pen	tempo pen	eli lilly			FDC6;FDC7	3
+Minn Kota	VEHICLE	Minn Kota i-Pilot trolling motor	minn kota;i-pilot	minn kota				3
+Trek Bicycle	VEHICLE	Trek connected bicycle / e-bike	trek 	trek bicycle		0B86		3
+Canyon Bicycles	VEHICLE	Canyon connected bicycle / e-bike	canyon	canyon bicycles		0EC7		3
+Cowboy E-Bike	VEHICLE	Cowboy connected e-bike	cowboy	cowboy	^cowboy	05E8		3
+Brompton Electric	VEHICLE	Brompton folding e-bike	brompton	brompton			FDD5	3
+Lezyne	VEHICLE	Lezyne smart bike light / GPS	lezyne	lezyne	^lezyne	0F08		3
+CATEYE	VEHICLE	CATEYE cycling computer / light	cateye	cateye	^cateye	0D0A		3
+4iiii	WEARABLE	4iiii cycling power meter	4iiii	4iiii	^4iiii		FDDC	3
+JLab Audio	AUDIO	JLab wireless earbuds / headphones	jlab	jlab	^jlab	0CE9		3
+Dynaudio	AUDIO	Dynaudio hi-fi wireless speaker	dynaudio	dynaudio		0EDF		3
+Yoto	AUDIO	Yoto Player kids audio	yoto	yoto	^yoto	104B	FC40;FC41	3
+Hasselblad	CAMERA_IOT	Hasselblad digital camera	hasselblad	hasselblad		10D4		3
+Olympus / OM System	CAMERA_IOT	Olympus / OM System camera	olympus;om-1;om-5	olympus	^olympus	04D0		3
+Nanlite	CAMERA_IOT	Nanlite studio LED video light	nanlite;forza;pavotube	nanlite	^nanlite	0E76		3
+Godox	CAMERA_IOT	Godox studio flash / video light	godox	godox	^godox			3
+Aputure	CAMERA_IOT	Aputure / Sidus studio video light	aputure;amaran;sidus	aputure	^(aputure|amaran)			3
+REEKON Tools	TOOL	REEKON T1 digital tape measure	reekon;t1 tomahawk	reekon	^reekon	0DF4		3
+Shaper Tools	TOOL	Shaper Origin handheld CNC router	shaper origin	shaper tools		0E5E		3
+Würth	TOOL	Würth trade power tool / smart storage	wurth;würth	wurth;wuerth			FD4C	3
+Caterpillar	INFRASTRUCTURE	Cat heavy plant / earthmoving	cat-link;caterpillar	caterpillar	^(CATERPILLAR|CAT[ _-]?LINK)			3
+John Deere	AGRICULTURE	StarFire / JDLink precision ag	johndeere;john deere;starfire;jdlink	john deere;deere &	^(JOHN[ _-]?DEERE|STARFIRE|JDLINK)			3
+Komatsu	INFRASTRUCTURE	Heavy earthmoving / quarry plant	komatsu;komtrax	komatsu	^(KOMATSU|KOMTRAX)			3
+Gunwerks	EMERGENCY	Gunwerks ballistic riflescope / rangefinder	gunwerks;revic	gunwerks	^(gunwerks|revic)	096D		3
+Aruba HPE	NETWORK	Aruba / HPE enterprise Wi-Fi & BLE AP	aruba	aruba;hewlett packard enterprise		011B	FD94	3
+Cisco Meraki	NETWORK	Cisco Meraki enterprise Wi-Fi AP	meraki	cisco meraki				3
+Ruckus	NETWORK	Ruckus enterprise Wi-Fi AP	ruckus	ruckus wireless				3
+Fortinet	NETWORK	Fortinet FortiAP enterprise Wi-Fi	fortiap;fortinet	fortinet				3
+Aussie Broadband	NETWORK	Aussie Broadband AU NBN router	aussiebb;aussie broadband	aussie broadband	^aussie[ _-]?b			3
+TPG Telecom	NETWORK	TPG / iiNet / Vodafone AU NBN router	tpg-;iinet;vodafone	tpg;iinet	^(tpg|iinet)[ _-]			3
+Belong	NETWORK	Belong AU NBN router	belong	belong	^belong[ _-]?[0-9a-z]			3
+Plume	NETWORK	Plume mesh Wi-Fi pod	plume	plume design			FD1E;FE71	3
+Inseego MiFi	NETWORK	Inseego MiFi 5G/LTE hotspot	mifi;inseego	inseego	^(mifi|inseego)		FDA3;FDA4	3
+Arcadyan	NETWORK	Arcadyan Telstra / ISP gateway	arcadyan	arcadyan				3
+Sercomm	NETWORK	Sercomm ISP NBN gateway	sercomm	sercomm			FD60	3
+Prusa	SMART_HOME	Prusa 3D printer	prusa	prusa	^prusa			3
+Hubble Network	TRACKER	Hubble satellite-to-BLE tracker	hubble net	hubble network			FCA6;FCA7	3
+HerdDogg	TRACKER	HerdDogg livestock smart ear-tag	herddogg	herddogg			FD0E	3
+701x Livestock	TRACKER	701x livestock GPS / BLE ear-tag	701x	701x			FCFF	3
+MSA Safety	EMERGENCY	Firefighter SCBA / LUNAR / ALTAIR	msa m1;msa g1;msa lunar;msa altair	msa safety;msa innovation;msa auer	^MSA[ _-]?(M1|G1|LUNAR|ALTAIR)	01A4		3
+Dräger Safety	EMERGENCY	Firefighter SCBA / gas detector	draeger;drager;pss 	draegerwerk;dräger	^DR(A|AE|Ä)GER[ _-]?(PSS|UCF|X-?AM)	04BC	FCDA	3
+3M Scott Safety	EMERGENCY	Firefighter SCBA / Scott Sight	scott sight;air-pak	scott safety	^SCOTT[ _-]?(SIGHT|AIR-?PAK)			3
+Rosenbauer	EMERGENCY	Fire truck EMEREC / RTE	rosenbauer;emerec	rosenbauer	^ROSENBAUER			3
+Bullard Thermal	EMERGENCY	Firefighting thermal camera	bullard 	bullard	^BULLARD[ _-]?(TXS|QXT|NXT|T[34])			3
+Holmatro Rescue	EMERGENCY	Fire & rescue hydraulic cutter	holmatro;pentheon	holmatro	^(HOLMATRO|PENTHEON)			3
+ZOLL Medical	EMERGENCY	Ambulance X Series / defibrillator	zoll;xseries;propaq;autopulse	zoll medical;zoll lifecor	^(ZOLL|XSERIES|PROPAQ|AUTOPULSE)		FE22;FE23	3
+Stryker EMS	EMERGENCY	Ambulance Power-PRO / LIFEPAK	lifepak;power-pro;powerpro;power-load	stryker;physio-control	^(LIFEPAK|POWER-?PRO|POWER-?LOAD|LUCAS[ _-]?[23])	0A5F	FC6E	3
+Corpuls	EMERGENCY	Ambulance monitor / defibrillator	corpuls	corpuls;gs elektro	^CORPULS			3
+Weinmann Emergency	EMERGENCY	Ambulance ventilator / defibrillator	weinmann;medumat;meducore	weinmann	^(WEINMANN|MEDUMAT|MEDUCORE)			3
+Ferno EMS	EMERGENCY	Powered ambulance stretcher	ferno 	ferno	^FERNO[ _-]?(INX|POWER)			3
+Hamilton Medical	EMERGENCY	Transport EMS ventilator	hamilton-t1	hamilton medical	^HAMILTON[ _-]?T1			3
+Genetec	SURVEILLANCE_HUB	Security Center / Streamvault VMS	genetec;streamvault;synergis;autovu	genetec	^(GENETEC|STREAMVAULT|SYNERGIS|AUTOVU)			3
+Milestone Systems	SURVEILLANCE_HUB	XProtect surveillance VMS	xprotect;milestone xprotect	milestone systems	^(XPROTECT|MILESTONE[ _-]?XPROTECT)			3
+Gallagher Security	SURVEILLANCE_HUB	Command Centre high-security access	gallagher-cmd;gallagher command	gallagher group	^GALLAGHER[ _-]?(CMD|COMMAND|T[12][05])	03C9		3
+LenelS2	SURVEILLANCE_HUB	OnGuard / NetBox access hub	lenel;onguard;s2-netbox	lenels2;s2 security	^(LENEL|ONGUARD|S2[ _-]?NETBOX)			3
+AddInsight	SURVEILLANCE_HUB	Highway Bluetooth traffic probe	addinsight;bliptrack;tmr-wts	addinsight;blipsystems	^(ADDINSIGHT|BLIPTRACK|TMR[ _-]?WTS)			3
+Axon Dock	SURVEILLANCE_HUB	Police station bodycam evidence dock	axon-dock;evidence-dock	axon dock	^(AXON|EVIDENCE)[ _-]?DOCK			3
+Codan Defence	MILITARY	ADF tactical HF/VHF radio	codan;sentry 6	codan limited;codan radio	^CODAN[ _-]?(SENTRY|ENVOY|2110|4140)			3
+Barrett Communications	MILITARY	AU tactical HF/VHF radio	barrett-	barrett comm	^BARRETT[ _-]?(4050|4090|2050|PRC)			3
+Silvus Technologies	MILITARY	StreamCaster tactical MIMO MANET	silvus;streamcaster;sc4200;sc4400	silvus	^(SILVUS|STREAMCASTER|SC4[24]00)			3
+Anduril	MILITARY	Defence autonomous / Sentry tower	anduril;lattice;altius	anduril	^(ANDURIL|LATTICE[ _-]?OS|SENTRY[ _-]?TOWER)			3
+EOS Defence	MILITARY	AU Slinger C-UAS / RWS	eos slinger;eos-slinger	eos defence	^EOS[ _-]?SLINGER			3
+CEA Technologies	MILITARY	AU phased-array defence radar	cea-radar	cea technologies	^CEA[ _-]?RADAR			3
+MilDef	MILITARY	Rugged tactical military compute	mildef	mildef	^MILDEF			3
+DJI Agras	DRONE	Agricultural spray drone	dji-agras;agras-t;agras t	dji agras	^(DJI[ _-]?)?AGRAS[ _-]?T[0-9]{2,3}			3
+XAG	DRONE	Agricultural spray drone	xag-p;xag-v;xag-r;xag_	xag	^XAG[ _-]?(P[0-9]{2,3}|V[0-9]{2}|R[0-9]{2}|ACS|ARC)			3
+CubePilot	DRONE	AU UAS autopilot / HereLink	cubepilot;herelink	cubepilot	^(CUBEPILOT|HERELINK)			3
+SIYI	DRONE	UAS digital ground station / gimbal	siyi-	siyi	^SIYI[ _-]?(MK|HM|ZR|A8)			3
+Brinc Drones	DRONE	Police tactical Lemur drone	brinc;lemur2	brinc	^BRINC[ _-]?LEMUR			3
+SwellPro	DRONE	Waterproof coastal / fishing drone	swellpro;splashdrone	swellpro	^(SWELLPRO|SPLASHDRONE)			3
+Wingtra	DRONE	VTOL mapping survey drone	wingtra	wingtra	^WINGTRA			3
+iFlight FPV	DRONE	FPV racing / cinewhoop drone	iflight	iflight	^IFLIGHT			3
+Carbonix	DRONE	Australian long-range VTOL UAV	carbonix	carbonix	^CARBONIX			3
+Case IH / CNH	AGRICULTURE	AFS precision tractor / cane harvester	caseih;case ih;newholland;cnh-	case ih;new holland	^(CASE[ _-]?IH|NEW[ _-]?HOLLAND|CNH[ _-]?AFS)			3
+AGCO / Fendt	AGRICULTURE	Tractor / precision ag telemetry	agco;fendt;massey	agco corporation;fendt	^(AGCO|FENDT|MASSEY[ _-]?FERGUSON)	10D3		3
+CLAAS	AGRICULTURE	Harvester / agricultural telemetry	claas-	claas	^CLAAS[ _-]			3
+Kubota	AGRICULTURE	Agricultural machinery telemetry	kubota	kubota	^KUBOTA			3
+Trimble Ag	AGRICULTURE	Precision GNSS guidance	trimble	trimble	^TRIMBLE			3
+Topcon Ag	AGRICULTURE	Precision GNSS / machine guidance	topcon	topcon	^TOPCON			3
+Ag Leader	AGRICULTURE	Precision farming display / guidance	agleader;ag leader	ag leader	^AG[ _-]?LEADER			3
+SwarmFarm Robotics	AGRICULTURE	QLD autonomous agricultural robot	swarmfarm;swarmbot	swarmfarm	^SWARM(FARM|BOT)			3
+Datamars / Tru-Test	AGRICULTURE	Livestock EID reader / weigh scale	datamars;tru-test;trutest;allflex	datamars;tru-test;allflex	^(DATAMARS|TRU-?TEST|ALLFLEX)	0903		3
+Ceres Tag	AGRICULTURE	AU satellite / BLE livestock ear tag	cerestag;ceres tag	ceres tag	^CERES[ _-]?TAG			3
+Farmbot Australia	AGRICULTURE	Remote water-tank / trough monitor	farmbot	farmbot	^FARMBOT			3
+Observant	AGRICULTURE	AU farm water / telemetry unit	observant-	observant	^OBSERVANT[ _-]			3
+Netafim	AGRICULTURE	Precision crop irrigation controller	netafim	netafim	^NETAFIM			3
+Rubicon Water	AGRICULTURE	AU automated channel irrigation	rubicon-	rubicon water	^RUBICON[ _-]?WATER			3
+Valley / Zimmatic	AGRICULTURE	Pivot irrigation telemetry	zimmatic;valley-irr	lindsay;valmont	^(ZIMMATIC|VALLEY[ _-]?IRR)			3
+Navico / Simrad	MARINE	Simrad / Lowrance / B&G marine MFD	simrad;lowrance;navico	navico;lowrance;simrad as	^(SIMRAD|LOWRANCE|NAVICO)			3
+Furuno Marine	MARINE	Marine radar / sonar / chartplotter	furuno	furuno	^FURUNO			3
+Minn Kota / Humminbird	MARINE	Trolling motor / fishfinder	minn kota;minnkota;i-pilot;humminbird	johnson outdoors	^(MINN[ _-]?KOTA|I-?PILOT|HUMMINBIRD)	0278		3
+Power-Pole	MARINE	Shallow-water marine anchor	power-pole;powerpole;c-monster	jl marine;power-pole	^(POWER-?POLE|C-?MONSTER)			3
+Fusion Marine	MARINE	Marine Apollo stereo / head unit	fusion-apollo;ms-ra	fusion entertainment	^(FUSION[ _-]?(APOLLO|MS)|MS-?RA[0-9])			3
+Yanmar Marine	MARINE	Marine diesel / vessel telemetry	yanmar	yanmar	^YANMAR	105C		3
+Seakeeper	MARINE	Marine gyro stabiliser	seakeeper	seakeeper	^SEAKEEPER			3
+CZone / BEP Marine	MARINE	Digital boat switching	czone;bep-marine	bep marine	^(CZONE|BEP[ _-]?MARINE)			3
+Vesper Marine	MARINE	Cortex / AIS marine transponder	vesper;cortex-	vesper marine	^VESPER[ _-]?			3
+em-trak AIS	MARINE	Marine Class B AIS transponder	em-trak	em-trak;srt marine	^EM-?TRAK			3
+Ocean Signal	MARINE	Marine EPIRB / PLB / MOB beacon	ocean signal;rescueME	ocean signal	^(OCEAN[ _-]?SIGNAL|RESCUEME)			3
+GME Australia	MARINE	AU marine VHF / UHF / EPIRB	gme-;gme_;xrs-	gme standard	^(GME[ _-]|XRS-)			3
+KVH Marine	MARINE	Marine VSAT / satellite dome	kvh-;tracphone;tracvision	kvh industries	^(KVH[ _-]|TRACPHONE|TRACVISION)			3
+Intellian	MARINE	Marine satellite comms dome	intellian	intellian	^INTELLIAN			3
+JRC Marine	MARINE	Marine navigation / radar	jrc-	jrc mobility;japan radio	^JRC[ _-]	0A48		3
+Torqeedo	MARINE	Electric marine outboard	torqeedo	torqeedo	^TORQEEDO			3
+Campbell Scientific	ENVIRONMENT	Flood gauge / BoM weather logger	campbellsci;cr1000;cr300	campbell scientific	^(CAMPBELLSCI|CAMPBELL[ _-]?SCI|CR(300|800|1000))			3
+Xylem / OTT Hydromet	ENVIRONMENT	River flood & water-quality sensor	xylem;ott-hydro;ysi-	xylem water;ott hydromet	^(XYLEM|OTT[ _-]?HYDRO|YSI[ _-])			3
+Onset HOBO	ENVIRONMENT	HOBO weather / water-level logger	hobo-;hobo 	onset computer	^HOBO[ _-]	00C5		3
+Vaisala	ENVIRONMENT	Professional weather station / sensor	vaisala	vaisala	^VAISALA			3
+Davis Instruments	ENVIRONMENT	WeatherLink / Vantage Pro2 station	weatherlink;vantagepro	davis instruments	^(WEATHERLINK|VANTAGE[ _-]?PRO|DAVIS[ _-]?WX)			3
+Environdata	ENVIRONMENT	QLD automated weather station	environdata	environdata	^ENVIRONDATA			3
+Goanna Ag	ENVIRONMENT	AU ag weather & water sensor	goanna-	goanna ag	^GOANNA[ _-]			3
+WeatherFlow Tempest	ENVIRONMENT	Smart ultrasonic weather station	tempest-;weatherflow	weatherflow	^(TEMPEST[ _-]|WEATHERFLOW)			3
+Ecowitt	ENVIRONMENT	Wi-Fi weather station / rain gauge	ecowitt;gw1100;gw2000	ecowitt	^ECOWITT			3
+Hitachi Industrial	INFRASTRUCTURE	Industrial drive / heavy plant	hitachi-ie	hitachi industrial	^HITACHI[ _-]?IE	0F0C	FC1A	3
+Sandvik	INFRASTRUCTURE	Mining / quarry drilling telemetry	sandvik	sandvik	^SANDVIK	07EF		3
+Hexagon Mining	INFRASTRUCTURE	Survey / heavy-plant GNSS	hexagon-	hexagon metrology;hexagon aura	^HEXAGON[ _-]	0829;0DAF		3
+Bartco VMS	INFRASTRUCTURE	AU roadside variable-message sign	bartco;vms-	bartco	^BARTCO			3
+Daktronics VMS	INFRASTRUCTURE	Highway variable-message sign	daktronics	daktronics	^DAKTRONICS			3
+Wanco / Ver-Mac	INFRASTRUCTURE	Roadworks mobile VMS trailer	wanco;ver-mac;vermac	wanco;ver-mac	^(WANCO|VER-?MAC)			3
+Aldridge / Braums	INFRASTRUCTURE	AU traffic-signal / roadworks ITS	aldridge;braums	aldridge;braums	^(ALDRIDGE|BRAUMS)			3
+Wabtec / Alstom Rail	INFRASTRUCTURE	Railways signalling / telemetry	wabtec;alstom	wabtec;alstom transport	^(WABTEC|ALSTOM)			3
+Ergon / Energex	INFRASTRUCTURE	QLD electricity network telemetry	ergon-;energex-	ergon energy;energex	^(ERGON|ENERGEX)[ _-]			3
+MTData Australia	INFRASTRUCTURE	AU heavy-vehicle fleet telematics	mtdata	mtdata	^MTDATA			3
+Teletrac Navman	INFRASTRUCTURE	AU/NZ heavy-transport telematics	teletrac;navman-	navman new zealand;teletrac	^(TELETRAC|NAVMAN[ _-])			3

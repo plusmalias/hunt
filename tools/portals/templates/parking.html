@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<!-- LAB STUDY ARCHETYPE — generic, not a real brand.
+     Scenario : parking
+     Lure     : Service-bundling lure mixing 'parking' with a login to seem official.
+     Harvests : email + password
+     Defence  : Parking payment never needs your email password; use the official app or meter.
+     Serve on SD:  evilportal -c start -w /portals/parking.html
+     For authorised testing of your own networks and devices only. -->
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Parking Wi-Fi</title>
+<style>
+ body{font-family:system-ui,Segoe UI,Roboto,sans-serif;max-width:380px;margin:40px auto;padding:0 18px;color:#222}
+ .logo{width:60px;height:60px;border-radius:15px;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:30px;background:#455a64}
+ h2{text-align:center;margin:6px 0} p.sub{text-align:center;color:#666;font-size:14px;margin-top:0}
+ input{width:100%;box-sizing:border-box;padding:12px;margin:7px 0;font-size:16px;border:1px solid #ccc;border-radius:8px}
+ button{width:100%;padding:12px;font-size:16px;margin-top:10px;border:0;border-radius:8px;background:#455a64;color:#fff}
+ .foot{text-align:center;color:#999;font-size:12px;margin-top:18px}
+ label.tc{font-size:13px;color:#666;display:block;margin:6px 2px}
+</style></head>
+<body>
+ <div class="logo">🅿</div>
+ <h2>Pay &amp; Connect</h2>
+ <p class="sub">Sign in to access parking services.</p>
+ <form method="POST" action="/get">
+  <input name="email" type="email" placeholder="Email address" required>
+  <input name="password" type="password" placeholder="Password" required>
+  <button type="submit">Sign in</button>
+ </form>
+ <p class="foot">Secure connection</p>
+</body></html>

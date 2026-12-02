@@ -1,0 +1,10 @@
+#sniffbt -t airtag
+Starting Airtag sniff. Stop with stopscan
+RunBluetoothScan
+Started BLE Scan
+> #stopscan
+Shutting down BLE
+Deinitializing NimBLE...
+0
+Stopping WiFi tran/recv
+> 

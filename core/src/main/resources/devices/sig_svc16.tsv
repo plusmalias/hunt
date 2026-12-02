@@ -1,0 +1,508 @@
+# uuid16_hex	kind	brand	model — Bluetooth SIG validated 16-bit service & member UUIDs
+1808	HEALTH		Glucose meter
+1809	HEALTH		Thermometer
+180D	HEALTH		Heart-rate sensor
+1810	HEALTH		Blood-pressure monitor
+1812	INPUT		HID device
+1814	HEALTH		Running sensor
+1815	SMART_HOME		Automation I/O device
+1816	HEALTH		Cycling sensor
+1818	WEARABLE		Cycling power meter
+1819	VEHICLE		GPS / navigation device
+181A	SMART_HOME		Environmental sensor
+181B	HEALTH		Smart body-composition scale
+181D	HEALTH		Weight scale
+181F	HEALTH		Continuous glucose monitor (CGM)
+1821	BEACON		Indoor positioning beacon
+1822	HEALTH		Pulse oximeter
+1826	HEALTH		Fitness machine
+1827	SMART_HOME		Bluetooth Mesh device (provisioning)
+1828	SMART_HOME		Bluetooth Mesh device / light
+183A	HEALTH		Insulin delivery
+183B	SMART_HOME		Smart binary sensor
+183E	WEARABLE		Physical activity wearable
+1840	HEALTH		Generic health sensor
+1843	AUDIO		LE Audio input controller
+1844	AUDIO		Audio device (volume control)
+1845	AUDIO		LE Audio volume device
+1846	AUDIO		LE Audio coordinated earbuds
+1848	AUDIO		BLE media controller
+184D	AUDIO		LE Audio microphone
+184E	AUDIO		LE Audio device
+184F	AUDIO		Auracast / Broadcast Audio receiver
+1850	AUDIO		LE Audio device
+1851	AUDIO		LE Audio basic broadcast
+1852	AUDIO		Auracast Broadcast Audio stream
+1853	AUDIO		LE Common Audio device
+1854	HEALTH		LE Audio hearing aid (HAP)
+1855	AUDIO		LE Telephony & Media Audio headset
+1856	AUDIO		Auracast Public Broadcast Audio
+1857	RETAIL_POS		Electronic shelf label
+1858	AUDIO		LE Gaming Audio headset
+1859	SMART_HOME		Bluetooth Mesh proxy device
+185A	TOOL		Industrial measurement instrument
+185B	TRACKER		BLE Channel Sounding ranging device
+185C	INPUT		LE HID controller / input
+185D	SMART_HOME		Smart cookware / kitchen device
+185E	AUDIO		BLE voice assistant device
+1860	VEHICLE		TPMS tire pressure sensor
+3080	ATTACK_TOOL		Flipper Zero
+3081	ATTACK_TOOL		Flipper Zero
+3082	ATTACK_TOOL		Flipper Zero
+3083	ATTACK_TOOL		Flipper Zero
+FA25	TRACKER		Pebblebee tracker
+FC1A	INFRASTRUCTURE	Hitachi Industrial	Hitachi Industrial Equipment service
+FC1B	RETAIL_POS	InVue	InVue retail anti-theft display lock
+FC1C	RETAIL_POS	DS TAGS	DS TAGS electronic shelf label
+FC1D	LOCK	BKS	BKS commercial electronic door lock
+FC1F	SMART_HOME	Eight Sleep	Eight Sleep Pod smart mattress
+FC20	TOOL	PreStartGo	PreStartGo fleet / mining tag
+FC21	SMART_HOME	Plejd	Plejd smart dimmer / lighting
+FC23	SMART_HOME	Helvar	Helvar commercial building lighting
+FC25	FLEET	Trackonomy Systems	Trackonomy cargo / parcel tracker
+FC27	TRACKER	Barking Labs	Fi / Barking Labs GPS tracker
+FC2C	CAMERA_IOT	Verkada	Verkada camera
+FC2D	CAMERA_IOT	Arashi Vision	Insta360 camera
+FC2E	CAMERA_IOT	Arashi Vision	Insta360 camera
+FC2F	CAMERA_IOT	Arashi Vision	Insta360 camera
+FC30	CAMERA_IOT	Arashi Vision	Insta360 camera
+FC31	VEHICLE	Ford Motor Company	Ford vehicle
+FC34	SMART_HOME	Mitsubishi Electric	Mitsubishi Electric HVAC
+FC35	TOOL	Metabowerke	Metabo power tool
+FC36	HEALTH	PharmaSens	PharmaSens insulin patch pump
+FC37	LOCK	TANlock	TANlock electronic rack lock
+FC38	HEALTH	SetPoint Medical	SetPoint bioelectronic implant
+FC39	AUDIO	Harman International	Harman / JBL audio
+FC3B	AUDIO	BONX	BONX outdoor voice earpiece
+FC3D	RETAIL_POS	Reelables	Reelables smart shipping label
+FC3F	TOOL	Milwaukee Electric Tools	Milwaukee ONE-KEY power tool
+FC40	AUDIO	Yoto	Yoto Player kids audio
+FC41	AUDIO	Yoto	Yoto Player kids audio
+FC44	RETAIL_POS	Block	Square / Block POS reader
+FC45	SMART_HOME	Mitsubishi Electric	Mitsubishi Electric HVAC
+FC46	SMART_HOME	Xiaomi	Xiaomi smart-home device
+FC47	LOCK	InGeek	InGeek digital car / door key
+FC48	VEHICLE	Michelin	Michelin smart tire / TPMS
+FC4A	AUDIO	Shenzhen Shokz	Shokz bone-conduction headphones
+FC50	RETAIL_POS	Ant Group	Alipay / Ant retail POS terminal
+FC51	RETAIL_POS	Ant Group	Alipay / Ant retail POS terminal
+FC52	TV_MEDIA	LG Electronics	LG TV / ThinQ appliance
+FC53	LOCK	LEGIC Identsystems AG	LEGIC access reader
+FC55	VEHICLE	BYD Company Limited	BYD vehicle
+FC58	BEACON	Shenzhen Minew Technologies	Minew BLE beacon / tag
+FC59	RETAIL_POS	Ant Group	Alipay / Ant retail POS terminal
+FC5A	LOCK	LAST LOCK	Last Lock smart commercial lock
+FC5B	TRACKER	Time Location Systems AS	Time Location Systems RTLS tag
+FC5D	AUDIO	KEF	KEF wireless hi-fi speaker
+FC5E	LOCK	KUBU SMART LIMITED	Kubu smart door lock
+FC60	ENERGY	Ohme Operations UK Limited	Ohme EV charger
+FC62	TOOL	SPRiNTUS	SPRiNTUS commercial vacuum
+FC63	VEHICLE	Volvo Technology	Volvo vehicle
+FC64	VEHICLE	Volvo Technology	Volvo vehicle
+FC66	SMART_HOME	Xiaomi	Xiaomi smart-home device
+FC69	AUDIO	Harman International	Harman / JBL audio
+FC6A	AUDIO	Sonos	Sonos speaker
+FC6B	AUDIO	Sonos	Sonos speaker
+FC6D	FLEET	MOTIVE TECHNOLOGIES	Motive (KeepTruckin) vehicle tracker
+FC6E	EMERGENCY	Stryker	Stryker ambulance cot / LIFEPAK service
+FC70	FLEET	MOTIVE TECHNOLOGIES	Motive (KeepTruckin) vehicle tracker
+FC72	COMPUTER	iodyne	iodyne Pro Data NVMe RAID drive
+FC75	SMART_HOME	Xiaomi	Xiaomi smart-home device
+FC76	SMART_HOME	Weber-Stephen Products	Weber smart BBQ thermometer
+FC78	FLEET	DHL	DHL smart parcel / logistics tracker
+FC79	TV_MEDIA	LG Electronics	LG TV / ThinQ appliance
+FC7B	TOOL	Testo SE & Co. KGaA	Testo HVAC / trade instrument
+FC7C	PHONE	Motorola Mobility	Motorola Mobility phone / Moto Tag
+FC7E	AUDIO	Harman International	Harman / JBL audio
+FC7F	LOCK	Southco	Southco electronic safe / cabinet lock
+FC80	TV_MEDIA	TELE System	Set-top box / smart TV device
+FC81	LAW_ENFORCEMENT	Axon Enterprise	Axon equipment
+FC82	WEARABLE	Zwift	Zwift smart indoor bike trainer
+FC83	HEALTH	iHealth Labs	iHealth medical monitor
+FC84	SMART_HOME	NINGBO FOTILE KITCHENWARE	Fotile kitchen rangehood / cooktop
+FC86	FLEET	Samsara Networks	Samsara fleet tracker
+FC87	FLEET	Samsara Networks	Samsara fleet tracker
+FC89	COMPUTER	Intel	Intel Evo / PC Bluetooth service
+FC8A	COMPUTER	Intel	Intel Evo / PC Bluetooth service
+FC8C	RETAIL_POS	VusionGroup	VusionGroup electronic shelf label
+FC8F	AUDIO	Bose	Bose audio
+FC90	RETAIL_POS	Wiliot	Wiliot IoT retail pixel
+FC91	PHONE	Samsung	Samsung Galaxy / SmartThings service
+FC92	VEHICLE	Furuno Electric	Furuno marine radar / chartplotter
+FC93	TOOL	Komatsu	Komatsu heavy machinery / mining BLE
+FC94	PHONE	Apple	Apple accessory / Continuity service
+FC96	SMART_HOME	LEGO	LEGO Powered Up smart hub
+FC98	SMART_HOME	Ruuvi	RuuviTag environmental sensor
+FC99	ENERGY	Badger Meter	Badger Meter smart water meter
+FC9B	AUDIO	Merry	Merry wireless headset
+FC9D	COMPUTER	Lenovo (Singapore) Pte	Lenovo PC / tablet
+FC9E	COMPUTER	Dell Computer	Dell PC / monitor
+FCA0	PHONE	Apple	Apple accessory / Continuity service
+FCA2	PHONE	Meizu	Meizu smartphone / wearable
+FCA3	LOCK	Gunnebo	Gunnebo / Chubbsafes safe / vault lock
+FCA5	SMART_HOME	HAYWARD INDUSTRIES	Hayward smart pool controller
+FCA6	TRACKER	Hubble Network	Hubble satellite-to-BLE tracker
+FCA7	TRACKER	Hubble Network	Hubble satellite-to-BLE tracker
+FCA8	HEALTH	Medtronic	Medtronic insulin pump / CGM
+FCA9	HEALTH	Medtronic	Medtronic insulin pump / CGM
+FCAA	LOCK	Spintly	Spintly BLE access reader
+FCAE	AUDIO	boAt	boAt headphones / smartwatch
+FCB0	VEHICLE	Ford Motor Company	Ford vehicle
+FCB2	TRACKER	Apple	Unwanted-tracking (DULT) tag
+FCB4	HEALTH	OMRON HEALTHCARE	Omron health monitor
+FCB5	HEALTH	OMRON HEALTHCARE	Omron health monitor
+FCB6	HEALTH	OMRON HEALTHCARE	Omron health monitor
+FCB9	SMART_HOME	Lumi United Technology	Aqara / Lumi smart home sensor
+FCBA	LOCK	BlueID	BlueID mobile access controller
+FCBB	SMART_HOME	SharkNinja Operating	SharkNinja appliance / robot vacuum
+FCBD	TV_MEDIA	Toshiba	Toshiba TV / appliance
+FCBF	LOCK	ASSA	ASSA ABLOY smart lock
+FCC0	SMART_HOME	Xiaomi	Xiaomi smart-home device
+FCC1	AUDIO	Timecode Systems	Timecode Systems film sync unit
+FCC4	HEALTH	OMRON(DALIAN) CO,.LTD	Omron health monitor
+FCC5	HEALTH	OMRON(DALIAN) CO,.LTD	Omron health monitor
+FCC6	RETAIL_POS	Wiliot	Wiliot IoT retail pixel
+FCC8	LOCK	Allthenticate	Allthenticate BLE door access reader
+FCC9	WEARABLE	SkyCaddie	SkyCaddie golf GPS watch
+FCCA	HEALTH	COSMED	COSMED cardiopulmonary monitor
+FCCB	SMART_HOME	TOTO	TOTO Washlet smart toilet
+FCCD	AUDIO	Marshall Group	Marshall headphones / speaker
+FCCE	HEALTH	Luna Health	Luna Health insulin patch pump
+FCD0	EMERGENCY	Laerdal Medical	Laerdal Medical EMS service
+FCD2	SMART_HOME	Allterco Robotics	BTHome sensor
+FCD3	HEALTH	Fisher & Paykel Healthcare	Fisher & Paykel Healthcare medical
+FCD4	HEALTH	OMRON HEALTHCARE	Omron health monitor
+FCD5	LOCK	Nortek	Nortek / Linear garage & alarm panel
+FCD6	SMART_HOME	SWISSINNO	Swissinno smart pest trap
+FCD7	ENERGY	PowerPal	PowerPal AU smart energy monitor
+FCDA	EMERGENCY	Dräger	Dräger firefighter SCBA / gas service
+FCDC	SMART_HOME	Amazon.com Services	Amazon / Echo smart device
+FCDD	TRACKER	Mobilaris	Mobilaris mining / site tracker
+FCDF	VEHICLE	NIO	NIO electric vehicle BLE
+FCE0	SMART_HOME	Aranet	Aranet / SAF Tehnika CO2 sensor
+FCE1	AUDIO	Sony Group	Sony audio
+FCE2	HEALTH	Baracoda	Baracoda smart toothbrush / health
+FCE3	HEALTH	Smith & Nephew	Smith & Nephew medical device
+FCE4	FLEET	Samsara Networks	Samsara fleet tracker
+FCE5	FLEET	Samsara Networks	Samsara fleet tracker
+FCE6	TRACKER	Guard RFID Solutions	Guard RFID security tracker
+FCE7	CAMERA_IOT	TKH Security	TKH Security CCTV camera
+FCEB	SMART_HOME	Avi-On	Avi-On commercial BLE lighting
+FCEC	LOCK	Griffwerk	Griffwerk smart door handle lock
+FCEF	WEARABLE	Divesoft	Divesoft scuba dive computer
+FCF0	LOCK	SES	SES keyless vault / utility lock
+FCF2	LOCK	Bitwards	Bitwards mobile access smart lock
+FCF3	LOCK	Armatura	Armatura biometric access reader
+FCF4	LOCK	Allegion	Schlage / Allegion smart lock
+FCF7	PHONE	Honor Device	Honor phone / wearable
+FCF8	PHONE	Honor Device	Honor phone / wearable
+FCF9	EMERGENCY	Leupold & Stevens	Leupold ballistic optic / rangefinder
+FCFA	EMERGENCY	Leupold & Stevens	Leupold ballistic optic / rangefinder
+FCFE	HEALTH	Sonova Consumer Hearing	Sonova / Phonak hearing aid
+FCFF	TRACKER	701x	701x livestock GPS / BLE ear-tag
+FD01	HEALTH	Sanvita	Sanvita medical sensor
+FD02	SMART_HOME	LEGO	LEGO Powered Up smart hub
+FD03	TRACKER	Quuppa	Quuppa AoA tracking tag
+FD04	AUDIO	Shure	Shure microphone / audio
+FD07	LOCK	Swedlock	Swedlock digital master-key lock
+FD08	SMART_HOME	Bull	Bull smart power strip / switch
+FD0D	BEACON	Blecon	Blecon BLE IoT logistics beacon
+FD0E	TRACKER	HerdDogg	HerdDogg livestock smart ear-tag
+FD0F	VEHICLE	Aeon Motor	Aeon smart scooter / motorcycle
+FD10	VEHICLE	Aeon Motor	Aeon smart scooter / motorcycle
+FD15	TV_MEDIA	Panasonic	Panasonic TV / appliance
+FD16	FLEET	Sensitech	Sensitech cold-chain freight logger
+FD17	LOCK	LEGIC Identsystems AG	LEGIC access reader
+FD18	LOCK	LEGIC Identsystems AG	LEGIC access reader
+FD19	HEALTH	Smith & Nephew	Smith & Nephew medical device
+FD1A	EMERGENCY	CSIRO	CSIRO AU federal research sensor
+FD1C	TOOL	Brady	Brady industrial label printer
+FD1D	PHONE	Samsung	Samsung Galaxy / SmartThings service
+FD1E	NETWORK	Plume	Plume mesh Wi-Fi pod
+FD1F	TOOL	3M	3M Peltor / industrial PPE
+FD20	HEALTH	GN Hearing	GN Hearing / ReSound hearing aid
+FD21	PHONE	Huawei Technologies	Huawei phone / wearable
+FD22	PHONE	Huawei Technologies	Huawei phone / wearable
+FD23	LOCK	DOM Sicherheitstechnik	DOM electronic lock
+FD24	SMART_HOME	GD Midea Air-Conditioning Equipment	Midea smart appliance / HVAC
+FD25	SMART_HOME	GD Midea Air-Conditioning Equipment	Midea smart appliance / HVAC
+FD26	HEALTH	Novo Nordisk	NovoPen connected insulin pen
+FD27	SMART_HOME	IIS	Smart LED lighting fixture
+FD28	SMART_HOME	Blum	Blum motorised kitchen cabinet
+FD2A	AUDIO	Sony	Sony audio
+FD2B	LOCK	Access Tech	Electronic door access lock
+FD2C	LOCK	Access Tech	Electronic door access lock
+FD2D	SMART_HOME	Xiaomi	Xiaomi smart-home device
+FD31	TV_MEDIA	LG Electronics	LG TV / ThinQ appliance
+FD33	VEHICLE	DashLogic	DashLogic OBD-II vehicle monitor
+FD35	PHONE	Transsion	Tecno / Infinix / itel phone
+FD37	VEHICLE	TireCheck	TireCheck TPMS tire sensor
+FD38	SMART_HOME	Danfoss	Danfoss supermarket chiller / HVAC
+FD3A	CAMERA_IOT	Verkada	Verkada camera
+FD3B	CAMERA_IOT	Verkada	Verkada camera
+FD3D	SMART_HOME	SwitchBot	SwitchBot smart-home device
+FD3E	VEHICLE	Pure Watercraft	Pure Watercraft electric boat
+FD3F	TRACKER	Cognosos	Cognosos RTLS asset tracker
+FD41	SMART_HOME	Amazon Lab126	Amazon Lab126 smart device
+FD43	PHONE	Apple	Apple accessory / Continuity service
+FD44	TRACKER	Apple	Apple Find My accessory
+FD47	NETWORK	Liberty Global	ISP cable gateway / set-top box
+FD48	SMART_HOME	Geberit	Geberit commercial smart washroom
+FD49	TV_MEDIA	Panasonic	Panasonic TV / appliance
+FD4A	WEARABLE	Sigma	Sigma bike computer / sensor
+FD4B	PHONE	Samsung	Samsung Galaxy / SmartThings service
+FD4C	TOOL	Würth	Würth trade power tool / smart storage
+FD4D	CAMERA_IOT	70mai	70mai dashcam
+FD4E	CAMERA_IOT	70mai	70mai dashcam
+FD4F	BEACON	Sonitor	Sonitor venue / hospital RTLS locator
+FD50	SMART_HOME	Hangzhou Tuya Information  Technology	Tuya smart-home device
+FD51	LOCK	UTC / Supra	Supra iBox BT lockbox / UTC security
+FD52	LOCK	UTC / Supra	Supra iBox BT lockbox / UTC security
+FD54	SMART_HOME	Qingdao Haier Technology	Haier / Fisher & Paykel appliance
+FD56	HEALTH	Resmed	ResMed CPAP device
+FD57	VEHICLE	Volvo Car	Volvo vehicle
+FD58	VEHICLE	Volvo Car	Volvo vehicle
+FD59	TRACKER	Samsung Electronics	Samsung SmartTag
+FD5A	TRACKER	Samsung Electronics	Samsung SmartTag
+FD5C	WEARABLE	React Mobile	React Mobile staff panic button
+FD5E	LOCK	Tapkey	Tapkey mobile access lock
+FD5F	CAMERA_IOT	Meta	Meta Quest / Ray-Ban Meta wearable
+FD60	NETWORK	Sercomm	Sercomm ISP Wi-Fi router
+FD62	WEARABLE	Google	Fitbit wearable
+FD63	WEARABLE	Google	Fitbit wearable
+FD65	INPUT	Razer	Razer gaming peripheral
+FD66	RETAIL_POS	Zebra Technologies	Zebra commercial scanner / printer
+FD67	WEARABLE	Montblanc	Montblanc Summit smartwatch
+FD69	PHONE	Samsung	Samsung Galaxy / SmartThings service
+FD6A	TOOL	Emerson	Emerson / RIDGID trade tool
+FD6B	RETAIL_POS	rapitag	rapitag smart retail security tag
+FD6C	PHONE	Samsung	Samsung Galaxy / SmartThings service
+FD6D	WEARABLE	Sigma	Sigma bike computer / sensor
+FD6F	PHONE	Apple	Phone (exposure notifications)
+FD70	PHONE	GuangDong Oppo Mobile Telecommunications	OPPO phone / accessory
+FD71	HEALTH	GN Hearing	GN Hearing / ReSound hearing aid
+FD72	INPUT	Logitech International SA	Logitech peripheral
+FD75	HEALTH	Insulet	Insulet Omnipod insulin pump
+FD76	HEALTH	Insulet	Insulet Omnipod insulin pump
+FD77	HEALTH	Withings	Withings health monitor
+FD78	HEALTH	Withings	Withings health monitor
+FD79	HEALTH	Withings	Withings health monitor
+FD7A	HEALTH	Withings	Withings health monitor
+FD7B	CAMERA_IOT	WYZE LABS	Wyze camera / smart home
+FD7E	PHONE	Samsung	Samsung Galaxy / SmartThings service
+FD7F	TOOL	Husqvarna	Husqvarna outdoor equipment
+FD81	LOCK	CANDY HOUSE	Sesame smart door lock
+FD82	AUDIO	Sony	Sony audio
+FD84	TRACKER	Tile	Tile tracker
+FD85	TOOL	Husqvarna	Husqvarna outdoor equipment
+FD86	HEALTH	Abbott	Abbott medical sensor
+FD8A	SMART_HOME	Signify Netherlands	Signify / Philips Hue smart light
+FD8D	HEALTH	quip	quip smart electric toothbrush
+FD8E	LAW_ENFORCEMENT	Motorola Solutions	Motorola Solutions radio / camera
+FD93	VEHICLE	Bayerische Motoren Werke AG	BMW vehicle
+FD94	NETWORK	HPE Aruba	Aruba / HPE enterprise Wi-Fi & BLE AP
+FD97	SMART_HOME	June	June smart countertop oven
+FD98	WEARABLE	Disney	Disney MagicBand+ wearable
+FD99	ENERGY	ABB	ABB energy / industrial device
+FD9A	PHONE	Huawei Technologies	Huawei phone / wearable
+FD9B	PHONE	Huawei Technologies	Huawei phone / wearable
+FD9C	PHONE	Huawei Technologies	Huawei phone / wearable
+FD9D	TOOL	Gastec	Gastec industrial gas detector
+FD9E	RETAIL_POS	Coca-Cola	Coca-Cola smart vending / Freestyle
+FD9F	HEALTH	VitalTech	VitalTech patient health monitor
+FDA0	LOCK	SecuGen	SecuGen biometric fingerprint reader
+FDA3	NETWORK	Inseego	Inseego MiFi 5G/LTE hotspot
+FDA4	NETWORK	Inseego	Inseego MiFi 5G/LTE hotspot
+FDA5	HEALTH	Neurostim	Neurostim medical stimulator
+FDA8	VEHICLE	Peugeot / Citroën	PSA Peugeot / Citroën vehicle BLE
+FDA9	CAMERA_IOT	Rhombus Systems	Rhombus cloud / LPR camera
+FDAA	SMART_HOME	Xiaomi	Xiaomi smart-home device
+FDAB	SMART_HOME	Xiaomi	Xiaomi smart-home device
+FDAC	AUDIO	Tentacle Sync	Tentacle Sync pocket audio recorder
+FDAF	RETAIL_POS	Wiliot	Wiliot IoT retail pixel
+FDB0	WEARABLE	Oura Health	Oura smart ring
+FDB1	WEARABLE	Oura Health	Oura smart ring
+FDB3	AUDIO	Audiodo	Audiodo personalised headphones
+FDB6	SMART_HOME	GWA Hygiene	GWA smart sanitizer dispenser
+FDB7	HEALTH	LivaNova	LivaNova cardiac / neuromodulation device
+FDB8	HEALTH	LivaNova	LivaNova cardiac / neuromodulation device
+FDBB	CAMERA_IOT	Profoto	Profoto studio camera flash trigger
+FDBC	TOOL	Emerson	Emerson / RIDGID trade tool
+FDBD	RETAIL_POS	Clover Network	Clover POS terminal
+FDC0	SMART_HOME	Hunter Douglas	Hunter Douglas smart blinds
+FDC1	SMART_HOME	Hunter Douglas	Hunter Douglas smart blinds
+FDC4	HEALTH	Simavita	Simavita AU aged-care medical sensor
+FDC5	FLEET	Automatic Labs	Automatic Labs OBD-II tracker
+FDC6	HEALTH	Eli Lilly	Eli Lilly connected insulin pen
+FDC7	HEALTH	Eli Lilly	Eli Lilly connected insulin pen
+FDC8	TOOL	Hach	Hach water-quality lab / utility meter
+FDC9	SMART_HOME	Busch-Jaeger Elektro	Busch-Jaeger smart wall switch
+FDCA	VEHICLE	Fortin	Fortin vehicle remote-start / immobiliser
+FDCD	SMART_HOME	Qingping	Qingping temp / air quality sensor
+FDCE	AUDIO	SENNHEISER electronic	Sennheiser audio
+FDCF	HEALTH	Nalu Medical	Nalu neurostimulator implant
+FDD0	PHONE	Huawei Technologies	Huawei phone / wearable
+FDD1	PHONE	Huawei Technologies	Huawei phone / wearable
+FDD2	AUDIO	Bose	Bose audio
+FDD3	VEHICLE	FUBA	FUBA automotive antenna / module
+FDD4	FLEET	LX Solutions Pty Limited	LX Solutions IoT tracker
+FDD5	VEHICLE	Brompton	Brompton Electric folding e-bike
+FDD7	SMART_HOME	Copeland	Copeland supermarket cold-chain sensor
+FDDB	PHONE	Samsung	Samsung Galaxy / SmartThings service
+FDDC	WEARABLE	4iiii	4iiii cycling power meter
+FDDF	AUDIO	Harman International	Harman / JBL audio
+FDE0	TOOL	John Deere	John Deere agricultural / machinery BLE
+FDE1	VEHICLE	Fortin	Fortin vehicle remote-start / immobiliser
+FDE3	HEALTH	Abbott Diabetes Care	Abbott FreeStyle Libre CGM
+FDE4	SMART_HOME	JUUL	JUUL connected vaporizer
+FDE5	TV_MEDIA	SMK	Smart TV / media BLE remote
+FDE7	LOCK	SECOM	SECOM commercial security / access
+FDE8	SMART_HOME	Robert Bosch	Bosch smart home / power tool
+FDEA	TOOL	SeeScan / RIDGID	RIDGID SeeSnake pipe camera / locator
+FDED	BEACON	Pole Star	Pole Star indoor venue beacon
+FDEE	PHONE	Huawei Technologies	Huawei phone / wearable
+FDF3	WEARABLE	Amer Sports	Suunto / Salomon sports wearable
+FDF5	TOOL	Milwaukee Electric Tools	Milwaukee ONE-KEY power tool
+FDF6	AUDIO	AIAIAI	AIAIAI wireless headphones
+FDFA	HEALTH	Tandem Diabetes Care	Tandem insulin pump
+FDFB	HEALTH	Tandem Diabetes Care	Tandem insulin pump
+FDFC	TOOL	Optrel	Optrel smart welding helmet
+FDFE	HEALTH	ADHERIUM(NZ) LIMITED	Adherium Hailie inhaler sensor
+FDFF	SMART_HOME	OSRAM	OSRAM smart lighting
+FE00	SMART_HOME	Amazon.com Services	Amazon / Echo smart device
+FE01	ENERGY	Duracell	Duracell Powermat / smart battery
+FE02	SMART_HOME	Robert Bosch	Bosch smart home / power tool
+FE03	SMART_HOME	Amazon.com Services	Amazon / Alexa device
+FE04	LAW_ENFORCEMENT	Motorola Solutions	Motorola Solutions radio / camera
+FE05	FLEET	CORE Transport Technologies NZ Limited	CORE Transport cargo tracker
+FE07	AUDIO	Sonos	Sonos wireless home speaker
+FE08	COMPUTER	Microsoft	Microsoft Surface / PC accessory
+FE09	HEALTH	Pillsy	Pillsy smart medication bottle
+FE0A	TV_MEDIA	ruwido	Smart TV / set-top BLE remote
+FE0B	TV_MEDIA	ruwido	Smart TV / set-top BLE remote
+FE0C	HEALTH	Procter & Gamble	Oral-B smart toothbrush
+FE0D	HEALTH	Procter & Gamble	Oral-B smart toothbrush
+FE0E	ENERGY	Setec	BMPRO / Setec caravan power
+FE0F	SMART_HOME	Signify Netherlands	Philips Hue smart light
+FE11	TOOL	Gossen Metrawatt	GMC-I electrical test meter
+FE13	PHONE	Apple	Apple accessory / Continuity service
+FE15	SMART_HOME	Amazon.com Services	Amazon / Echo smart device
+FE16	BEACON	Footmarks	Footmarks mall analytics beacon
+FE1A	HEALTH	TytoCare	TytoCare telehealth medical exam kit
+FE1B	HEALTH	TytoCare	TytoCare telehealth medical exam kit
+FE1F	MARINE	Garmin Marine	Garmin Marine / ActiveCaptain service
+FE20	TOOL	Emerson	Emerson / RIDGID trade tool
+FE21	AUDIO	Bose	Bose audio
+FE22	EMERGENCY	ZOLL	ZOLL X Series / EMS defibrillator
+FE23	EMERGENCY	ZOLL	ZOLL X Series / EMS defibrillator
+FE24	LOCK	August Home	August / Yale smart lock
+FE29	AUDIO	Gibson	Philips / Gibson audio speaker
+FE30	VEHICLE	Volkswagen AG	Volkswagen vehicle
+FE31	VEHICLE	Volkswagen AG	Volkswagen vehicle
+FE33	TRACKER	CHIPOLO d.o.o	Chipolo tracker
+FE35	PHONE	HUAWEI Technologies	Huawei phone / wearable
+FE36	PHONE	HUAWEI Technologies	Huawei phone / wearable
+FE39	TOOL	Festool	Festool power tool / dust extractor
+FE3A	TOOL	Festool	Festool power tool / dust extractor
+FE3B	AUDIO	Dolby	Dolby audio device
+FE3D	HEALTH	BD Medical	BD Medical infusion / injection device
+FE3E	HEALTH	BD Medical	BD Medical infusion / injection device
+FE3F	LOCK	Friday Labs	Friday smart deadbolt lock
+FE40	RETAIL_POS	Inugo	Inugo smart parking gate / barrier
+FE41	RETAIL_POS	Inugo	Inugo smart parking gate / barrier
+FE42	RETAIL_POS	Nets	Nets EFTPOS payment terminal
+FE43	TOOL	Andreas Stihl AG & Co. KG	Stihl outdoor power equipment
+FE45	CAMERA_IOT	Snap	Snap Spectacles camera glasses
+FE46	AUDIO	Bang & Olufsen	B&O Play headphones / speaker
+FE47	VEHICLE	General Motors	General Motors vehicle
+FE48	VEHICLE	General Motors	GM Phone-as-Key
+FE49	BEACON	SenionLab	Senion indoor venue positioning beacon
+FE4A	HEALTH	OMRON HEALTHCARE	Omron health monitor
+FE4B	SMART_HOME	Signify Netherlands	Signify / Philips Hue smart light
+FE4C	VEHICLE	Volkswagen AG	Volkswagen vehicle
+FE4D	SMART_HOME	Casambi Technologies	Casambi BLE mesh lighting
+FE4F	SMART_HOME	Molekule	Molekule smart air purifier
+FE51	VEHICLE	SRAM	SRAM AXS cycling drivetrain
+FE52	HEALTH	SetPoint Medical	SetPoint bioelectronic implant
+FE53	TOOL	3M	3M Peltor / industrial PPE
+FE54	WEARABLE	Motiv	Motiv smart fitness ring
+FE5D	SMART_HOME	Grundfos	Grundfos commercial water / HVAC pump
+FE61	INPUT	Logitech International SA	Logitech peripheral
+FE63	SMART_HOME	pHin	pHin smart pool water monitor
+FE64	ENERGY	Siemens AG	Siemens energy / building controller
+FE65	TRACKER	CHIPOLO d.o.o	Chipolo tracker
+FE66	COMPUTER	Intel	Intel PC / IoT device
+FE6A	BEACON	Kontakt Micro-Location Sp. z o.o	Kontakt.io proximity beacon
+FE6B	LAW_ENFORCEMENT	TASER International	Axon / TASER equipment
+FE6C	LAW_ENFORCEMENT	TASER International	Axon / TASER equipment
+FE71	NETWORK	Plume	Plume mesh Wi-Fi pod
+FE72	HEALTH	Abbott Medical (formerly St. Jude Medical	Abbott medical sensor
+FE73	HEALTH	Abbott Medical (formerly St. Jude Medical	Abbott medical sensor
+FE79	RETAIL_POS	Zebra Technologies	Zebra commercial scanner / printer
+FE7A	AUDIO	Bragi	Bragi wireless earbuds
+FE7B	AUDIO	Orion	Orion push-to-talk badge
+FE81	HEALTH	Medtronic	Medtronic insulin pump / CGM
+FE82	HEALTH	Medtronic	Medtronic insulin pump / CGM
+FE83	BEACON	Blue Bite	Blue Bite retail smart signage tag
+FE86	PHONE	HUAWEI Technologies	Huawei phone / wearable
+FE87	SMART_HOME	Yeelight	Yeelight smart lighting
+FE88	LOCK	SALTO SYSTEMS S.L	SALTO electronic lock
+FE89	AUDIO	Bang & Olufsen	B&O Play headphones / speaker
+FE8D	WEARABLE	Muse	Muse EEG meditation headband
+FE91	CAMERA_IOT	IMILAB	IMILAB / Xiaomi security camera
+FE92	SMART_HOME	First Alert	First Alert / Onelink smoke alarm
+FE95	SMART_HOME	Xiaomi	Xiaomi MiBeacon sensor
+FE96	VEHICLE	Tesla Motors	Tesla vehicle
+FE97	VEHICLE	Tesla Motors	Tesla vehicle
+FE98	ENERGY	Currant	Currant smart energy outlet
+FE99	ENERGY	Currant	Currant smart energy outlet
+FE9A	BEACON	Estimote	Estimote proximity beacon
+FE9B	FLEET	Samsara Networks	Samsara fleet tracker
+FE9D	BEACON	Mobiquity	Mobiquity shopping mall beacon
+FEA0	TV_MEDIA	Google	Google Cast receiver
+FEA4	LOCK	Paxton Access	Paxton access control
+FEA5	CAMERA_IOT	GoPro	GoPro action camera
+FEA6	CAMERA_IOT	GoPro	GoPro action camera
+FEA7	LOCK	UTC / Supra	Supra iBox BT lockbox / UTC security
+FEA8	SMART_HOME	Savant Systems	Savant smart home controller
+FEA9	SMART_HOME	Savant Systems	Savant smart home controller
+FEAB	PHONE	Nokia	Nokia phone / accessory
+FEAC	PHONE	Nokia	Nokia phone / accessory
+FEAD	PHONE	Nokia	Nokia phone / accessory
+FEAE	PHONE	Nokia	Nokia phone / accessory
+FEAF	SMART_HOME	Nest Labs	Google Nest device
+FEB0	SMART_HOME	Nest Labs	Google Nest device
+FEB2	COMPUTER	Microsoft	Microsoft Surface / PC accessory
+FEB4	SMART_HOME	WiSilica	WiSilica commercial smart lighting
+FEB5	SMART_HOME	WiSilica	WiSilica commercial smart lighting
+FEB9	TV_MEDIA	LG Electronics	LG webOS TV
+FEBC	HEALTH	Dexcom	Dexcom continuous glucose monitor
+FEBD	RETAIL_POS	Clover Network	Clover POS terminal
+FEBE	AUDIO	Bose	Bose audio
+FEC3	CAMERA_IOT	360fly	360fly 360-degree action camera
+FEC4	TRACKER	PLUS Location Systems	PLUS Location Systems RTLS tag
+FED5	AUDIO	Plantronics	Poly / Plantronics headset
+FED9	WEARABLE	Pebble	Pebble smartwatch
+FEDB	RETAIL_POS	Perka	Perka retail loyalty POS beacon
+FEE0	WEARABLE	Huami / Amazfit	Amazfit / Mi Band smartwatch
+FEE1	WEARABLE	Huami / Amazfit	Amazfit / Mi Band smartwatch
+FEE6	SMART_HOME	Silvair	Silvair commercial BLE Mesh lighting
+FEEA	BEACON	Swirl	Swirl shopping-centre retail beacon
+FEEB	BEACON	Swirl	Swirl shopping-centre retail beacon
+FEEC	TRACKER	Tile	Tile tracker
+FEED	TRACKER	Tile	Tile tracker
+FEEE	WEARABLE	Polar Electro	Polar wearable
+FEEF	WEARABLE	Polar Electro	Polar wearable
+FEF9	RETAIL_POS	PayPal	PayPal / Zettle mobile POS reader
+FEFA	RETAIL_POS	PayPal	PayPal / Zettle mobile POS reader
+FEFC	BEACON	Gimbal	Gimbal proximity beacon
+FEFD	BEACON	Gimbal	Gimbal proximity beacon
+FEFE	HEALTH	GN Hearing	GN Hearing / Jabra hearing aid
+FEFF	AUDIO	Jabra	Jabra / GN Netcom headset
+FFF2	LOCK	Aliro	Aliro smart lock
+FFF3	TRACKER	FiRa Consortium	FiRa UWB ranging device
+FFF4	TRACKER	FiRa Consortium	FiRa UWB ranging device
+FFF5	VEHICLE	Car Connectivity Consortium	Digital car key (CCC)
+FFF6	SMART_HOME	Matter Profile ID	Matter smart-home device
+FFF9	INPUT	FIDO2 secure client-to-authenticator transport	FIDO2 security key
+FFFD	INPUT	Universal Second Factor Authenticator	U2F security key

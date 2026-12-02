@@ -1,0 +1,10 @@
+#packetcount
+Starting Packet Count Scan. Stop with stopscan
+Running packet scan...
+Failed to set AP MAC: �>�? | 0x3005
+02:00:00:00:04:10
+02:00:00:00:00:E1
+> #stopscan
+0
+Stopping WiFi tran/recv
+> 

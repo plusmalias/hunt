@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hunt Desktop — Overnight RF Watch &amp; Capture Companion</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Navigation Rail -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">H</div>
+        <div>
+          <div class="brand-name">HUNT DESKTOP</div>
+          <div class="brand-sub">Overnight &amp; Forensics</div>
+        </div>
+      </div>
+
+      <nav class="nav-list">
+        <button class="nav-item active" data-view="overnight">
+          <span class="nav-icon">☾</span>
+          <span>Overnight &amp; Briefing</span>
+          <span class="nav-badge hidden" id="badge-alerts">0</span>
+        </button>
+        <button class="nav-item" data-view="spectrum">
+          <span class="nav-icon">∿</span>
+          <span>Spectrum &amp; Listen</span>
+          <span class="nav-badge cyan-b hidden" id="badge-listen">RX</span>
+        </button>
+        <button class="nav-item" data-view="map">
+          <span class="nav-icon">◎</span>
+          <span>Capture Map</span>
+          <span class="nav-badge muted" id="badge-map">0</span>
+        </button>
+        <button class="nav-item" data-view="devices">
+          <span class="nav-icon">◈</span>
+          <span>Devices &amp; Aircraft</span>
+          <span class="nav-badge muted" id="badge-devices">0</span>
+        </button>
+        <button class="nav-item" data-view="forensics">
+          <span class="nav-icon">⟁</span>
+          <span>Forensics &amp; Notes</span>
+          <span class="nav-badge hidden" id="badge-cotravel">0</span>
+        </button>
+        <button class="nav-item" data-view="review">
+          <span class="nav-icon">▤</span>
+          <span>Captures &amp; Diff</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="hw-card">
+          <div class="hw-row">
+            <span class="dot" id="hw-dot"></span>
+            <span class="hw-title" id="hw-title">Probing HackRF…</span>
+          </div>
+          <div class="hw-sub" id="hw-sub">USB SDR · Receive Only</div>
+          <button class="btn btn-xs btn-ghost full-w" id="btn-probe">Re-probe HackRF</button>
+        </div>
+        <div class="hw-card">
+          <div class="hw-row">
+            <span class="dot" id="adb-dot"></span>
+            <span class="hw-title" id="adb-title">Android Phone</span>
+          </div>
+          <div class="hw-sub" id="adb-sub">Checking ADB…</div>
+          <button class="btn btn-xs btn-cyan full-w" id="btn-adb-quick">Pull Captures (ADB)</button>
+        </div>
+        <div class="sidebar-note">Offline Engine · RX-only</div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main-area">
+      <!-- Top Live Telemetry Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <span class="pill" id="pill-state">IDLE</span>
+          <span class="phase-text" id="top-phase">Ready for overnight watch or capture review</span>
+        </div>
+        <div class="topbar-stats">
+          <div class="stat-chip"><span class="k">UPTIME</span><span class="v mono" id="st-uptime">00:00:00</span></div>
+          <div class="stat-chip"><span class="k">SWEEPS</span><span class="v mono" id="st-sweeps">0</span></div>
+          <div class="stat-chip"><span class="k">ADS-B</span><span class="v mono sky" id="st-adsb">0</span></div>
+          <div class="stat-chip"><span class="k">BLE</span><span class="v mono cyan" id="st-ble">0</span></div>
+          <div class="stat-chip"><span class="k">AWAKE</span><span class="v mono" id="st-awake">Off</span></div>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-primary" id="btn-top-start">Start Overnight Watch</button>
+          <button class="btn btn-danger hidden" id="btn-top-stop">Stop Scan</button>
+        </div>
+      </header>
+
+      <div id="toast-bar" class="toast hidden"></div>
+
+      <!-- VIEW 1: OVERNIGHT & MORNING BRIEFING -->
+      <section class="view active" id="view-overnight">
+        <div class="grid-2-wide">
+          <!-- Morning Briefing Card -->
+          <div class="panel briefing-panel">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title">Morning Briefing — What Happened While You Slept</h2>
+                <div class="panel-sub" id="brief-window">Start an overnight HackRF capture or load a saved session to inspect</div>
+              </div>
+              <div class="btn-row">
+                <select id="brief-source" class="select-sm">
+                  <option value="auto">Auto (Live / Loaded)</option>
+                  <option value="live">Live Session</option>
+                  <option value="review">Loaded Review Capture</option>
+                </select>
+                <button class="btn btn-sm btn-ghost" id="btn-dl-brief" data-export="report">Export .md</button>
+                <button class="btn btn-sm btn-cyan" id="btn-dl-case-top" data-export="case">Case Report</button>
+              </div>
+            </div>
+
+            <div class="brief-banner quiet" id="brief-banner">
+              <div class="brief-sev" id="brief-sev">QUIET</div>
+              <div class="brief-headline" id="brief-headline">No captures recorded yet</div>
+            </div>
+            <div class="sleep-warn hidden" id="brief-sleep-warn"></div>
+
+            <div class="kpi-row">
+              <div class="kpi loud"><div class="kpi-val" id="kpi-loud">0</div><div class="kpi-lbl">High-Priority</div></div>
+              <div class="kpi notify"><div class="kpi-val" id="kpi-notify">0</div><div class="kpi-lbl">Notable Events</div></div>
+              <div class="kpi cyan"><div class="kpi-val" id="kpi-devs">0</div><div class="kpi-lbl">Radio Devices</div></div>
+              <div class="kpi sky"><div class="kpi-val" id="kpi-air">0</div><div class="kpi-lbl">ADS-B Aircraft</div></div>
+            </div>
+
+            <!-- 8 Android-parity Threat Family Summary Tiles -->
+            <div class="family-strip" id="family-strip"></div>
+
+            <div class="brief-meta-row" id="brief-meta">
+              <span>Peak hour: <strong>—</strong></span>
+              <span>Longest quiet stretch: <strong>—</strong></span>
+              <span>Threat devices: <strong>0</strong></span>
+            </div>
+
+            <!-- Interactive Hourly Sleep Timeline Heatmap (click any hour bar to filter events!) -->
+            <div class="subhead">
+              <span>Hourly Sleep Activity Timeline <span class="muted" style="font-weight:400;text-transform:none">(click an hour bar to filter)</span></span>
+              <button class="btn-link hidden" id="btn-clear-hour" type="button">Show All Hours</button>
+            </div>
+            <div class="heatmap-wrap" id="heatmap-wrap">
+              <div class="empty-hint">Hourly bars populate automatically as your overnight capture runs or when a session is loaded.</div>
+            </div>
+
+            <!-- Repeat Emitters & Top Events -->
+            <div class="subhead">Top Overnight Events &amp; Repeat Emitters <span class="muted" id="hour-filter-lbl" style="font-weight:400;text-transform:none"></span></div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr><th>Tier</th><th>Category</th><th>Event / Emitter</th><th>Hits</th><th>Peak</th><th>Captured Window</th></tr>
+                </thead>
+                <tbody id="brief-highlights">
+                  <tr><td colspan="6" class="empty-cell">No events logged yet.</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="subhead">Notable Aviation (1090 MHz ADS-B)</div>
+            <div id="brief-aircraft" class="chip-list">
+              <span class="empty-hint">No police, military, rotorcraft, or circling aircraft logged yet.</span>
+            </div>
+          </div>
+
+          <!-- Overnight Setup & Hardware Controls -->
+          <div class="panel control-panel">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title">Overnight HackRF Watch Controls</h2>
+                <div class="panel-sub">Plug in HackRF One via USB and leave running overnight</div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Scan Profile</label>
+              <div class="profile-grid" id="profile-grid"></div>
+            </div>
+
+            <div class="form-row-3">
+              <div class="form-group">
+                <label class="form-label">LNA Gain <span class="mono cyan" id="val-lna">32 dB</span></label>
+                <input type="range" id="in-lna" min="0" max="40" step="8" value="32">
+              </div>
+              <div class="form-group">
+                <label class="form-label">VGA Gain <span class="mono cyan" id="val-vga">30 dB</span></label>
+                <input type="range" id="in-vga" min="0" max="62" step="2" value="30">
+              </div>
+              <div class="form-group">
+                <label class="form-label">RF Pre-Amp (+14 dB)</label>
+                <label class="switch-row"><input type="checkbox" id="in-amp"><span>Enable Amp</span></label>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label class="form-label">
+                  <span>Station Lat (ADS-B &amp; Home)</span>
+                  <button class="btn-link" id="btn-locate-station" type="button">⌖ Locate Me</button>
+                </label>
+                <input type="text" id="in-lat" class="text-in mono" placeholder="e.g. -33.8688">
+              </div>
+              <div class="form-group">
+                <label class="form-label">
+                  <span>Station Lon</span>
+                  <button class="btn-link" id="btn-use-map-center" type="button">Use Map Center</button>
+                </label>
+                <input type="text" id="in-lon" class="text-in mono" placeholder="e.g. 151.2093">
+              </div>
+            </div>
+
+            <div class="toggle-grid">
+              <label class="switch-row"><input type="checkbox" id="in-awake" checked><span>Prevent computer sleep overnight (caffeinate -dims · keep MacBook lid open!)</span></label>
+              <label class="switch-row"><input type="checkbox" id="in-rec" checked><span>Archive sweeps.rec.gz (disk-capped, replayable)</span></label>
+              <label class="switch-row"><input type="checkbox" id="in-demo"><span>Simulation Mode (test UI &amp; Morning Briefing without HackRF)</span></label>
+            </div>
+
+            <div class="btn-row spread">
+              <button class="btn btn-primary btn-lg" id="btn-start">Start Overnight Scan</button>
+              <button class="btn btn-danger btn-lg hidden" id="btn-stop">Stop &amp; Save Briefing</button>
+            </div>
+
+            <div class="subhead">Watchdog &amp; Connection Log</div>
+            <div class="log-box mono" id="conn-log">Waiting to start…</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: SPECTRUM, WATERFALL, LISTEN (NFM/AM) & SIGNAL CLASSIFIER -->
+      <section class="view" id="view-spectrum">
+        <div class="grid-spectrum">
+          <div class="col-stack">
+            <div class="panel spec-panel">
+              <div class="panel-head">
+                <div>
+                  <h2 class="panel-title">Live RF Spectrum &amp; Waterfall</h2>
+                  <div class="panel-sub" id="spec-meta">Hover to read frequency · Click spectrum to tune Listen below</div>
+                </div>
+                <div class="btn-row">
+                  <span class="mono cyan" id="spec-cursor">— MHz · — dB</span>
+                  <button class="btn btn-xs btn-ghost" id="btn-reset-peak">Reset Peak</button>
+                </div>
+              </div>
+              <div class="canvas-stack">
+                <canvas id="cv-spectrum" height="190"></canvas>
+                <canvas id="cv-waterfall" height="215"></canvas>
+              </div>
+            </div>
+
+            <!-- Android Parity: Listen (NFM / AM Audio) + Looks Like (SignalClassifier) + SigMF IQ -->
+            <div class="panel listen-panel">
+              <div class="panel-head">
+                <div>
+                  <h2 class="panel-title">Listen (NFM / AM Audio) &amp; Signal Classifier</h2>
+                  <div class="panel-sub" id="listen-msg">Tune any frequency (1–6000 MHz) to demodulate audio or classify modulation</div>
+                </div>
+                <div class="btn-row">
+                  <button class="btn btn-xs btn-ghost" id="btn-listen-bm" title="Bookmark this frequency">★ Bookmark</button>
+                  <button class="btn btn-xs btn-ghost" id="btn-listen-iq">💾 Save SigMF IQ</button>
+                </div>
+              </div>
+
+              <div class="listen-controls">
+                <div class="form-group">
+                  <label class="form-label">Frequency (MHz)</label>
+                  <input type="text" id="in-listen-freq" class="text-in mono" value="477.4000">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Demodulation</label>
+                  <select id="in-listen-mode" class="select-full">
+                    <option value="nfm12">NFM · 12.5 kHz</option>
+                    <option value="nfm25">NFM · 25 kHz</option>
+                    <option value="am">AM · Airband</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Squelch <span class="mono cyan" id="val-squelch">-42 dB</span></label>
+                  <input type="range" id="in-squelch" min="-85" max="-10" step="1" value="-42">
+                </div>
+                <div class="btn-row" style="align-self:end">
+                  <button class="btn btn-primary" id="btn-listen-start">▶ Listen</button>
+                  <button class="btn btn-danger hidden" id="btn-listen-stop">■ Stop</button>
+                  <button class="btn btn-cyan" id="btn-listen-classify">🔍 Looks Like</button>
+                </div>
+              </div>
+
+              <!-- Live S-Meter + Signal History Sparkline -->
+              <div class="smeter-row">
+                <div class="smeter-bar-wrap">
+                  <div class="smeter-fill" id="smeter-fill" style="width:0%"></div>
+                  <div class="smeter-sq-mark" id="smeter-sq-mark" style="left:55%"></div>
+                </div>
+                <span class="mono" id="smeter-lbl">-95.0 dB · SQUELCHED</span>
+              </div>
+              <canvas id="cv-listen-hist" height="58"></canvas>
+
+              <div id="classify-box" class="classify-box hidden"></div>
+
+              <div class="subhead">Quick Bookmarks</div>
+              <div class="chip-list" id="listen-bookmarks"></div>
+            </div>
+          </div>
+
+          <!-- Active Findings with Full Android Assessments -->
+          <div class="panel active-panel">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title">Active RF &amp; Multi-Sensor Findings</h2>
+                <div class="panel-sub" id="engine-status">Baseline idle</div>
+              </div>
+            </div>
+            <div id="active-findings" class="card-list tall-list">
+              <div class="empty-hint">No active RF findings right now.</div>
+            </div>
+
+            <div class="subhead">Recent Event Stream</div>
+            <div id="live-event-feed" class="feed-list">
+              <div class="empty-hint">Events appear here in real time.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: HIDPI SMOOTH CAPTURE MAP + MY LOCATION + PLAYBACK SCRUBBER -->
+      <section class="view" id="view-map">
+        <div class="map-layout">
+          <div class="map-stage" id="map-stage">
+            <div class="map-toolbar" id="map-toolbar">
+              <div class="btn-row">
+                <select id="map-source" class="select-sm">
+                  <option value="auto">Auto (Live / Loaded)</option>
+                  <option value="review">Loaded Capture</option>
+                  <option value="live">Live Session</option>
+                </select>
+                <select id="map-period" class="select-sm" title="Filter captures by when they were seen">
+                  <option value="all">All Time</option>
+                  <option value="12h">Last 12h</option>
+                  <option value="24h">Last 24h</option>
+                  <option value="7d">Last 7 Days</option>
+                </select>
+                <button class="btn btn-xs btn-cyan" id="btn-map-locate" title="Zoom to your location">⌖ My Location</button>
+                <button class="btn btn-xs btn-ghost" id="btn-map-threats">Threats</button>
+                <button class="btn btn-xs btn-ghost active-cyan" id="btn-map-events">Events</button>
+                <button class="btn btn-xs btn-ghost" id="btn-map-heat">Heatmap</button>
+                <button class="btn btn-xs btn-ghost active-cyan" id="btn-map-tracks">Tracks</button>
+                <button class="btn btn-xs btn-ghost" id="btn-map-hidemine">Hide Mine</button>
+                <button class="btn btn-xs btn-ghost" id="btn-map-offline">Offline</button>
+                <button class="btn btn-xs btn-ghost" id="btn-map-fit">Fit</button>
+                <button class="btn btn-xs btn-ghost" id="btn-map-zin">+</button>
+                <button class="btn btn-xs btn-ghost" id="btn-map-zout">−</button>
+              </div>
+              <div class="mono muted" id="map-hud">Zoom 14 · 0 pins</div>
+            </div>
+
+            <div class="map-canvas-wrap" id="map-canvas-wrap">
+              <canvas id="cv-map"></canvas>
+              <div id="map-tooltip" class="map-tooltip hidden"></div>
+              <div id="map-diff-banner" class="map-diff-banner hidden">
+                <span id="map-diff-text">Diff Overlay Active</span>
+                <button class="btn btn-xs btn-ghost" id="btn-clear-diff-map">Clear Diff</button>
+              </div>
+              <div class="map-legend">
+                <span><i class="lg-dot" style="background:#FF5A70"></i>Threat</span>
+                <span><i class="lg-dia"></i>RF Event</span>
+                <span><i class="lg-dot" style="background:#55E0C3"></i>BLE</span>
+                <span><i class="lg-dot" style="background:#818CF8"></i>Wi-Fi</span>
+                <span><i class="lg-dot" style="background:#FBBF24"></i>Cell</span>
+                <span><i class="lg-dot" style="background:#38BDF8"></i>Aircraft</span>
+              </div>
+              <div class="map-cursor-coords mono" id="map-cursor-coords">—</div>
+            </div>
+
+            <!-- Capture Playback Time-Scrubber Bar -->
+            <div class="playback-bar" id="playback-bar">
+              <button class="btn btn-xs btn-cyan" id="btn-pb-play">▶ Replay</button>
+              <select id="pb-speed" class="select-xs">
+                <option value="10">10×</option>
+                <option value="60" selected>60×</option>
+                <option value="300">300×</option>
+                <option value="1200">1200×</option>
+              </select>
+              <input type="range" id="pb-slider" min="0" max="1000" value="1000">
+              <span class="mono cyan pb-time" id="pb-time">Full Capture</span>
+              <button class="btn btn-xs btn-ghost" id="btn-pb-reset">Full</button>
+            </div>
+          </div>
+
+          <aside class="panel map-inspector">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title">Target Inspector</h2>
+                <div class="panel-sub">Click any pin, event diamond, cluster, or aircraft</div>
+              </div>
+            </div>
+            <div id="map-detail" class="inspector-body">
+              <div class="empty-hint">Select any target on the map to inspect its 2D trilateration fit, bearing rays, walk guidance, capture timestamps, and analyst notes.</div>
+            </div>
+            <div class="subhead">Exports</div>
+            <div class="export-grid">
+              <button class="btn btn-xs btn-ghost" data-export="wigle">WiGLE CSV</button>
+              <button class="btn btn-xs btn-ghost" data-export="geojson">GeoJSON</button>
+              <button class="btn btn-xs btn-ghost" data-export="kml">KML (Earth)</button>
+              <button class="btn btn-xs btn-ghost" data-export="case">Case Report</button>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- VIEW 4: DEVICES & AIRCRAFT (ALL 41 CATEGORIES — FLEX SIZED) -->
+      <section class="view" id="view-devices">
+        <div class="panel flex-panel">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">Devices &amp; Aircraft — All Hunt Categories</h2>
+              <div class="panel-sub" id="dev-summary">Showing captured devices &amp; aircraft</div>
+            </div>
+            <div class="btn-row">
+              <input type="search" id="dev-search" class="text-in sm" placeholder="Search label, MAC, SSID, ICAO, callsign…">
+              <select id="dev-layer" class="select-sm">
+                <option value="ALL">All Radios</option>
+                <option value="THREAT">Threats Only</option>
+                <option value="BLE">Bluetooth LE</option>
+                <option value="WIFI">Wi-Fi</option>
+                <option value="CELL">Cellular</option>
+                <option value="AIRCRAFT">Aircraft (ADS-B)</option>
+              </select>
+              <button class="btn btn-xs btn-ghost" id="btn-dev-hidemine">Hide Mine</button>
+            </div>
+          </div>
+
+          <div class="devices-split">
+            <div class="cat-sidebar">
+              <div class="cat-side-title">Categories</div>
+              <div class="cat-grid" id="cat-grid"></div>
+            </div>
+            <div class="dev-table-col">
+              <div class="table-wrap flex-fill">
+                <table class="data-table">
+                  <thead>
+                    <tr><th>Layer</th><th>Category</th><th>Name / Identity</th><th>ID / ICAO</th><th>Signal</th><th>First Captured</th><th>Last Captured</th><th>Location</th><th>Hits</th><th>Actions</th></tr>
+                  </thead>
+                  <tbody id="dev-tbody">
+                    <tr><td colspan="10" class="empty-cell">No devices captured or loaded yet.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 5: CROSS-CAPTURE FORENSICS, CO-TRAVEL & ANALYST NOTES -->
+      <section class="view" id="view-forensics">
+        <div class="grid-2-wide">
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title">Cross-Capture Repeat Visitors &amp; Co-Travel Forensics</h2>
+                <div class="panel-sub" id="forensics-sub">Scans all saved overnight sessions &amp; Android walks to find recurring devices or cross-walk followers</div>
+              </div>
+              <div class="btn-row">
+                <select id="forensics-min" class="select-sm">
+                  <option value="2">Seen in 2+ sessions</option>
+                  <option value="3">Seen in 3+ sessions</option>
+                  <option value="5">Seen in 5+ sessions</option>
+                </select>
+                <button class="btn btn-sm btn-primary" id="btn-run-forensics">Scan All Captures</button>
+              </div>
+            </div>
+
+            <div class="kpi-row">
+              <div class="kpi cyan"><div class="kpi-val" id="fk-sessions">0</div><div class="kpi-lbl">Sessions Scanned</div></div>
+              <div class="kpi notify"><div class="kpi-val" id="fk-repeats">0</div><div class="kpi-lbl">Repeat Devices</div></div>
+              <div class="kpi loud"><div class="kpi-val" id="fk-cotravel">0</div><div class="kpi-lbl">Co-Travel Alerts</div></div>
+              <div class="kpi sky"><div class="kpi-val" id="fk-unique">0</div><div class="kpi-lbl">Total Unique IDs</div></div>
+            </div>
+
+            <div class="table-wrap" style="max-height:480px">
+              <table class="data-table">
+                <thead>
+                  <tr><th>Flag</th><th>Device / Identity</th><th>ID</th><th>Sessions</th><th>Spread</th><th>First → Last Seen</th><th>Actions</th></tr>
+                </thead>
+                <tbody id="forensics-tbody">
+                  <tr><td colspan="7" class="empty-cell">Click "Scan All Captures" to analyze recurring visitors &amp; cross-walk co-travelers.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title">Investigation Notes &amp; My Devices</h2>
+                <div class="panel-sub">Tag devices, suppress your own gear from overnight alerts, and export evidence reports</div>
+              </div>
+              <button class="btn btn-sm btn-cyan" id="btn-export-case" data-export="case">Export Evidence Case .md</button>
+            </div>
+
+            <div class="subhead">Analyst Evidence Notes (<span id="notes-count">0</span>)</div>
+            <div id="notes-list" class="card-list">
+              <div class="empty-hint">Click any device on the Map or Forensics table to attach an investigation tag &amp; note.</div>
+            </div>
+
+            <div class="subhead">My Devices — Suppressed From Alerts (<span id="mine-count">0</span>)</div>
+            <div class="load-row">
+              <input type="text" id="in-add-mine" class="text-in mono" placeholder="MAC / BSSID / ICAO / FP:XXXX to mark as yours">
+              <button class="btn btn-sm btn-ghost" id="btn-add-mine">Add Mine</button>
+            </div>
+            <div id="mine-list" class="chip-list">
+              <span class="empty-hint">No devices marked as yours yet.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 6: REVIEW CAPTURES & WALK DIFF -->
+      <section class="view" id="view-review">
+        <div class="grid-2-equal">
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title">Import &amp; Review Captures</h2>
+                <div class="panel-sub">Open Android walks, map.db, .zip exports, overnight sessions, or .rec.gz / PortaPack .SRF</div>
+              </div>
+              <button class="btn btn-sm btn-cyan" id="btn-adb-pull">Pull from Android Phone (ADB)</button>
+            </div>
+
+            <div class="load-row">
+              <input type="text" id="in-load-path" class="text-in mono" placeholder="/path/to/walk-folder or map.db or capture.zip or sweeps.rec.gz">
+              <button class="btn btn-ghost hidden" id="btn-browse-path">Browse…</button>
+              <button class="btn btn-primary" id="btn-load-path">Open</button>
+            </div>
+
+            <div class="subhead">Saved Overnight &amp; Imported Sessions <button class="btn btn-xs btn-ghost" id="btn-refresh-sessions">Refresh</button></div>
+            <div id="sessions-list" class="session-list">
+              <div class="empty-hint">No recorded sessions found yet.</div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title">Walk Diff — What's New Since Baseline?</h2>
+                <div class="panel-sub">Compare two walks or overnight sessions to spot newly arrived devices or threats</div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Baseline Session</label>
+              <select id="diff-base" class="select-full"></select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Current / New Session</label>
+              <select id="diff-curr" class="select-full"></select>
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-primary" id="btn-run-diff">Compare Sessions</button>
+              <button class="btn btn-cyan hidden" id="btn-diff-map">Show Diff on Map</button>
+            </div>
+
+            <div id="diff-result" class="diff-box hidden">
+              <div class="diff-summary" id="diff-summary"></div>
+              <div class="subhead">Newly Appeared Devices (Threats First)</div>
+              <div id="diff-added" class="card-list compact"></div>
+            </div>
+
+            <div class="subhead">Loaded Capture Exports</div>
+            <div class="export-grid">
+              <button class="btn btn-sm btn-ghost" data-export="wigle" data-src="review">Download WiGLE CSV</button>
+              <button class="btn btn-sm btn-ghost" data-export="geojson" data-src="review">Download GeoJSON</button>
+              <button class="btn btn-sm btn-ghost" data-export="kml" data-src="review">Download KML</button>
+              <button class="btn btn-sm btn-ghost" data-export="report" data-src="review">Download Briefing .md</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
