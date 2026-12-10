@@ -123,10 +123,10 @@ private fun aircraftCategoryOf(ac: Aircraft): Category = when {
 }
 
 /**
- * One tab for the whole browse -> locate flow (List / Radar / Track):
+ * One tab for the whole browse -> locate flow (List / Radar / Sectors / Track):
  * - List shows EVERY live category from the Map across Bluetooth, Wi-Fi, Cells, Live Aircraft, and HackRF RF emitters,
  *   with a zero-slide Category Picker bar + wrapped active chips + full 2-column Tactical Category Grid sheet.
- * - Radar = compass-bearing direction view.
+ * - Radar = compass-bearing direction view; Sectors = all-category view from the classic radar.
  * - Track = signal meter + direction finder on one locked target.
  */
 @Composable
@@ -134,14 +134,19 @@ fun DevicesScreen(hub: HubState) {
     var seg by rememberSaveable { mutableIntStateOf(0) }
     val goTrack by Hub.goTrack.collectAsState()
     LaunchedEffect(goTrack) { if (goTrack > 0) seg = 2 }
+    // Keep the saved index 2 mapped to Track for users upgrading from the previous 3-tab UI.
+    val selectedTab = when (seg) { 3 -> 2; 2 -> 3; else -> seg }
     Column(Modifier.fillMaxSize()) {
         if (seg != 2) TrackBar(hub, onOpen = { seg = 2 })
         Column(Modifier.fillMaxSize().padding(horizontal = 12.dp)) {
-            Seg(listOf("List", "Radar", "Track"), seg, Modifier.padding(vertical = 8.dp)) { seg = it }
+            Seg(listOf("List", "Radar", "Sectors", "Track"), selectedTab, Modifier.padding(vertical = 8.dp)) {
+                seg = when (it) { 2 -> 3; 3 -> 2; else -> it }
+            }
             Box(Modifier.weight(1f)) {
                 when (seg) {
                     0 -> NearbyList(hub)
                     1 -> RadarScreen(hub)
+                    3 -> RadarScreen(hub, sectorMode = true)
                     else -> TrackScreen(hub)
                 }
             }

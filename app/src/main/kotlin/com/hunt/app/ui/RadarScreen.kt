@@ -129,9 +129,9 @@ private data class RadarTarget(
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun RadarScreen(hub: HubState) {
-    var filter by rememberSaveable { mutableIntStateOf(1) } // 0 Threats, 1 Named, 2 All
-    var catFilterName by rememberSaveable { mutableStateOf<String?>(null) }
+fun RadarScreen(hub: HubState, sectorMode: Boolean = false) {
+    var filter by rememberSaveable(sectorMode) { mutableIntStateOf(if (sectorMode) 2 else 1) } // 0 Threats, 1 Named, 2 All
+    var catFilterName by rememberSaveable(sectorMode) { mutableStateOf<String?>(null) }
     val catFilter = catFilterName?.let { n -> Category.entries.firstOrNull { it.name == n } }
     var includeWifi by rememberSaveable { mutableStateOf(true) }
     var northUp by rememberSaveable { mutableStateOf(false) }
@@ -246,7 +246,7 @@ fun RadarScreen(hub: HubState) {
     }
 
     // 2. Compute display angles (Compass mode: real bearing; Sector mode: anti-collision 8-sector layout).
-    val useCompassScope = heading != null
+    val useCompassScope = heading != null && !sectorMode
     val sectorAngles = remember(visible, useCompassScope, threatsMode) {
         if (useCompassScope) emptyMap()
         else {
@@ -649,7 +649,11 @@ fun RadarScreen(hub: HubState) {
                     modifier = Modifier.align(Alignment.TopStart).padding(8.dp),
                 )
                 Text(
-                    if (threatInView > 0) "⚠ $threatInView THREAT${if (threatInView == 1) "" else "S"}" else "${visible.size} LIVE",
+                    when {
+                        threatInView > 0 -> "⚠ $threatInView THREAT${if (threatInView == 1) "" else "S"}"
+                        useCompassScope -> "${placed.size} BRG · ${visible.size} LIVE"
+                        else -> "${visible.size} LIVE"
+                    },
                     color = if (threatInView > 0) C.red else C.cyan, fontSize = 9.5.sp, fontFamily = Mono, fontWeight = FontWeight.Bold,
                     modifier = Modifier.align(Alignment.TopEnd).padding(8.dp),
                 )
@@ -659,7 +663,7 @@ fun RadarScreen(hub: HubState) {
                     modifier = Modifier.align(Alignment.BottomStart).padding(8.dp),
                 )
                 Text(
-                    if (useCompassScope) "ARC $coveredBins/12 · ${placed.size}/${visible.size}" else "${placed.size} PLOTTED",
+                    if (useCompassScope) "ARC $coveredBins/12" else "${placed.size} PLOTTED",
                     color = if (useCompassScope && coveredBins >= 8) C.green else Color(0xFF6B8E9B),
                     fontSize = 9.5.sp, fontFamily = Mono,
                     modifier = Modifier.align(Alignment.BottomEnd).padding(8.dp),
@@ -667,11 +671,11 @@ fun RadarScreen(hub: HubState) {
             }
         }
 
-        // Concise 1-line guidance ONLY when compass mode has nothing placed yet
-        if (useCompassScope && placed.isEmpty() && visible.isNotEmpty()) {
+        // Explain detections with unresolved bearings even after some targets have locked.
+        if (useCompassScope && pendingCompass.isNotEmpty()) {
             item(key = "turn-hint") {
                 Text(
-                    "Turn slowly in a circle ($coveredBins/12 arcs swept) to lock compass bearings on ${visible.size} live devices.",
+                    "Keep scanning normally; RSSI readings build over up to 2 minutes and confirmed directions stay locked while a device is active. Brief movement through different headings can help.",
                     color = C.cyan, fontSize = 11.5.sp, modifier = Modifier.padding(horizontal = 2.dp),
                 )
             }

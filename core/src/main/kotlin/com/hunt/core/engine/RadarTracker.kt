@@ -16,10 +16,15 @@ import kotlin.math.sin
  * device is strongest when you face it. A direction is only given once you have turned far enough round
  * (no big gaps in the headings seen) and the level clearly changed with heading.
  */
-class RadarTracker(private val windowMs: Long = 40_000) {
+class RadarTracker(
+    private val windowMs: Long = 120_000,
+    private val bearingHoldMs: Long = 30_000,
+) {
     private class S(val t: Long, val heading: Double, val rssi: Int)
     private val samples = HashMap<String, ArrayDeque<S>>()
     private val headingBinLastMs = LongArray(12) { Long.MIN_VALUE }
+    private val lastObservedMs = HashMap<String, Long>()
+    private val bearingLocks = HashMap<String, Bearing>()
 
     data class Bearing(val deg: Double, val spreadDb: Int, val samples: Int)
 
@@ -42,6 +47,7 @@ class RadarTracker(private val windowMs: Long = 40_000) {
     @Synchronized fun observe(id: String, rssi: Int, headingDeg: Double, tMs: Long) {
         val normH = ((headingDeg % 360) + 360) % 360
         observeHeading(normH, tMs)
+        lastObservedMs[id] = maxOf(lastObservedMs[id] ?: Long.MIN_VALUE, tMs)
         val q = samples.getOrPut(id) { ArrayDeque() }
         if (q.isNotEmpty() && tMs - q.last().t < 250) return       // one sample per ~4 Hz is plenty
         q.addLast(S(tMs, normH, rssi))
@@ -49,20 +55,32 @@ class RadarTracker(private val windowMs: Long = 40_000) {
     }
 
     @Synchronized fun prune(nowMs: Long) {
-        samples.values.removeIf { q -> q.isEmpty() || nowMs - q.last().t > windowMs }
+        samples.entries.removeIf { (id, q) -> q.isEmpty() || nowMs - (lastObservedMs[id] ?: q.last().t) > windowMs }
+        lastObservedMs.entries.removeIf { nowMs - it.value > bearingHoldMs }
+        bearingLocks.keys.removeAll { id -> id !in lastObservedMs }
     }
 
-    /** Direction of [id], or null until a turn has covered enough of the circle and the level changed with it. */
+    /**
+     * Direction of [id], or null until RSSI changes clearly across enough headings.
+     * A validated direction is held while the target remains active, so users do not need to
+     * repeat a complete sweep just to keep an already located device on screen.
+     */
     @Synchronized fun bearing(id: String, nowMs: Long): Bearing? {
+        val lastSeen = lastObservedMs[id] ?: return null
+        if (nowMs - lastSeen > bearingHoldMs) {
+            bearingLocks.remove(id)
+            return null
+        }
         val q = samples[id]?.filter { nowMs - it.t <= windowMs } ?: return null
-        if (q.size < MIN_SAMPLES) return null
+        val previous = bearingLocks[id]
+        if (q.size < MIN_SAMPLES) return previous
         val hs = q.map { it.heading }.sorted()
         var maxGap = 360 - hs.last() + hs.first()
         for (i in 1 until hs.size) maxGap = maxOf(maxGap, hs[i] - hs[i - 1])
-        if (maxGap > MAX_GAP_DEG) return null                      // haven't turned round far enough
+        if (maxGap > MAX_GAP_DEG) return previous                  // more varied headings are still needed
         val top = q.maxOf { it.rssi }
         val spread = top - q.minOf { it.rssi }
-        if (spread < MIN_SPREAD_DB) return null                    // no body shadow: can't tell direction
+        if (spread < MIN_SPREAD_DB) return previous                // no body shadow: can't tell direction
         var x = 0.0; var y = 0.0; var wSum = 0.0
         for (s in q) if (s.rssi >= top - NEAR_TOP_DB) {
             val w = 10.0.pow((s.rssi - top) / 10.0)
@@ -70,9 +88,18 @@ class RadarTracker(private val windowMs: Long = 40_000) {
             x += w * cos(Math.toRadians(s.heading)); y += w * sin(Math.toRadians(s.heading))
         }
         // Reject ambiguous / bimodal peaks (e.g. multipath reflections 180 deg apart) instead of returning bogus North.
-        if (wSum <= 0.0 || hypot(x, y) / wSum < 0.35) return null
+        if (wSum <= 0.0 || hypot(x, y) / wSum < 0.35) return previous
         val deg = (Math.toDegrees(atan2(y, x)) + 360) % 360
-        return Bearing(deg, spread, q.size)
+        val estimate = Bearing(deg, spread, q.size)
+        val stable = previous?.let { smoothBearing(it, estimate) } ?: estimate
+        bearingLocks[id] = stable
+        return stable
+    }
+
+    private fun smoothBearing(previous: Bearing, estimate: Bearing): Bearing {
+        val delta = ((estimate.deg - previous.deg + 540.0) % 360.0) - 180.0
+        val smoothed = (previous.deg + delta * BEARING_SMOOTHING + 360.0) % 360.0
+        return estimate.copy(deg = smoothed)
     }
 
     companion object {
@@ -80,6 +107,7 @@ class RadarTracker(private val windowMs: Long = 40_000) {
         const val MAX_GAP_DEG = 150.0
         const val MIN_SPREAD_DB = 5
         const val NEAR_TOP_DB = 4
+        private const val BEARING_SMOOTHING = 0.25
 
         /** 8 dedicated 45° threat sectors (used in Threats filter mode on no-compass Sector Scope). */
         val THREAT_SECTORS: List<Pair<Double, String>> = listOf(

@@ -11,7 +11,7 @@ modern phishing end to end. On hardware that fits in a bag.
 ![Platform](https://img.shields.io/badge/platform-Android%20%C2%B7%20macOS%20%C2%B7%20Linux%20%C2%B7%20Windows-3DDC84)
 ![Kotlin](https://img.shields.io/badge/Kotlin-7F52FF?logo=kotlin&logoColor=white)
 ![Jetpack Compose](https://img.shields.io/badge/Jetpack%20Compose-4285F4?logo=jetpackcompose&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-376%20green-2ea44f)
+![Tests](https://img.shields.io/badge/tests-378%20green-2ea44f)
 ![License](https://img.shields.io/badge/license-GPL--3.0-blue)
 ![Offline](https://img.shields.io/badge/offline-first-0B7285)
 ![Radios](https://img.shields.io/badge/radios-HackRF%20%C2%B7%20PortaPack%20%C2%B7%20ESP32-8957e5)
@@ -156,6 +156,11 @@ victim, everything stays on your network.
 See the full gallery in [`docs/SCREENS.md`](docs/SCREENS.md), research notes in
 [`docs/surveillance-tech-research.md`](docs/surveillance-tech-research.md), and full update history in
 [`CHANGELOG.md`](CHANGELOG.md).
+
+## Download Android APK
+
+Download the **Hunt Full v0.1.2** APK from the [public GitHub release](https://github.com/plusmalias/hunt/releases/download/v0.1.2/Hunt-0.1.2-full.apk).
+It supports Android 8.0 and newer. The APK is debug-signed for testing and can be installed directly on a phone.
 
 ## Build
 

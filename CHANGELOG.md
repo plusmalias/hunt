@@ -4,6 +4,17 @@ All notable updates to **Hunt** since the initial GitHub release (`2026-11-21`).
 
 ---
 
+## 2026-12-09 (v0.1.2) — Radar bearing retention and category sectors
+
+- **Radar tracking (`RadarTracker.kt`):** Extended heading/RSSI accumulation from 40 seconds to 2 minutes, smoothed validated bearing updates, and held a confirmed bearing while its device remains active. The compass view no longer asks for another full turn every short window.
+- **Radar interface (`RadarScreen.kt`, `DevicesScreen.kt`):** Removed the `NO BEARING` strip from the scope and added a separate **Sectors** tab that starts in All mode and plots the full category set using the familiar 8-sector radar. The compass Radar tab retains its HDG/N-UP toggle.
+- **Verification:** Added tracker coverage for a slow sweep across two minutes, bearing retention during stationary use, and lock expiry after a target goes quiet.
+
+## 2026-12-09 (v0.1.1) — Android compass radar visibility
+
+- **RadarScreen (`RadarScreen.kt`):** Compass devices now keep detected devices visible in a color-coded `NO BEARING` pip strip until a real bearing is available. The live/locked-bearing counters and sweep guidance distinguish detections from compass positions; pending targets are never given a fabricated direction.
+- **Verified:** `:app:assembleFullDebug` succeeded offline; installed with `adb install -r` on a compass-equipped Android test device and confirmed version `0.1.1` plus the bearing indicators on-device.
+
 ## 2026-12-02 (v2) — Tactical Radar HUD, Long-Range BLE Coded PHY/DSP, Full Drone Remote ID, Modern 4G/5G CSS & 3,297-Rule DB
 
 - **Tactical Radar HUD (`RadarScreen.kt`, `RadarTracker.kt`):**
