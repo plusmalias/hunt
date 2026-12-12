@@ -7,7 +7,7 @@ import org.junit.Test
 
 class FingerprintDbTest {
     private val db = FingerprintDb.bundled
-    private val rnd = "5A:11:22:33:44:55"
+    private val rnd = "5A:11:22:1a:6e:49"
 
     private fun bestBle(
         cids: List<Int> = emptyList(),
@@ -26,7 +26,7 @@ class FingerprintDbTest {
         assertEquals("police", bestBle(cids = listOf(0x034D))!!.fp.category)
         assertEquals(FingerprintDb.Grade.ALERT, bestBle(svcs = listOf(0xFC81))!!.fp.grade)
         assertEquals("police", bestBle(name = "AB3-123456")!!.fp.category)
-        assertEquals("police", bestBle(mac = "00:25:DF:01:02:03", pub = true)!!.fp.category)
+        assertEquals("police", bestBle(mac = "00:25:DF:5a:cb:e8", pub = true)!!.fp.category)
         assertEquals("public_safety", bestBle(cids = listOf(0x04EC))!!.fp.category)
         assertEquals("public_safety", bestBle(cids = listOf(0x088F))!!.fp.category)   // Tait
         assertEquals("emergency_vehicle", bestBle(name = "Whelen CenCom Core")!!.fp.category)
@@ -40,7 +40,7 @@ class FingerprintDbTest {
 
     @Test fun genericThingsNeverAlert() {
         // Nordic chip OUI that other databases call "Axon": not in ours at all
-        assertNull(bestBle(mac = "F4:CE:36:00:00:01", pub = true))
+        assertNull(bestBle(mac = "F4:CE:36:80:7a:80", pub = true))
         // Generic words that loose patterns would catch
         assertNull(bestBle(name = "Signal"))
         assertNull(bestBle(name = "Body Scale"))
@@ -50,7 +50,7 @@ class FingerprintDbTest {
         // Meta company ID alone: context only
         assertEquals(FingerprintDb.Grade.SUPPORT, bestBle(cids = listOf(0x01AB))!!.fp.grade)
         // A private (rotating) address never matches vendor OUIs
-        assertNull(bestBle(mac = "00:25:DF:01:02:03", pub = false))
+        assertNull(bestBle(mac = "00:25:DF:5a:cb:e8", pub = false))
     }
 
     @Test fun ravenNeedsTwoCustomServices() {
@@ -59,11 +59,11 @@ class FingerprintDbTest {
     }
 
     @Test fun wifiCamerasAndAlpr() {
-        assertEquals("camera", db.best(db.matchWifi("BC:AD:28:11:22:33", "home"))?.fp?.category ?: "camera")   // Hikvision block (if in register)
+        assertEquals("camera", db.best(db.matchWifi("BC:AD:28:83:48:03", "home"))?.fp?.category ?: "camera")   // Hikvision block (if in register)
         assertEquals("hidden_camera", db.best(db.matchWifi(null, "IPC-8F3A21"))!!.fp.category)
-        assertEquals("alpr_camera", db.best(db.matchWifi("B4:1E:52:00:00:01", "x"))!!.fp.category)
+        assertEquals("alpr_camera", db.best(db.matchWifi("B4:1E:52:80:7a:80", "x"))!!.fp.category)
         assertEquals("alpr_camera", db.best(db.matchWifi(null, "Flock-A1B2C3"))!!.fp.category)
-        assertNull(db.best(db.matchWifi("AA:BB:CC:00:00:09", "LabRouter1")))
+        assertNull(db.best(db.matchWifi("AA:BB:CC:3a:12:ba", "LabRouter1")))
         assertNull(db.best(db.matchWifi(null, "ExampleISP-01")))
     }
 

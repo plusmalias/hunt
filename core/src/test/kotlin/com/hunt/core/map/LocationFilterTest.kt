@@ -36,10 +36,10 @@ class LocationFilterTest {
     @Test fun wifiEnvironmentAnchorBlocksIndoorMultipathDriftAndReleasesWhenWalkingAway() {
         val f = LocationFilter()
         val homeWifi = mapOf(
-            "02:00:00:00:00:01" to -42,
-            "02:00:00:00:00:02" to -64,
-            "02:00:00:00:00:03" to -70,
-            "02:00:00:00:00:04" to -76,
+            "02:00:00:80:7a:80" to -42,
+            "02:00:00:09:cd:67" to -64,
+            "02:00:00:83:ff:d9" to -70,
+            "02:00:00:b3:1a:0f" to -76,
         )
         assertNotNull(f.accept(100.0, baseLat, baseLon, accM = 5.0, speedMps = 0.0, wifiBssids = homeWifi))
 
@@ -51,10 +51,10 @@ class LocationFilterTest {
 
         // User actually walks down the street: home APs fade out / disappear and new street APs appear!
         val streetWifi = mapOf(
-            "02:00:00:00:00:01" to -88,
-            "02:00:00:00:00:91" to -62,
-            "02:00:00:00:00:92" to -68,
-            "02:00:00:00:00:93" to -72,
+            "02:00:00:80:7a:80" to -88,
+            "02:00:00:b4:7a:31" to -62,
+            "02:00:00:ce:85:ea" to -68,
+            "02:00:00:c7:90:dc" to -72,
         )
         val walk1 = f.accept(145.0, latAt(22.0), baseLon, accM = 5.0, speedMps = 1.5, wifiBssids = streetWifi)!!
         assertFalse(walk1.stationaryHeld)

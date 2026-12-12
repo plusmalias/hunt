@@ -136,7 +136,7 @@ class PayloadDecodeTest {
         assertTrue(tag.model.orEmpty().contains("SmartTrack", ignoreCase = true))
         // Makers.ble matches 128-bit AI recording pendant UUID as camera_glasses alert.
         val bee = adv("02010611077E9EA489208F899DEE116CA8C4D5D503")
-        val id = Makers.ble(bee, "5A:11:22:33:44:55", null, false)
+        val id = Makers.ble(bee, "5A:11:22:1a:6e:49", null, false)
         assertEquals("camera_glasses", id?.kind)
         assertTrue("got ${id?.label}", id?.label.orEmpty().contains("Bee", ignoreCase = true))
     }

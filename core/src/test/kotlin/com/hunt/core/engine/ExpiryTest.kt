@@ -6,7 +6,7 @@ import org.junit.Test
 
 /** Active findings must age out even when no sweeps arrive (HackRF unplugged), except the one being tracked. */
 class ExpiryTest {
-    private fun tait() = RadioSighting("AA:BB:CC:00:00:01", "ble", "Tait two-way radio", "public_safety", -70)
+    private fun tait() = RadioSighting("AA:BB:CC:80:7a:80", "ble", "Tait two-way radio", "public_safety", -70)
 
     @Test fun findingsExpireWithoutSweeps() {
         val e = HuntEngine()
@@ -20,7 +20,7 @@ class ExpiryTest {
         val e = HuntEngine()
         e.onPhoneRadios(100.0, listOf(tait()))
         val f = e.snapshot(100.0).active.first { it.kind == "safety_ble" }
-        e.lockTarget(LockedTarget(f.key, f.title, 0.0, 0.0, radioId = "AA:BB:CC:00:00:01"))
+        e.lockTarget(LockedTarget(f.key, f.title, 0.0, 0.0, radioId = "AA:BB:CC:80:7a:80"))
         assertTrue(e.snapshot(100.0 + HuntEngine.ACTIVE_S + 30).active.any { it.key == f.key })
         e.lockTarget(null)
         assertFalse(e.snapshot(100.0 + HuntEngine.ACTIVE_S + 31).active.any { it.key == f.key })

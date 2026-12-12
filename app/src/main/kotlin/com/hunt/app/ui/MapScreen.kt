@@ -399,6 +399,40 @@ private class TapMarker(mapView: MapView, private val onTap: () -> Unit) : Marke
  * - Threats ALWAYS render individually on top with high-contrast halos so nothing critical is ever buried.
  * - Tapping any cluster or overlapping captures lists them immediately without zooming or moving the map focus.
  */
+/** Known fixed cameras imported from a dataset — drawn as diamonds (context, below live captures), no taps. */
+private class CameraPoiOverlay(
+    private val pois: List<com.hunt.app.CameraPoi>,
+    private val density: Float,
+) : Overlay() {
+    private val fill = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG)
+    private val stroke = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
+        style = android.graphics.Paint.Style.STROKE; color = 0xDD060A0E.toInt()
+    }
+    override fun draw(canvas: android.graphics.Canvas, mapView: MapView, shadow: Boolean) {
+        if (shadow || pois.isEmpty()) return
+        val pj = mapView.projection
+        val bb = mapView.boundingBox
+        val pad = 0.01
+        val p = android.graphics.Point(); val tmp = GeoPoint(0.0, 0.0)
+        val r = 5f * density
+        stroke.strokeWidth = 1.6f * density
+        val path = android.graphics.Path()
+        for (c in pois) {
+            if (c.lat < bb.latSouth - pad || c.lat > bb.latNorth + pad || c.lon < bb.lonWest - pad || c.lon > bb.lonEast + pad) continue
+            tmp.latitude = c.lat; tmp.longitude = c.lon; pj.toPixels(tmp, p)
+            val x = p.x.toFloat(); val y = p.y.toFloat()
+            fill.color = when (c.kind) {
+                "speed_camera" -> 0xFFFF6577.toInt()   // red
+                "alpr" -> 0xFFFFC66D.toInt()           // amber
+                else -> 0xFF72BDFF.toInt()             // blue (cctv/other)
+            }
+            path.reset()
+            path.moveTo(x, y - r); path.lineTo(x + r, y); path.lineTo(x, y + r); path.lineTo(x - r, y); path.close()
+            canvas.drawPath(path, fill); canvas.drawPath(path, stroke)
+        }
+    }
+}
+
 private class TacticalClusterOverlay(
     private val items: List<MapItem>,
     private val density: Float,
@@ -802,6 +836,8 @@ private class MapOverlayState {
     var layers: List<Overlay>? = null
     var aircraft: List<Aircraft>? = null
     var aircraftOverlay: Overlay? = null
+    var cameras: List<com.hunt.app.CameraPoi>? = null
+    var cameraOverlay: Overlay? = null
     var selected: Sel? = null
     var selectedOverlays: List<Overlay> = emptyList()
     var followers: List<com.hunt.core.detect.Finding>? = null
@@ -880,7 +916,9 @@ private fun buildLayers(
         }
     }
     val shown = if (collapseGenericBle && viewMode == MapViewMode.ALL) {
-        MapAgg.collapseMapClutter(filtered)
+        // Clean map: drop no-payload/unknown + edge-of-range one-offs (never threats/trackers), then collapse
+        // the generic rotating-MAC phone churn. All captures stay in the DB — this only hides them from the view.
+        MapAgg.collapseMapClutter(filtered.filterNot { MapAgg.isHideableNoise(it) })
     } else filtered
     return listOf(TacticalClusterOverlay(shown, density, tapItem, tapCluster, miss))
 }
@@ -911,6 +949,7 @@ fun MapScreen(hub: HubState) {
     var shownItems by remember { mutableStateOf<Set<String>>(emptySet()) }
     val setHidden: (Set<String>) -> Unit = { hidden = it; Hub.store?.mapHidden = it }
     val setCollapseGenericBle: (Boolean) -> Unit = { collapseGenericBle = it; Hub.store?.mapCollapseGenericBle = it }
+    val cameraPois by com.hunt.app.CameraPoiStore.pois.collectAsState()
 
     var sheetSnap by rememberSaveable { mutableStateOf(SheetSnap.PEEK) }
     var sheetTab by rememberSaveable { mutableIntStateOf(1) } // 0 Live, 1 Captures, 2 Timeline
@@ -1217,6 +1256,11 @@ fun MapScreen(hub: HubState) {
                 )
                 overlaysDirty = true
             }
+            if (st.cameras !== cameraPois) {
+                st.cameras = cameraPois
+                st.cameraOverlay = if (cameraPois.isEmpty()) null else CameraPoiOverlay(cameraPois, ctx.resources.displayMetrics.density)
+                overlaysDirty = true
+            }
             if (st.selected !== selected) {
                 st.selected = selected
                 val selList = ArrayList<Overlay>()
@@ -1350,6 +1394,7 @@ fun MapScreen(hub: HubState) {
             if (overlaysDirty) {
                 m.overlays.clear()
                 m.overlays.addAll(st.trackOverlays)
+                st.cameraOverlay?.let { m.overlays += it }   // known-camera context, under live captures
                 m.overlays.addAll(layers)
                 st.selectedOverlays.forEach { m.overlays += it }
                 m.overlays.addAll(st.followerOverlays)
@@ -1792,23 +1837,59 @@ private fun ClusterPickerCard(
             }
         }
         Spacer(Modifier.height(6.dp))
-        LazyColumn(Modifier.weight(1f, fill = false), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            items(items.size, key = { MapAgg.key(items[it].layer, items[it].id) }) { idx ->
-                val m = items[idx]
-                val col = categoryColor(m.category)
-                val (badge, badgeCol) = placeBadgeOf(m.place)
-                Row(
-                    Modifier.fillMaxWidth().clickable { onPick(m) }
-                        .padding(vertical = 7.dp, horizontal = 4.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Box(Modifier.size(9.dp).background(col, CircleShape))
-                    Spacer(Modifier.width(8.dp))
-                    Column(Modifier.weight(1f)) {
-                        Text(m.label, color = C.text, fontSize = 13.sp, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                        Text("${m.category.short} · ${m.bestRssi} dBm · $badge", color = badgeCol.copy(alpha = 0.85f), fontSize = 11.sp, maxLines = 1)
+        // Group the tapped captures by device type/category (threats first, then DB order), strongest first
+        // within each group, so a mixed cluster reads as "2 computers / 2 phones / …" instead of a flat jumble.
+        val groups = remember(items) {
+            items.groupBy { it.category }
+                .toList()
+                .sortedWith(
+                    compareByDescending<Pair<Category, List<MapItem>>> { it.first.threat }
+                        .thenBy { it.first.ordinal },
+                )
+                .map { (cat, list) -> cat to list.sortedByDescending { it.bestRssi } }
+        }
+        LazyColumn(Modifier.weight(1f, fill = false), verticalArrangement = Arrangement.spacedBy(1.dp)) {
+            for ((cat, rows) in groups) {
+                item(key = "cl-hdr-${cat.name}") {
+                    val catCol = categoryColor(cat)
+                    Row(
+                        Modifier.fillMaxWidth().padding(top = 7.dp, bottom = 1.dp, end = 2.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Box(Modifier.size(7.dp).background(catCol, CircleShape))
+                        Spacer(Modifier.width(7.dp))
+                        Text(categoryIcon(cat), fontSize = 12.sp)
+                        Spacer(Modifier.width(5.dp))
+                        Text(
+                            cat.title.uppercase(),
+                            color = if (cat.threat) catCol else C.muted,
+                            fontSize = 10.5.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.8.sp,
+                            maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f),
+                        )
+                        Text(
+                            "${rows.size}",
+                            color = if (cat.threat) catCol else C.cyan,
+                            fontSize = 10.5.sp, fontWeight = FontWeight.Bold,
+                        )
                     }
-                    Text("›", color = C.muted, fontSize = 18.sp)
+                }
+                items(rows.size, key = { MapAgg.key(rows[it].layer, rows[it].id) }) { i ->
+                    val m = rows[i]
+                    val col = categoryColor(m.category)
+                    val (badge, badgeCol) = placeBadgeOf(m.place)
+                    Row(
+                        Modifier.fillMaxWidth().clickable { onPick(m) }
+                            .padding(vertical = 7.dp, horizontal = 4.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Box(Modifier.size(9.dp).background(col, CircleShape))
+                        Spacer(Modifier.width(8.dp))
+                        Column(Modifier.weight(1f)) {
+                            Text(m.label, color = C.text, fontSize = 13.sp, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            Text("${m.category.short} · ${m.bestRssi} dBm · $badge", color = badgeCol.copy(alpha = 0.85f), fontSize = 11.sp, maxLines = 1)
+                        }
+                        Text("›", color = C.muted, fontSize = 18.sp)
+                    }
                 }
             }
         }
@@ -1995,8 +2076,8 @@ private fun LayersOverlay(
         Row(Modifier.fillMaxWidth().background(C.panel, RoundedCornerShape(10.dp)).padding(horizontal = 12.dp, vertical = 4.dp),
             verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
-                Text("Group rotating BLE", color = C.text, fontSize = 13.sp)
-                Text("Declutters generic phone/OS MACs per area", color = C.muted, fontSize = 10.5.sp)
+                Text("Clean map (BLE)", color = C.text, fontSize = 13.sp)
+                Text("Groups rotating phone/OS MACs; hides no-payload & weak one-offs. Data kept.", color = C.muted, fontSize = 10.5.sp)
             }
             Switch(collapseGenericBle, onToggleCollapseBle, colors = SwitchDefaults.colors(checkedTrackColor = C.cyan))
         }

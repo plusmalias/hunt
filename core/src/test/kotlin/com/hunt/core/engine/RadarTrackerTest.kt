@@ -89,4 +89,20 @@ class RadarTrackerTest {
         assertTrue(RadarTracker.distanceM(-80) > RadarTracker.distanceM(-70))
         assertEquals(0.3, RadarTracker.distanceM(-20), 0.0)
     }
+
+    @Test fun levelIsRobustToDeepFades() {
+        // Strong steady device (~-55 dBm) with occasional deep multipath fades to -85. The smoothed level
+        // must stay near the strong line-of-sight cluster, not get dragged down to the fades.
+        val t = RadarTracker(); var ms = 0L
+        for (k in 0 until 20) { val v = if (k % 5 == 0) -85 else -55; t.observe("x", v, 0.0, ms); ms += 300 }
+        val lv = t.level("x", ms)!!
+        assertTrue("smoothed level $lv should stay near the strong cluster", lv >= -60)
+    }
+
+    @Test fun levelFallsBackToRecentAndNullWhenUnheard() {
+        val t = RadarTracker()
+        t.observe("y", -70, 0.0, 1_000)
+        assertEquals(-70, t.level("y", 1_200))
+        assertNull(t.level("missing", 1_200))
+    }
 }

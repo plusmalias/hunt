@@ -16,7 +16,7 @@ class BrandAndTelemetryTest {
         svc16: Set<Int> = emptySet(),
         svc128: Set<String> = emptySet(),
         name: String? = null,
-        addr: String = "52:11:22:33:44:55",
+        addr: String = "52:11:22:1a:6e:49",
     ) = BleAdvertisement(
         manufacturerData = mfr,
         serviceData16 = sd16,
@@ -149,22 +149,22 @@ class BrandAndTelemetryTest {
     @Test
     fun detectsRfWatchTrackerExtensionsAndSkimmerModules() {
         // RFWatch TrackerParser additions in Makers.ble: 0xFD44, 0xFD59, 0xFE65, Apple Find My battery
-        val fd44 = Makers.ble(adv(svc16 = setOf(0xFD44)), "52:00:00:00:00:01", null, pub = false)
+        val fd44 = Makers.ble(adv(svc16 = setOf(0xFD44)), "52:00:00:80:7a:80", null, pub = false)
         assertNotNull(fd44)
         assertEquals("tracker", fd44!!.kind)
 
-        val fd59 = Makers.ble(adv(svc16 = setOf(0xFD59)), "52:00:00:00:00:02", null, pub = false)
+        val fd59 = Makers.ble(adv(svc16 = setOf(0xFD59)), "52:00:00:09:cd:67", null, pub = false)
         assertNotNull(fd59)
         assertTrue(fd59!!.label.contains("SmartTag"))
 
-        val fe65 = Makers.ble(adv(svc16 = setOf(0xFE65)), "52:00:00:00:00:03", null, pub = false)
+        val fe65 = Makers.ble(adv(svc16 = setOf(0xFE65)), "52:00:00:83:ff:d9", null, pub = false)
         assertNotNull(fe65)
         assertTrue(fe65!!.label.contains("Chipolo"))
 
         // Apple Find My separated (len=0x19) with status byte 0x90 (bits 6-7 = 10 -> low battery, bits 4-5 = 01 -> AirTag)
         val airtag = Makers.ble(
             adv(mfr = mapOf(0x004C to byteArrayOf(0x12, 0x19, 0x90.toByte()))),
-            "52:00:00:00:00:04", null, pub = false,
+            "52:00:00:b3:1a:0f", null, pub = false,
         )
         assertNotNull(airtag)
         assertEquals("tracker", airtag!!.kind)
@@ -181,12 +181,12 @@ class BrandAndTelemetryTest {
         assertNotNull(rnbt)
         assertEquals("skimmer", rnbt!!.fp.category)
 
-        val bolutek = db.best(db.matchBle("98:D3:31:11:22:33", true, emptyList(), emptyList(), null))
+        val bolutek = db.best(db.matchBle("98:D3:31:83:48:03", true, emptyList(), emptyList(), null))
         assertNotNull(bolutek)
         assertEquals("skimmer", bolutek!!.fp.category)
 
         // Random MAC must NOT match Bolutek OUI
-        val randomMac = db.best(db.matchBle("98:D3:31:11:22:33", false, emptyList(), emptyList(), null))
+        val randomMac = db.best(db.matchBle("98:D3:31:83:48:03", false, emptyList(), emptyList(), null))
         assertFalse(randomMac?.fp?.category == "skimmer")
     }
 
@@ -276,15 +276,15 @@ class BrandAndTelemetryTest {
         assertEquals("camera", db.best(db.matchBle(null, false, emptyList(), listOf(0xFDA9), null))!!.fp.category)
 
         // AU roadside speed / ANPR cameras (Sensys Gatso, Redflex, Acusensus) -> ALERT alpr_camera
-        assertEquals("alpr_camera", db.best(db.matchWifi("00:18:29:11:22:33", "x"))!!.fp.category) // Gatsometer
-        assertEquals("alpr_camera", db.best(db.matchWifi("00:22:9F:11:22:33", "x"))!!.fp.category) // Sensys Traffic AB
-        assertEquals("alpr_camera", db.best(db.matchWifi("00:30:7E:11:22:33", "x"))!!.fp.category) // Redflex
-        assertEquals(FingerprintDb.Grade.ALERT, db.best(db.matchWifi("00:30:7E:11:22:33", "x"))!!.fp.grade)
+        assertEquals("alpr_camera", db.best(db.matchWifi("00:18:29:83:48:03", "x"))!!.fp.category) // Gatsometer
+        assertEquals("alpr_camera", db.best(db.matchWifi("00:22:9F:83:48:03", "x"))!!.fp.category) // Sensys Traffic AB
+        assertEquals("alpr_camera", db.best(db.matchWifi("00:30:7E:83:48:03", "x"))!!.fp.category) // Redflex
+        assertEquals(FingerprintDb.Grade.ALERT, db.best(db.matchWifi("00:30:7E:83:48:03", "x"))!!.fp.grade)
         assertEquals("alpr_camera", db.best(db.matchWifi(null, "Acusensus-Trailer-04"))!!.fp.category)
         assertEquals("alpr_camera", db.best(db.matchBle(null, false, emptyList(), emptyList(), "Acusensus-Unit7"))!!.fp.category)
 
         // AU police / emergency radios & modern bodycams
-        assertEquals("public_safety", db.best(db.matchBle("00:1A:08:11:22:33", true, emptyList(), emptyList(), null))!!.fp.category) // Simoco
+        assertEquals("public_safety", db.best(db.matchBle("00:1A:08:83:48:03", true, emptyList(), emptyList(), null))!!.fp.category) // Simoco
         assertEquals("public_safety", db.best(db.matchBle(null, false, emptyList(), emptyList(), "TP9400-1234"))!!.fp.category) // Tait P25
         assertEquals("public_safety", db.best(db.matchBle(null, false, emptyList(), emptyList(), "V700-98765"))!!.fp.category) // Motorola V700
         assertEquals("police", db.best(db.matchBle(null, false, emptyList(), emptyList(), "TASER10-AB12"))!!.fp.category)
@@ -308,8 +308,8 @@ class BrandAndTelemetryTest {
         val plaudCid = db.best(db.matchBle(null, false, listOf(0x0FB2), emptyList(), null))
         assertEquals("camera_glasses", plaudCid!!.fp.category)
         assertEquals(FingerprintDb.Grade.ALERT, plaudCid.fp.grade)
-        assertEquals("camera_glasses", db.best(db.matchBle("9C:06:CF:11:22:33", true, emptyList(), emptyList(), null))!!.fp.category)
-        assertEquals("camera_glasses", db.best(db.matchBle("04:9F:15:11:22:33", true, emptyList(), emptyList(), null))!!.fp.category) // Humane AI Pin
+        assertEquals("camera_glasses", db.best(db.matchBle("9C:06:CF:83:48:03", true, emptyList(), emptyList(), null))!!.fp.category)
+        assertEquals("camera_glasses", db.best(db.matchBle("04:9F:15:83:48:03", true, emptyList(), emptyList(), null))!!.fp.category) // Humane AI Pin
         assertEquals(DeviceKind.CAMERA_IOT, BleFingerprinter.fingerprint(adv(mfr = mapOf(0x0FB2 to byteArrayOf(0x01))), null).kind)
 
         // 2. Hidden / spy / mini / trail / dash / thermal cameras
@@ -322,10 +322,10 @@ class BrandAndTelemetryTest {
         assertEquals("hidden_camera", db.best(db.matchWifi(null, "LittleStars_A9"))!!.fp.category)
         assertEquals("camera", db.best(db.matchWifi(null, "Tactacam_Pro"))!!.fp.category)
         assertEquals("camera", db.best(db.matchWifi(null, "VIOFO_A129"))!!.fp.category)
-        assertEquals("camera", db.best(db.matchWifi("A4:4C:62:11:22:33", "x"))!!.fp.category) // HIKMICRO thermal
-        assertEquals("camera", db.best(db.matchWifi("00:D9:8B:11:22:33", "x"))!!.fp.category) // Imou
-        assertEquals("camera", db.best(db.matchWifi("08:00:6C:11:22:33", "x"))!!.fp.category) // Suntek trail cam
-        assertEquals("camera", db.best(db.matchWifi("E8:AB:FA:11:22:33", "x"))!!.fp.category) // Reecam covert cam
+        assertEquals("camera", db.best(db.matchWifi("A4:4C:62:83:48:03", "x"))!!.fp.category) // HIKMICRO thermal
+        assertEquals("camera", db.best(db.matchWifi("00:D9:8B:83:48:03", "x"))!!.fp.category) // Imou
+        assertEquals("camera", db.best(db.matchWifi("08:00:6C:83:48:03", "x"))!!.fp.category) // Suntek trail cam
+        assertEquals("camera", db.best(db.matchWifi("E8:AB:FA:83:48:03", "x"))!!.fp.category) // Reecam covert cam
         assertEquals("camera", db.best(db.matchBle(null, false, listOf(0x05A1), emptyList(), null))!!.fp.category) // Yi / Kami
         assertEquals("camera", db.best(db.matchBle(null, false, emptyList(), listOf(0xFC2D), null))!!.fp.category) // Insta360
         assertEquals("camera", db.best(db.matchBle(null, false, listOf(0x0909), emptyList(), null))!!.fp.category) // 70mai
@@ -334,8 +334,8 @@ class BrandAndTelemetryTest {
         // 3. Drones & FPV
         assertEquals("drone", db.best(db.matchBle(null, false, listOf(0x09F3), emptyList(), null))!!.fp.category) // HoverAir
         assertEquals(DeviceKind.DRONE, BleFingerprinter.fingerprint(adv(mfr = mapOf(0x09F3 to byteArrayOf(0x01))), null).kind)
-        assertEquals("drone", db.best(db.matchWifi("EC:71:5E:11:22:33", "x"))!!.fp.category) // Freefly
-        assertEquals("drone", db.best(db.matchWifi("54:6F:71:11:22:33", "x"))!!.fp.category) // uAvionix
+        assertEquals("drone", db.best(db.matchWifi("EC:71:5E:83:48:03", "x"))!!.fp.category) // Freefly
+        assertEquals("drone", db.best(db.matchWifi("54:6F:71:83:48:03", "x"))!!.fp.category) // uAvionix
         assertEquals("drone", db.best(db.matchWifi(null, "HS720G_8842"))!!.fp.category)
         assertEquals("drone", db.best(db.matchWifi(null, "Walksnail_VRX"))!!.fp.category)
         assertEquals("drone", db.best(db.matchBle(null, false, emptyList(), emptyList(), "HoverAir X1"))!!.fp.category)
@@ -343,16 +343,16 @@ class BrandAndTelemetryTest {
         // 4. Covert GPS / item trackers & ankle monitors
         assertEquals("tracker", db.best(db.matchBle(null, false, listOf(0x0A45), emptyList(), null))!!.fp.category) // 3SI Security
         assertEquals("tracker", db.best(db.matchBle(null, false, emptyList(), listOf(0xFC27), null))!!.fp.category) // Fi Collar
-        assertEquals("tracker", db.best(db.matchBle("18:B7:9E:11:22:33", true, emptyList(), emptyList(), null))!!.fp.category) // Invoxia
-        assertEquals("tracker", db.best(db.matchBle("00:24:DB:11:22:33", true, emptyList(), emptyList(), null))!!.fp.category) // SCRAM
-        assertEquals("fleet_tracker", db.best(db.matchBle("B4:A8:28:11:22:33", true, emptyList(), emptyList(), null))!!.fp.category) // Concox
-        assertEquals("fleet_tracker", db.best(db.matchBle("D8:58:C6:11:22:33", true, emptyList(), emptyList(), null))!!.fp.category) // Katch AU
+        assertEquals("tracker", db.best(db.matchBle("18:B7:9E:83:48:03", true, emptyList(), emptyList(), null))!!.fp.category) // Invoxia
+        assertEquals("tracker", db.best(db.matchBle("00:24:DB:83:48:03", true, emptyList(), emptyList(), null))!!.fp.category) // SCRAM
+        assertEquals("fleet_tracker", db.best(db.matchBle("B4:A8:28:83:48:03", true, emptyList(), emptyList(), null))!!.fp.category) // Concox
+        assertEquals("fleet_tracker", db.best(db.matchBle("D8:58:C6:83:48:03", true, emptyList(), emptyList(), null))!!.fp.category) // Katch AU
         assertEquals("fleet_tracker", db.best(db.matchBle(null, false, listOf(0x0128), emptyList(), null))!!.fp.category) // GPSI AU
         assertEquals("tracker", db.best(db.matchBle(null, false, emptyList(), emptyList(), "Atuvos Tag"))!!.fp.category)
 
         // 5. Roadside sensors, skimmers & hacking tools + false-positive guards
-        assertEquals("gunshot_sensor", db.best(db.matchWifi("D4:11:D6:11:22:33", "x"))!!.fp.category) // ShotSpotter
-        assertEquals("alpr_camera", db.best(db.matchWifi("84:F6:FA:11:22:33", "x"))!!.fp.category) // Miovision
+        assertEquals("gunshot_sensor", db.best(db.matchWifi("D4:11:D6:83:48:03", "x"))!!.fp.category) // ShotSpotter
+        assertEquals("alpr_camera", db.best(db.matchWifi("84:F6:FA:83:48:03", "x"))!!.fp.category) // Miovision
         assertEquals("skimmer", db.best(db.matchBle(null, false, listOf(0x0A2D), emptyList(), null))!!.fp.category) // Feasycom
         assertEquals(FingerprintDb.Grade.SUPPORT, db.best(db.matchBle(null, false, listOf(0x0A2D), emptyList(), null))!!.fp.grade)
         assertEquals("skimmer", db.best(db.matchBle(null, false, emptyList(), emptyList(), "JDY-23"))!!.fp.category)
@@ -377,8 +377,8 @@ class BrandAndTelemetryTest {
         assertEquals(DeviceKind.TRACKER, BleFingerprinter.fingerprint(adv(mfr = mapOf(0x00C7 to byteArrayOf(0x01))), null).kind)
         assertEquals("tracker", db.best(db.matchBle(null, false, listOf(0x0757), emptyList(), null))!!.fp.category) // ELA Innovation
         assertEquals("tracker", db.best(db.matchBle(null, false, listOf(0x0104), emptyList(), null))!!.fp.category) // PLUS Location Systems AU
-        assertEquals("camera", db.best(db.matchWifi("00:6E:02:11:22:33", "x"))!!.fp.category) // Xovis 3D people counter
-        assertEquals("camera", db.best(db.matchWifi("20:C3:A4:11:22:33", "x"))!!.fp.category) // RetailNext shopper tracker
+        assertEquals("camera", db.best(db.matchWifi("00:6E:02:83:48:03", "x"))!!.fp.category) // Xovis 3D people counter
+        assertEquals("camera", db.best(db.matchWifi("20:C3:A4:83:48:03", "x"))!!.fp.category) // RetailNext shopper tracker
         assertEquals(DeviceKind.BEACON, BleFingerprinter.fingerprint(adv(mfr = mapOf(0x008C to byteArrayOf(0x01))), null).kind) // Gimbal
 
         // 2. Commercial fleet AI dashcams & OBD-II vehicle-sweep port trackers
@@ -395,9 +395,9 @@ class BrandAndTelemetryTest {
         val doorbird = db.best(db.matchBle(null, false, listOf(0x04EB), emptyList(), null))
         assertEquals("camera", doorbird!!.fp.category)
         assertEquals(FingerprintDb.Grade.ALERT, doorbird.fp.grade)
-        assertEquals("camera", db.best(db.matchWifi("58:D8:A7:11:22:33", "x"))!!.fp.category) // DoorBird OUI
+        assertEquals("camera", db.best(db.matchWifi("58:D8:A7:83:48:03", "x"))!!.fp.category) // DoorBird OUI
         assertEquals("camera", db.best(db.matchBle(null, false, listOf(0x07B3), emptyList(), null))!!.fp.category) // 2N intercom
-        assertEquals("camera", db.best(db.matchWifi("7C:1E:B3:11:22:33", "x"))!!.fp.category) // 2N OUI
+        assertEquals("camera", db.best(db.matchWifi("7C:1E:B3:83:48:03", "x"))!!.fp.category) // 2N OUI
         assertEquals("camera", db.best(db.matchBle(null, false, emptyList(), emptyList(), null, listOf("b5f90001-aa8d-11e3-9046-0002a5d5c51b")))!!.fp.category)
         assertEquals(DeviceKind.CAMERA_IOT, BleFingerprinter.fingerprint(adv(svc128 = setOf("b5f90001-aa8d-11e3-9046-0002a5d5c51b")), null).kind)
 
@@ -408,25 +408,25 @@ class BrandAndTelemetryTest {
         assertTrue(tentacleMatches.first().fp.label.contains("Tentacle"))
         assertEquals(DeviceKind.AUDIO, BleFingerprinter.fingerprint(adv(svc16 = setOf(0xFDAC)), null).kind)
         assertEquals(DeviceKind.AUDIO, BleFingerprinter.fingerprint(adv(mfr = mapOf(0x0EBE to byteArrayOf(0x01))), null).kind) // Deity PR-2
-        val sdMatches = db.matchBle("00:12:1B:11:22:33", true, emptyList(), emptyList(), null)
+        val sdMatches = db.matchBle("00:12:1B:83:48:03", true, emptyList(), emptyList(), null)
         assertNull(db.best(sdMatches))
         assertEquals("identity", sdMatches.first().fp.category)
         assertTrue(sdMatches.first().fp.label.contains("Sound Devices"))
 
         // 5. Off-grid satellite backhaul modems
-        val iridium = db.best(db.matchWifi("00:1C:B4:11:22:33", "x"))
+        val iridium = db.best(db.matchWifi("00:1C:B4:83:48:03", "x"))
         assertEquals("fleet_modem", iridium!!.fp.category)
         assertEquals(FingerprintDb.Grade.NOTICE, iridium.fp.grade)
 
         // 6. Tactical MANET mesh, covert COFDM video & counter-drone (C-UAS) RF gear
-        val dtc = db.best(db.matchWifi("98:49:9F:11:22:33", "x")) // Domo Tactical Communications
+        val dtc = db.best(db.matchWifi("98:49:9F:83:48:03", "x")) // Domo Tactical Communications
         assertEquals("public_safety", dtc!!.fp.category)
         assertEquals(FingerprintDb.Grade.ALERT, dtc.fp.grade)
-        val dfend = db.best(db.matchWifi("24:7E:7F:11:22:33", "x")) // D-Fend EnforceAir C-UAS
+        val dfend = db.best(db.matchWifi("24:7E:7F:83:48:03", "x")) // D-Fend EnforceAir C-UAS
         assertEquals("public_safety", dfend!!.fp.category)
         assertEquals(FingerprintDb.Grade.ALERT, dfend.fp.grade)
-        assertEquals("two_way_radio", db.best(db.matchWifi("00:18:A6:11:22:33", "x"))!!.fp.category) // Persistent Systems MPU5
-        assertEquals("two_way_radio", db.best(db.matchWifi("84:8D:84:11:22:33", "x"))!!.fp.category) // Rajant Kinetic Mesh
+        assertEquals("two_way_radio", db.best(db.matchWifi("00:18:A6:83:48:03", "x"))!!.fp.category) // Persistent Systems MPU5
+        assertEquals("two_way_radio", db.best(db.matchWifi("84:8D:84:83:48:03", "x"))!!.fp.category) // Rajant Kinetic Mesh
         assertEquals("military", db.best(db.matchBle(null, false, listOf(0x0019), emptyList(), null))!!.fp.category) // Rohde & Schwarz
         assertEquals(DeviceKind.MILITARY, BleFingerprinter.fingerprint(adv(mfr = mapOf(0x0019 to byteArrayOf(0x01))), null).kind)
 
@@ -462,29 +462,29 @@ class BrandAndTelemetryTest {
         assertEquals("camera", db.best(db.matchWifi(null, "Pulsar_Thermion2"))!!.fp.category)
 
         // 2. Military / defence primes, tactical comms, EW/SIGINT, military UAVs & government gear
-        assertEquals("military", db.best(db.matchWifi("00:90:25:11:22:33", "x"))!!.fp.category) // BAE Systems Australia
-        assertEquals("military", db.best(db.matchWifi("98:49:E1:11:22:33", "x"))!!.fp.category) // Boeing Defence Australia
-        assertEquals("military", db.best(db.matchWifi("00:07:EF:11:22:33", "x"))!!.fp.category) // Lockheed Martin Tactical
-        assertEquals("military", db.best(db.matchWifi("00:14:8C:11:22:33", "x"))!!.fp.category) // General Dynamics Mission Systems
-        assertEquals("military", db.best(db.matchWifi("00:00:8F:11:22:33", "x"))!!.fp.category) // Raytheon
-        assertEquals("military", db.best(db.matchWifi("00:19:8A:11:22:33", "x"))!!.fp.category) // Northrop Grumman
-        assertEquals("military", db.best(db.matchWifi("00:26:B3:11:22:33", "x"))!!.fp.category) // Thales Communications
-        assertEquals("military", db.best(db.matchWifi("7C:05:1E:11:22:33", "x"))!!.fp.category) // Rafael
-        assertEquals("military", db.best(db.matchWifi("00:1E:89:11:22:33", "x"))!!.fp.category) // CRFS RFeye SIGINT
-        assertEquals("military", db.best(db.matchWifi("30:44:49:11:22:33", "x"))!!.fp.category) // PLATH COMINT/DF
-        assertEquals("military", db.best(db.matchWifi("00:C0:ED:11:22:33", "x"))!!.fp.category) // US Army Electronic
-        assertEquals("military", db.best(db.matchWifi("A0:41:A7:11:22:33", "x"))!!.fp.category) // NL Ministry of Defense
+        assertEquals("military", db.best(db.matchWifi("00:90:25:83:48:03", "x"))!!.fp.category) // BAE Systems Australia
+        assertEquals("military", db.best(db.matchWifi("98:49:E1:83:48:03", "x"))!!.fp.category) // Boeing Defence Australia
+        assertEquals("military", db.best(db.matchWifi("00:07:EF:83:48:03", "x"))!!.fp.category) // Lockheed Martin Tactical
+        assertEquals("military", db.best(db.matchWifi("00:14:8C:83:48:03", "x"))!!.fp.category) // General Dynamics Mission Systems
+        assertEquals("military", db.best(db.matchWifi("00:00:8F:83:48:03", "x"))!!.fp.category) // Raytheon
+        assertEquals("military", db.best(db.matchWifi("00:19:8A:83:48:03", "x"))!!.fp.category) // Northrop Grumman
+        assertEquals("military", db.best(db.matchWifi("00:26:B3:83:48:03", "x"))!!.fp.category) // Thales Communications
+        assertEquals("military", db.best(db.matchWifi("7C:05:1E:83:48:03", "x"))!!.fp.category) // Rafael
+        assertEquals("military", db.best(db.matchWifi("00:1E:89:83:48:03", "x"))!!.fp.category) // CRFS RFeye SIGINT
+        assertEquals("military", db.best(db.matchWifi("30:44:49:83:48:03", "x"))!!.fp.category) // PLATH COMINT/DF
+        assertEquals("military", db.best(db.matchWifi("00:C0:ED:83:48:03", "x"))!!.fp.category) // US Army Electronic
+        assertEquals("military", db.best(db.matchWifi("A0:41:A7:83:48:03", "x"))!!.fp.category) // NL Ministry of Defense
         assertEquals("military", db.best(db.matchBle(null, false, listOf(0x0B47), emptyList(), null))!!.fp.category) // Gentex / Ops-Core
-        assertEquals("military", db.best(db.matchWifi("00:14:CF:11:22:33", "x"))!!.fp.category) // INVISIO tactical headset
+        assertEquals("military", db.best(db.matchWifi("00:14:CF:83:48:03", "x"))!!.fp.category) // INVISIO tactical headset
         assertEquals("public_safety", db.best(db.matchBle(null, false, listOf(0x0A51), emptyList(), null))!!.fp.category) // CSIRO AU
-        assertEquals("public_safety", db.best(db.matchWifi("00:40:4A:11:22:33", "x"))!!.fp.category) // West Australian Dept
-        val trellis = db.best(db.matchWifi("00:1E:3F:11:22:33", "x")) // TrellisWare TW-950 MANET
+        assertEquals("public_safety", db.best(db.matchWifi("00:40:4A:83:48:03", "x"))!!.fp.category) // West Australian Dept
+        val trellis = db.best(db.matchWifi("00:1E:3F:83:48:03", "x")) // TrellisWare TW-950 MANET
         assertEquals("two_way_radio", trellis!!.fp.category)
         assertEquals(FingerprintDb.Grade.ALERT, trellis.fp.grade)
-        val blackHornet = db.best(db.matchWifi("70:A6:6A:11:22:33", "x")) // Prox Dynamics Black Hornet nano-UAV
+        val blackHornet = db.best(db.matchWifi("70:A6:6A:83:48:03", "x")) // Prox Dynamics Black Hornet nano-UAV
         assertEquals("drone", blackHornet!!.fp.category)
         assertEquals(FingerprintDb.Grade.ALERT, blackHornet.fp.grade)
-        assertEquals("drone", db.best(db.matchWifi("7C:BF:88:11:22:33", "x"))!!.fp.category) // Mobilicom SkyHopper
+        assertEquals("drone", db.best(db.matchWifi("7C:BF:88:83:48:03", "x"))!!.fp.category) // Mobilicom SkyHopper
 
         // 3. Household items (AU & Global) — clean identity labels, NEVER false-alert via db.best()
         fun assertHouseholdBle(cid: Int, expectedKind: DeviceKind, labelContains: String) {

@@ -962,6 +962,20 @@ object MapAgg {
         return out
     }
 
+    /**
+     * BLE captures not worth a pin on a clean map: a device that advertised no identifying payload
+     * ("no payload" / "Unknown Bluetooth device"), or an edge-of-range one-off (heard once below −95 dBm).
+     * Threats and trackers are NEVER noise — they always stay. Data is untouched; this only hides from the view.
+     */
+    fun isHideableNoise(m: MapItem): Boolean {
+        if (m.layer != Layer.BLE) return false
+        if (m.category.threat) return false
+        val lbl = m.label.lowercase()
+        val emptyUnknown = "no payload" in lbl || "unknown bluetooth" in lbl
+        val weakOneOff = m.n <= 1 && m.bestRssi < -95
+        return emptyUnknown || weakOneOff
+    }
+
     /** One row of the saved-items list: a device, or every address of one anonymous kind of device. */
     data class DbRow(
         val rep: MapItem,
@@ -1167,6 +1181,35 @@ object MapAgg {
         in 66436..67335 -> "B66 (AWS US)"
         else -> null
     }
+
+    /** LTE band *number* from a downlink EARFCN (3GPP TS 36.101), for cross-checking against modem-reported bands. */
+    fun lteBandNumber(earfcn: Int): Int? = when (earfcn) {
+        in 0..599 -> 1
+        in 600..1199 -> 2
+        in 1200..1949 -> 3
+        in 1950..2399 -> 4
+        in 2400..2649 -> 5
+        in 2750..3449 -> 7
+        in 3450..3799 -> 8
+        in 5010..5179 -> 12
+        in 5180..5279 -> 13
+        in 5730..5849 -> 17
+        in 6150..6449 -> 20
+        in 9210..9659 -> 28
+        in 38650..39649 -> 40
+        in 41590..43589 -> 42
+        in 66436..67335 -> 66
+        else -> null
+    }
+
+    /**
+     * LTE eNodeB id = ECI >> 8 (the top 20 bits of the 28-bit E-UTRAN Cell Identifier; the low 8 bits are the
+     * sector). Two Cell IDs that share an eNodeB id are sectors/carriers of the SAME physical site, not distinct
+     * towers — essential for telling a real same-site reselection from a genuinely new (possibly rogue) base
+     * station. LTE only: NR gNB-id length is operator-variable, so this must not be applied to 5G NCIs.
+     */
+    fun lteENodeBId(cellId: String): Long? =
+        if (validCellId(cellId)) cellId.toLongOrNull()?.takeIf { it in 0..268435455 }?.shr(8) else null
 
     /**
      * Cell-site-simulator evidence from the phone's own cell list. Only strong signs, no "unusual cell" guesses:

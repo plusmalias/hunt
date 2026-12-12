@@ -61,6 +61,21 @@ class RadarTracker(
     }
 
     /**
+     * Robust smoothed RSSI (dBm) for distance, or null if [id] has not been heard recently.
+     * Instantaneous BLE RSSI swings several dB as the radio hops channels 37/38/39 and reflects off
+     * surroundings, which makes a raw-RSSI distance jump around. We take the upper-median over the last
+     * few seconds: the median rejects single-packet spikes, and the slight upward bias leans toward the
+     * stronger samples because multipath fades only ever pull RSSI *down* from the true line-of-sight level.
+     */
+    @Synchronized fun level(id: String, nowMs: Long): Int? {
+        val q = samples[id] ?: return null
+        val recent = q.filter { nowMs - it.t <= LEVEL_WINDOW_MS }.map { it.rssi }
+        val use = recent.ifEmpty { q.lastOrNull()?.let { listOf(it.rssi) } ?: return null }
+        val sorted = use.sorted()
+        return sorted[((sorted.size - 1) * LEVEL_PERCENTILE).toInt().coerceIn(0, sorted.size - 1)]
+    }
+
+    /**
      * Direction of [id], or null until RSSI changes clearly across enough headings.
      * A validated direction is held while the target remains active, so users do not need to
      * repeat a complete sweep just to keep an already located device on screen.
@@ -78,6 +93,9 @@ class RadarTracker(
         var maxGap = 360 - hs.last() + hs.first()
         for (i in 1 until hs.size) maxGap = maxOf(maxGap, hs[i] - hs[i - 1])
         if (maxGap > MAX_GAP_DEG) return previous                  // more varied headings are still needed
+        // Body shadow: the device is at the heading where the signal PEAKS (facing it = unobstructed line of
+        // sight). The peak is the real signal here, so weight toward the strongest samples — do NOT median it
+        // away: averaging biases the result toward whichever heading you dwelt on and can flip it ~180°.
         val top = q.maxOf { it.rssi }
         val spread = top - q.minOf { it.rssi }
         if (spread < MIN_SPREAD_DB) return previous                // no body shadow: can't tell direction
@@ -107,6 +125,10 @@ class RadarTracker(
         const val MAX_GAP_DEG = 150.0
         const val MIN_SPREAD_DB = 5
         const val NEAR_TOP_DB = 4
+        /** Window for the smoothed distance level: recent enough to track movement, long enough to average fades. */
+        const val LEVEL_WINDOW_MS = 4_000L
+        /** Upper-median percentile for the smoothed level (0.5 = median; >0.5 leans to the stronger samples). */
+        const val LEVEL_PERCENTILE = 0.6
         private const val BEARING_SMOOTHING = 0.25
 
         /** 8 dedicated 45° threat sectors (used in Threats filter mode on no-compass Sector Scope). */

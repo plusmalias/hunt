@@ -2,8 +2,8 @@
 Starting Bluetooth scan. Stop with stopscan
 RunBluetoothScan
 Started BLE Scan
-> -75 Device: 02:00:00:00:03:01
--95 Device: 02:00:00:00:04:19
+> -75 Device: 02:00:00:93:5f:b5
+-95 Device: 02:00:00:98:bf:8c
 #stopscan
 Shutting down BLE
 Deinitializing NimBLE...

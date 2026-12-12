@@ -144,6 +144,24 @@ object UserSignatures {
         return added to merged.size
     }
 
+    /** Append hand-built rules (e.g. from a field capture) to the custom set; returns (added, total). */
+    fun addRules(ctx: Context, rules: List<com.hunt.core.detect.FingerprintDb.Fp>): Pair<Int, Int> {
+        if (rules.isEmpty()) return 0 to com.hunt.core.detect.FingerprintDb.userRules().size
+        val existing = com.hunt.core.detect.FingerprintDb.userRules()
+        val seen = HashSet<String>(existing.size + rules.size)
+        val merged = ArrayList<com.hunt.core.detect.FingerprintDb.Fp>(existing.size + rules.size)
+        for (r in existing) if (seen.add("${r.type}|${r.value}|${r.category}|${r.label}")) merged += r
+        var added = 0
+        for (r in rules) if (seen.add("${r.type}|${r.value}|${r.category}|${r.label}")) { merged += r; added++ }
+        val clean = { s: String -> s.replace('\t', ' ').replace('\r', ' ').replace('\n', ' ') }
+        storeFile(ctx).writeText(merged.joinToString("\n") {
+            listOf(it.type, it.value, it.category, it.label, it.grade.name, it.source, it.note).joinToString("\t", transform = clean)
+        } + "\n")
+        com.hunt.core.detect.FingerprintDb.setUserRules(merged)
+        Hub.userSigCount.value = merged.size
+        return added to merged.size
+    }
+
     fun clear(ctx: Context) {
         runCatching { storeFile(ctx).delete() }
         com.hunt.core.detect.FingerprintDb.clearUserRules()

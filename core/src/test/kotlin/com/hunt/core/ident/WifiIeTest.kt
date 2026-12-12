@@ -28,7 +28,7 @@ class WifiIeTest {
         assertEquals("CP-200", w.modelNumber)
         assertEquals("Porch Cam", w.deviceName)
         assertEquals("Camera", w.category)
-        val fp = WifiFingerprinter.fingerprint("Porch-5G", "3C:2E:F9:00:11:22", info)
+        val fp = WifiFingerprinter.fingerprint("Porch-5G", "3C:2E:F9:f2:cd:4c", info)
         assertEquals(DeviceKind.CAMERA_IOT, fp.kind)
         assertEquals("ACME CamPro CP-200", fp.model)
         assertEquals("ACME", fp.brand)
@@ -37,7 +37,7 @@ class WifiIeTest {
 
     @Test fun routerWpsKeepsNetworkKindButGainsModel() {
         val info = WifiIes.parse(listOf(221 to wps(tlv(0x1021, "NETGEAR, Inc."), tlv(0x1023, "R7000"), "1054000800060050F2040001")))
-        val fp = WifiFingerprinter.fingerprint("HomeNet", "06:11:22:33:44:55", info)
+        val fp = WifiFingerprinter.fingerprint("HomeNet", "06:11:22:1a:6e:49", info)
         assertEquals(DeviceKind.NETWORK, fp.kind)
         assertEquals("NETGEAR R7000", fp.model)
     }
@@ -47,7 +47,7 @@ class WifiIeTest {
         assertNull(info.wps)
         assertTrue(info.vendors.contains("Broadcom"))
         assertTrue(info.vendors.contains("Apple"))
-        val fp = WifiFingerprinter.fingerprint("Jo's iPhone", "06:11:22:33:44:55", info)
+        val fp = WifiFingerprinter.fingerprint("Jo's iPhone", "06:11:22:1a:6e:49", info)
         assertEquals(DeviceKind.HOTSPOT, fp.kind)
         assertEquals("Apple", fp.brand)
     }

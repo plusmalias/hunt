@@ -290,8 +290,10 @@ object Describe {
                     "timing advance" in pLow && tier == Tier.LOUD -> "Close-range portable 4G/5G cell-site simulator (< 160 m away) capturing your phone"
                     "starvation" in pLow -> "Rogue 4G/5G cell omitting neighbor lists (SIB4/SIB5) to trap your phone on it"
                     "thrashing" in pLow -> "Cell-site simulator cycling Tracking Area Codes to force identity updates"
+                    "contradiction" in pLow -> "LTE Timing Advance says the mast is far away, yet its signal arrives far too strong — consistent with an uncalibrated or spoofed SDR eNodeB"
+                    "transition" in pLow -> "A stationary serving-cell change (TAC change or a strong jump to a different tower) — most often benign carrier re-homing, occasionally a nearby portable base station"
                     tier == Tier.LOUD -> "Cell-site simulator forcing your phone down to unencrypted 2G (GSM)"
-                    else -> "Unexpected serving-cell downgrade, Timing Advance anomaly, or stationary cell jump"
+                    else -> "Unexpected serving-cell behaviour while stationary"
                 }
                 also = if (tier == Tier.LOUD) listOf("Modem glitch or carrier engineering test base station")
                 else listOf("Carrier load-balancing, indoor signal fade, or microcell/repeater handover")

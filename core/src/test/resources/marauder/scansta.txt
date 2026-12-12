@@ -3,8 +3,8 @@ The AP list is empty. Scan APs first with scanap
 Starting Station scan. Stop with stopscan
 Wi-Fi init succeeded with custom config.
 Failed to set AP MAC: �~�? | 0x3005
-02:00:00:00:04:10
-02:00:00:00:00:E1
+02:00:00:d4:30:15
+02:00:00:81:DD:0A
 > #stopscan
 0
 Stopping WiFi tran/recv

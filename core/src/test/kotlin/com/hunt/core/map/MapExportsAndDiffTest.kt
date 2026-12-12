@@ -8,13 +8,13 @@ import org.junit.Test
 class MapExportsAndDiffTest {
 
     private val items = listOf(
-        MapItem(Layer.WIFI, "AA:BB:CC:00:00:01", "HomeRouter", "ap", "TP-Link", "ch6 2437 MHz", -58, -33.8688, 151.2093, 1000.0, 2000.0, 5),
-        MapItem(Layer.BLE, "00:25:DF:11:22:33", "Axon Body 4", "police", "Axon", "service 0xFC81", -64, -33.8690, 151.2095, 1900.0, 2000.0, 3, group = "Police gear"),
+        MapItem(Layer.WIFI, "AA:BB:CC:80:7a:80", "HomeRouter", "ap", "TP-Link", "ch6 2437 MHz", -58, -33.8688, 151.2093, 1000.0, 2000.0, 5),
+        MapItem(Layer.BLE, "00:25:DF:83:48:03", "Axon Body 4", "police", "Axon", "service 0xFC81", -64, -33.8690, 151.2095, 1900.0, 2000.0, 3, group = "Police gear"),
         MapItem(Layer.CELL, "4G LTE|50501|100|200", "Telstra 4G", "4G LTE", "Telstra", "TAC 100", -82, -33.8685, 151.2090, 1000.0, 1500.0, 4),
     )
 
     private val events = listOf(
-        MapEvent(1950.0, "police_ble", "LOUD", "Police equipment nearby", 2440.0, -64.0, -33.8690, 151.2095, "Axon Body 4", "Police gear", "very likely", "00:25:DF:11:22:33"),
+        MapEvent(1950.0, "police_ble", "LOUD", "Police equipment nearby", 2440.0, -64.0, -33.8690, 151.2095, "Axon Body 4", "Police gear", "very likely", "00:25:DF:83:48:03"),
     )
 
     private val tracks = listOf(

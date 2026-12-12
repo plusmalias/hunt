@@ -17,8 +17,14 @@ import kotlin.math.hypot
  *     2 consecutive polls on a brand-new strong cell while stationary (NOTIFY; LOUD if paired with TA collapse/TAC jump).
  *  5. LTE Timing Advance vs RSRP physics contradiction: stationary sudden TA collapse from >= 625 m (TA >= 8) to
  *     < 160 m (TA <= 2) on a new strong cell, OR impossible high TA (>= 1.95 km) with screaming RSRP (>= -58 dBm).
- *  6. Stationary rapid TAC thrashing (>= 3 distinct valid TACs within 120 s while still -> LOUD) & PCI collision.
- *  7. Stationary single TAC/LAC change or sudden strong (+15 dB to >= -75 dBm) jump to a new cell ID (NOTIFY).
+ *  6. Stationary rapid TAC thrashing (>= 3 distinct valid TACs within 120 s while still -> LOUD).
+ *  7. PCI reuse by a *different eNodeB* on the same EARFCN+PCI: corroborating factor only, never its own alert —
+ *     PCI (0..503) is heavily reused in real networks and same-site sectors/carriers legitimately share it.
+ *  8. Stationary single TAC/LAC change, or a sudden strong (+15 dB to >= -75 dBm) jump to a different eNodeB (NOTIFY).
+ *
+ * All cross-snapshot heuristics (4-8) compare physical SITES (eNodeB id = ECI >> 8), not raw Cell IDs, so a phone
+ * ping-ponging between the sectors and B7/B28 carriers of its own serving tower never trips them. A snapshot whose
+ * band and EARFCN disagree is marked untrusted upstream and dropped entirely.
  */
 class CellDowngradeWatch(
     private val strongPreviousDbm: Int = -95,
@@ -36,6 +42,9 @@ class CellDowngradeWatch(
         val timingAdvance: Int? = null,     // LTE TA (0..1282, 1 unit ~78.12 m)
         val neighborCount: Int? = null,     // non-serving neighbor cells in same modem snapshot
         val roaming: Boolean = false,
+        val trusted: Boolean = true,        // false when the snapshot's own fields are internally inconsistent
+                                            // (e.g. EARFCN's band disagrees with the modem-reported band) — such a
+                                            // garbled frame must not feed any cross-snapshot heuristic or the baseline.
     )
 
     private var prev: ServingCell? = null
@@ -46,7 +55,9 @@ class CellDowngradeWatch(
     private val recentNeighbors = ArrayDeque<Int>(8)
     private val seenCells = HashSet<String>()
     private val recentTacs = ArrayDeque<Triple<Double, String, Pair<Double, Double>>>(16)
-    private val seenPciEarfcn = HashMap<Pair<Int, Int>, Triple<String, Double, Pair<Double, Double>>>()
+    // (EARFCN,PCI) -> (eNodeB id, time, location) of the last site seen reusing that PCI. Keyed on eNodeB id (not
+    // raw Cell ID) so sectors/carriers of the SAME physical site never look like a collision.
+    private val seenPciEarfcn = HashMap<Pair<Int, Int>, Triple<Long, Double, Pair<Double, Double>>>()
 
     private var zeroNeighborCellId: String? = null
     private var zeroNeighborStreak = 0
@@ -74,6 +85,10 @@ class CellDowngradeWatch(
     @Synchronized
     fun observe(cell: ServingCell, nowS: Double, lat: Double?, lon: Double?): List<Finding> {
         val out = ArrayList<Finding>(3)
+        // A snapshot whose own fields contradict each other (e.g. band vs EARFCN) is unreliable for every heuristic
+        // below and must not become the baseline the next scan is compared against. Drop it entirely. (Only LTE
+        // band/EARFCN mismatches are ever marked untrusted, so this never suppresses a 2G/3G downgrade.)
+        if (!cell.trusted) return out
         val p = prev
         val rNow = rank(cell.rat)
         val rPrev = p?.let { rank(it.rat) } ?: 0
@@ -81,8 +96,12 @@ class CellDowngradeWatch(
         val prevDbmOk = p != null && validDbm(p.dbm)
         val isAuHome = !cell.roaming && cell.mccMnc.startsWith("505")
         val cidValid = validCid(cell.cellId)
-        val prevCidValid = p != null && validCid(p.cellId)
-        val switchedCell = p != null && cidValid && prevCidValid && cell.cellId != p.cellId
+        // eNodeB-level change: a different physical SITE, not just a different sector/carrier of the same mast. The
+        // suspicion heuristics key off this, because a stationary phone legitimately ping-pongs between the sectors
+        // and the B7/B28 carriers of its own serving site (equal eNodeB id = same tower, not a rogue cell).
+        val enbNow = if (rNow == 4) MapAgg.lteENodeBId(cell.cellId) else null
+        val enbPrev = if (p != null && rPrev == 4) MapAgg.lteENodeBId(p.cellId) else null
+        val switchedEnb = enbNow != null && enbPrev != null && enbNow != enbPrev
         val movedM = if (p != null && nowS - prevT <= 60.0 && lat != null && lon != null && prevLat != null && prevLon != null) {
             distM(prevLat!!, prevLon!!, lat, lon)
         } else null
@@ -184,7 +203,7 @@ class CellDowngradeWatch(
         if (rNow == 4 && validTa(cell.timingAdvance)) {
             val taNow = cell.timingAdvance!!
             val distNowM = (taNow * 78.12).toInt()
-            if (isStationary && switchedCell && validTa(p?.timingAdvance) && p!!.timingAdvance!! >= 8 &&
+            if (isStationary && switchedEnb && validTa(p?.timingAdvance) && p!!.timingAdvance!! >= 8 &&
                 taNow <= 2 && dbmOk && cell.dbm >= -80
             ) {
                 taCollapsed = true
@@ -241,7 +260,7 @@ class CellDowngradeWatch(
         // 5. Neighbor-cell starvation (Rayhunter SIB4/SIB5 omission: >=3 neighbors -> 0 neighbors for 2 polls on new strong cell)
         if (cell.neighborCount != null) {
             if (cell.neighborCount == 0 && dbmOk && cell.dbm >= -85 && cidValid) {
-                if (switchedCell && isStationary && cell.cellId !in seenCells && hadRichNeighbors) {
+                if (switchedEnb && isStationary && cell.cellId !in seenCells && hadRichNeighbors) {
                     zeroNeighborCellId = cell.cellId
                     zeroNeighborStreak = 1
                     zeroNeighborHadRichEnv = true
@@ -315,41 +334,31 @@ class CellDowngradeWatch(
             }
         }
 
-        // 7. Stationary PCI collision (same EARFCN + PCI advertising a different valid Cell ID within 120 s & 50 m)
+        // 7. Stationary PCI reuse by a DIFFERENT eNodeB on the same EARFCN+PCI.
+        // PCI is only a 0..503 value that must be unique per EARFCN per sector; operators reuse it across the
+        // network constantly, and the sectors/carriers of one site share it legitimately. So this is NOT raised as
+        // its own alert (doing so produced a flood of false positives from the user's own serving tower). It is only
+        // kept as a *corroborating factor* that can strengthen another finding firing in the same scan.
+        var pciConfusionFactor: String? = null
         if (rNow == 4 && cell.earfcn != null && cell.earfcn > 0 && cell.pci != null && cell.pci in 0..503 &&
-            cidValid && lat != null && lon != null
+            enbNow != null && lat != null && lon != null
         ) {
             val key = cell.earfcn to cell.pci
             val prevPci = seenPciEarfcn[key]
-            if (prevPci != null && prevPci.first != cell.cellId && nowS - prevPci.second <= 120.0 &&
-                distM(prevPci.third.first, prevPci.third.second, lat, lon) <= 50.0 &&
-                canAlert("cell-pci-${cell.earfcn}-${cell.pci}", nowS)
+            if (prevPci != null && prevPci.first != enbNow && nowS - prevPci.second <= 120.0 &&
+                distM(prevPci.third.first, prevPci.third.second, lat, lon) <= 50.0
             ) {
-                out += Finding(
-                    key = "cell-pci-${cell.earfcn}-${cell.pci}",
-                    kind = "cell_downgrade",
-                    title = "Stationary LTE PCI collision (PCI ${cell.pci})",
-                    detail = "Two different Cell IDs (${prevPci.first} and ${cell.cellId}) appeared on identical EARFCN ${cell.earfcn} / PCI ${cell.pci} within ${(nowS - prevPci.second).toInt()} s while stationary. Can indicate a rogue eNodeB cloning a local sector's PCI.",
-                    tier = Tier.NOTIFY,
-                    confidence = 0.68,
-                    freqMHz = 1800.0,
-                    strengthDb = if (dbmOk) cell.dbm.toDouble() else -80.0,
-                    t = nowS, lat = lat, lon = lon,
-                    fingerprintId = "cell:pci:${cell.earfcn}:${cell.pci}",
-                    protocol = "LTE PCI collision",
-                    deviceId = "${cell.mccMnc}/${cell.tacLac}/${cell.cellId}",
-                    threatFactors = mutableListOf(
-                        "+Distinct Cell IDs (${prevPci.first} vs ${cell.cellId}) on same EARFCN ${cell.earfcn} & PCI ${cell.pci} while stationary",
-                    ),
-                )
+                pciConfusionFactor =
+                    "+Same EARFCN ${cell.earfcn} / PCI ${cell.pci} advertised by two different eNodeBs " +
+                    "(${prevPci.first} and $enbNow) within ${(nowS - prevPci.second).toInt()} s while stationary"
             }
-            seenPciEarfcn[key] = Triple(cell.cellId, nowS, lat to lon)
+            seenPciEarfcn[key] = Triple(enbNow, nowS, lat to lon)
             if (seenPciEarfcn.size > 64) seenPciEarfcn.entries.removeAll { nowS - it.value.second > 300.0 }
         }
 
         // 8. Stationary single TAC/LAC change or strong sudden cell jump (valid dBm & TAC only; avoids Int.MAX_VALUE overflow)
         if (p != null && isStationary && !tacThrashFired && !taCollapsed) {
-            val strongJump = switchedCell && dbmOk && prevDbmOk && cell.dbm >= -75 && (cell.dbm - p.dbm) >= 15
+            val strongJump = switchedEnb && dbmOk && prevDbmOk && cell.dbm >= -75 && (cell.dbm - p.dbm) >= 15
             if ((tacChanged || strongJump) && canAlert("cell-jump-${cell.tacLac}-${cell.cellId}", nowS)) {
                 val why = if (tacChanged) "TAC/LAC changed ${p.tacLac} → ${cell.tacLac}" else "jumped +${cell.dbm - p.dbm} dB to ${cell.dbm} dBm (CID ${cell.cellId})"
                 out += Finding(
@@ -371,6 +380,13 @@ class CellDowngradeWatch(
                     ),
                 )
             }
+        }
+
+        // PCI reuse by a second eNodeB only matters when another heuristic already flagged this scan — then it is
+        // genuine extra evidence that the strong "new" cell may be impersonating a local sector's PCI.
+        val pciFactor = pciConfusionFactor
+        if (pciFactor != null && out.isNotEmpty()) {
+            out.forEach { it.threatFactors.add(pciFactor) }
         }
 
         if (cidValid) {

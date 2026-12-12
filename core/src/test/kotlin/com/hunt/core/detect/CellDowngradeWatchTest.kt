@@ -63,4 +63,75 @@ class CellDowngradeWatchTest {
         val moving = w.observe(c2, 320.0, -33.8735, 151.2093)
         assertTrue(moving.isEmpty())
     }
+
+    // ---- LTE PCI reuse / eNodeB-aware regression tests (the real false-positive the user reported) ----
+
+    /**
+     * Real captured values. CIDs 23390010 and 23390002 both decode to eNodeB 91367 (ECI >> 8): they are two
+     * sectors/carriers of ONE physical Optus tower, sharing EARFCN 9260 (B28) / PCI 146. This used to spam a
+     * "Stationary LTE PCI collision" alert. It must now produce nothing.
+     */
+    @Test
+    fun samePhysicalSiteSharingPciAndEarfcnDoesNotAlert() {
+        val w = CellDowngradeWatch()
+        val lat = -27.47; val lon = 153.02
+        val a = CellDowngradeWatch.ServingCell("4G LTE", "50502", "23390010", "1000", -85, pci = 146, earfcn = 9260)
+        val b = CellDowngradeWatch.ServingCell("4G LTE", "50502", "23390002", "1000", -85, pci = 146, earfcn = 9260)
+        assertTrue(w.observe(a, 100.0, lat, lon).isEmpty())
+        // Same eNodeB (91367), same TAC, no signal jump, stationary -> absolutely no finding.
+        assertTrue(w.observe(b, 100.5, lat, lon).isEmpty())
+        assertTrue(w.observe(a, 101.0, lat, lon).isEmpty())
+    }
+
+    /** Two DIFFERENT eNodeBs sharing a PCI+EARFCN, but nothing else wrong, must NOT raise a standalone alert. */
+    @Test
+    fun differentEnodeBsSharingPciAloneIsNotAStandaloneAlert() {
+        val w = CellDowngradeWatch()
+        val lat = -27.47; val lon = 153.02
+        val a = CellDowngradeWatch.ServingCell("4G LTE", "50502", "25601", "1000", -85, pci = 146, earfcn = 9260)   // eNB 100
+        val b = CellDowngradeWatch.ServingCell("4G LTE", "50502", "51201", "1000", -85, pci = 146, earfcn = 9260)   // eNB 200
+        assertTrue(w.observe(a, 100.0, lat, lon).isEmpty())
+        assertTrue(w.observe(b, 110.0, lat, lon).isEmpty())
+    }
+
+    /** PCI reuse by a different eNodeB only surfaces as a corroborating factor on another finding (here a stationary TAC change). */
+    @Test
+    fun pciReuseByDifferentEnodeBCorroboratesAConcurrentFinding() {
+        val w = CellDowngradeWatch()
+        val lat = -27.47; val lon = 153.02
+        val a = CellDowngradeWatch.ServingCell("4G LTE", "50502", "25601", "1000", -85, pci = 146, earfcn = 9260)   // eNB 100
+        val b = CellDowngradeWatch.ServingCell("4G LTE", "50502", "51201", "2000", -85, pci = 146, earfcn = 9260)   // eNB 200, TAC changed
+        w.observe(a, 100.0, lat, lon)
+        val out = w.observe(b, 110.0, lat, lon)
+        assertEquals(1, out.size)
+        assertEquals(Tier.NOTIFY, out[0].tier)
+        assertTrue(out[0].threatFactors.any { it.contains("two different eNodeBs") })
+    }
+
+    /** An internally inconsistent (untrusted) snapshot is dropped and never becomes the baseline. */
+    @Test
+    fun untrustedSnapshotIsDroppedAndDoesNotPolluteBaseline() {
+        val w = CellDowngradeWatch()
+        val lat = -27.47; val lon = 153.02
+        val a = CellDowngradeWatch.ServingCell("4G LTE", "50502", "25601", "1000", -88, pci = 10, earfcn = 9260)   // eNB 100
+        val garbled = CellDowngradeWatch.ServingCell("4G LTE", "50502", "99999999", "9999", -60, pci = 1, earfcn = 3100, trusted = false)
+        val b = CellDowngradeWatch.ServingCell("4G LTE", "50502", "25601", "2000", -86, pci = 10, earfcn = 9260)   // same eNB 100, TAC changed
+        w.observe(a, 100.0, lat, lon)
+        assertTrue(w.observe(garbled, 110.0, lat, lon).isEmpty())
+        // prev is still 'a' (garbled was not stored), so the stationary TAC change a->b still fires normally.
+        val out = w.observe(b, 120.0, lat, lon)
+        assertEquals(1, out.size)
+        assertEquals(Tier.NOTIFY, out[0].tier)
+    }
+
+    /** A strong signal jump between two carriers of the SAME eNodeB (e.g. B7 -> B28) is ordinary, not a cell jump. */
+    @Test
+    fun strongSignalJumpWithinSameEnodeBDoesNotAlert() {
+        val w = CellDowngradeWatch()
+        val lat = -27.47; val lon = 153.02
+        val b7 = CellDowngradeWatch.ServingCell("4G LTE", "50502", "23390002", "1000", -95, pci = 146, earfcn = 3100)   // eNB 91367, B7
+        val b28 = CellDowngradeWatch.ServingCell("4G LTE", "50502", "23390010", "1000", -72, pci = 200, earfcn = 9260)  // eNB 91367, B28, +23 dB
+        w.observe(b7, 100.0, lat, lon)
+        assertTrue(w.observe(b28, 110.0, lat, lon).isEmpty())
+    }
 }

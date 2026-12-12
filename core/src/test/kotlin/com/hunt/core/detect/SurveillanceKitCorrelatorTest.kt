@@ -45,8 +45,8 @@ class SurveillanceKitCorrelatorTest {
     @Test
     fun huntEngineFusesIngestedFindingsIntoSurveillanceKit() {
         val engine = HuntEngine()
-        engine.onPhoneRadios(100.0, listOf(RadioSighting("00:25:DF:01:02:03", "ble", "Axon Body 3", "police", -65)))
-        engine.onPhoneRadios(105.0, listOf(RadioSighting("AA:BB:CC:01:02:03", "ble", "Flock ALPR", "alpr", -70)))
+        engine.onPhoneRadios(100.0, listOf(RadioSighting("00:25:DF:5a:cb:e8", "ble", "Axon Body 3", "police", -65)))
+        engine.onPhoneRadios(105.0, listOf(RadioSighting("AA:BB:CC:5a:cb:e8", "ble", "Flock ALPR", "alpr", -70)))
         val active = engine.snapshot(106.0).active
         val kit = active.firstOrNull { it.kind == "surveillance_kit" }
         assertTrue("Expected surveillance_kit finding from police_ble + alpr_camera", kit != null)
@@ -70,13 +70,13 @@ class SurveillanceKitCorrelatorTest {
     fun huntEngineEscalatesCloseRangePublicSafetyRadioToLoud() {
         val engine = HuntEngine()
         // Mid-range public_safety (-70 dBm) stays NOTIFY so routine nearby utility/radio traffic does not cry wolf
-        engine.onPhoneRadios(100.0, listOf(RadioSighting("AA:11:22:33:44:01", "ble", "Tait P25 radio", "public_safety", -70)))
+        engine.onPhoneRadios(100.0, listOf(RadioSighting("AA:11:22:c0:33:99", "ble", "Tait P25 radio", "public_safety", -70)))
         val mid = engine.snapshot(101.0).active.first { it.kind == "safety_ble" }
         assertEquals(Tier.NOTIFY, mid.tier)
 
         // Very close range (-58 dBm, ~1-2 m) escalates to LOUD
-        engine.onPhoneRadios(105.0, listOf(RadioSighting("AA:11:22:33:44:02", "ble", "Motorola V700 bodycam", "public_safety", -58)))
-        val close = engine.snapshot(106.0).active.first { it.key == "ble-safety-AA:11:22:33:44:02" }
+        engine.onPhoneRadios(105.0, listOf(RadioSighting("AA:11:22:35:16:de", "ble", "Motorola V700 bodycam", "public_safety", -58)))
+        val close = engine.snapshot(106.0).active.first { it.key == "ble-safety-AA:11:22:35:16:de" }
         assertEquals(Tier.LOUD, close.tier)
         // Two distinct agency emitters active together also fire multi-unit convergence kit
         assertTrue(engine.snapshot(106.0).active.any { it.key == "kit-police-multi" && it.tier == Tier.LOUD })

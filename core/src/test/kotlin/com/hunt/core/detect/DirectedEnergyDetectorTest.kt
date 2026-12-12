@@ -158,7 +158,7 @@ class DirectedEnergyDetectorTest {
         engine.onPhoneRadios(
             now = 10.0,
             seen = listOf(
-                RadioSighting("fc:5b:24:11:22:33", "wifi", "Weibel Doppler tracking radar (C-UAS / DEW)", "public_safety", -60, "Matched OUI"),
+                RadioSighting("fc:5b:24:83:48:03", "wifi", "Weibel Doppler tracking radar (C-UAS / DEW)", "public_safety", -60, "Matched OUI"),
             ),
         )
 
@@ -180,13 +180,13 @@ class DirectedEnergyDetectorTest {
         assertTrue("Expected >= 2130 fingerprints, got ${db.size}", db.size >= 2130)
         assertTrue("Expected >= 1140 brands, got ${BrandDb.size}", BrandDb.size >= 1140)
 
-        assertEquals("military", db.best(db.matchWifi("FC:5B:24:11:22:33", "x"))!!.fp.category) // Weibel Doppler tracking radar
-        assertEquals(FingerprintDb.Grade.ALERT, db.best(db.matchWifi("FC:5B:24:11:22:33", "x"))!!.fp.grade)
-        assertEquals("military", db.best(db.matchWifi("00:0D:D2:11:22:33", "x"))!!.fp.category) // Simrad Optronics fire-control/laser
-        assertEquals("military", db.best(db.matchWifi("00:1F:2D:11:22:33", "x"))!!.fp.category) // Electro-Optical Imaging target tracker
-        assertEquals("military", db.best(db.matchWifi("80:C4:5D:11:22:33", "x"))!!.fp.category) // IPG Laser high-power fiber laser
-        assertEquals("military", db.best(db.matchWifi("74:57:98:11:22:33", "x"))!!.fp.category) // TRUMPF high-power laser
-        assertEquals("military", db.best(db.matchWifi("00:1E:AF:11:22:33", "x"))!!.fp.category) // Ophir IR optics / laser beam sensor
+        assertEquals("military", db.best(db.matchWifi("FC:5B:24:83:48:03", "x"))!!.fp.category) // Weibel Doppler tracking radar
+        assertEquals(FingerprintDb.Grade.ALERT, db.best(db.matchWifi("FC:5B:24:83:48:03", "x"))!!.fp.grade)
+        assertEquals("military", db.best(db.matchWifi("00:0D:D2:83:48:03", "x"))!!.fp.category) // Simrad Optronics fire-control/laser
+        assertEquals("military", db.best(db.matchWifi("00:1F:2D:83:48:03", "x"))!!.fp.category) // Electro-Optical Imaging target tracker
+        assertEquals("military", db.best(db.matchWifi("80:C4:5D:83:48:03", "x"))!!.fp.category) // IPG Laser high-power fiber laser
+        assertEquals("military", db.best(db.matchWifi("74:57:98:83:48:03", "x"))!!.fp.category) // TRUMPF high-power laser
+        assertEquals("military", db.best(db.matchWifi("00:1E:AF:83:48:03", "x"))!!.fp.category) // Ophir IR optics / laser beam sensor
         assertEquals("military", db.best(db.matchBle(null, false, emptyList(), emptyList(), "DroneShield-RFPatrol"))!!.fp.category)
         assertEquals("military", db.best(db.matchBle(null, false, emptyList(), emptyList(), "LRAD-100X"))!!.fp.category)
         assertEquals(DeviceKind.EMERGENCY, BrandDb.match(name = "Epirus Leonidas")!!.kind)

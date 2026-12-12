@@ -8,7 +8,7 @@ import org.junit.Test
 
 /** Cross-sensor corroboration: phone-radio identity + HackRF spectrum finding of the same kind. */
 class FusionTest {
-    private fun tait(rssi: Int = -70) = RadioSighting("AA:BB:CC:00:00:01", "ble", "Tait two-way radio", "public_safety", rssi)
+    private fun tait(rssi: Int = -70) = RadioSighting("AA:BB:CC:80:7a:80", "ble", "Tait two-way radio", "public_safety", rssi)
 
     @Test fun phoneSafetyRadioAloneIsNotCorroborated() {
         val e = HuntEngine()
@@ -21,7 +21,7 @@ class FusionTest {
     @Test fun droneWifiNoticeIsNotRaisedByUnrelatedPhoneSightings() {
         val e = HuntEngine()
         e.onPhoneRadios(100.0, listOf(tait()))
-        e.onPhoneRadios(101.0, listOf(RadioSighting("60:60:1F:00:00:01", "wifi", "DJI drone", "drone_wifi", -85)))
+        e.onPhoneRadios(101.0, listOf(RadioSighting("60:60:1F:80:7a:80", "wifi", "DJI drone", "drone_wifi", -85)))
         val f = e.snapshot(101.0).active.first { it.kind == "drone_wifi" }
         assertEquals(Tier.QUIET, f.tier)       // weak + no HackRF drone link: stays quiet
         assertFalse(f.threatFactors.any { it.startsWith("+Corroborated") })

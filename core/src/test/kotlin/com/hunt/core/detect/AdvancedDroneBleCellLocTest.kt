@@ -279,15 +279,15 @@ class AdvancedDroneBleCellLocTest {
     @Test
     fun classifiesBleAddressPrivacyTypesCalibratedDistanceAndStructuralFingerprint() {
         // Address types per Bluetooth Core Spec Vol 6 Part B §1.3.2
-        assertTrue(AdvDecoder.classifyAddress("00:25:DF:11:22:33", txAddRandom = false).contains("Public"))
-        assertTrue(AdvDecoder.classifyAddress("D4:11:22:33:44:55", txAddRandom = true).contains("Static Random"))
-        assertTrue(AdvDecoder.classifyAddress("5A:11:22:33:44:55", txAddRandom = true).contains("RPA"))
-        assertTrue(AdvDecoder.classifyAddress("1A:11:22:33:44:55", txAddRandom = true).contains("NRPA"))
+        assertTrue(AdvDecoder.classifyAddress("00:25:DF:83:48:03", txAddRandom = false).contains("Public"))
+        assertTrue(AdvDecoder.classifyAddress("D4:11:22:1a:6e:49", txAddRandom = true).contains("Static Random"))
+        assertTrue(AdvDecoder.classifyAddress("5A:11:22:1a:6e:49", txAddRandom = true).contains("RPA"))
+        assertTrue(AdvDecoder.classifyAddress("1A:11:22:1a:6e:49", txAddRandom = true).contains("NRPA"))
 
         // Calibrated TX power extraction from iBeacon (tx1m = -59 dBm = 0xC5) and AD 0x0A (+4 dBm -> -37 dBm at 1 m)
         val ibeaconAdv = AdvParser.fromRawAdvBytes(
             AdvParser.hex("0201061AFF4C00021574278BDAB64445208F0C720EAF05993500010002C5"),
-            "5A:11:22:33:44:55", -83, 0L,
+            "5A:11:22:1a:6e:49", -83, 0L,
         )
         assertEquals(-59, AdvDecoder.calibratedTxPower1m(ibeaconAdv))
         val distM = AdvDecoder.estimateDistanceM(rssi = -83, txPower1m = -59, pathLossN = 2.4)
@@ -295,8 +295,8 @@ class AdvancedDroneBleCellLocTest {
 
         // Structural RPA fingerprint stays identical across rotating MAC addresses for the same device class
         val rawApple = AdvParser.hex("02011A020A0C0CFF4C0010073E1F0A1BCC2D45")
-        val fpA = AdvDecoder.structuralFingerprint(AdvParser.fromRawAdvBytes(rawApple, "4A:11:22:33:44:01", -60, 0L))
-        val fpB = AdvDecoder.structuralFingerprint(AdvParser.fromRawAdvBytes(rawApple, "6E:99:88:77:66:FF", -72, 1000L))
+        val fpA = AdvDecoder.structuralFingerprint(AdvParser.fromRawAdvBytes(rawApple, "4A:11:22:c0:33:99", -60, 0L))
+        val fpB = AdvDecoder.structuralFingerprint(AdvParser.fromRawAdvBytes(rawApple, "6E:99:88:2D:09:FF", -72, 1000L))
         assertEquals("Rotating RPA with identical AD structure must yield identical structural fingerprint", fpA.id, fpB.id)
         assertTrue(fpA.summary.contains("004C"))
     }
@@ -305,7 +305,7 @@ class AdvancedDroneBleCellLocTest {
     fun decodesRichAppleTetheringNearbyFlagsAirPodsBatteryTpmsGoveeAndGattBattery() {
         // 1. Apple Continuity 0x0E Tethering Source: version/flags, battery=84% (0x54), cellType=7 (5G), signal=3 bars
         val tetherRaw = AdvParser.hex("02011A0BFF4C000E06010054000703")
-        val tetherAdv = AdvParser.fromRawAdvBytes(tetherRaw, "5A:01:02:03:04:05", -65, 0L)
+        val tetherAdv = AdvParser.fromRawAdvBytes(tetherRaw, "5A:01:02:9c:a7:63", -65, 0L)
         val tetherFp = BleFingerprinter.fingerprint(tetherAdv, null)
         assertTrue(tetherFp.evidence, tetherFp.evidence.contains("84%") && tetherFp.evidence.contains("5G") && tetherFp.evidence.contains("3/4"))
         val tetherLines = AdvDecoder.describe(tetherRaw, rssi = -65)
@@ -330,7 +330,7 @@ class AdvancedDroneBleCellLocTest {
         // 5. Govee H5075 hygrometer (0xEC88): encoded temp=24.5°C, hum=61.2%, bat=88%
         // Govee H5075 encoding: 3-byte big-endian int = temp_tenths*1000 + hum_tenths -> 245 * 1000 + 612 = 245612 = 0x03BF6C
         val goveeRaw = AdvParser.hex("02010609FF88EC0003BF6C5800")
-        val goveeFp = BleFingerprinter.fingerprint(AdvParser.fromRawAdvBytes(goveeRaw, "A4:C1:38:11:22:33", -60, 0L), "GVH5075_1234")
+        val goveeFp = BleFingerprinter.fingerprint(AdvParser.fromRawAdvBytes(goveeRaw, "A4:C1:38:83:48:03", -60, 0L), "GVH5075_1234")
         assertEquals(DeviceKind.SMART_HOME, goveeFp.kind)
         assertTrue(goveeFp.model.orEmpty() + " " + goveeFp.evidence, goveeFp.model.orEmpty().contains("24.5°C") && goveeFp.model.orEmpty().contains("61.2%") && goveeFp.model.orEmpty().contains("88%"))
 
@@ -347,13 +347,13 @@ class AdvancedDroneBleCellLocTest {
             this[2] = 0x00; this[3] = 0x01 // company 0x0100
             System.arraycopy(tpmsBody, 0, this, 4, 16)
         }
-        val tpmsFp = BleFingerprinter.fingerprint(AdvParser.fromRawAdvBytes(tpmsAd, "80:EA:CA:10:20:30", -70, 0L), "TPMS1_102030")
+        val tpmsFp = BleFingerprinter.fingerprint(AdvParser.fromRawAdvBytes(tpmsAd, "80:EA:CA:9b:1c:05", -70, 0L), "TPMS1_102030")
         assertEquals(DeviceKind.VEHICLE, tpmsFp.kind)
         assertTrue(tpmsFp.model.orEmpty(), tpmsFp.model.orEmpty().contains("34.8 PSI") && tpmsFp.model.orEmpty().contains("31.5°C") && tpmsFp.model.orEmpty().contains("92%"))
 
         // 7. AltBeacon decoded with ID & calibrated 1 m RSSI
         val altRaw = AdvParser.hex("0201061BFF1801BEAC11223344556677889900AABBCCDDEEFF00112233C400")
-        val altAdv = AdvParser.fromRawAdvBytes(altRaw, "C1:11:22:33:44:55", -72, 0L)
+        val altAdv = AdvParser.fromRawAdvBytes(altRaw, "C1:11:22:1a:6e:49", -72, 0L)
         assertEquals(-60, AdvDecoder.calibratedTxPower1m(altAdv)) // 0xC4 = -60 dBm
         val altLines = AdvDecoder.describe(altRaw, rssi = -72)
         assertTrue(altLines.joinToString("\n"), altLines.any { it.text.contains("AltBeacon") && it.text.contains("-60 dBm") })
@@ -403,7 +403,7 @@ class AdvancedDroneBleCellLocTest {
             val d = hypot(x - trueX, y - trueY).coerceAtLeast(1.0)
             val rssi = (trueP0 - 10.0 * trueN * log10(d)).toInt()
             item = MapAgg.merge(
-                item, Layer.BLE, "AA:11:22:33:44:55", "Calibrated Beacon", "other", null, "",
+                item, Layer.BLE, "AA:11:22:1a:6e:49", "Calibrated Beacon", "other", null, "",
                 rssi, y / mPerDeg, x / mPerDeg, 100.0 + idx * 4.0, adv = "c:004C tx:-72", accM = 5.0,
             )
         }

@@ -29,12 +29,14 @@ android {
         create("full") {
             dimension = "edition"
             buildConfigField("boolean", "HAS_ESP", "true")
+            buildConfigField("boolean", "HAS_FLIPPER", "true")
             manifestPlaceholders["appLabel"] = "Hunt"
         }
         create("lite") {
             dimension = "edition"
             applicationIdSuffix = ".lite"
             buildConfigField("boolean", "HAS_ESP", "false")
+            buildConfigField("boolean", "HAS_FLIPPER", "false")
             manifestPlaceholders["appLabel"] = "Hunt NoESP"
         }
     }

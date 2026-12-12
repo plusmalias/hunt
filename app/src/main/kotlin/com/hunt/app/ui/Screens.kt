@@ -23,11 +23,18 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Checkbox
+import androidx.compose.material3.CheckboxDefaults
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import com.hunt.core.detect.SignatureFromAdvert
 import androidx.compose.runtime.Composable
 import kotlinx.coroutines.launch
 import androidx.compose.ui.graphics.asImageBitmap
@@ -40,6 +47,7 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
@@ -48,6 +56,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -843,6 +852,14 @@ fun SettingsScreen(hub: HubState) {
         item {
             WalkDiffCard()
         }
+        // 4b2. Bluetooth Classic (BR/EDR) inquiry — catches SPP-only gear BLE can't see.
+        item {
+            BluetoothClassicCard(hub)
+        }
+        // 4b3. Known fixed cameras imported from OSM / a dataset, overlaid on the map.
+        item {
+            KnownCamerasCard()
+        }
         // 4c. RSI-1 Signatures (import/export interoperable signature packs).
         item {
             RsiSignaturesCard()
@@ -1025,4 +1042,249 @@ private fun RsiSignaturesCard() {
             )
         }
     }
+
+    var confirmClearLog by remember { mutableStateOf(false) }
+    var logStatus by remember { mutableStateOf("") }
+    Card {
+        SectionTitle("BLE raw capture log")
+        Text(
+            "Records every distinct Bluetooth advert heard (phone + HackRF) with its raw payload, surviving the live list. " +
+                "To pin down real gear: tap Clear, walk past the device, then Export and share the file — the exact company IDs, " +
+                "service UUIDs and payload bytes let a precise signature be written from data instead of guessed.",
+            color = C.muted, fontSize = 11.sp, modifier = Modifier.padding(top = 4.dp),
+        )
+        FlowRow(Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            PillButton("Export BLE raw log", C.cyan) {
+                logStatus = "Exporting…"
+                sc.launch(kotlinx.coroutines.Dispatchers.IO) {
+                    logStatus = runCatching {
+                        val tsv = Hub.bleRawLog.exportTsv()
+                        val rows = Hub.bleRawLog.size
+                        if (rows == 0) error("log is empty — scan something first")
+                        val stamp = SimpleDateFormat("yyyyMMdd-HHmmss", Locale.US).format(Date())
+                        "Saved Downloads/" + com.hunt.app.Sessions.exportTextToDownloads(ctx, "Hunt-BLE-raw-$stamp.tsv", "text/tab-separated-values", tsv) + " ($rows adverts)"
+                    }.getOrElse { "Export failed: ${it.message}" }
+                }
+            }
+            PillButton(if (confirmClearLog) "Tap again to clear" else "Clear log", if (confirmClearLog) C.red else C.muted) {
+                if (confirmClearLog) {
+                    Hub.bleRawLog.clear()
+                    confirmClearLog = false
+                    logStatus = "Log cleared — ready for a fresh capture"
+                } else confirmClearLog = true
+            }
+        }
+        if (logStatus.isNotEmpty()) {
+            Text(
+                logStatus,
+                color = if (logStatus.startsWith("Saved")) C.green else if (logStatus.endsWith("…")) C.cyan else if (logStatus.startsWith("Log cleared")) C.muted else C.amber,
+                fontSize = 11.sp, fontFamily = Mono, modifier = Modifier.padding(top = 6.dp),
+            )
+        }
+        MakeSignatureSection(ctx)
+    }
+}
+
+/** Import known fixed-camera locations (OSM / GeoJSON / CSV) to overlay on the map. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun KnownCamerasCard() {
+    val ctx = androidx.compose.ui.platform.LocalContext.current
+    val sc = androidx.compose.runtime.rememberCoroutineScope()
+    val pois by com.hunt.app.CameraPoiStore.pois.collectAsState()
+    var status by remember { mutableStateOf("") }
+    var confirmClear by remember { mutableStateOf(false) }
+    val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri == null) return@rememberLauncherForActivityResult
+        status = "Importing…"
+        sc.launch(kotlinx.coroutines.Dispatchers.IO) {
+            status = runCatching {
+                val text = ctx.contentResolver.openInputStream(uri)?.bufferedReader()?.use { it.readText() } ?: error("could not read file")
+                val (added, total) = com.hunt.app.CameraPoiStore.import(ctx, text)
+                "Imported +$added cameras ($total on map)"
+            }.getOrElse { "Import failed: ${it.message}" }
+        }
+    }
+    Card {
+        SectionTitle("Known cameras overlay")
+        Text("Import fixed camera locations (speed / ANPR / CCTV) to see them on the map even with no live hit. " +
+            "Accepts OSM Overpass JSON, a GeoJSON FeatureCollection, or CSV (lat,lon,label). Offline — nothing is fetched.",
+            color = C.muted, fontSize = 11.sp, modifier = Modifier.padding(top = 4.dp))
+        Text("${pois.size} cameras loaded", color = if (pois.isEmpty()) C.muted else C.cyan, fontSize = 12.sp, fontFamily = Mono, modifier = Modifier.padding(top = 6.dp))
+        FlowRow(Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            PillButton("Import camera file", C.cyan) {
+                runCatching { picker.launch(arrayOf("application/json", "application/geo+json", "text/csv", "text/comma-separated-values", "text/plain", "*/*")) }
+            }
+            if (pois.isNotEmpty()) PillButton(if (confirmClear) "Tap again to clear" else "Clear cameras", if (confirmClear) C.red else C.muted) {
+                if (confirmClear) { com.hunt.app.CameraPoiStore.clear(ctx); confirmClear = false; status = "Cleared" } else confirmClear = true
+            }
+        }
+        if (status.isNotEmpty()) Text(status, color = if (status.startsWith("Imported")) C.green else if (status.endsWith("…")) C.cyan else C.amber,
+            fontSize = 11.sp, fontFamily = Mono, modifier = Modifier.padding(top = 6.dp))
+    }
+}
+
+/** Opt-in Bluetooth Classic (BR/EDR) inquiry scan + the devices it finds (breathalysers, printers, older radios). */
+@Composable
+private fun BluetoothClassicCard(hub: HubState) {
+    val devices by com.hunt.app.ClassicScanner.devices.collectAsState()
+    Card {
+        SectionTitle("Bluetooth Classic (BR/EDR)")
+        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 4.dp)) {
+            Column(Modifier.weight(1f)) {
+                Text("Classic inquiry scan", color = C.text, fontSize = 13.sp)
+                Text("Finds older Classic/SPP gear that BLE can't see — breathalysers, label printers, handheld radios. " +
+                    "Off by default: an inquiry blocks the radio ~12 s per sweep, so it slows BLE scanning while on.",
+                    color = C.muted, fontSize = 11.sp)
+            }
+            Switch(hub.classicScan, { Hub.setClassicScan(it) }, colors = SwitchDefaults.colors(checkedTrackColor = C.cyan))
+        }
+        if (hub.classicScan) {
+            if (devices.isEmpty()) {
+                Text("Scanning… no Classic devices in range yet.", color = C.muted, fontSize = 11.sp, fontFamily = Mono, modifier = Modifier.padding(top = 6.dp))
+            } else {
+                Text("${devices.size} nearby", color = C.cyan, fontSize = 11.sp, fontFamily = Mono, modifier = Modifier.padding(top = 6.dp))
+                for (d in devices.take(40)) {
+                    Row(Modifier.fillMaxWidth().padding(vertical = 3.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Column(Modifier.weight(1f)) {
+                            Text(d.label, color = if (d.kind == "notice") C.amber else C.text, fontSize = 12.sp, maxLines = 1)
+                            Text("${d.mac} · ${d.cls} · ${d.rssi}dBm", color = C.muted, fontSize = 10.sp, fontFamily = Mono, maxLines = 1)
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+/** Promote a captured advert's robust evidence (company ID / service UUID) into a live custom rule. */
+@Composable
+private fun MakeSignatureSection(ctx: android.content.Context) {
+    var expanded by remember { mutableStateOf(false) }
+    var refresh by remember { mutableStateOf(0) }
+    var status by remember { mutableStateOf("") }
+    var dialogFor by remember { mutableStateOf<Pair<com.hunt.app.BleRawLog.Rec, List<SignatureFromAdvert.Candidate>>?>(null) }
+    val adverts = remember(expanded, refresh) {
+        if (!expanded) emptyList()
+        else Hub.bleRawLog.snapshot()
+            .mapNotNull { r -> SignatureFromAdvert.candidates(r.adv).takeIf { it.isNotEmpty() }?.let { r to it } }
+            .take(30)
+    }
+
+    Spacer(Modifier.height(10.dp))
+    Text(
+        (if (expanded) "▾ " else "▸ ") + "Make a signature from a capture",
+        color = C.cyan, fontSize = 12.sp, fontFamily = Mono,
+        modifier = Modifier.fillMaxWidth().clickable { expanded = !expanded }.padding(vertical = 2.dp),
+    )
+    if (expanded) {
+        Text(
+            "Only adverts carrying robust evidence (company ID / service UUID) are listed — name-only gear can't be alerted on. Promote one to a live rule.",
+            color = C.muted, fontSize = 10.sp, modifier = Modifier.padding(top = 2.dp, bottom = 4.dp),
+        )
+        if (adverts.isEmpty()) {
+            Text("No captured advert carries a robust signature yet. Clear the log, walk past the gear, then look here.",
+                color = C.muted, fontSize = 11.sp, fontFamily = Mono)
+        }
+        for ((r, cands) in adverts) {
+            Row(
+                Modifier.fillMaxWidth().clickable { dialogFor = r to cands }.padding(vertical = 4.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Column(Modifier.weight(1f)) {
+                    Text(r.label.ifBlank { r.name ?: r.addr }, color = C.text, fontSize = 12.sp, maxLines = 1)
+                    Text("${r.addr} · ${r.bestRssi}dBm · ${r.adv}", color = C.muted, fontSize = 10.sp, fontFamily = Mono, maxLines = 1)
+                }
+                Text("＋ sig", color = C.green, fontSize = 12.sp, fontFamily = Mono)
+            }
+        }
+        if (status.isNotEmpty()) {
+            Text(status, color = if (status.startsWith("Added")) C.green else C.amber,
+                fontSize = 11.sp, fontFamily = Mono, modifier = Modifier.padding(top = 4.dp))
+        }
+    }
+
+    dialogFor?.let { (rec, cands) ->
+        MakeSignatureDialog(rec, cands, onDismiss = { dialogFor = null }) { chosen, category, label ->
+            val stamp = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date(rec.firstMs))
+            val note = "field capture ${rec.addr} ${rec.bestRssi}dBm $stamp"
+            val rules = chosen.map { SignatureFromAdvert.rule(it, category.trim(), label, note) }
+            status = runCatching {
+                val (added, total) = com.hunt.app.UserSignatures.addRules(ctx, rules)
+                "Added $added rule(s) — $total custom total"
+            }.getOrElse { "Failed: ${it.message}" }
+            dialogFor = null
+            refresh++
+        }
+    }
+}
+
+private val SIG_CATEGORIES = listOf(
+    "police", "public_safety", "surveillance_hub", "alpr_camera", "military",
+    "fire_rescue", "ambulance", "tracker", "hidden_camera", "skimmer", "two_way_radio",
+)
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun MakeSignatureDialog(
+    rec: com.hunt.app.BleRawLog.Rec,
+    candidates: List<SignatureFromAdvert.Candidate>,
+    onDismiss: () -> Unit,
+    onSave: (List<SignatureFromAdvert.Candidate>, String, String) -> Unit,
+) {
+    val checked = remember { mutableStateListOf<Boolean>().apply { repeat(candidates.size) { add(true) } } }
+    var category by remember { mutableStateOf("police") }
+    var label by remember { mutableStateOf(rec.label.ifBlank { rec.name ?: "" }) }
+    AlertDialog(
+        containerColor = C.panel,
+        onDismissRequest = onDismiss,
+        confirmButton = {
+            TextButton(onClick = {
+                val chosen = candidates.filterIndexed { i, _ -> checked.getOrElse(i) { false } }
+                if (chosen.isNotEmpty() && category.isNotBlank()) onSave(chosen, category, label)
+            }) { Text("Save rule", color = C.green) }
+        },
+        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel", color = C.muted) } },
+        title = { Text("New signature", color = C.text, fontSize = 15.sp) },
+        text = {
+            Column {
+                Text("Evidence to match (robust only):", color = C.muted, fontSize = 11.sp)
+                candidates.forEachIndexed { i, c ->
+                    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().clickable { checked[i] = !checked[i] }) {
+                        Checkbox(checked = checked.getOrElse(i) { false }, onCheckedChange = { checked[i] = it },
+                            colors = CheckboxDefaults.colors(checkedColor = C.green, uncheckedColor = C.muted))
+                        Text(c.human, color = C.text, fontSize = 12.sp, fontFamily = Mono)
+                    }
+                }
+                Spacer(Modifier.height(8.dp))
+                Text("Category (what this gear is):", color = C.muted, fontSize = 11.sp)
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    for (cat in SIG_CATEGORIES) {
+                        val on = category == cat
+                        Text(cat, color = if (on) C.bg else C.cyan, fontSize = 11.sp, fontFamily = Mono,
+                            modifier = Modifier.clip(RoundedCornerShape(10.dp))
+                                .background(if (on) C.cyan else C.raised)
+                                .clickable { category = cat }
+                                .padding(horizontal = 8.dp, vertical = 4.dp))
+                    }
+                }
+                Spacer(Modifier.height(8.dp))
+                OutlinedTextField(
+                    value = category, onValueChange = { category = it.trim() },
+                    label = { Text("Category id", color = C.muted, fontSize = 11.sp) }, singleLine = true,
+                    colors = OutlinedTextFieldDefaults.colors(focusedTextColor = C.text, unfocusedTextColor = C.text,
+                        focusedBorderColor = C.cyan, unfocusedBorderColor = C.line),
+                    modifier = Modifier.fillMaxWidth(),
+                )
+                Spacer(Modifier.height(6.dp))
+                OutlinedTextField(
+                    value = label, onValueChange = { label = it },
+                    label = { Text("Label (shown on alert)", color = C.muted, fontSize = 11.sp) }, singleLine = true,
+                    colors = OutlinedTextFieldDefaults.colors(focusedTextColor = C.text, unfocusedTextColor = C.text,
+                        focusedBorderColor = C.cyan, unfocusedBorderColor = C.line),
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
+        },
+    )
 }

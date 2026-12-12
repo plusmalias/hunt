@@ -127,7 +127,7 @@ internal fun bleGroup(kind: String, fpKind: DeviceKind?, specific: Boolean, phon
 data class CellObs(val rat: String, val serving: Boolean, val mccMnc: String, val cellId: String, val tacLac: String,
                    val channel: String, val pciPsc: String, val dbm: Int,
                    val timingAdvance: Int? = null, val earfcnInt: Int? = null, val pciInt: Int? = null,
-                   val bandLabel: String? = null)
+                   val bandLabel: String? = null, val trusted: Boolean = true)
 
 data class SensorState(
     val location: Location? = null,
@@ -178,6 +178,7 @@ class Sensors(private val ctx: Context) : SensorEventListener {
     private var lastFusedMs = 0L
     private var lastGpsMs = 0L
     @Volatile private var lastLocationMs = 0L
+    @Volatile private var lastCellWatchFedMs = 0L
     private var lastStationaryEmitMs = 0L
     private val locFilter = com.hunt.core.map.LocationFilter()
     @Volatile private var gnssUsedSats: Int? = null
@@ -605,13 +606,25 @@ class Sensors(private val ctx: Context) : SensorEventListener {
 
     @SuppressLint("MissingPermission")
     private fun pollCells() {
-        // allCellInfo is a cache that goes stale with the screen off (walks): ask the modem for a fresh list too.
-        if (Build.VERSION.SDK_INT >= 29) runCatching {
-            tm.requestCellInfoUpdate(ctx.mainExecutor, object : TelephonyManager.CellInfoCallback() {
-                override fun onCellInfo(list: MutableList<CellInfo>) { runCatching { applyCells(list) } }
-            })
+        // Two feeds used to both drive the CSS watcher, so every poll ran observe() twice — once on the fresh
+        // modem list, once on the stale allCellInfo cache. When those two lists disagreed on the serving cell
+        // (routine during carrier aggregation / reselection) it manufactured a phantom "cell changed in 0 s"
+        // event, which was the real source of the constant false PCI-collision / cell-jump alerts.
+        //
+        // Now the fresh requestCellInfoUpdate callback is the ONLY feed for the detector; the allCellInfo cache
+        // still refreshes the UI list (feedWatch = false) and only feeds the detector as a fallback if the modem
+        // callback has gone silent for a while (or on API < 29, where the callback does not exist).
+        if (Build.VERSION.SDK_INT >= 29) {
+            runCatching {
+                tm.requestCellInfoUpdate(ctx.mainExecutor, object : TelephonyManager.CellInfoCallback() {
+                    override fun onCellInfo(list: MutableList<CellInfo>) { runCatching { applyCells(list, feedWatch = true) } }
+                })
+            }
+            val stale = System.currentTimeMillis() - lastCellWatchFedMs > 10_000L
+            runCatching { applyCells(tm.allCellInfo ?: emptyList(), feedWatch = stale) }
+        } else {
+            runCatching { applyCells(tm.allCellInfo ?: emptyList(), feedWatch = true) }
         }
-        runCatching { applyCells(tm.allCellInfo ?: emptyList()) }
     }
 
     private fun cleanInt(v: Int): String = if (v == Int.MAX_VALUE || v < 0) "?" else v.toString()
@@ -639,7 +652,7 @@ class Sensors(private val ctx: Context) : SensorEventListener {
     }
 
     @SuppressLint("MissingPermission")
-    private fun applyCells(infos: List<CellInfo>) {
+    private fun applyCells(infos: List<CellInfo>, feedWatch: Boolean = true) {
         run {
             val cells = infos.mapNotNull { ci ->
                 when {
@@ -650,12 +663,21 @@ class Sensors(private val ctx: Context) : SensorEventListener {
                         val ta = ss.timingAdvance.takeIf { it in 0..1282 }
                         val earfcnInt = id.earfcn.takeIf { it in 1..65535 }
                         val pciInt = id.pci.takeIf { it in 0..503 }
+                        // Trust gate: if the modem reports the operating band(s) (API 30+) and none of them matches the
+                        // band the downlink EARFCN belongs to, the snapshot's RF fields are internally contradictory
+                        // (seen in the wild as EARFCN 9260/B28 reported with mBands=[7]). Such a frame must not feed
+                        // the cross-snapshot CSS heuristics or it manufactures phantom "cell jumps" / PCI collisions.
+                        val trusted = if (Build.VERSION.SDK_INT >= 30 && earfcnInt != null) {
+                            val reported = runCatching { id.bands }.getOrNull()
+                            val mapped = com.hunt.core.map.MapAgg.lteBandNumber(earfcnInt)
+                            reported == null || reported.isEmpty() || mapped == null || reported.contains(mapped)
+                        } else true
                         @Suppress("DEPRECATION")
                         val p = plmn({ id.mccString }, { id.mncString }, { id.mcc }, { id.mnc })
                         CellObs("4G LTE", ci.isRegistered, p, cleanInt(id.ci), cleanInt(id.tac),
                             "EARFCN ${cleanInt(id.earfcn)}", "PCI ${cleanInt(id.pci)}", if (dbm == Int.MIN_VALUE) -120 else dbm,
                             timingAdvance = ta, earfcnInt = earfcnInt, pciInt = pciInt,
-                            bandLabel = earfcnInt?.let { com.hunt.core.map.MapAgg.lteBandLabel(it) })
+                            bandLabel = earfcnInt?.let { com.hunt.core.map.MapAgg.lteBandLabel(it) }, trusted = trusted)
                     }
                     Build.VERSION.SDK_INT >= 29 && ci is CellInfoNr -> cellObsNr(ci)
                     ci is CellInfoWcdma -> {
@@ -687,21 +709,26 @@ class Sensors(private val ctx: Context) : SensorEventListener {
                 threeGAu = threeGAu,
                 roaming = roaming,
             )
-            // Feed the serving cell + neighbor count + LTE TA/EARFCN/PCI into the modern CSS watcher (phone-only, no HackRF needed).
-            sortedCells.firstOrNull { it.serving }?.let { srv ->
+            // Feed the serving cell + neighbor count + LTE TA/EARFCN/PCI into the modern CSS watcher (phone-only, no
+            // HackRF needed). Only the fresh modem feed drives it (feedWatch) — see pollCells. The serving cell is
+            // chosen deterministically (strongest registered cell), never by list order, so a CA PCell/SCell pair or
+            // a mid-handover double-registration can't flip the "serving" cell between back-to-back snapshots.
+            val serving = if (feedWatch) cells.filter { it.serving }.maxByOrNull { it.dbm } else null
+            serving?.let { srv ->
                 runCatching {
                     val nowMs = System.currentTimeMillis()
                     val nowS = nowMs / 1000.0
                     val freshLoc = if (nowMs - lastLocationMs <= 30_000L) state.value.location else null
-                    val neighborCount = sortedCells.count { !it.serving }
+                    val neighborCount = cells.count { !it.serving }
                     val findings = Hub.cellWatch.observe(
                         com.hunt.core.detect.CellDowngradeWatch.ServingCell(
                             rat = srv.rat, mccMnc = srv.mccMnc, cellId = srv.cellId, tacLac = srv.tacLac, dbm = srv.dbm,
                             pci = srv.pciInt, earfcn = srv.earfcnInt, timingAdvance = srv.timingAdvance,
-                            neighborCount = neighborCount, roaming = roaming,
+                            neighborCount = neighborCount, roaming = roaming, trusted = srv.trusted,
                         ),
                         nowS, freshLoc?.lat, freshLoc?.lon,
                     )
+                    lastCellWatchFedMs = nowMs
                     for (f in findings) Hub.engine.ingestFinding(f, nowS)
                 }.onFailure { android.util.Log.w("Hunt", "cellWatch failed", it) }
             }
@@ -900,9 +927,10 @@ class Sensors(private val ctx: Context) : SensorEventListener {
             val vendor = (if (pub) Vendors.ouiName(addr) else null) ?: cids.firstNotNullOfOrNull { Vendors.company(it) }
             val matchedRule = runCatching { com.hunt.core.ident.RuleDb.matchBle(addr, pub, cids, svcs16, name) }.getOrNull() ?: prev?.rule
             val rawId = Makers.ble(rec, addr, name, pub)
-            // Promote hardware-verified (OUI/CID/UUID) PRIORITY law-enforcement rule-pack hits ONLY when FingerprintDb
-            // had no classification at all (never overriding SUPPORT/NOTICE grades or generic modems/routers).
-            val id = if (rawId == null && matchedRule != null && !matchedRule.why.startsWith("name contains") &&
+            // Promote hardware-verified (OUI/CID/UUID) PRIORITY law-enforcement rule-pack hits when FingerprintDb
+            // found no real classification — either nothing, or only a generic vendor/"other" label (which must not
+            // silently block a robust police hardware match). Still never overrides a NOTICE or a real threat kind.
+            val id = if ((rawId == null || rawId.kind == "other") && matchedRule != null && !matchedRule.why.startsWith("name contains") &&
                 matchedRule.rule.category == com.hunt.core.ident.RuleDb.LAW && matchedRule.rule.threat == "PRIORITY" &&
                 !isGenericVehicleInfraRule(matchedRule.rule.label)
             ) {
@@ -964,6 +992,11 @@ class Sensors(private val ctx: Context) : SensorEventListener {
                 if (oldest != null && oldest != addr) ble.remove(oldest)
             }
             if (rawHash != 0) advCache[addr] = rawHash to now
+            // Field diagnostics: record the distinct raw advert (survives live-list eviction) so the
+            // exact over-the-air payload of real gear can be exported and turned into a precise signature.
+            runCatching {
+                Hub.bleRawLog.record(addr, pub, rssi, phyLabel, name, finalKind, label, advSummary, rawHex, matchedRule?.why, hackrf, now)
+            }
             ble[addr] = BleDev(addr, finalKind, label, outRssi, now, finalDetail,
                 vendor ?: fp?.brand ?: prev?.vendor, name, first, phone, specific, viaHackRf = outViaHackRf,
                 group = finalGroup,

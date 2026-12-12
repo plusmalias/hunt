@@ -96,8 +96,8 @@ class FollowerTest {
 
 class PublicSafetyIdsTest {
     @Test fun axonIsPolice() {
-        assertEquals("police", PublicSafetyIds.classify("00:25:DF:12:34:56", emptyList(), null))
-        assertEquals("police", PublicSafetyIds.classify("7A:11:22:33:44:55", listOf(0x034D), null))
+        assertEquals("police", PublicSafetyIds.classify("00:25:DF:0d:47:a7", emptyList(), null))
+        assertEquals("police", PublicSafetyIds.classify("7A:11:22:1a:6e:49", listOf(0x034D), null))
         assertEquals("public_safety", PublicSafetyIds.classify("11:22:33:44:55:66", listOf(0x04EC), null))
         assertEquals(null, PublicSafetyIds.classify("11:22:33:44:55:66", listOf(0x004C), "iPhone"))
     }

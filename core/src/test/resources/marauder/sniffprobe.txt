@@ -1,28 +1,28 @@
 #sniffprobe
 Starting Probe sniff. Stop with stopscan
 Failed to set AP MAC: �>�? | 0x3005
-02:00:00:00:04:10
-02:00:00:00:00:E1
-> -66 Ch: 12 Client: 02:00:00:00:02:01 Requesting: 
--59 Ch: 13 Client: 02:00:00:00:02:01 Requesting: 
--60 Ch: 13 Client: 02:00:00:00:02:01 Requesting: 
--58 Ch: 13 Client: 02:00:00:00:02:01 Requesting: 
--56 Ch: 13 Client: 02:00:00:00:02:01 Requesting: 
--56 Ch: 13 Client: 02:00:00:00:02:01 Requesting: 
--54 Ch: 13 Client: 02:00:00:00:02:01 Requesting: 
--64 Ch: 6 Client: 02:00:00:00:02:01 Requesting: 
--58 Ch: 6 Client: 02:00:00:00:02:01 Requesting: 
--59 Ch: 6 Client: 02:00:00:00:02:01 Requesting: 
--58 Ch: 6 Client: 02:00:00:00:02:01 Requesting: 
--56 Ch: 6 Client: 02:00:00:00:02:01 Requesting: 
--57 Ch: 6 Client: 02:00:00:00:02:01 Requesting: 
--57 Ch: 6 Client: 02:00:00:00:02:01 Requesting: 
--58 Ch: 6 Client: 02:00:00:00:02:01 Requesting: 
--59 Ch: 6 Client: 02:00:00:00:02:01 Requesting: 
--59 Ch: 6 Client: 02:00:00:00:02:01 Requesting: 
--59 Ch: 7 Client: 02:00:00:00:02:01 Requesting: 
--60 Ch: 7 Client: 02:00:00:00:02:01 Requesting: 
--59 Ch: 7 Client: 02:00:00:00:02:01 Requesting: 
+02:00:00:d4:30:15
+02:00:00:81:DD:0A
+> -66 Ch: 12 Client: 02:00:00:76:b4:cd Requesting: 
+-59 Ch: 13 Client: 02:00:00:76:b4:cd Requesting: 
+-60 Ch: 13 Client: 02:00:00:76:b4:cd Requesting: 
+-58 Ch: 13 Client: 02:00:00:76:b4:cd Requesting: 
+-56 Ch: 13 Client: 02:00:00:76:b4:cd Requesting: 
+-56 Ch: 13 Client: 02:00:00:76:b4:cd Requesting: 
+-54 Ch: 13 Client: 02:00:00:76:b4:cd Requesting: 
+-64 Ch: 6 Client: 02:00:00:76:b4:cd Requesting: 
+-58 Ch: 6 Client: 02:00:00:76:b4:cd Requesting: 
+-59 Ch: 6 Client: 02:00:00:76:b4:cd Requesting: 
+-58 Ch: 6 Client: 02:00:00:76:b4:cd Requesting: 
+-56 Ch: 6 Client: 02:00:00:76:b4:cd Requesting: 
+-57 Ch: 6 Client: 02:00:00:76:b4:cd Requesting: 
+-57 Ch: 6 Client: 02:00:00:76:b4:cd Requesting: 
+-58 Ch: 6 Client: 02:00:00:76:b4:cd Requesting: 
+-59 Ch: 6 Client: 02:00:00:76:b4:cd Requesting: 
+-59 Ch: 6 Client: 02:00:00:76:b4:cd Requesting: 
+-59 Ch: 7 Client: 02:00:00:76:b4:cd Requesting: 
+-60 Ch: 7 Client: 02:00:00:76:b4:cd Requesting: 
+-59 Ch: 7 Client: 02:00:00:76:b4:cd Requesting: 
 #stopscan
 0
 Stopping WiFi tran/recv

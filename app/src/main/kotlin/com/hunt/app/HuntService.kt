@@ -82,6 +82,7 @@ data class HubState(
     val listenLooks: String = "",
     val bookmarks: List<String> = emptyList(),
     val offlineMap: Boolean = false,
+    val classicScan: Boolean = false,
     /** Active USB-OTG radio (strictly one at a time: NONE, HACKRF, or ESP32) and user preference. */
     val activeRadio: ActiveRadio = ActiveRadio.NONE,
     val usbRadioChoice: UsbRadioChoice = UsbRadioChoice.AUTO,
@@ -132,6 +133,8 @@ object Hub {
     val goMapAircraft = MutableStateFlow<String?>(null)
     /** Live 1090 MHz ADS-B aircraft tracker (decodes DF17/DF18 position, velocity, callsign, police/mil & orbit detection). */
     val adsb = com.hunt.core.adsb.AdsbTracker()
+    /** Field diagnostics: rolling log of distinct raw BLE adverts heard, exportable to pin down real signatures. */
+    val bleRawLog = BleRawLog()
     /** Passive radar: direction of each Bluetooth device from level vs heading (see RadarTracker). */
     val radar = com.hunt.core.engine.RadarTracker()
     /** Where each Bluetooth device was heard, for the radar's signal chart. */
@@ -168,6 +171,7 @@ object Hub {
     fun recordIq(seconds: Int) { service?.startIqCaptureAsync(seconds) }
     fun toggleBookmark(mhz: Double) { store?.toggleBookmark("%.4f".format(java.util.Locale.US, mhz)) }
     fun setOfflineMap(on: Boolean) { store?.offlineMap = on }
+    fun setClassicScan(on: Boolean) { store?.btClassicScan = on; service?.let { ClassicScanner.setEnabled(it, on) } }
     fun setAdsbInAll(on: Boolean) { store?.adsbInAll = on; service?.replanAsync() }
     /** Airband is AM; everything else here is narrowband FM. */
     fun listenIsAm(mhz: Double) = mhz in 108.0..137.0
@@ -354,6 +358,7 @@ class HuntService : Service() {
         Esp.captureMode.value = runCatching { EspCaptureMode.valueOf(store.espCaptureMode) }.getOrDefault(EspCaptureMode.WIFI)
         Hub.engine.mine.addAll(store.mine())
         runCatching { UserSignatures.loadIntoDb(this) }.onFailure { Log.w("Hunt", "user signatures load failed", it) }
+        runCatching { CameraPoiStore.load(this) }.onFailure { Log.w("Hunt", "camera POIs load failed", it) }
         sensors = Sensors(this)
         startForegroundCompat()
         // Keep sweeping with the screen off (walks): partial wake lock while the service runs.
@@ -383,6 +388,14 @@ class HuntService : Service() {
             scope.launch { Hub.engine.onPhoneRadios(now, list) }
         }
         sensors.start()
+        // Opt-in Bluetooth Classic (BR/EDR) inquiry — feeds classified Classic devices into the engine
+        // and the recorder, same path as BLE/Wi-Fi sightings.
+        ClassicScanner.onSightings = { list ->
+            val now = Hub.now()
+            for (r in list) recorder?.radio(now, r.source, r.id, r.kind, r.rssi, r.label)
+            scope.launch { Hub.engine.onPhoneRadios(now, list) }
+        }
+        runCatching { ClassicScanner.setEnabled(this, store.btClassicScan) }
         val f = android.content.IntentFilter().apply {
             addAction(UsbManager.ACTION_USB_DEVICE_ATTACHED)
             addAction(UsbManager.ACTION_USB_DEVICE_DETACHED)
@@ -516,7 +529,7 @@ class HuntService : Service() {
                         wdResets = watchdog.resets, battery = battery, charging = charging, recLowSpace = rec?.lowSpace == true,
                         listenMHz = if (listening != 0.0) (if (listenTuned != 0.0) listenTuned else listening) else 0.0,
                         listenAm = Hub.listenIsAm(listening), listenDb = listenDb, listenOpen = listenOpen,
-                        listenLooks = listenLooks, bookmarks = store.bookmarks(), offlineMap = store.offlineMap,
+                        listenLooks = listenLooks, bookmarks = store.bookmarks(), offlineMap = store.offlineMap, classicScan = store.btClassicScan,
                         iqLeftS = ((iqLeft + com.hunt.core.dsp.ChannelRx.FS * 2 - 1) / (com.hunt.core.dsp.ChannelRx.FS * 2)).toInt(), iqLast = iqLast,
                         activeRadio = activeRadio, usbRadioChoice = choice, hackrfPresent = hackrfPresent, espPresent = espPresent,
                         espConnected = espUp, espCaptureMode = Esp.captureMode.value, espHasGps = espSt.hasGps,
@@ -1136,6 +1149,7 @@ class HuntService : Service() {
         if (::sensors.isInitialized) runCatching { sensors.stop() }
         runCatching { hackrf?.close() }; hackrf = null
         runCatching { Esp.disconnect("Hunt stopped") }
+        runCatching { ClassicScanner.setEnabled(this, false) }
         stopAudio()
         runCatching { recorder?.close() }
         runCatching { Hub.map?.close() }; Hub.map = null

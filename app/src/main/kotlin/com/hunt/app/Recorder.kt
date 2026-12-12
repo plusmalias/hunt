@@ -159,6 +159,10 @@ class Store(ctx: Context) {
     var mapPeriod: String
         get() = sp.getString("map_period", "TODAY")!!
         set(v) { sp.edit().putString("map_period", v).apply() }
+    /** Opt-in Bluetooth Classic (BR/EDR) inquiry scan — catches SPP gear (breathalysers, printers) BLE can't see. Off by default: inquiry starves BLE ~12 s/cycle. */
+    var btClassicScan: Boolean
+        get() = sp.getBoolean("bt_classic_scan", false)
+        set(v) { sp.edit().putBoolean("bt_classic_scan", v).apply() }
     var record: Boolean
         get() = sp.getBoolean("record", true)
         set(v) { sp.edit().putBoolean("record", v).apply() }

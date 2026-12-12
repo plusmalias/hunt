@@ -59,7 +59,7 @@ class BleCadenceAnalyzerTest {
     @Test
     fun detectsAxonActivationBurstWithHonestyCaveat() {
         val a = BleCadenceAnalyzer()
-        val mac = "00:25:DF:AA:BB:CC"
+        val mac = "00:25:DF:2F:03:9A"
         val axonAdv = adv(mac, -62, 1000L, svc16 = setOf(0xFC81), name = "Axon Body 4")
         val findings = ArrayList<Finding>()
         // 32 packets across 1.6 s -> 16 pps over 2 s window (>= 15 pps)
@@ -77,7 +77,7 @@ class BleCadenceAnalyzerTest {
     @Test
     fun computesRegularEngineeredBeaconCadence() {
         val a = BleCadenceAnalyzer()
-        val mac = "AA:BB:CC:11:22:33"
+        val mac = "AA:BB:CC:83:48:03"
         val emptyAdv = adv(mac, -70, 0L)
         for (i in 0 until 10) {
             a.observe(mac, 1000L + i * 250L, -70, emptyAdv)
@@ -90,7 +90,7 @@ class BleCadenceAnalyzerTest {
         assertTrue(a.cadenceText(mac, 3500L)!!.contains("regular beacon"))
 
         // High-jitter bursty device should not be flagged as engineered
-        val burstMac = "AA:BB:CC:44:55:66"
+        val burstMac = "AA:BB:CC:77:f3:de"
         val times = listOf(1000L, 1030L, 1050L, 2800L, 2820L, 5100L)
         for (t in times) a.observe(burstMac, t, -75, adv(burstMac, -75, t))
         val burstStats = a.cadence(burstMac, 5200L)!!

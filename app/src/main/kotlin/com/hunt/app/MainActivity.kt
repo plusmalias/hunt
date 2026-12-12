@@ -34,6 +34,7 @@ import androidx.compose.material.icons.filled.Settings
 import com.hunt.app.ui.FlashOverlay
 import com.hunt.app.ui.MapScreen
 import androidx.compose.material.icons.filled.Radar
+import androidx.compose.material.icons.filled.Memory
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -91,7 +92,7 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-private enum class Screen { ALERTS, DEVICES, MAP, SCOPE, ESP, SETTINGS }
+private enum class Screen { ALERTS, DEVICES, MAP, SCOPE, ESP, FLIPPER, SETTINGS }
 private data class Tab(val screen: Screen, val label: String, val icon: ImageVector)
 // One job each: Alerts (is anything wrong) · Devices (what's around + find it: List/Radar/Track) ·
 // Map (where it was) · Scope (room sweep, cell network, scoped scans) · ESP (lab; "full" edition only).
@@ -102,6 +103,7 @@ private val tabs: List<Tab> = buildList {
     add(Tab(Screen.MAP, "Map", Icons.Filled.Map))
     add(Tab(Screen.SCOPE, "Scope", Icons.Filled.CenterFocusStrong))
     if (BuildConfig.HAS_ESP) add(Tab(Screen.ESP, "ESP", Icons.Filled.Wifi))
+    if (BuildConfig.HAS_FLIPPER) add(Tab(Screen.FLIPPER, "Flipper", Icons.Filled.Memory))
 }
 
 @Composable
@@ -128,6 +130,7 @@ private fun App() {
                 Screen.MAP -> MapScreen(hub)
                 Screen.SCOPE -> ScopeScreen(hub)
                 Screen.ESP -> com.hunt.app.ui.EspScreen()
+                Screen.FLIPPER -> com.hunt.app.ui.FlipperScreen()
                 Screen.SETTINGS -> com.hunt.app.ui.SettingsScreen(hub)
             }
         }

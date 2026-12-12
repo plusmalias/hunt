@@ -32,7 +32,7 @@ import kotlin.random.Random
 class DetectionAuditAndQldPoliceTest {
 
     private fun bleAdv(
-        addr: String = "4E:11:22:33:44:55",
+        addr: String = "4E:11:22:1a:6e:49",
         mfr: Map<Int, ByteArray> = emptyMap(),
         sd16: Map<Int, ByteArray> = emptyMap(),
         svc16: Set<Int> = emptySet(),
@@ -58,7 +58,7 @@ class DetectionAuditAndQldPoliceTest {
     @Test
     fun detectsAxonBwcAndMetropolisPayloadTagsOnRotatingPrivateMacs() {
         val bwcAdv = bleAdv(
-            addr = "6A:12:34:56:78:9A", // rotating RPA (no 00:25:DF OUI, no CID 0x034D)
+            addr = "6A:12:34:79:9A:CA", // rotating RPA (no 00:25:DF OUI, no CID 0x034D)
             sd16 = mapOf(0xFE99 to "xxBWCDEVICE01".toByteArray(Charsets.US_ASCII)),
         )
         val bwcId = Makers.ble(bwcAdv, bwcAdv.address, null, pub = false)
@@ -68,7 +68,7 @@ class DetectionAuditAndQldPoliceTest {
         assertTrue(bwcId.detail.contains("BWCDEVICE"))
 
         val metroAdv = bleAdv(
-            addr = "7A:12:34:56:78:9B",
+            addr = "7A:12:34:77:75:53",
             sd128 = mapOf("00001234-0000-1000-8000-00805f9b34fb" to "METROPOLISDEVICE".toByteArray(Charsets.US_ASCII)),
         )
         val metroId = Makers.ble(metroAdv, metroAdv.address, null, pub = false)
@@ -85,6 +85,59 @@ class DetectionAuditAndQldPoliceTest {
         }
         assertEquals(1, burstFindings.size)
         assertEquals("police_ble", burstFindings[0].kind)
+    }
+
+    @Test
+    fun nameOnlyPoliceMatchIsShownAsNoticeNotAlerted() {
+        // "FLEX2" (a Fitbit Flex 2) matches the Axon body/flex name rule, but a broadcast name alone cannot
+        // tell a fitness band from a body camera. Per the accurate-evidence rule it must be demoted to a
+        // NOTICE (shown, logged) and must NOT raise a police alert — this was the real-world false positive.
+        val adv = bleAdv(addr = "4E:11:22:1a:6e:49", name = "FLEX2")
+        val id = Makers.ble(adv, adv.address, "FLEX2", pub = false)
+        assertNotNull(id)
+        assertEquals("notice", id!!.kind)
+        assertEquals(FingerprintDb.Grade.NOTICE, id.grade)
+    }
+
+    @Test
+    fun classicBtNameOnlyPoliceMatchIsShownAsNoticeNotAlerted() {
+        // Bluetooth Classic (BR/EDR) inquiry only yields a name + public MAC. A sensitive name match
+        // (e.g. a breathalyser) must follow the same accurate-evidence rule: shown as NOTICE, never flashed.
+        val id = Makers.classic("00:1B:DC:83:48:03", "Alcolizer LE5-123")
+        assertNotNull(id)
+        assertEquals("notice", id!!.kind)
+        assertEquals(FingerprintDb.Grade.NOTICE, id.grade)
+    }
+
+    @Test
+    fun classicBtUnknownDeviceHasNoSignature() {
+        assertNull(Makers.classic("00:1B:DC:77:f3:de", "Galaxy Buds Pro"))
+    }
+
+    @Test
+    fun ouiOnlyPublicSafetyMatchIsShownAsNoticeNotAlerted() {
+        // A recycled/coincidental vendor OUI on a public MAC must not raise an authorities alarm on its own.
+        val adv = bleAdv(addr = "00:03:73:2F:03:9A")
+        val id = Makers.ble(adv, adv.address, null, pub = true)
+        // Either no classification, or a NOTICE — but never a sensitive ALERT kind from an OUI alone.
+        assertTrue(id == null || id.kind == "notice" || id.kind == "other")
+    }
+
+    @Test
+    fun robustCompanyIdAndServicePoliceMatchesStillAlert() {
+        // Hardware evidence (Axon company ID 0x034D, Axon service 0xFC81) is not spoofed by civilian gear and
+        // must keep raising a police ALERT — the demotion only affects name/OUI-only evidence.
+        val cidAdv = bleAdv(addr = "4E:11:22:1a:6e:49", mfr = mapOf(0x034D to byteArrayOf(0x01, 0x02)))
+        val cidId = Makers.ble(cidAdv, cidAdv.address, null, pub = false)
+        assertNotNull(cidId)
+        assertEquals("police", cidId!!.kind)
+        assertEquals(FingerprintDb.Grade.ALERT, cidId.grade)
+
+        val svcAdv = bleAdv(addr = "4E:11:22:84:85:55", svc16 = setOf(0xFC81))
+        val svcId = Makers.ble(svcAdv, svcAdv.address, null, pub = false)
+        assertNotNull(svcId)
+        assertEquals("police", svcId!!.kind)
+        assertEquals(FingerprintDb.Grade.ALERT, svcId.grade)
     }
 
     @Test
@@ -157,10 +210,10 @@ class DetectionAuditAndQldPoliceTest {
 
     @Test
     fun wifiPublicCheckAccepts0x40ByteGloballyAdministeredMacs() {
-        assertTrue(Vendors.isPublicWifi("40:11:22:33:44:55"))
-        assertTrue(Vendors.isPublicWifi("44:11:22:33:44:55"))
-        assertTrue(Vendors.isPublicWifi("58:B8:58:11:22:33"))
-        assertFalse(Vendors.isPublicWifi("42:11:22:33:44:55")) // U/L bit set -> locally administered
+        assertTrue(Vendors.isPublicWifi("40:11:22:1a:6e:49"))
+        assertTrue(Vendors.isPublicWifi("44:11:22:1a:6e:49"))
+        assertTrue(Vendors.isPublicWifi("58:B8:58:83:48:03"))
+        assertFalse(Vendors.isPublicWifi("42:11:22:1a:6e:49")) // U/L bit set -> locally administered
     }
 
     @Test
@@ -236,8 +289,8 @@ class DetectionAuditAndQldPoliceTest {
     @Test
     fun correlatorDoesNotCountOneAxonDeviceTwice() {
         val c = SurveillanceKitCorrelator(windowS = 90.0)
-        val f1 = Finding("ble-police-00:25:DF:AA:BB:CC", "police_ble", "Police equipment nearby", "", Tier.LOUD, 0.85, 2440.0, -60.0, 100.0, deviceId = "00:25:DF:AA:BB:CC")
-        val f2 = Finding("axon-burst-00:25:df:aa:bb:cc", "police_ble", "Axon activation burst", "", Tier.LOUD, 0.88, 2440.0, -58.0, 102.0, deviceId = "00:25:df:aa:bb:cc")
+        val f1 = Finding("ble-police-00:25:DF:2F:03:9A", "police_ble", "Police equipment nearby", "", Tier.LOUD, 0.85, 2440.0, -60.0, 100.0, deviceId = "00:25:DF:2F:03:9A")
+        val f2 = Finding("axon-burst-00:25:df:2f:03:9a", "police_ble", "Axon activation burst", "", Tier.LOUD, 0.88, 2440.0, -58.0, 102.0, deviceId = "00:25:df:2f:03:9a")
         assertTrue(c.observe(f1, 100.0).isEmpty())
         val kits = c.observe(f2, 102.0)
         assertTrue("Single Axon emitting both police_ble and axon-burst must NOT trigger multi-unit kit", kits.isEmpty())
@@ -250,21 +303,21 @@ class DetectionAuditAndQldPoliceTest {
         engine.onAlert = { alerts += it }
 
         // 1. Start at NOTIFY (-88 dBm), escalate to LOUD (-78 dBm) 2 s later -> BOTH fire (escalation not swallowed)
-        engine.onPhoneRadios(100.0, listOf(RadioSighting("00:25:DF:11:22:33", "ble", "Axon Body 4", "police", -88)))
-        engine.onPhoneRadios(102.0, listOf(RadioSighting("00:25:DF:11:22:33", "ble", "Axon Body 4", "police", -78)))
+        engine.onPhoneRadios(100.0, listOf(RadioSighting("00:25:DF:83:48:03", "ble", "Axon Body 4", "police", -88)))
+        engine.onPhoneRadios(102.0, listOf(RadioSighting("00:25:DF:83:48:03", "ble", "Axon Body 4", "police", -78)))
         assertEquals(2, alerts.size)
         assertEquals(Tier.LOUD, alerts[1].tier)
 
         // 2. RSSI jitter around -85 dBm (-87 -> -83 -> -87 -> -83 every 2 s) must NOT fire a LOUD flash storm!
-        engine.onPhoneRadios(104.0, listOf(RadioSighting("00:25:DF:11:22:33", "ble", "Axon Body 4", "police", -87)))
-        engine.onPhoneRadios(106.0, listOf(RadioSighting("00:25:DF:11:22:33", "ble", "Axon Body 4", "police", -83)))
-        engine.onPhoneRadios(108.0, listOf(RadioSighting("00:25:DF:11:22:33", "ble", "Axon Body 4", "police", -87)))
-        engine.onPhoneRadios(110.0, listOf(RadioSighting("00:25:DF:11:22:33", "ble", "Axon Body 4", "police", -83)))
+        engine.onPhoneRadios(104.0, listOf(RadioSighting("00:25:DF:83:48:03", "ble", "Axon Body 4", "police", -87)))
+        engine.onPhoneRadios(106.0, listOf(RadioSighting("00:25:DF:83:48:03", "ble", "Axon Body 4", "police", -83)))
+        engine.onPhoneRadios(108.0, listOf(RadioSighting("00:25:DF:83:48:03", "ble", "Axon Body 4", "police", -87)))
+        engine.onPhoneRadios(110.0, listOf(RadioSighting("00:25:DF:83:48:03", "ble", "Axon Body 4", "police", -83)))
         assertEquals("RSSI jitter must not trigger repeated LOUD alerts within cooldown", 2, alerts.size)
 
         // 3. markMine immediately purges active alerts
-        engine.markMine("00:25:df:11:22:33")
-        assertTrue(engine.snapshot(111.0).active.none { it.deviceId.equals("00:25:DF:11:22:33", ignoreCase = true) })
+        engine.markMine("00:25:df:83:48:03")
+        assertTrue(engine.snapshot(111.0).active.none { it.deviceId.equals("00:25:DF:83:48:03", ignoreCase = true) })
 
         // 4. PLANS["all"] merges overlapping 900..940 and 935..960 into 900..960
         val allRanges = HuntEngine.PLANS["all"]!!.rangesMHz
@@ -279,7 +332,7 @@ class DetectionAuditAndQldPoliceTest {
         val a = BleCadenceAnalyzer()
         val applePairing = mapOf(0x004C to byteArrayOf(0x07, 0x19, 0x01, 0x02, 0x20))
         // One distant legitimate device at -92 dBm
-        assertTrue(a.observe("42:99:00:00:00:01", 1000L, -92, bleAdv("42:99:00:00:00:01", mfr = applePairing)).isEmpty())
+        assertTrue(a.observe("42:99:00:80:7a:80", 1000L, -92, bleAdv("42:99:00:80:7a:80", mfr = applePairing)).isEmpty())
         // Six Flipper spam frames clustered around -55 dBm
         val hits = ArrayList<Finding>()
         for (i in 0 until 6) {

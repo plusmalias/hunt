@@ -105,13 +105,13 @@ class BleLongRangeUpgradeTest {
     @Test
     fun firFilterRejectsStrongAdjacentInterfererAndDecodesWeakSignalWithCfo() {
         // BLE packet amp=28 buried next to a +10 dB stronger interferer (amp=60 at 1.4 MHz offset) + DC spike + 70 kHz CFO!
-        val raw = BleRx.modulate(39, 0, "C1:AA:BB:CC:DD:EE", appleAdv, sps = 4, amp = 28.0)
+        val raw = BleRx.modulate(39, 0, "C1:AA:BB:7C:0F:66", appleAdv, sps = 4, amp = 28.0)
         val iq = impairIf(raw, seed = 42, noiseStd = 5.0, offsetHz = 70_000.0, jammerAmp = 55.0, jammerHz = -400_000.0)
         val rx = BleRx(sps = 4, ifOffsetHz = BleRx.IF_OFFSET_HZ).apply { channel = 39 }
         val got = ArrayList<BlePacket>()
         rx.feed(iq, iq.size) { got += it }
         assertEquals("Expected clean decode despite +6 dB adjacent-channel interferer", 1, got.size)
-        assertEquals("C1:AA:BB:CC:DD:EE", got[0].address)
+        assertEquals("C1:AA:BB:7C:0F:66", got[0].address)
         assertArrayEquals(appleAdv, got[0].advData)
         assertEquals("1M", got[0].phy)
     }
@@ -177,7 +177,7 @@ class BleLongRangeUpgradeTest {
         val ridAd = astmRemoteIdAd("1581F99A00112233", -27.4698, 153.0251)
         // 1. LE Coded PHY S=8 (125 kbps) buried in heavy noise (amp=24, noiseStd=16 -> SNR ~+3.5 dB, where 1M PHY fails completely!) + 80 kHz CFO!
         val s8Iq = impairIf(
-            BleRx.modulateCoded(channel = 39, address = "DA:12:34:56:78:9A", randomAddress = true, advData = ridAd, s = 8, sps = 4, amp = 24.0),
+            BleRx.modulateCoded(channel = 39, address = "DA:12:34:79:9A:CA", randomAddress = true, advData = ridAd, s = 8, sps = 4, amp = 24.0),
             seed = 21, noiseStd = 16.0, offsetHz = 80_000.0,
         )
         val rx = BleRx(sps = 4, ifOffsetHz = BleRx.IF_OFFSET_HZ).apply { channel = 39 }
@@ -185,7 +185,7 @@ class BleLongRangeUpgradeTest {
         rx.feed(s8Iq, s8Iq.size) { gotS8 += it }
         assertEquals("Expected BLE 5 Coded PHY S=8 decode in heavy noise", 1, gotS8.size)
         assertEquals("Coded S=8", gotS8[0].phy)
-        assertEquals("DA:12:34:56:78:9A", gotS8[0].address)
+        assertEquals("DA:12:34:79:9A:CA", gotS8[0].address)
         assertArrayEquals(ridAd, gotS8[0].advData)
         val rid = RemoteId.parse(AdvParser.fromRawAdvBytes(gotS8[0].advData, gotS8[0].address, -92, 0L).serviceData16[0xFFFA]!!)
         assertEquals("1581F99A00112233", rid!!.serial)
@@ -194,14 +194,14 @@ class BleLongRangeUpgradeTest {
         rx.resetDemod()
         rx.channel = 38
         val s2Iq = impairIf(
-            BleRx.modulateCoded(channel = 38, address = "DB:AA:BB:CC:DD:01", randomAddress = true, advData = appleAdv, s = 2, sps = 4, amp = 32.0),
+            BleRx.modulateCoded(channel = 38, address = "DB:AA:BB:BE:5F:98", randomAddress = true, advData = appleAdv, s = 2, sps = 4, amp = 32.0),
             seed = 22, noiseStd = 10.0, offsetHz = -60_000.0,
         )
         val gotS2 = ArrayList<BlePacket>()
         rx.feed(s2Iq, s2Iq.size) { gotS2 += it }
         assertEquals("Expected BLE 5 Coded PHY S=2 decode", 1, gotS2.size)
         assertEquals("Coded S=2", gotS2[0].phy)
-        assertEquals("DB:AA:BB:CC:DD:01", gotS2[0].address)
+        assertEquals("DB:AA:BB:BE:5F:98", gotS2[0].address)
         assertArrayEquals(appleAdv, gotS2[0].advData)
     }
 

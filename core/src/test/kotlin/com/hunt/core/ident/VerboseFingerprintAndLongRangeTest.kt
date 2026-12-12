@@ -16,7 +16,7 @@ import kotlin.random.Random
 class VerboseFingerprintAndLongRangeTest {
 
     private fun bleAdv(
-        addr: String = "4E:11:22:33:44:55",
+        addr: String = "4E:11:22:1a:6e:49",
         mfr: Map<Int, ByteArray> = emptyMap(),
         sd16: Map<Int, ByteArray> = emptyMap(),
         svc16: Set<Int> = emptySet(),
@@ -67,7 +67,7 @@ class VerboseFingerprintAndLongRangeTest {
         assertEquals(DeviceKind.LOCK, BleFingerprinter.fingerprint(bleAdv(mfr = mapOf(0x02DE to byteArrayOf(1))), null).kind) // Samsung SDS smart lock
 
         // Everyday safes/locks stay INFO in FingerprintDb (never false police alerts)
-        assertNull(FingerprintDb.bundled.best(FingerprintDb.bundled.matchBle("4E:11:22:33:44:55", false, listOf(0x0D5A), listOf(0xFCA3), "VAULTEK VT20i")))
+        assertNull(FingerprintDb.bundled.best(FingerprintDb.bundled.matchBle("4E:11:22:1a:6e:49", false, listOf(0x0D5A), listOf(0xFCA3), "VAULTEK VT20i")))
         assertEquals("Locks & access", MapAgg.bleGroupFor("other", "Gunnebo / Chubbsafes safe lock"))
     }
 
@@ -102,7 +102,7 @@ class VerboseFingerprintAndLongRangeTest {
         assertEquals("Estimote", estFp.brand)
 
         val bluecatsHex = "1AFF4C00 0215 E56E1617D9814C96A732C6E7D1D8D3A1 0001 0002 C5"
-        val bcFp = BleFingerprinter.fingerprint(AdvParser.fromRawAdvBytes(AdvParser.hex(bluecatsHex), "AA:BB:CC:DD:EE:02", -58, 0), null)
+        val bcFp = BleFingerprinter.fingerprint(AdvParser.fromRawAdvBytes(AdvParser.hex(bluecatsHex), "AA:BB:CC:7D:F4:C2", -58, 0), null)
         assertEquals(DeviceKind.BEACON, bcFp.kind)
         assertTrue("Expected BlueCats iBeacon, got ${bcFp.model}", bcFp.model.orEmpty().contains("BlueCats", true))
     }
@@ -113,13 +113,13 @@ class VerboseFingerprintAndLongRangeTest {
     fun decodesHomeKitSwitchBotVictronAndSamsungBinaryPayloads() {
         // Apple HomeKit 0x06: TY=06, STL=31 (subtype 1, len 17), SF=01, DevID(6), ACID=0x0006 (Door Lock LE), GSN(2), CN(1), CV(1), hash(4)
         val hkLockHex = "16FF4C00 06 31 01 112233445566 0600 0100 01 02 AABBCCDD"
-        val hkLock = BleFingerprinter.fingerprint(AdvParser.fromRawAdvBytes(AdvParser.hex(hkLockHex), "AA:BB:CC:DD:EE:10", -55, 0), null)
+        val hkLock = BleFingerprinter.fingerprint(AdvParser.fromRawAdvBytes(AdvParser.hex(hkLockHex), "AA:BB:CC:42:F4:69", -55, 0), null)
         assertEquals(DeviceKind.LOCK, hkLock.kind)
         assertTrue("Expected HomeKit Door Lock, got ${hkLock.model}", hkLock.model.orEmpty().contains("Door Lock", true))
 
         // HomeKit IP Camera (ACID = 17 = 0x0011 LE)
         val hkCamHex = "16FF4C00 06 31 01 112233445566 1100 0100 01 02 AABBCCDD"
-        val hkCam = BleFingerprinter.fingerprint(AdvParser.fromRawAdvBytes(AdvParser.hex(hkCamHex), "AA:BB:CC:DD:EE:11", -55, 0), null)
+        val hkCam = BleFingerprinter.fingerprint(AdvParser.fromRawAdvBytes(AdvParser.hex(hkCamHex), "AA:BB:CC:14:85:BC", -55, 0), null)
         assertEquals(DeviceKind.CAMERA_IOT, hkCam.kind)
         assertTrue(hkCam.model.orEmpty().contains("Camera", true))
 
@@ -163,27 +163,27 @@ class VerboseFingerprintAndLongRangeTest {
         assertEquals(DeviceKind.SMART_HOME, BleFingerprinter.fingerprint(bleAdv(mfr = mapOf(0x0171 to byteArrayOf(1))), null).kind) // Amazon Echo/Ring/Sidewalk
 
         // Verbose Wi-Fi fingerprinting (safes, solar, EV chargers, shopping centres, retail POS)
-        val safeWifi = WifiFingerprinter.fingerprint("Vaultek-Safe-4F12", "06:11:22:33:44:55")
+        val safeWifi = WifiFingerprinter.fingerprint("Vaultek-Safe-4F12", "06:11:22:1a:6e:49")
         assertEquals(DeviceKind.LOCK, safeWifi.kind)
         assertEquals(Category.LOCKS, MapAgg.wifiCategory("ap", "Vaultek-Safe-4F12", safeWifi.model ?: safeWifi.kind.label))
 
-        val solarWifi = WifiFingerprinter.fingerprint("Fronius_240.123456", "06:11:22:33:44:56")
+        val solarWifi = WifiFingerprinter.fingerprint("Fronius_240.123456", "06:11:22:84:85:55")
         assertEquals(DeviceKind.ENERGY, solarWifi.kind)
         assertEquals(Category.ENERGY, MapAgg.wifiCategory("ap", "Fronius_240.123456", solarWifi.model ?: solarWifi.kind.label))
 
-        val evWifi = WifiFingerprinter.fingerprint("TeslaWallConnector_1A2B", "06:11:22:33:44:57")
+        val evWifi = WifiFingerprinter.fingerprint("TeslaWallConnector_1A2B", "06:11:22:e3:39:2c")
         assertEquals(DeviceKind.ENERGY, evWifi.kind)
 
-        val mallWifi = WifiFingerprinter.fingerprint("Westfield Free Wi-Fi", "06:11:22:33:44:58")
+        val mallWifi = WifiFingerprinter.fingerprint("Westfield Free Wi-Fi", "06:11:22:cc:5d:7a")
         assertEquals(DeviceKind.NETWORK, mallWifi.kind)
         assertTrue("Expected Westfield mall Wi-Fi model, got ${mallWifi.model}", mallWifi.model.orEmpty().contains("Westfield", true))
 
-        val starlinkWifi = WifiFingerprinter.fingerprint("STARLINK", "06:11:22:33:44:59")
+        val starlinkWifi = WifiFingerprinter.fingerprint("STARLINK", "06:11:22:dd:39:10")
         assertEquals(DeviceKind.NETWORK, starlinkWifi.kind)
         assertTrue(starlinkWifi.model.orEmpty().contains("Starlink", true))
 
         // Generic home network on Apple OUI stays NETWORK (no regression on IdentificationTest)
-        assertEquals(DeviceKind.NETWORK, WifiFingerprinter.fingerprint("HomeNet", "3C:2E:F9:00:11:22").kind)
+        assertEquals(DeviceKind.NETWORK, WifiFingerprinter.fingerprint("HomeNet", "3C:2E:F9:f2:cd:4c").kind)
     }
 
     @Test
@@ -213,7 +213,7 @@ class VerboseFingerprintAndLongRangeTest {
 
         // 2. -120 kHz crystal offset with +1.0 MHz IF offset, huge DC spike at 0 Hz, AND strong +1.6 MHz Wi-Fi interferer
         val rxIf = BleRx(sps = 4, ifOffsetHz = BleRx.IF_OFFSET_HZ).apply { channel = 38 }
-        val pkt38 = BleRx.modulate(38, 2, "00:25:DF:AA:BB:CC", AdvParser.hex("020106 05FF4D030102"), sps = 4, amp = 50.0)
+        val pkt38 = BleRx.modulate(38, 2, "00:25:DF:2F:03:9A", AdvParser.hex("020106 05FF4D030102"), sps = 4, amp = 50.0)
         val impIf = impair(
             pkt38, seed = 99, noise = 6.0,
             offsetHz = BleRx.IF_OFFSET_HZ - 120_000.0,
@@ -223,13 +223,13 @@ class VerboseFingerprintAndLongRangeTest {
         val gotIf = ArrayList<BlePacket>()
         rxIf.feed(impIf, impIf.size) { gotIf += it }
         assertEquals("Should decode IF-shifted BLE through huge DC spike + interferer + -120 kHz CFO", 1, gotIf.size)
-        assertEquals("00:25:DF:AA:BB:CC", gotIf[0].address)
+        assertEquals("00:25:DF:2F:03:9A", gotIf[0].address)
     }
 
     @Test
     fun longRangeBleAdvertMergerCombinesAdvIndAndScanRspForFullFingerprint() {
         val merger = BleAdvertMerger()
-        val addr = "44:11:22:33:44:55" // public address starting with 0x44 (maybePublic wrongly rejects 0x40..0x7F!)
+        val addr = "44:11:22:1a:6e:49" // public address starting with 0x44 (maybePublic wrongly rejects 0x40..0x7F!)
         // Packet 1 (ADV_IND): Flags + Bose CID 0x009E (no name)
         val advInd = AdvParser.hex("020106 04FF9E0001")
         // Packet 2 (SCAN_RSP): Complete Local Name "Bose QC Ultra"

@@ -33,7 +33,7 @@ import org.junit.Test
 class EmergencyMilitaryLandscapeTest {
 
     private fun adv(
-        addr: String = "4E:11:22:33:44:55",
+        addr: String = "4E:11:22:1a:6e:49",
         name: String? = null,
         mfr: Map<Int, ByteArray> = emptyMap(),
         svc16: List<Int> = emptyList(),
@@ -57,39 +57,42 @@ class EmergencyMilitaryLandscapeTest {
         val db = FingerprintDb.bundled
 
         // 1. Police patrol car (Axon Body/Fleet)
-        val axonMatch = Makers.ble(adv(mfr = mapOf(0x034D to byteArrayOf(0x01))), "4E:11:22:33:44:01", null, false)
+        val axonMatch = Makers.ble(adv(mfr = mapOf(0x034D to byteArrayOf(0x01))), "4E:11:22:c0:33:99", null, false)
         assertNotNull(axonMatch)
         assertEquals("police", axonMatch!!.kind)
         assertEquals(FingerprintDb.Grade.ALERT, axonMatch.grade)
 
         // 2. Ambulance / EMS (QAS ZOLL X Series 0xFE22, Stryker Power-PRO / LIFEPAK 0x0A5F, Corpuls3)
-        val zollMatch = Makers.ble(adv(svc16 = listOf(0xFE22)), "4E:11:22:33:44:02", null, false)
+        val zollMatch = Makers.ble(adv(svc16 = listOf(0xFE22)), "4E:11:22:35:16:de", null, false)
         assertNotNull("ZOLL defibrillator must identify for drive-past ambulance alert", zollMatch)
         assertEquals("ambulance", zollMatch!!.kind)
         assertEquals(FingerprintDb.Grade.ALERT, zollMatch.grade)
 
-        val strykerMatch = Makers.ble(adv(mfr = mapOf(0x0A5F to byteArrayOf(0x01))), "4E:11:22:33:44:03", null, false)
+        val strykerMatch = Makers.ble(adv(mfr = mapOf(0x0A5F to byteArrayOf(0x01))), "4E:11:22:7e:aa:84", null, false)
         assertNotNull("Stryker ambulance cot/LIFEPAK must identify for ambulance alert", strykerMatch)
         assertEquals("ambulance", strykerMatch!!.kind)
         assertEquals(FingerprintDb.Grade.ALERT, strykerMatch.grade)
 
-        val corpulsMatch = Makers.ble(adv(name = "corpuls3-4021"), "4E:11:22:33:44:04", "corpuls3-4021", false)
-        assertNotNull("Corpuls3 monitor/defib must identify as ambulance", corpulsMatch)
-        assertEquals("ambulance", corpulsMatch!!.kind)
-        assertEquals(FingerprintDb.Grade.ALERT, corpulsMatch.grade)
+        // Accurate-evidence rule: a broadcast NAME alone cannot raise an authorities alarm (a civilian device
+        // can advertise any name). Corpuls3 identified by name is shown as a NOTICE, not a loud ambulance alert;
+        // real ambulance gear still alerts on hardware evidence (ZOLL service / Stryker CID above).
+        val corpulsMatch = Makers.ble(adv(name = "corpuls3-4021"), "4E:11:22:16:fc:96", "corpuls3-4021", false)
+        assertNotNull("Corpuls3 monitor/defib must still be identified (shown)", corpulsMatch)
+        assertEquals("notice", corpulsMatch!!.kind)
+        assertEquals(FingerprintDb.Grade.NOTICE, corpulsMatch.grade)
 
         // 3. Fire Truck / Rescue (QFD MSA M1/G1 SCBA 0x01A4, Dräger PSS SCBA 0x04BC, Rosenbauer / Scott Sight)
-        val msaMatch = Makers.ble(adv(mfr = mapOf(0x01A4 to byteArrayOf(0x01))), "4E:11:22:33:44:05", null, false)
+        val msaMatch = Makers.ble(adv(mfr = mapOf(0x01A4 to byteArrayOf(0x01))), "4E:11:22:bb:d8:af", null, false)
         assertNotNull("MSA SCBA must identify for drive-past fire truck alert", msaMatch)
         assertEquals("fire_rescue", msaMatch!!.kind)
         assertEquals(FingerprintDb.Grade.ALERT, msaMatch.grade)
 
-        val dragerMatch = Makers.ble(adv(mfr = mapOf(0x04BC to byteArrayOf(0x01))), "4E:11:22:33:44:06", null, false)
+        val dragerMatch = Makers.ble(adv(mfr = mapOf(0x04BC to byteArrayOf(0x01))), "4E:11:22:21:a3:f4", null, false)
         assertNotNull("Dräger SCBA must identify for drive-past fire truck alert", dragerMatch)
         assertEquals("fire_rescue", dragerMatch!!.kind)
         assertEquals(FingerprintDb.Grade.ALERT, dragerMatch.grade)
 
-        val rosenbauerWifi = Makers.wifi("Rosenbauer-EMEREC-04", "06:11:22:33:44:07")
+        val rosenbauerWifi = Makers.wifi("Rosenbauer-EMEREC-04", "06:11:22:68:14:45")
         assertNotNull("Rosenbauer fire appliance Wi-Fi must identify as fire_rescue", rosenbauerWifi)
         assertEquals("fire_rescue", rosenbauerWifi!!.kind)
         assertEquals(FingerprintDb.Grade.ALERT, rosenbauerWifi.grade)
@@ -102,9 +105,9 @@ class EmergencyMilitaryLandscapeTest {
         engine.onPhoneRadios(
             now = 100.0,
             seen = listOf(
-                RadioSighting("4E:11:22:33:44:01", "ble", axonMatch.label, axonMatch.kind, -82, axonMatch.detail),
-                RadioSighting("4E:11:22:33:44:02", "ble", zollMatch.label, zollMatch.kind, -80, zollMatch.detail),
-                RadioSighting("4E:11:22:33:44:05", "ble", msaMatch.label, msaMatch.kind, -80, msaMatch.detail),
+                RadioSighting("4E:11:22:c0:33:99", "ble", axonMatch.label, axonMatch.kind, -82, axonMatch.detail),
+                RadioSighting("4E:11:22:35:16:de", "ble", zollMatch.label, zollMatch.kind, -80, zollMatch.detail),
+                RadioSighting("4E:11:22:bb:d8:af", "ble", msaMatch.label, msaMatch.kind, -80, msaMatch.detail),
             ),
         )
 
@@ -128,8 +131,8 @@ class EmergencyMilitaryLandscapeTest {
         fireOnlyEngine.onPhoneRadios(
             now = 200.0,
             seen = listOf(
-                RadioSighting("4E:11:22:33:44:10", "ble", "MSA firefighter SCBA", "fire_rescue", -75, "Matched CID 0x01A4"),
-                RadioSighting("4E:11:22:33:44:11", "ble", "MSA firefighter SCBA", "fire_rescue", -77, "Matched CID 0x01A4"),
+                RadioSighting("4E:11:22:8e:cd:c2", "ble", "MSA firefighter SCBA", "fire_rescue", -75, "Matched CID 0x01A4"),
+                RadioSighting("4E:11:22:c5:e2:e0", "ble", "MSA firefighter SCBA", "fire_rescue", -77, "Matched CID 0x01A4"),
             ),
         )
         assertFalse(
@@ -147,17 +150,20 @@ class EmergencyMilitaryLandscapeTest {
         val db = FingerprintDb.bundled
 
         // Police station / surveillance hub gear (Genetec, Milestone, Gallagher, Inner Range, Axon Dock, Cellebrite)
-        assertEquals("surveillance_hub", db.best(db.matchWifi("00:50:C2:11:22:33", "Genetec-Streamvault"))?.fp?.category)
+        assertEquals("surveillance_hub", db.best(db.matchWifi("00:50:C2:83:48:03", "Genetec-Streamvault"))?.fp?.category)
         assertEquals("surveillance_hub", db.best(db.matchBle(null, false, emptyList(), emptyList(), "Axon-Dock-Bay4"))?.fp?.category)
         assertEquals("surveillance_hub", db.best(db.matchWifi(null, "Milestone-XProtect-HQ"))?.fp?.category)
         assertEquals("surveillance_hub", db.best(db.matchWifi(null, "Gallagher-Command-01"))?.fp?.category)
         assertEquals("surveillance_hub", db.best(db.matchWifi(null, "InnerRange-Integriti"))?.fp?.category)
         assertEquals("surveillance_hub", db.best(db.matchWifi(null, "AddInsight-WTS-04"))?.fp?.category)
 
-        val dockId = Makers.ble(adv(name = "Axon-Dock-Bay4"), "4E:11:22:33:44:20", "Axon-Dock-Bay4", false)
+        // Name-only match is shown as a NOTICE, not a loud surveillance alarm (accurate-evidence rule): a name
+        // like "Axon-Dock-Bay4" can't be told from a civilian device choosing the same name. The DB still
+        // classifies it (category surveillance_hub) and it stays visible; hardware evidence would alert.
+        val dockId = Makers.ble(adv(name = "Axon-Dock-Bay4"), "4E:11:22:8c:9e:c3", "Axon-Dock-Bay4", false)
         assertNotNull(dockId)
-        assertEquals("surveillance_hub", dockId!!.kind)
-        assertEquals(FingerprintDb.Grade.ALERT, dockId.grade)
+        assertEquals("notice", dockId!!.kind)
+        assertEquals(FingerprintDb.Grade.NOTICE, dockId.grade)
 
         // HuntEngine + SurveillanceKitCorrelator emit surveillance_hub and correlate multi-signal hub
         val engine = HuntEngine()
@@ -166,8 +172,8 @@ class EmergencyMilitaryLandscapeTest {
         engine.onPhoneRadios(
             now = 300.0,
             seen = listOf(
-                RadioSighting("4E:11:22:33:44:20", "ble", "Axon Evidence Dock", "surveillance_hub", -65, "Matched name"),
-                RadioSighting("02:11:22:33:44:21", "wifi", "Genetec Security Center / Streamvault", "surveillance_hub", -64, "Matched SSID"),
+                RadioSighting("4E:11:22:8c:9e:c3", "ble", "Axon Evidence Dock", "surveillance_hub", -65, "Matched name"),
+                RadioSighting("02:11:22:7b:14:31", "wifi", "Genetec Security Center / Streamvault", "surveillance_hub", -64, "Matched SSID"),
             ),
         )
         assertTrue(alerts.any { it.kind == "surveillance_hub" })
@@ -183,8 +189,8 @@ class EmergencyMilitaryLandscapeTest {
         val db = FingerprintDb.bundled
 
         // Military BLE + Wi-Fi fingerprints (Australian & allied defence)
-        assertEquals("military", db.best(db.matchWifi("00:90:25:11:22:33", "x"))?.fp?.category) // BAE Systems Australia
-        assertEquals("military", db.best(db.matchWifi("98:49:E1:11:22:33", "x"))?.fp?.category) // Boeing Defence Australia
+        assertEquals("military", db.best(db.matchWifi("00:90:25:83:48:03", "x"))?.fp?.category) // BAE Systems Australia
+        assertEquals("military", db.best(db.matchWifi("98:49:E1:83:48:03", "x"))?.fp?.category) // Boeing Defence Australia
         assertEquals("military", db.best(db.matchBle(null, false, listOf(0x0D46), emptyList(), null))?.fp?.category) // Thales
         assertEquals("military", db.best(db.matchBle(null, false, listOf(0x0B47), emptyList(), null))?.fp?.category) // Gentex / Ops-Core
         assertEquals("military", db.best(db.matchBle(null, false, listOf(0x0CCC), emptyList(), null))?.fp?.category) // Kord Defence AU
@@ -193,7 +199,7 @@ class EmergencyMilitaryLandscapeTest {
         assertEquals("military", db.best(db.matchBle(null, false, emptyList(), emptyList(), "Silvus-SC4200"))?.fp?.category)
         assertEquals("military", db.best(db.matchWifi(null, "Anduril-Sentry-01"))?.fp?.category)
 
-        val thalesId = Makers.ble(adv(mfr = mapOf(0x0D46 to byteArrayOf(0x01))), "4E:11:22:33:44:30", null, false)
+        val thalesId = Makers.ble(adv(mfr = mapOf(0x0D46 to byteArrayOf(0x01))), "4E:11:22:14:bd:6b", null, false)
         assertNotNull(thalesId)
         assertEquals("military", thalesId!!.kind)
         assertEquals(FingerprintDb.Grade.ALERT, thalesId.grade)
@@ -203,7 +209,7 @@ class EmergencyMilitaryLandscapeTest {
         engine.onAlert = { alerts += it }
         engine.onPhoneRadios(
             now = 400.0,
-            seen = listOf(RadioSighting("4E:11:22:33:44:30", "ble", thalesId.label, thalesId.kind, -78, thalesId.detail)),
+            seen = listOf(RadioSighting("4E:11:22:14:bd:6b", "ble", thalesId.label, thalesId.kind, -78, thalesId.detail)),
         )
         val milAlert = alerts.firstOrNull { it.kind == "military_ble" }
         assertNotNull("Military equipment sighting should alert", milAlert)
@@ -271,7 +277,7 @@ class EmergencyMilitaryLandscapeTest {
         assertEquals("drone", db.best(db.matchWifi(null, "Skydio-X10-4421"))?.fp?.category)
         assertEquals("drone", db.best(db.matchWifi(null, "Autel-EvoMax4T"))?.fp?.category)
         // CubePilot (Australian autopilot hardware) IEEE OUI
-        val cubeOuis = db.matchWifi("70:B3:D5:11:22:33", "CubePilot-01")
+        val cubeOuis = db.matchWifi("70:B3:D5:83:48:03", "CubePilot-01")
         assertTrue(db.best(db.matchWifi(null, "CubePilot-01"))?.fp?.category == "drone" || cubeOuis.isNotEmpty())
     }
 
@@ -284,7 +290,7 @@ class EmergencyMilitaryLandscapeTest {
         assertEquals(DeviceKind.AGRICULTURE, agco.kind)
         val datamars = BleFingerprinter.fingerprint(adv(mfr = mapOf(0x0903 to byteArrayOf(0x01))), null)
         assertEquals(DeviceKind.AGRICULTURE, datamars.kind)
-        val deere = WifiFingerprinter.fingerprint("JohnDeere-StarFire-7000", "06:11:22:33:44:50")
+        val deere = WifiFingerprinter.fingerprint("JohnDeere-StarFire-7000", "06:11:22:22:32:4a")
         assertEquals(DeviceKind.AGRICULTURE, deere.kind)
         assertEquals(Category.AGRICULTURE, MapAgg.wifiCategory("ap", "JohnDeere-StarFire-7000", deere.model ?: ""))
         assertEquals("Agriculture & rural", MapAgg.bleGroupFor("other", "Ceres Tag livestock collar"))
@@ -296,7 +302,7 @@ class EmergencyMilitaryLandscapeTest {
         assertEquals(DeviceKind.MARINE, minnKota.kind)
         val yanmar = BleFingerprinter.fingerprint(adv(mfr = mapOf(0x105C to byteArrayOf(0x01))), null)
         assertEquals(DeviceKind.MARINE, yanmar.kind)
-        val raymarine = WifiFingerprinter.fingerprint("Raymarine-AxiomPro", "06:11:22:33:44:51")
+        val raymarine = WifiFingerprinter.fingerprint("Raymarine-AxiomPro", "06:11:22:a8:76:ee")
         assertEquals(DeviceKind.MARINE, raymarine.kind)
         assertEquals(Category.MARINE, MapAgg.wifiCategory("ap", "Raymarine-AxiomPro", raymarine.model ?: ""))
         assertEquals("Marine & boating", MapAgg.bleGroupFor("other", "Minn Kota i-Pilot trolling motor"))
@@ -306,7 +312,7 @@ class EmergencyMilitaryLandscapeTest {
         // 3. Weather & flood monitoring (tropical river floodplains / hydrology) — INFO only
         val hobo = BleFingerprinter.fingerprint(adv(mfr = mapOf(0x00C5 to byteArrayOf(0x01))), null)
         assertEquals(DeviceKind.ENVIRONMENT, hobo.kind)
-        val campbell = WifiFingerprinter.fingerprint("CampbellSci-CR1000X", "06:11:22:33:44:52")
+        val campbell = WifiFingerprinter.fingerprint("CampbellSci-CR1000X", "06:11:22:34:80:31")
         assertEquals(DeviceKind.ENVIRONMENT, campbell.kind)
         assertEquals(Category.ENVIRONMENT, MapAgg.wifiCategory("ap", "CampbellSci-CR1000X", campbell.model ?: ""))
         assertEquals("Weather & flood", MapAgg.bleGroupFor("other", "Onset HOBO flood / weather logger"))
@@ -315,7 +321,7 @@ class EmergencyMilitaryLandscapeTest {
         // 4. Roads & industrial (Highway VMS, cane rail, heavy plant, Ergon) — INFO only
         val hitachi = BleFingerprinter.fingerprint(adv(mfr = mapOf(0x0F0C to byteArrayOf(0x01))), null)
         assertEquals(DeviceKind.INFRASTRUCTURE, hitachi.kind)
-        val vms = WifiFingerprinter.fingerprint("Bartco-VMS-04", "06:11:22:33:44:53")
+        val vms = WifiFingerprinter.fingerprint("Bartco-VMS-04", "06:11:22:b8:d0:22")
         assertEquals(DeviceKind.INFRASTRUCTURE, vms.kind)
         assertEquals(Category.INFRASTRUCTURE, MapAgg.wifiCategory("ap", "Bartco-VMS-04", vms.model ?: ""))
         assertEquals("Roads & industrial", MapAgg.bleGroupFor("other", "Caterpillar heavy plant telematics"))

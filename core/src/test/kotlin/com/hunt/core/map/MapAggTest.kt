@@ -285,8 +285,8 @@ class MapAggTest {
 
     @org.junit.Test fun perDeviceMapVisibilityOverridesCategoryToggle() {
         val cat = com.hunt.core.detect.Category.ROUTERS
-        val k1 = MapAgg.key(Layer.WIFI, "AA:BB:CC:00:00:01")
-        val k2 = MapAgg.key(Layer.WIFI, "AA:BB:CC:00:00:02")
+        val k1 = MapAgg.key(Layer.WIFI, "AA:BB:CC:80:7a:80")
+        val k2 = MapAgg.key(Layer.WIFI, "AA:BB:CC:09:cd:67")
         // Category ON, k1 specifically hidden -> k1 hidden, k2 visible
         assertTrue(!MapAgg.isItemVisible(k1, cat, emptySet(), setOf(k1), emptySet()))
         assertTrue(MapAgg.isItemVisible(k2, cat, emptySet(), setOf(k1), emptySet()))
@@ -479,7 +479,7 @@ class MapAggTest {
             Reading(baseLat + 0.00032, baseLon + 0.00012, -88, 60.0),
         )
         val item = MapItem(
-            layer = Layer.WIFI, id = "02:00:00:00:01:01", label = "TestRouter_5G", kind = "ap",
+            layer = Layer.WIFI, id = "02:00:00:86:99:4f", label = "TestRouter_5G", kind = "ap",
             vendor = null, detail = "5180 MHz", bestRssi = -83, lat = baseLat, lon = baseLon,
             firstT = 100.0, lastT = 200.0, n = 263, minLat = baseLat - 0.00147, maxLat = baseLat + 0.00034,
             minLon = baseLon - 0.00048, maxLon = baseLon + 0.00028, weakRssi = -89, readings = readings,
@@ -507,7 +507,7 @@ class MapAggTest {
             Reading(baseLat + 0.00027, baseLon + 0.00029, -95, 1.0),
         )
         val item = MapItem(
-            layer = Layer.BLE, id = "02:00:00:00:01:02", label = "TestWatch", kind = "other",
+            layer = Layer.BLE, id = "02:00:00:aa:fd:4a", label = "TestWatch", kind = "other",
             vendor = null, detail = "", bestRssi = -52, lat = baseLat, lon = baseLon,
             firstT = 100.0, lastT = 200.0, n = 2632, minLat = baseLat - 0.00018, maxLat = baseLat + 0.00037,
             minLon = baseLon - 0.00053, maxLon = baseLon + 0.00029, weakRssi = -98, readings = readings,
@@ -519,10 +519,10 @@ class MapAggTest {
 
     @org.junit.Test fun mergeReadingsPreservesPeakRssiAgainstIndoorFades() {
         val baseLat = -27.47000; val baseLon = 153.02000
-        var item = MapAgg.merge(null, Layer.WIFI, "02:00:00:00:01:03", "HomeAP", "ap", null, "", -57, baseLat, baseLon, 10.0, accM = 5.0)
+        var item = MapAgg.merge(null, Layer.WIFI, "02:00:00:64:97:c9", "HomeAP", "ap", null, "", -57, baseLat, baseLon, 10.0, accM = 5.0)
         // Repeated weaker multipath fades in the same 6 m cell (even with tighter accM) must not crush the -57 peak down to -76.
         for (k in 1..12) {
-            item = MapAgg.merge(item, Layer.WIFI, "02:00:00:00:01:03", "HomeAP", "ap", null, "", -78, baseLat, baseLon, 10.0 + k * 5.0, accM = 1.5)
+            item = MapAgg.merge(item, Layer.WIFI, "02:00:00:64:97:c9", "HomeAP", "ap", null, "", -78, baseLat, baseLon, 10.0 + k * 5.0, accM = 1.5)
         }
         val topReading = item.readings.maxOf { it.rssi }
         assertTrue("Peak reading inside cell should stay near -57 dBm, got $topReading", topReading >= -62)
@@ -531,10 +531,10 @@ class MapAggTest {
     @org.junit.Test fun mobileDeviceSeenAcrossTownsIsNotAveragedIntoEmptySpace() {
         // Mobile Wi-Fi router seen in two towns ~15 km apart at -84 and -86 dBm.
         var item: MapItem? = null
-        item = MapAgg.merge(item, Layer.WIFI, "02:00:00:00:01:04", "MobileRouter", "ap", null, "", -84, -27.47000, 153.02000, 10.0, accM = 4.0)
-        item = MapAgg.merge(item, Layer.WIFI, "02:00:00:00:01:04", "MobileRouter", "ap", null, "", -85, -27.46993, 153.01998, 20.0, accM = 4.0)
-        item = MapAgg.merge(item, Layer.WIFI, "02:00:00:00:01:04", "MobileRouter", "ap", null, "", -86, -27.40920, 152.88510, 1000.0, accM = 4.0)
-        item = MapAgg.merge(item, Layer.WIFI, "02:00:00:00:01:04", "MobileRouter", "ap", null, "", -86, -27.40927, 152.88515, 1010.0, accM = 4.0)
+        item = MapAgg.merge(item, Layer.WIFI, "02:00:00:84:38:1e", "MobileRouter", "ap", null, "", -84, -27.47000, 153.02000, 10.0, accM = 4.0)
+        item = MapAgg.merge(item, Layer.WIFI, "02:00:00:84:38:1e", "MobileRouter", "ap", null, "", -85, -27.46993, 153.01998, 20.0, accM = 4.0)
+        item = MapAgg.merge(item, Layer.WIFI, "02:00:00:84:38:1e", "MobileRouter", "ap", null, "", -86, -27.40920, 152.88510, 1000.0, accM = 4.0)
+        item = MapAgg.merge(item, Layer.WIFI, "02:00:00:84:38:1e", "MobileRouter", "ap", null, "", -86, -27.40927, 152.88515, 1010.0, accM = 4.0)
         val p = item.place
         val (dTownA, _) = MapAgg.distanceBearing(-27.47000, 153.02000, p.lat, p.lon)
         val (dTownB, _) = MapAgg.distanceBearing(-27.40920, 152.88510, p.lat, p.lon)
@@ -559,7 +559,7 @@ class MapAggTest {
             Reading(-27.47680, 153.02000, -90, 5.0), // 750 m away
         )
         val dirty = MapItem(
-            Layer.WIFI, "02:00:00:00:01:05", "Router", "ap", null, "", -62, -27.47000, 153.02000,
+            Layer.WIFI, "02:00:00:5a:fb:7f", "Router", "ap", null, "", -62, -27.47000, 153.02000,
             10.0, 200.0, 10, minLat = -27.47680, maxLat = -27.41000, minLon = 152.88500, maxLon = 153.02005,
             weakRssi = -90, readings = readings,
         )
@@ -587,9 +587,9 @@ class MapAggTest {
             MapAgg.merge(null, Layer.BLE, mac, "Google / Android device", "other", null, "", -70 - (i % 10),
                 baseLat + i * 0.00001, baseLon + i * 0.00001, 100.0 + i, group = if (i % 3 == 0) "Other named devices" else "Phones & tablets")
         }
-        val named = MapAgg.merge(null, Layer.BLE, "52:AA:BB:CC:DD:01", "JBL Flip 6", "other", "Harman", "", -65, baseLat, baseLon, 120.0, group = "Headphones & speakers")
-        val threat = MapAgg.merge(null, Layer.BLE, "52:AA:BB:CC:DD:02", "AirTag (away from its owner)", "tracker", "Apple", "", -62, baseLat, baseLon, 121.0, group = "Trackers")
-        val wifi = MapAgg.merge(null, Layer.WIFI, "02:00:00:00:01:06", "HomeNet", "ap", null, "", -60, baseLat, baseLon, 122.0)
+        val named = MapAgg.merge(null, Layer.BLE, "52:AA:BB:BE:5F:98", "JBL Flip 6", "other", "Harman", "", -65, baseLat, baseLon, 120.0, group = "Headphones & speakers")
+        val threat = MapAgg.merge(null, Layer.BLE, "52:AA:BB:22:B8:A0", "AirTag (away from its owner)", "tracker", "Apple", "", -62, baseLat, baseLon, 121.0, group = "Trackers")
+        val wifi = MapAgg.merge(null, Layer.WIFI, "02:00:00:cc:48:4f", "HomeNet", "ap", null, "", -60, baseLat, baseLon, 122.0)
 
         val collapsed = MapAgg.collapseMapClutter(genericPhones + named + threat + wifi)
         // All 15 rotating generic Android pins (NRPA + RPA, legacy Other + Phones) collapse to 1; named, threat, and Wi-Fi stay 1:1 -> 4 total.
@@ -600,9 +600,22 @@ class MapAggTest {
     }
 
     @org.junit.Test fun noPayloadBleRebucketsToUnnamedCategory() {
-        val legacyOther = MapAgg.merge(null, Layer.BLE, "52:00:00:00:00:01", "BLE device (no payload)", "other", null, "", -80, 1.0, 2.0, 10.0, group = "Other named devices")
-        val legacyPhone = MapAgg.merge(null, Layer.BLE, "52:00:00:00:00:02", "BLE device (no payload)", "other", null, "", -80, 1.0, 2.0, 10.0, group = "Phones & tablets")
+        val legacyOther = MapAgg.merge(null, Layer.BLE, "52:00:00:80:7a:80", "BLE device (no payload)", "other", null, "", -80, 1.0, 2.0, 10.0, group = "Other named devices")
+        val legacyPhone = MapAgg.merge(null, Layer.BLE, "52:00:00:09:cd:67", "BLE device (no payload)", "other", null, "", -80, 1.0, 2.0, 10.0, group = "Phones & tablets")
         assertEquals(com.hunt.core.detect.Category.UNNAMED, legacyOther.category)
         assertEquals(com.hunt.core.detect.Category.UNNAMED, legacyPhone.category)
+    }
+
+    @org.junit.Test fun cleanMapHidesEmptyAndWeakOneOffsButKeepsThreatsAndRealDevices() {
+        fun ble(id: String, label: String, kind: String, rssi: Int) =
+            MapAgg.merge(null, Layer.BLE, id, label, kind, null, "", rssi, 1.0, 2.0, 10.0)
+        // Hidden from a clean map: no-payload, unknown, and an edge-of-range (<-95 dBm) one-off.
+        assertTrue(MapAgg.isHideableNoise(ble("52:00:00:c6:16:2b", "BLE device (no payload)", "other", -70)))
+        assertTrue(MapAgg.isHideableNoise(ble("52:00:00:84:02:ad", "Unknown Bluetooth device", "other", -60)))
+        assertTrue(MapAgg.isHideableNoise(ble("52:00:00:24:0b:6d", "Apple device", "other", -98)))
+        // Always kept: a strong generic phone, and any threat/tracker even when weak or heard once.
+        assertTrue(!MapAgg.isHideableNoise(ble("52:00:00:d1:05:ee", "Apple iPhone / iPad / Mac", "other", -40)))
+        assertTrue(!MapAgg.isHideableNoise(ble("52:00:00:52:0d:07", "Tile tracker", "tracker", -98)))
+        assertTrue(!MapAgg.isHideableNoise(ble("52:00:00:46:0d:0f", "Axon camera", "police", -99)))
     }
 }

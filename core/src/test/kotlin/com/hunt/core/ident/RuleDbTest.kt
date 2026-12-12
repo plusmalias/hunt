@@ -15,27 +15,27 @@ class RuleDbTest {
     }
 
     @Test fun taserByCompanyId() {
-        val m = RuleDb.matchBle("D1:22:33:44:55:66", false, listOf(0x034D), emptyList(), null)
+        val m = RuleDb.matchBle("D1:22:33:77:f3:de", false, listOf(0x034D), emptyList(), null)
         assertNotNull(m); assertEquals(RuleDb.LAW, m!!.rule.category)
     }
 
     @Test fun flipperByName() {
-        val m = RuleDb.matchBle("D1:22:33:44:55:66", false, emptyList(), emptyList(), "Flipper El1a7te")
+        val m = RuleDb.matchBle("D1:22:33:77:f3:de", false, emptyList(), emptyList(), "Flipper El1a7te")
         assertEquals("flipper_zero", m?.rule?.id)
     }
 
     @Test fun ouiOnlyForPublicAddresses() {
         // 00:25:DF = Axon. A random address that happens to start the same is not Axon.
-        assertEquals(RuleDb.LAW, RuleDb.matchBle("00:25:DF:11:22:33", true, emptyList(), emptyList(), null)?.rule?.category)
-        assertNull(RuleDb.matchBle("00:25:DF:11:22:33", false, emptyList(), emptyList(), null))
+        assertEquals(RuleDb.LAW, RuleDb.matchBle("00:25:DF:83:48:03", true, emptyList(), emptyList(), null)?.rule?.category)
+        assertNull(RuleDb.matchBle("00:25:DF:83:48:03", false, emptyList(), emptyList(), null))
     }
 
     @Test fun wifiPineappleBySsid() {
-        assertEquals(RuleDb.ATTACK, RuleDb.matchWifi("02:11:22:33:44:55", "Pineapple_A1B2")?.rule?.category)
-        assertNull(RuleDb.matchWifi("02:11:22:33:44:55", "HomeNetwork"))
+        assertEquals(RuleDb.ATTACK, RuleDb.matchWifi("02:11:22:1a:6e:49", "Pineapple_A1B2")?.rule?.category)
+        assertNull(RuleDb.matchWifi("02:11:22:1a:6e:49", "HomeNetwork"))
     }
 
     @Test fun findMyTrackerByService() {
-        assertEquals(RuleDb.TRACKER, RuleDb.matchBle("D1:22:33:44:55:66", false, emptyList(), listOf(0xFD44), null)?.rule?.category)
+        assertEquals(RuleDb.TRACKER, RuleDb.matchBle("D1:22:33:77:f3:de", false, emptyList(), listOf(0xFD44), null)?.rule?.category)
     }
 }

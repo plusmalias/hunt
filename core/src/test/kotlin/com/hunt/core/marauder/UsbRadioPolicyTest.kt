@@ -54,9 +54,9 @@ class UsbRadioPolicyTest {
         var now = 10_000L
         val bridge = MarauderBridge { now }
         bridge.ingest(MarauderEvent.Ap(-64, 6, "aa:bb:cc:dd:ee:ff", "LabRouter1"))
-        bridge.ingest(MarauderEvent.Ap(-70, 1, "60:60:1f:11:22:33", "MAVIC-AIR-123"))
+        bridge.ingest(MarauderEvent.Ap(-70, 1, "60:60:1f:83:48:03", "MAVIC-AIR-123"))
         bridge.ingest(MarauderEvent.AirTag(-58, "11:22:33:44:55:66", 29))
-        bridge.ingest(MarauderEvent.Flipper(-62, "77:88:99:aa:bb:cc", "Flipper Test"))
+        bridge.ingest(MarauderEvent.Flipper(-62, "77:88:99:2f:03:9a", "Flipper Test"))
 
         val wifi = bridge.recentWifi()
         assertEquals(2, wifi.size)
@@ -68,7 +68,7 @@ class UsbRadioPolicyTest {
         val ble = bridge.recentBle()
         assertEquals(2, ble.size)
         assertNotNull(ble.firstOrNull { it.id == "11:22:33:44:55:66" && it.kind == "tracker" })
-        assertNotNull(ble.firstOrNull { it.id == "77:88:99:aa:bb:cc" && it.label.contains("Flipper") })
+        assertNotNull(ble.firstOrNull { it.id == "77:88:99:2f:03:9a" && it.label.contains("Flipper") })
 
         // Stale entries expire after 15 s
         now += 20_000L

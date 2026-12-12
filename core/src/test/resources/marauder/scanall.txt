@@ -2,31 +2,31 @@
 Scanning for APs and Stations. Stop with stopscan
 Clearing APs...7
 Failed to set AP MAC: P��? | 0x3005
-02:00:00:00:04:10
-02:00:00:00:00:E1
-> -83 Ch: 6 BSSID: 02:00:00:00:01:01 ESSID: ExampleISP-01 
+02:00:00:d4:30:15
+02:00:00:81:DD:0A
+> -83 Ch: 6 BSSID: 02:00:00:86:99:4f ESSID: ExampleISP-01 
 Beacon: 31 14 1 96992
--82 Ch: 6 BSSID: 02:00:00:00:01:02 ESSID:  02:00:00:00:01:02 
+-82 Ch: 6 BSSID: 02:00:00:aa:fd:4a ESSID:  02:00:00:aa:fd:4a 
 Beacon: 31 14 2 96628
--71 Ch: 8 BSSID: 02:00:00:00:01:03 ESSID: LabRouter1 
+-71 Ch: 8 BSSID: 02:00:00:64:97:c9 ESSID: LabRouter1 
 Beacon: 11 04 3 96656
-1: sta: 02:00:00:00:02:01 -> ap: 02:00:00:00:01:03
- 2: sta: 02:00:00:00:04:11 -> ap: 02:00:00:00:01:03
- 3: sta: 02:00:00:00:04:12 -> ap: 02:00:00:00:01:03
- 4: sta: 02:00:00:00:04:13 -> ap: 02:00:00:00:01:03
+1: sta: 02:00:00:76:b4:cd -> ap: 02:00:00:64:97:c9
+ 2: sta: 02:00:00:5c:4d:b2 -> ap: 02:00:00:64:97:c9
+ 3: sta: 02:00:00:9b:7e:df -> ap: 02:00:00:64:97:c9
+ 4: sta: 02:00:00:52:90:88 -> ap: 02:00:00:64:97:c9
  LabRouter1: RXd WPS Configs
--92 Ch: 1 BSSID: 02:00:00:00:01:05 ESSID: smartac01 
+-92 Ch: 1 BSSID: 02:00:00:5a:fb:7f ESSID: smartac01 
 Beacon: 31 04 4 95696
--92 Ch: 6 BSSID: 02:00:00:00:04:14 ESSID:  02:00:00:00:04:14 
+-92 Ch: 6 BSSID: 02:00:00:0d:39:d2 ESSID:  02:00:00:0d:39:d2 
 Beacon: 31 14 5 95196
--92 Ch: 6 BSSID: 02:00:00:00:04:15 ESSID: Transit_WiFi 
+-92 Ch: 6 BSSID: 02:00:00:e7:7f:fa ESSID: Transit_WiFi 
 Beacon: 31 14 6 95044
--94 Ch: 6 BSSID: 02:00:00:00:04:16 ESSID:  02:00:00:00:04:16 
+-94 Ch: 6 BSSID: 02:00:00:5a:22:6d ESSID:  02:00:00:5a:22:6d 
 Beacon: 31 14 7 94664
-5: ap: 02:00:00:00:01:03 -> sta: 02:00:00:00:02:02
- -93 Ch: 11 BSSID: 02:00:00:00:04:17 ESSID: Neilythere 
+5: ap: 02:00:00:64:97:c9 -> sta: 02:00:00:da:bd:9e
+ -93 Ch: 11 BSSID: 02:00:00:6a:29:b3 ESSID: HomeWiFi 
 Beacon: 31 14 8 93260
--93 Ch: 11 BSSID: 02:00:00:00:04:18 ESSID:  02:00:00:00:04:18 
+-93 Ch: 11 BSSID: 02:00:00:a4:bb:3c ESSID:  02:00:00:a4:bb:3c 
 Beacon: 31 14 9 93736
 #stopscan
 0

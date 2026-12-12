@@ -16,6 +16,22 @@ class MarauderBridgeTest {
         assertTrue(s.detail.contains("HomeNet") && s.detail.contains("ESP"))
     }
 
+    @Test fun probeForSurveillanceNetworkSurfacesAsNotice() {
+        val b = bridge()
+        // A device remembering an AU enforcement-camera network (Acusensus) leaks it in a probe request.
+        b.ingest(MarauderEvent.Probe(-55, 6, "aa:bb:cc:dd:ee:ff", "Acusensus-Trailer"))
+        val s = b.sightings().single()
+        assertEquals("notice", s.kind)           // a probe proves memory, not presence — never a flash
+        assertTrue(s.label.contains("probing", ignoreCase = true))
+        assertTrue(s.detail.contains("Acusensus-Trailer"))
+    }
+
+    @Test fun probeForEverydayNetworkIsIgnored() {
+        val b = bridge()
+        b.ingest(MarauderEvent.Probe(-55, 6, "aa:bb:cc:dd:ee:ff", "Starbucks WiFi"))
+        assertTrue(b.sightings().isEmpty())
+    }
+
     @Test fun bleDeviceBecomesSighting() {
         val b = bridge()
         b.ingest(MarauderEvent.Ble(-70, "11:22:33:44:55:66", null))

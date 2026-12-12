@@ -11,8 +11,8 @@ class IdentificationTest {
 
     @Test fun vendorDbResolvesCompanyAndOui() {
         assertEquals("Apple", VendorDb.company(0x004C))
-        assertEquals("Apple", VendorDb.ouiVendor("3C:2E:F9:00:11:22"))
-        assertNull("locally administered addresses carry no vendor", VendorDb.ouiVendor("02:2E:F9:00:11:22"))
+        assertEquals("Apple", VendorDb.ouiVendor("3C:2E:F9:f2:cd:4c"))
+        assertNull("locally administered addresses carry no vendor", VendorDb.ouiVendor("02:2E:F9:f2:cd:4c"))
         assertEquals("Samsung", VendorDb.shortName("Samsung Electronics Co. Ltd."))
         assertEquals("Gree Electric Appliances", VendorDb.shortName("Gree Electric Appliances, Inc. Of Zhuhai"))
     }
@@ -42,9 +42,9 @@ class IdentificationTest {
     }
 
     @Test fun wifiHotspotDirectAndSecurity() {
-        assertEquals(DeviceKind.HOTSPOT, WifiFingerprinter.fingerprint("Jo's iPhone", "06:11:22:33:44:55").kind)
-        assertEquals(DeviceKind.NETWORK, WifiFingerprinter.fingerprint("HomeNet", "3C:2E:F9:00:11:22").kind)
-        assertTrue(WifiFingerprinter.fingerprint("DIRECT-4F-HP OfficeJet", "06:11:22:33:44:55").model!!.contains("Direct"))
+        assertEquals(DeviceKind.HOTSPOT, WifiFingerprinter.fingerprint("Jo's iPhone", "06:11:22:1a:6e:49").kind)
+        assertEquals(DeviceKind.NETWORK, WifiFingerprinter.fingerprint("HomeNet", "3C:2E:F9:f2:cd:4c").kind)
+        assertTrue(WifiFingerprinter.fingerprint("DIRECT-4F-HP OfficeJet", "06:11:22:1a:6e:49").model!!.contains("Direct"))
         assertEquals(WifiSecurity.WPA2_WPA3, WifiFingerprinter.security("[RSN-PSK+SAE-CCMP][ESS]"))
         assertEquals(WifiSecurity.OPEN, WifiFingerprinter.security("[ESS]"))
         assertEquals("5 GHz", WifiFingerprinter.band(5180))
@@ -69,7 +69,7 @@ class IdentificationTest {
         assertEquals("Samsung", fp.brand)
         assertTrue(fp.model.orEmpty().startsWith("Galaxy"))
         assertEquals("Apple", BleFingerprinter.fingerprint(adv("02011A 1BFF4C00 0719 010E20 000000000000000000000000000000000000000000"), null).brand)
-        assertEquals("Apple", WifiFingerprinter.fingerprint("HomeNet", "3C:2E:F9:00:11:22").brand)
+        assertEquals("Apple", WifiFingerprinter.fingerprint("HomeNet", "3C:2E:F9:f2:cd:4c").brand)
     }
 
     @Test fun appleFindMyBroadcastIsLabelledAsTracker() {

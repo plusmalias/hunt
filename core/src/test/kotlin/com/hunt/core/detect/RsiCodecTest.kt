@@ -57,7 +57,7 @@ class RsiCodecTest {
             manufacturerData = mapOf(0xFEFF to byteArrayOf(1, 2)),
             serviceData16 = emptyMap(),
             serviceUuids16 = emptySet(),
-            address = "DE:AD:BE:11:22:33",
+            address = "DE:AD:BE:83:48:03",
             rssi = -60,
             timestampMs = 1000L,
             localName = "ACME-POLE-42",

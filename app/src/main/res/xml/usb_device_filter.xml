@@ -8,4 +8,6 @@
     <usb-device vendor-id="6790" product-id="29987" />
     <usb-device vendor-id="6790" product-id="21795" />
     <usb-device vendor-id="6790" product-id="29986" />
+    <!-- Flipper Zero (STM32 virtual COM port; 1155 = 0x0483, 22336 = 0x5740). Shared by all firmwares. -->
+    <usb-device vendor-id="1155" product-id="22336" />
 </resources>

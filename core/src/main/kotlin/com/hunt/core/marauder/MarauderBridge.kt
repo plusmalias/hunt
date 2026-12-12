@@ -46,6 +46,7 @@ class MarauderBridge(private val nowMs: () -> Long = { System.currentTimeMillis(
     private data class Seen(val s: RadioSighting, val t: Long)
     private val wifi = HashMap<String, Seen>()             // bssid -> engine sighting
     private val ble = HashMap<String, Seen>()              // mac/name -> engine sighting
+    private val probes = HashMap<String, Seen>()           // client|ssid -> surveillance probe sighting
     private val wifiCaptures = HashMap<String, EspWifiCapture>()
     private val bleCaptures = HashMap<String, EspBleCapture>()
     private val deauthWindow = HashMap<String, ArrayDeque<Long>>()   // bssid -> frame times
@@ -103,8 +104,23 @@ class MarauderBridge(private val nowMs: () -> Long = { System.currentTimeMillis(
             is MarauderEvent.Pwnagotchi -> attack("pwn:${e.name}", now, Finding("esp-pwn-${e.name}", "hacking_tool",
                 "Pwnagotchi nearby", "Handshake-collector “${e.name}” (ESP)", Tier.NOTIFY, 0.85, 2437.0, -50.0, now / 1000.0,
                 protocol = "Wi-Fi", threatFactors = mutableListOf("+Pwnagotchi beacon")))
+            is MarauderEvent.Probe -> onProbe(e, now)
             else -> {}
         }
+    }
+
+    /**
+     * A probe request leaks a network a nearby device remembers. If that remembered network matches a
+     * surveillance / ALPR / camera / public-safety signature, surface it — but only as a NOTICE: a probe
+     * proves a device *once joined* that network, not that the gear itself is here, so it never flashes.
+     */
+    private fun onProbe(e: MarauderEvent.Probe, now: Long) {
+        if (e.ssid.isBlank()) return
+        val id = runCatching { Makers.wifi(e.ssid, e.client) }.getOrNull() ?: return
+        if (id.kind !in PROBE_SURVEILLANCE_KINDS) return
+        val key = "${e.client}|${e.ssid}"
+        probes[key] = Seen(RadioSighting(e.client, "wifi", "Device probing for ${id.label}", "notice", e.rssi,
+            "Probe for “${e.ssid}” from ${e.client} — ${id.evidence} (ESP)"), now)
     }
 
     private fun onDeauth(e: MarauderEvent.Deauth, now: Long) {
@@ -162,7 +178,7 @@ class MarauderBridge(private val nowMs: () -> Long = { System.currentTimeMillis(
     @Synchronized
     fun sightings(): List<RadioSighting> {
         val cut = nowMs() - 15_000
-        return (wifi.values + ble.values).filter { it.t >= cut }.map { it.s }
+        return (wifi.values + ble.values + probes.values).filter { it.t >= cut }.map { it.s }
     }
 
     /** Wi-Fi APs captured by the ESP32 in the last 15 s, ready for MapStore / wardrive ingestion. */
@@ -200,6 +216,10 @@ class MarauderBridge(private val nowMs: () -> Long = { System.currentTimeMillis(
         private const val WINDOW_MS = 5_000L
         private const val DEAUTH_BURST = 8          // >= 8 deauths from one source in 5 s = an attack, not noise
         private const val RERAISE_MS = 30_000L
+        /** Probe-request SSID matches worth surfacing: only surveillance/authority gear, never everyday networks. */
+        private val PROBE_SURVEILLANCE_KINDS = setOf(
+            "alpr", "surveillance_hub", "camera", "camera_glasses", "police", "public_safety", "gunshot",
+        )
         fun chFreq(ch: Int) = if (ch in 1..14) 2407.0 + ch * 5.0 else 2437.0
     }
 }

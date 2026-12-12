@@ -19,19 +19,19 @@ class MarauderParserTest {
     }
 
     @Test fun apBeaconLine() {
-        val e = MarauderParser().parse("-83 Ch: 6 BSSID: 02:00:00:00:01:01 ESSID: ExampleISP-01 ")
-        assertEquals(listOf(MarauderEvent.Ap(-83, 6, "02:00:00:00:01:01", "ExampleISP-01")), e)
+        val e = MarauderParser().parse("-83 Ch: 6 BSSID: 02:00:00:86:99:4f ESSID: ExampleISP-01 ")
+        assertEquals(listOf(MarauderEvent.Ap(-83, 6, "02:00:00:86:99:4f", "ExampleISP-01")), e)
     }
 
     @Test fun mergedBeaconLineStillParses() {
         // Fast scanall merges the previous print onto the beacon line; we must still recover the AP, or Hunt's
         // AP list falls short of the board's and spoof/deauth indexes drift. Sample merged lines:
-        assertEquals(MarauderEvent.Ap(-91, 9, "02:00:00:00:01:04", "LabModem-01"),
-            MarauderParser().parse("Be-91 Ch: 9 BSSID: 02:00:00:00:01:04 ESSID: LabModem-01").single())
-        assertEquals(MarauderEvent.Ap(-48, 12, "02:00:00:00:01:03", "LabRouter1"),
-            MarauderParser().parse("-66 C-48 Ch: 12 BSSID: 02:00:00:00:01:03 ESSID Len: 8 ESSID: LabRouter1 ").single())
-        assertEquals(MarauderEvent.Ap(-76, 13, "02:00:00:00:01:03", "LabRouter1"),
-            MarauderParser().parse("Failed to set AP MAC: x | 0x-76 Ch: 13 BSSID: 02:00:00:00:01:03 ESSID: LabRouter1").single())
+        assertEquals(MarauderEvent.Ap(-91, 9, "02:00:00:84:38:1e", "LabModem-01"),
+            MarauderParser().parse("Be-91 Ch: 9 BSSID: 02:00:00:84:38:1e ESSID: LabModem-01").single())
+        assertEquals(MarauderEvent.Ap(-48, 12, "02:00:00:64:97:c9", "LabRouter1"),
+            MarauderParser().parse("-66 C-48 Ch: 12 BSSID: 02:00:00:64:97:c9 ESSID Len: 8 ESSID: LabRouter1 ").single())
+        assertEquals(MarauderEvent.Ap(-76, 13, "02:00:00:64:97:c9", "LabRouter1"),
+            MarauderParser().parse("Failed to set AP MAC: x | 0x-76 Ch: 13 BSSID: 02:00:00:64:97:c9 ESSID: LabRouter1").single())
     }
 
     @Test fun evilPortalCredentialCapture() {
@@ -43,13 +43,13 @@ class MarauderParserTest {
 
     @Test fun hiddenNetworkEssidEqualsBssid() {
         // scanall prints the BSSID as the ESSID for a hidden network → we treat it as "".
-        val e = MarauderParser().parse("-82 Ch: 6 BSSID: 02:00:00:00:01:02 ESSID:  02:00:00:00:01:02 ")
-        assertEquals(MarauderEvent.Ap(-82, 6, "02:00:00:00:01:02", ""), e.single())
+        val e = MarauderParser().parse("-82 Ch: 6 BSSID: 02:00:00:aa:fd:4a ESSID:  02:00:00:aa:fd:4a ")
+        assertEquals(MarauderEvent.Ap(-82, 6, "02:00:00:aa:fd:4a", ""), e.single())
     }
 
     @Test fun sniffbeaconEssidLenForm() {
-        val e = MarauderParser().parse("-91 Ch: 1 BSSID: 02:00:00:00:01:05 ESSID Len: 8 ESSID: smartac01 ")
-        assertEquals(MarauderEvent.Ap(-91, 1, "02:00:00:00:01:05", "smartac01"), e.single())
+        val e = MarauderParser().parse("-91 Ch: 1 BSSID: 02:00:00:5a:fb:7f ESSID Len: 8 ESSID: smartac01 ")
+        assertEquals(MarauderEvent.Ap(-91, 1, "02:00:00:5a:fb:7f", "smartac01"), e.single())
     }
 
     @Test fun deauthFrame() {
@@ -58,13 +58,13 @@ class MarauderParserTest {
     }
 
     @Test fun probeRequestWildcard() {
-        val e = MarauderParser().parse("-66 Ch: 12 Client: 02:00:00:00:02:01 Requesting: ")
-        assertEquals(MarauderEvent.Probe(-66, 12, "02:00:00:00:02:01", ""), e.single())
+        val e = MarauderParser().parse("-66 Ch: 12 Client: 02:00:00:76:b4:cd Requesting: ")
+        assertEquals(MarauderEvent.Probe(-66, 12, "02:00:00:76:b4:cd", ""), e.single())
     }
 
     @Test fun bleDeviceByMacAndByName() {
-        assertEquals(MarauderEvent.Ble(-75, "02:00:00:00:03:01", null),
-            MarauderParser().parse("-75 Device: 02:00:00:00:03:01").single())
+        assertEquals(MarauderEvent.Ble(-75, "02:00:00:93:5f:b5", null),
+            MarauderParser().parse("-75 Device: 02:00:00:93:5f:b5").single())
         assertEquals(MarauderEvent.Ble(-60, null, "Alex's Watch"),
             MarauderParser().parse("-60 Device: Alex's Watch").single())
     }
@@ -92,10 +92,10 @@ class MarauderParserTest {
     }
 
     @Test fun stationLinesBothDirections() {
-        assertEquals(MarauderEvent.Station("02:00:00:00:02:01", "02:00:00:00:01:03"),
-            MarauderParser().parse("1: sta: 02:00:00:00:02:01 -> ap: 02:00:00:00:01:03").single())
-        assertEquals(MarauderEvent.Station("02:00:00:00:02:02", "02:00:00:00:01:03"),
-            MarauderParser().parse("5: ap: 02:00:00:00:01:03 -> sta: 02:00:00:00:02:02").single())
+        assertEquals(MarauderEvent.Station("02:00:00:76:b4:cd", "02:00:00:64:97:c9"),
+            MarauderParser().parse("1: sta: 02:00:00:76:b4:cd -> ap: 02:00:00:64:97:c9").single())
+        assertEquals(MarauderEvent.Station("02:00:00:da:bd:9e", "02:00:00:64:97:c9"),
+            MarauderParser().parse("5: ap: 02:00:00:64:97:c9 -> sta: 02:00:00:da:bd:9e").single())
     }
 
     @Test fun readyAndBootBanners() {
@@ -106,11 +106,11 @@ class MarauderParserTest {
 
     @Test fun infoReplyParsed() {
         val lines = ("Firmware: Marauder\nVersion: v1.10.2\nHardware: Marauder v6.1\n" +
-            "ESP-IDF: v5.5.1\nStation MAC: 02:00:00:00:00:E1").split("\n")
+            "ESP-IDF: v5.5.1\nStation MAC: 02:00:00:81:DD:0A").split("\n")
         val p = MarauderParser()
         val info = lines.flatMap { p.parse(it) }.filterIsInstance<MarauderEvent.Info>().last()
         assertEquals("Marauder", info.firmware); assertEquals("v1.10.2", info.version)
-        assertEquals("Marauder v6.1", info.hardware); assertEquals("02:00:00:00:00:e1", info.staMac)
+        assertEquals("Marauder v6.1", info.hardware); assertEquals("02:00:00:81:dd:0a", info.staMac)
     }
 
     // ---- whole sample captures ----
@@ -119,8 +119,8 @@ class MarauderParserTest {
         val e = parseFixture("scanall.txt")
         val aps = e.filterIsInstance<MarauderEvent.Ap>()
         assertTrue("found APs", aps.any { it.ssid == "ExampleISP-01" } && aps.any { it.ssid == "LabRouter1" })
-        assertTrue("hidden network kept as blank ssid", aps.any { it.bssid == "02:00:00:00:01:02" && it.ssid == "" })
-        assertTrue("stations linked to the AP", e.filterIsInstance<MarauderEvent.Station>().any { it.ap == "02:00:00:00:01:03" })
+        assertTrue("hidden network kept as blank ssid", aps.any { it.bssid == "02:00:00:aa:fd:4a" && it.ssid == "" })
+        assertTrue("stations linked to the AP", e.filterIsInstance<MarauderEvent.Station>().any { it.ap == "02:00:00:64:97:c9" })
         assertTrue("WPS reported", e.filterIsInstance<MarauderEvent.Wps>().any { it.ssid == "LabRouter1" })
     }
 

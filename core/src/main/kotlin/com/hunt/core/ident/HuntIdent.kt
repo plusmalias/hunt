@@ -224,11 +224,51 @@ object Makers {
         axonPayloadTag(rec)?.let { return it }
         val m = db.best(db.matchBle(mac, pub, companyIds(rec), services16(rec), name, rec.serviceUuids128)) ?: return null
         return when (m.fp.grade) {
-            FingerprintDb.Grade.ALERT -> BleId(kindFor(m.fp.category, "ble"), m.fp.label, "Matched ${m.evidence}", m.fp.grade)
+            FingerprintDb.Grade.ALERT -> {
+                val kind = kindFor(m.fp.category, "ble")
+                // Accurate-evidence rule: a broadcast name or a public-MAC OUI collides with civilian gear
+                // (a device named "FLEX2" is a Fitbit, not an Axon camera; recycled vendor MACs are everywhere).
+                // Such weak evidence must not raise a police / EMS / military / surveillance alarm — it is shown
+                // as a NOTICE instead. Only hardware evidence (company ID, service UUID, payload tag) keeps the ALERT.
+                if (kind in SENSITIVE_ALERT_KINDS && isWeakBleEvidence(m.evidence))
+                    BleId("notice", m.fp.label, "Weak match (${m.evidence}) — shown, not alerted", FingerprintDb.Grade.NOTICE)
+                else
+                    BleId(kind, m.fp.label, "Matched ${m.evidence}", m.fp.grade)
+            }
             FingerprintDb.Grade.NOTICE -> BleId("notice", m.fp.label, "Matched ${m.evidence}", m.fp.grade)
             else -> BleId("other", m.fp.label, "", m.fp.grade)
         }
     }
+
+    /**
+     * Classify a Bluetooth Classic (BR/EDR) device — the inquiry scan only yields a name + public MAC, no
+     * adverts — through the same name/OUI rules and the same accurate-evidence demotion as [ble], so a
+     * sensitive match on a name/OUI alone is shown as a NOTICE rather than flashed.
+     */
+    fun classic(mac: String, name: String?): BleId? {
+        val m = db.best(db.matchBle(mac, true, emptyList(), emptyList(), name)) ?: return null
+        return when (m.fp.grade) {
+            FingerprintDb.Grade.ALERT -> {
+                val kind = kindFor(m.fp.category, "ble")
+                if (kind in SENSITIVE_ALERT_KINDS && isWeakBleEvidence(m.evidence))
+                    BleId("notice", m.fp.label, "Weak match (${m.evidence}) — shown, not alerted", FingerprintDb.Grade.NOTICE)
+                else
+                    BleId(kind, m.fp.label, "Matched ${m.evidence}", m.fp.grade)
+            }
+            FingerprintDb.Grade.NOTICE -> BleId("notice", m.fp.label, "Matched ${m.evidence}", m.fp.grade)
+            else -> BleId("other", m.fp.label, "", m.fp.grade)
+        }
+    }
+
+    /** Evidence that collides with civilian devices: a broadcast name or a (public-MAC) vendor OUI. */
+    private fun isWeakBleEvidence(ev: String): Boolean =
+        ev.startsWith("name ") || ev.startsWith("MAC prefix") || ev.startsWith("network name")
+
+    /** Alerting kinds where a civilian name/OUI collision would cry wolf about authorities or surveillance. */
+    private val SENSITIVE_ALERT_KINDS = setOf(
+        "police", "fire_rescue", "ambulance", "military", "surveillance_hub",
+        "public_safety", "emergency_vehicle", "alpr", "gunshot",
+    )
 
     /**
      * Phone / tablet / computer hint from adverts that only those devices send (Room Sweep uses it to explain uplink

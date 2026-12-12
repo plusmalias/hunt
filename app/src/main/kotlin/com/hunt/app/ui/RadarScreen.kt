@@ -78,6 +78,8 @@ import kotlin.math.sin
 private val RingsM = listOf(1.0, 4.0, 15.0, 50.0, 120.0)
 private val RangesM = listOf(10.0, 25.0, 50.0, 100.0, 250.0)
 private const val MIN_M = 0.3
+/** Below this RSSI distance a GPS place-fix never overrides it — a close/strong signal is more reliable than GPS wander. */
+private const val GPS_OVERRIDE_MIN_M = 20.0
 
 /** Radius 0..1 for a distance within the chosen range (log scale, so 1 m and 100 m both stay legible). */
 private fun radiusOf(m: Double, maxM: Double): Float =
@@ -153,7 +155,10 @@ fun RadarScreen(hub: HubState, sectorMode: Boolean = false) {
             for (d in hub.sensors.ble) {
                 if (now - d.lastSeen >= 15_000 || d.addr in hub.mine) continue
                 val cat = bleCategoryOf(d)
-                var distM = RadarTracker.distanceM(d.rssi, d.txPower1m ?: -59)
+                // Distance from a SMOOTHED level (upper-median over a few seconds), not the raw instantaneous
+                // RSSI, so it stops jumping as the radio hops channels and reflects off the room.
+                val lvl = Hub.radar.level(d.addr, now) ?: d.rssi
+                var distM = RadarTracker.distanceM(lvl, d.txPower1m ?: -59)
                 var distQ = if (d.txPower1m != null) DistQuality.CALIBRATED else DistQuality.ESTIMATE
                 var bearingDeg: Double? = null
                 var bearingSrc: BearingSource? = null
@@ -183,7 +188,13 @@ fun RadarScreen(hub: HubState, sectorMode: Boolean = false) {
                         if (dm <= 250.0) {
                             bearingDeg = brg
                             bearingSrc = BearingSource.TRILATERATED
-                            if (distQ == DistQuality.ESTIMATE) distM = dm.coerceIn(MIN_M, 250.0)
+                            // Use the GPS fix for DISTANCE only when it is genuinely better than RSSI: the
+                            // device already reads far on RSSI AND the fix radius is tighter than that estimate.
+                            // A close/strong signal keeps its RSSI distance — GPS wander (10–20 m) must never
+                            // push a 2 m device out to tens of metres (that caused the −68 dBm → 53 m inversion).
+                            if (distQ == DistQuality.ESTIMATE && distM >= GPS_OVERRIDE_MIN_M && pl.radiusM <= distM) {
+                                distM = dm.coerceIn(MIN_M, 250.0)
+                            }
                         }
                     }
                 }
@@ -439,14 +450,16 @@ fun RadarScreen(hub: HubState, sectorMode: Boolean = false) {
                         center = c,
                     )
 
-                    // Trailing phosphor sweep cone (42° wedge fading behind leading edge)
+                    // Trailing phosphor sweep cone (42° wedge fading behind leading edge). It's decorative, so
+                    // on compass phones it's dimmed to stay out of the way of the real facing cone below.
+                    val sweepDim = if (useCompassScope) 0.4f else 1f
                     val sweepArcStart = sweep - 90f - 42f
                     val sweepSteps = 7
                     for (k in 0 until sweepSteps) {
                         val frac = (k + 1).toFloat() / sweepSteps
                         val segSweep = 42f / sweepSteps
                         drawArc(
-                            color = C.green.copy(alpha = 0.015f + 0.09f * frac * frac),
+                            color = C.green.copy(alpha = (0.015f + 0.09f * frac * frac) * sweepDim),
                             startAngle = sweepArcStart + k * segSweep,
                             sweepAngle = segSweep + 0.4f,
                             useCenter = true,
@@ -456,7 +469,7 @@ fun RadarScreen(hub: HubState, sectorMode: Boolean = false) {
                     }
                     val leadRad = Math.toRadians(sweep - 90.0)
                     drawLine(
-                        color = C.green.copy(alpha = 0.48f),
+                        color = C.green.copy(alpha = 0.48f * sweepDim),
                         start = c,
                         end = Offset(c.x + r * cos(leadRad).toFloat(), c.y + r * sin(leadRad).toFloat()),
                         strokeWidth = 2.2f,
@@ -567,6 +580,50 @@ fun RadarScreen(hub: HubState, sectorMode: Boolean = false) {
                             val ly = (c.y + labelR * sin(rad).toFloat() + 3.dp.toPx()).coerceIn(14.dp.toPx(), size.height - 6.dp.toPx())
                             drawContext.canvas.nativeCanvas.drawText(text, lx, ly, secPaint)
                         }
+                    }
+
+                    // Facing cone — which way the PHONE is pointing. Distinct from the rotating green
+                    // phosphor sweep (which means nothing): a steady cyan/white wedge so orientation is obvious.
+                    // HDG mode: fixed pointing up (up = where you face). N-UP mode: rotated to your heading.
+                    if (useCompassScope) {
+                        val facingScreenDeg = if (northUp) heading!! else 0.0
+                        val facingCanvasDeg = facingScreenDeg - 90.0
+                        val facingRad = Math.toRadians(facingCanvasDeg)
+                        val halfDeg = 30.0
+                        drawArc(
+                            brush = Brush.radialGradient(
+                                colors = listOf(C.cyan.copy(alpha = 0.26f), C.cyan.copy(alpha = 0.06f), Color.Transparent),
+                                center = c,
+                                radius = r,
+                            ),
+                            startAngle = (facingCanvasDeg - halfDeg).toFloat(),
+                            sweepAngle = (halfDeg * 2).toFloat(),
+                            useCenter = true,
+                            topLeft = Offset(c.x - r, c.y - r),
+                            size = Size(r * 2f, r * 2f),
+                        )
+                        for (edge in listOf(-halfDeg, halfDeg)) {
+                            val a = Math.toRadians(facingCanvasDeg + edge)
+                            drawLine(
+                                C.cyan.copy(alpha = 0.45f), c,
+                                Offset(c.x + r * cos(a).toFloat(), c.y + r * sin(a).toFloat()), 1.3f,
+                            )
+                        }
+                        // Centre facing line + a crisp white arrowhead at the rim pointing where you face.
+                        val tipR = r * 0.9f
+                        val tip = Offset(c.x + tipR * cos(facingRad).toFloat(), c.y + tipR * sin(facingRad).toFloat())
+                        drawLine(Color.White.copy(alpha = 0.75f), c, tip, 2.2f)
+                        val ah = 11.dp.toPx(); val aw = 6.5.dp.toPx()
+                        val baseR = tipR - ah
+                        val baseC = Offset(c.x + baseR * cos(facingRad).toFloat(), c.y + baseR * sin(facingRad).toFloat())
+                        val perp = facingRad + Math.PI / 2.0
+                        val arrow = Path().apply {
+                            moveTo(tip.x, tip.y)
+                            lineTo(baseC.x + aw * cos(perp).toFloat(), baseC.y + aw * sin(perp).toFloat())
+                            lineTo(baseC.x - aw * cos(perp).toFloat(), baseC.y - aw * sin(perp).toFloat())
+                            close()
+                        }
+                        drawPath(arrow, Color.White.copy(alpha = 0.92f))
                     }
 
                     // Center user marker
