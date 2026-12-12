@@ -159,7 +159,7 @@ See the full gallery in [`docs/SCREENS.md`](docs/SCREENS.md), research notes in
 
 ## Download Android APK
 
-Download the **Hunt Full v0.1.2** APK from the [public GitHub release](https://github.com/plusmalias/hunt/releases/download/v0.1.2/Hunt-0.1.2-full.apk).
+Download the **Hunt Full v0.1.3** APK from the [public GitHub release](https://github.com/plusmalias/hunt/releases/download/v0.1.3/Hunt-0.1.3-full.apk).
 It supports Android 8.0 and newer. The APK is debug-signed for testing and can be installed directly on a phone.
 
 ## Build

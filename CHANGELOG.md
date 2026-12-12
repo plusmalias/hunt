@@ -4,6 +4,13 @@ All notable updates to **Hunt** since the initial GitHub release (`2026-11-21`).
 
 ---
 
+## 2026-12-13 (v0.1.3) — Cell-site-simulator detection hardening
+
+- **Fewer false positives (`CellDowngradeWatch.kt`):** The phone-only IMSI-catcher watcher no longer raises constant "LTE PCI collision" alerts for a phone sitting on its own serving tower. PCI (0–503) is heavily reused in real LTE networks and the sectors/carriers of one eNodeB legitimately share it, so PCI reuse is now evaluated per eNodeB (`ECI >> 8`) and demoted to a corroborating factor rather than its own alert.
+- **Reliable cell sampling (`Sensors.kt`):** Serving-cell polling no longer feeds the detector from both the fresh modem callback and the stale cache (which manufactured phantom "0 s" cell changes); the serving cell is chosen deterministically, and snapshots whose reported band and EARFCN disagree are dropped as untrusted.
+- **Site-aware heuristics:** Timing-advance, neighbour-starvation and stationary-jump checks now compare physical sites. The hard, well-grounded signals (2G, Australian 3G, foreign PLMN, unallocated EARFCN) are unchanged.
+- **Verification:** Added regression coverage including the real captured values (same-eNodeB → no alert), corroboration-only, untrusted-drop, and same-site strong-jump suppression.
+
 ## 2026-12-09 (v0.1.2) — Radar bearing retention and category sectors
 
 - **Radar tracking (`RadarTracker.kt`):** Extended heading/RSSI accumulation from 40 seconds to 2 minutes, smoothed validated bearing updates, and held a confirmed bearing while its device remains active. The compass view no longer asks for another full turn every short window.
