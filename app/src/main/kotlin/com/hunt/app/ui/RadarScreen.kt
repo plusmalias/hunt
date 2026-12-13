@@ -139,6 +139,7 @@ fun RadarScreen(hub: HubState, sectorMode: Boolean = false) {
     var northUp by rememberSaveable { mutableStateOf(false) }
     var selected by remember { mutableStateOf<String?>(null) }
     var inspectedBle by remember { mutableStateOf<BleDev?>(null) }
+    var inspectedWifi by remember { mutableStateOf<WifiNet?>(null) }
     var chartOpen by rememberSaveable { mutableStateOf(false) }
     var pickerOpen by rememberSaveable { mutableStateOf(false) }
     var zoom by rememberSaveable { mutableStateOf<Double?>(null) } // null = Auto
@@ -148,6 +149,7 @@ fun RadarScreen(hub: HubState, sectorMode: Boolean = false) {
     val you = hub.sensors.location
     val now = System.currentTimeMillis()
     val liveInspected = inspectedBle?.let { cur -> hub.sensors.ble.firstOrNull { it.addr == cur.addr } ?: cur }
+    val liveInspectedWifi = inspectedWifi?.let { cur -> hub.sensors.wifi.firstOrNull { it.bssid == cur.bssid } ?: cur }
 
     // 1. Build unified live targets across BLE (+ optional Wi-Fi), tagged with exact updated-DB Category.
     val allTargets = remember(hub.sensors.ble, hub.sensors.wifi, hub.mine, includeWifi, you) {
@@ -803,6 +805,12 @@ fun RadarScreen(hub: HubState, sectorMode: Boolean = false) {
                         selTarget.ble?.let { bDev ->
                             PillButton("🔍 Inspect", C.cyan) { inspectedBle = bDev }
                         }
+                        selTarget.wifi?.let { wNet ->
+                            PillButton("🔍 Inspect", C.cyan) { inspectedWifi = wNet }
+                        }
+                        if (Hub.map?.findByDeviceId(selTarget.id) != null) {
+                            PillButton("🗺 Map", C.blue) { Hub.showDeviceOnMap(selTarget.id, selTarget.label) }
+                        }
                         if (!selTarget.isWifi) {
                             PillButton(if (chartOpen) "Hide chart" else "Signal chart", C.muted) { chartOpen = !chartOpen }
                         }
@@ -924,6 +932,9 @@ fun RadarScreen(hub: HubState, sectorMode: Boolean = false) {
 
     liveInspected?.let { dev ->
         BleInspectorSheet(dev = dev, mine = dev.addr in hub.mine, onDismiss = { inspectedBle = null })
+    }
+    liveInspectedWifi?.let { net ->
+        WifiInspectorSheet(net = net, allWifi = hub.sensors.wifi, mine = net.bssid in hub.mine, onDismiss = { inspectedWifi = null })
     }
 }
 

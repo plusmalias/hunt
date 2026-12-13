@@ -399,28 +399,59 @@ private class TapMarker(mapView: MapView, private val onTap: () -> Unit) : Marke
  * - Threats ALWAYS render individually on top with high-contrast halos so nothing critical is ever buried.
  * - Tapping any cluster or overlapping captures lists them immediately without zooming or moving the map focus.
  */
-/** Known fixed cameras imported from a dataset — drawn as diamonds (context, below live captures), no taps. */
+private fun cameraPoiSel(c: com.hunt.app.CameraPoi): Sel {
+    val (badge, col) = when (c.kind) {
+        "speed_camera" -> "SPEED CAMERA" to C.red
+        "alpr" -> "ANPR / ALPR" to C.amber
+        "cctv" -> "FIXED CCTV" to C.blue
+        else -> "KNOWN CAMERA" to C.blue
+    }
+    val coords = "%.6f, %.6f".format(java.util.Locale.US, c.lat, c.lon)
+    return Sel(
+        title = "📷 ${c.label}",
+        accent = col,
+        lines = listOf(
+            "Imported fixed camera overlay ($badge)",
+            "Coordinates: $coords",
+            "Toggle visibility in Map Layers or manage dataset in Settings.",
+        ),
+        lat = c.lat,
+        lon = c.lon,
+        placeBadge = badge,
+        placeBadgeColor = col,
+        copyText = "${c.label} | $badge | $coords",
+    )
+}
+
+/** Known fixed cameras imported from a dataset — drawn as diamonds (context, below live captures), tappable to inspect. */
 private class CameraPoiOverlay(
     private val pois: List<com.hunt.app.CameraPoi>,
     private val density: Float,
+    private val onTapCamera: (com.hunt.app.CameraPoi) -> Unit,
 ) : Overlay() {
     private val fill = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG)
     private val stroke = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
         style = android.graphics.Paint.Style.STROKE; color = 0xDD060A0E.toInt()
     }
+    private val hitRadiusPx = 24f * density
+    @Volatile private var drawn: List<Triple<Float, Float, com.hunt.app.CameraPoi>> = emptyList()
+    private var handledTapDownTime = -1L
+
     override fun draw(canvas: android.graphics.Canvas, mapView: MapView, shadow: Boolean) {
         if (shadow || pois.isEmpty()) return
         val pj = mapView.projection
         val bb = mapView.boundingBox
         val pad = 0.01
         val p = android.graphics.Point(); val tmp = GeoPoint(0.0, 0.0)
-        val r = 5f * density
+        val r = 5.5f * density
         stroke.strokeWidth = 1.6f * density
         val path = android.graphics.Path()
+        val pts = ArrayList<Triple<Float, Float, com.hunt.app.CameraPoi>>()
         for (c in pois) {
             if (c.lat < bb.latSouth - pad || c.lat > bb.latNorth + pad || c.lon < bb.lonWest - pad || c.lon > bb.lonEast + pad) continue
             tmp.latitude = c.lat; tmp.longitude = c.lon; pj.toPixels(tmp, p)
             val x = p.x.toFloat(); val y = p.y.toFloat()
+            pts += Triple(x, y, c)
             fill.color = when (c.kind) {
                 "speed_camera" -> 0xFFFF6577.toInt()   // red
                 "alpr" -> 0xFFFFC66D.toInt()           // amber
@@ -430,7 +461,31 @@ private class CameraPoiOverlay(
             path.moveTo(x, y - r); path.lineTo(x + r, y); path.lineTo(x, y + r); path.lineTo(x - r, y); path.close()
             canvas.drawPath(path, fill); canvas.drawPath(path, stroke)
         }
+        drawn = pts
     }
+
+    private fun hitAt(x: Float, y: Float): com.hunt.app.CameraPoi? {
+        var best = hitRadiusPx
+        var hit: com.hunt.app.CameraPoi? = null
+        for ((fx, fy, c) in drawn) {
+            val d = kotlin.math.hypot(x - fx, y - fy)
+            if (d < best) { best = d; hit = c }
+        }
+        return hit
+    }
+
+    override fun onSingleTapUp(e: android.view.MotionEvent, mapView: MapView): Boolean {
+        val hit = hitAt(e.x, e.y) ?: return false
+        handledTapDownTime = e.downTime
+        onTapCamera(hit)
+        return true
+    }
+
+    override fun onSingleTapConfirmed(e: android.view.MotionEvent, mapView: MapView): Boolean =
+        e.downTime == handledTapDownTime
+
+    override fun onDoubleTap(e: android.view.MotionEvent, mapView: MapView): Boolean =
+        hitAt(e.x, e.y) != null
 }
 
 private class TacticalClusterOverlay(
@@ -836,6 +891,7 @@ private class MapOverlayState {
     var layers: List<Overlay>? = null
     var aircraft: List<Aircraft>? = null
     var aircraftOverlay: Overlay? = null
+    var showCameras: Boolean = true
     var cameras: List<com.hunt.app.CameraPoi>? = null
     var cameraOverlay: Overlay? = null
     var selected: Sel? = null
@@ -950,6 +1006,7 @@ fun MapScreen(hub: HubState) {
     val setHidden: (Set<String>) -> Unit = { hidden = it; Hub.store?.mapHidden = it }
     val setCollapseGenericBle: (Boolean) -> Unit = { collapseGenericBle = it; Hub.store?.mapCollapseGenericBle = it }
     val cameraPois by com.hunt.app.CameraPoiStore.pois.collectAsState()
+    var showKnownCameras by rememberSaveable { mutableStateOf(true) }
 
     var sheetSnap by rememberSaveable { mutableStateOf(SheetSnap.PEEK) }
     var sheetTab by rememberSaveable { mutableIntStateOf(1) } // 0 Live, 1 Captures, 2 Timeline
@@ -1113,6 +1170,59 @@ fun MapScreen(hub: HubState) {
         Hub.goMapAircraft.value = null
     }
 
+    // Jump directly to a captured device or coordinate tapped in Alerts / Devices / Radar / ESP / Walk Diff
+    val jumpMapTarget by Hub.goMapTarget.collectAsState()
+    LaunchedEffect(jumpMapTarget, snap.first) {
+        val req = jumpMapTarget ?: return@LaunchedEffect
+        val matched = req.deviceId?.let { id ->
+            snap.first.firstOrNull { it.id.equals(id, ignoreCase = true) } ?: Hub.map?.findByDeviceId(id)
+        }
+        if (matched != null) {
+            follow = false
+            layersOpen = false
+            clusterPick = null
+            clusterOrigin = null
+            sheetSnap = SheetSnap.PEEK
+            selected = itemSel(matched)
+            val lat = matched.drawLat
+            val lon = matched.drawLon
+            if (lat != 0.0 || lon != 0.0) {
+                map.controller.animateTo(GeoPoint(lat, lon))
+                if (map.zoomLevelDouble < 16.5) map.controller.setZoom(17.5)
+            }
+            Hub.goMapTarget.value = null
+        } else if (req.lat != null && req.lon != null && (req.lat != 0.0 || req.lon != 0.0)) {
+            follow = false
+            layersOpen = false
+            clusterPick = null
+            clusterOrigin = null
+            sheetSnap = SheetSnap.PEEK
+            selected = Sel(
+                title = req.title ?: "Logged event",
+                accent = C.amber,
+                lines = listOf("Coordinates: ${"%.6f, %.6f".format(java.util.Locale.US, req.lat, req.lon)}"),
+                lat = req.lat,
+                lon = req.lon,
+                placeBadge = "EVENT",
+                placeBadgeColor = C.amber,
+                copyText = "${req.title ?: "Event"} | ${"%.6f, %.6f".format(java.util.Locale.US, req.lat, req.lon)}",
+            )
+            map.controller.animateTo(GeoPoint(req.lat, req.lon))
+            if (map.zoomLevelDouble < 16.5) map.controller.setZoom(17.5)
+            Hub.goMapTarget.value = null
+        } else if (store?.loaded == true) {
+            Hub.goMapTarget.value = null
+        }
+    }
+
+    val onCameraPoiTap: (com.hunt.app.CameraPoi) -> Unit = { poi ->
+        clusterPick = null
+        clusterOrigin = null
+        selected = cameraPoiSel(poi)
+        layersOpen = false
+        sheetSnap = SheetSnap.PEEK
+        follow = false
+    }
     val onDotTap: (MapItem) -> Unit = {
         clusterPick = null
         clusterOrigin = null
@@ -1189,6 +1299,17 @@ fun MapScreen(hub: HubState) {
     val overlayState = remember(map) { MapOverlayState() }
     val track = hub.sensors.track
     val trackPieces = remember(track) { track.map { seg -> seg.map { GeoPoint(it.lat, it.lon) } } }
+    val walkDistanceM = remember(track) { MapAgg.trackDistanceM(track) }
+    val nearbyKnownCamera = remember(cameraPois, showKnownCameras, hub.sensors.location) {
+        val loc = hub.sensors.location
+        if (!showKnownCameras || loc == null || cameraPois.isEmpty()) null
+        else {
+            cameraPois
+                .map { c -> Triple(c, MapAgg.distanceBearing(loc.lat, loc.lon, c.lat, c.lon).first, MapAgg.distanceBearing(loc.lat, loc.lon, c.lat, c.lon).second) }
+                .filter { it.second <= 250.0 }
+                .minByOrNull { it.second }
+        }
+    }
 
     val visibleSpots = remember(spots, viewMode, hub.hunt?.active) {
         if (viewMode == MapViewMode.LIVE) {
@@ -1256,9 +1377,12 @@ fun MapScreen(hub: HubState) {
                 )
                 overlaysDirty = true
             }
-            if (st.cameras !== cameraPois) {
+            if (st.cameras !== cameraPois || st.showCameras != showKnownCameras) {
                 st.cameras = cameraPois
-                st.cameraOverlay = if (cameraPois.isEmpty()) null else CameraPoiOverlay(cameraPois, ctx.resources.displayMetrics.density)
+                st.showCameras = showKnownCameras
+                st.cameraOverlay = if (!showKnownCameras || cameraPois.isEmpty()) null else CameraPoiOverlay(
+                    cameraPois, ctx.resources.displayMetrics.density, onCameraPoiTap,
+                )
                 overlaysDirty = true
             }
             if (st.selected !== selected) {
@@ -1528,6 +1652,23 @@ fun MapScreen(hub: HubState) {
                             .padding(horizontal = 10.dp, vertical = 4.dp),
                     )
                 }
+                nearbyKnownCamera?.let { (cam, distM, brg) ->
+                    val camCol = when (cam.kind) { "speed_camera" -> C.red; "alpr" -> C.amber; else -> C.blue }
+                    Text(
+                        "📷 ${cam.label} · ${MapAgg.formatDistanceBearing(distM, brg)}",
+                        color = camCol,
+                        fontSize = 11.sp,
+                        fontFamily = Mono,
+                        fontWeight = FontWeight.SemiBold,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.align(Alignment.CenterHorizontally)
+                            .background(GlassBg, RoundedCornerShape(10.dp))
+                            .border(1.dp, camCol.copy(alpha = 0.55f), RoundedCornerShape(10.dp))
+                            .clickable { goTo(cam.lat, cam.lon, cameraPoiSel(cam)) }
+                            .padding(horizontal = 10.dp, vertical = 4.dp),
+                    )
+                }
             }
         }
 
@@ -1580,6 +1721,9 @@ fun MapScreen(hub: HubState) {
                     showTrack = showTrack,
                     offlineMap = hub.offlineMap,
                     collapseGenericBle = collapseGenericBle,
+                    knownCameraCount = cameraPois.size,
+                    showKnownCameras = showKnownCameras,
+                    onToggleKnownCameras = { showKnownCameras = it },
                     onToggleCat = toggleCat,
                     onShowAll = { clearOverrides(); viewModeName = MapViewMode.ALL.name; setHidden(emptySet()) },
                     onThreatsOnly = { clearOverrides(); viewModeName = MapViewMode.THREATS.name; setHidden(MapAgg.threatsOnlyHidden()) },
@@ -1681,8 +1825,13 @@ fun MapScreen(hub: HubState) {
                                 }
                                 Spacer(Modifier.width(8.dp))
                             }
+                            val distTag = when {
+                                walkDistanceM >= 1000.0 -> " · ${"%.1f".format(walkDistanceM / 1000.0)} km"
+                                walkDistanceM >= 25.0 -> " · ${walkDistanceM.toInt()} m"
+                                else -> ""
+                            }
                             Text(
-                                "${items.size} saved · $liveCount live",
+                                "${items.size} saved · $liveCount live$distTag",
                                 color = C.text, fontSize = 12.5.sp, fontWeight = FontWeight.Medium,
                                 maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f),
                             )
@@ -1726,6 +1875,8 @@ fun MapScreen(hub: HubState) {
                                     )
                                     1 -> CapturesSheetTab(
                                         items = items,
+                                        events = allEvents,
+                                        track = track,
                                         period = period,
                                         query = query,
                                         hidden = hidden,
@@ -2037,6 +2188,9 @@ private fun LayersOverlay(
     showTrack: Boolean,
     offlineMap: Boolean,
     collapseGenericBle: Boolean,
+    knownCameraCount: Int,
+    showKnownCameras: Boolean,
+    onToggleKnownCameras: (Boolean) -> Unit,
     onToggleCat: (Category) -> Unit,
     onShowAll: () -> Unit,
     onThreatsOnly: () -> Unit,
@@ -2080,6 +2234,17 @@ private fun LayersOverlay(
                 Text("Groups rotating phone/OS MACs; hides no-payload & weak one-offs. Data kept.", color = C.muted, fontSize = 10.5.sp)
             }
             Switch(collapseGenericBle, onToggleCollapseBle, colors = SwitchDefaults.colors(checkedTrackColor = C.cyan))
+        }
+        if (knownCameraCount > 0) {
+            Spacer(Modifier.height(6.dp))
+            Row(Modifier.fillMaxWidth().background(C.panel, RoundedCornerShape(10.dp)).padding(horizontal = 12.dp, vertical = 4.dp),
+                verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text("Known cameras ($knownCameraCount)", color = C.text, fontSize = 13.sp)
+                    Text("Imported speed / ANPR / CCTV locations (tap diamonds on map to inspect)", color = C.muted, fontSize = 10.5.sp)
+                }
+                Switch(showKnownCameras, onToggleKnownCameras, colors = SwitchDefaults.colors(checkedTrackColor = C.cyan))
+            }
         }
         Spacer(Modifier.height(10.dp))
         val cats = remember(byCat, spotCounts, hidden) {
@@ -2153,6 +2318,8 @@ private enum class CaptureDomain(val label: String) {
 @Composable
 private fun CapturesSheetTab(
     items: List<MapItem>,
+    events: List<MapEvent>,
+    track: List<List<com.hunt.core.engine.Location>>,
     period: Period,
     query: String,
     hidden: Set<String>,
@@ -2163,6 +2330,9 @@ private fun CapturesSheetTab(
     onClearOverrides: () -> Unit,
     goTo: (Double, Double, Sel) -> Unit,
 ) {
+    val ctx = LocalContext.current
+    val exportScope = rememberCoroutineScope()
+    var exportMenuOpen by remember { mutableStateOf(false) }
     var domainName by rememberSaveable { mutableStateOf(CaptureDomain.ALL.name) }
     val domain = runCatching { CaptureDomain.valueOf(domainName) }.getOrDefault(CaptureDomain.ALL)
     var sort by rememberSaveable { mutableIntStateOf(0) }
@@ -2246,6 +2416,60 @@ private fun CapturesSheetTab(
                     fontWeight = if (sort == i) FontWeight.SemiBold else FontWeight.Normal,
                     modifier = Modifier.clickable { sort = i }.padding(horizontal = 7.dp, vertical = 3.dp),
                 )
+            }
+            if (items.isNotEmpty() || events.isNotEmpty()) {
+                Box {
+                    Text(
+                        "⬇ Export",
+                        color = C.blue,
+                        fontSize = 11.5.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        modifier = Modifier.clickable { exportMenuOpen = true }.padding(start = 6.dp, top = 3.dp, bottom = 3.dp),
+                    )
+                    DropdownMenu(exportMenuOpen, { exportMenuOpen = false }, Modifier.background(C.raised)) {
+                        fun exportNow(ext: String, mime: String, make: () -> String) {
+                            exportMenuOpen = false
+                            exportScope.launch(Dispatchers.IO) {
+                                val res = runCatching {
+                                    val stamp = java.text.SimpleDateFormat("yyyyMMdd-HHmmss", java.util.Locale.US).format(java.util.Date())
+                                    val pTag = period.name.lowercase(java.util.Locale.US)
+                                    com.hunt.app.Sessions.exportTextToDownloads(ctx, "Hunt-$pTag-$stamp.$ext", mime, make())
+                                }
+                                withContext(Dispatchers.Main) {
+                                    Toast.makeText(
+                                        ctx,
+                                        res.fold({ "Saved Downloads/$it" }, { "Export failed: ${it.message}" }),
+                                        Toast.LENGTH_SHORT,
+                                    ).show()
+                                }
+                            }
+                        }
+                        DropdownMenuItem(
+                            text = { Text("Export ${period.label} GeoJSON", color = C.text, fontSize = 13.sp) },
+                            onClick = {
+                                exportNow("geojson", "application/geo+json") {
+                                    com.hunt.core.map.MapExports.toGeoJson(items, events, track)
+                                }
+                            },
+                        )
+                        DropdownMenuItem(
+                            text = { Text("Export ${period.label} KML (Google Earth)", color = C.text, fontSize = 13.sp) },
+                            onClick = {
+                                exportNow("kml", "application/vnd.google-earth.kml+xml") {
+                                    com.hunt.core.map.MapExports.toKml(items, events, track)
+                                }
+                            },
+                        )
+                        DropdownMenuItem(
+                            text = { Text("Export ${period.label} WiGLE CSV", color = C.text, fontSize = 13.sp) },
+                            onClick = {
+                                exportNow("csv", "text/csv") {
+                                    com.hunt.core.map.MapExports.toWigleCsv(items, android.os.Build.MODEL, com.hunt.app.BuildConfig.VERSION_NAME)
+                                }
+                            },
+                        )
+                    }
+                }
             }
         }
         val list = sections.orEmpty()

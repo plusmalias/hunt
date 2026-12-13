@@ -39,9 +39,9 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.BluetoothSearching
 import androidx.compose.material.icons.filled.ArrowUpward
 import androidx.compose.material.icons.filled.Bluetooth
-import androidx.compose.material.icons.filled.BluetoothSearching
 import androidx.compose.material.icons.filled.CameraAlt
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.ContentCopy
@@ -91,10 +91,13 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.hunt.app.FlipperBle
 import com.hunt.app.FlipperLink
+import com.hunt.app.Hub
 import com.hunt.app.Sessions
 import com.hunt.core.flipper.FlipperCli
 import com.hunt.core.flipper.FlipperRpc
 import com.hunt.core.flipper.FlipperScreenDecode
+import com.hunt.core.flipper.FlipperSignal
+import com.hunt.core.flipper.FlipperSignalParser
 import com.hunt.core.flipper.SubGhzSettings
 
 /** Commands that change the Flipper's state/SD — gated behind a confirm (read-only is the default posture). */
@@ -164,6 +167,8 @@ fun FlipperScreen() {
     val filePreview by FlipperLink.filePreview.collectAsState()
     val bleCandidates by FlipperLink.bleCandidates.collectAsState()
     val scanningBle by FlipperLink.scanningBle.collectAsState()
+    val installedApps by FlipperLink.installedApps.collectAsState()
+    val hubState by Hub.state.collectAsState()
 
     var tab by rememberSaveable { mutableIntStateOf(0) }
     var logOpen by rememberSaveable { mutableStateOf(false) }
@@ -235,6 +240,8 @@ fun FlipperScreen() {
                     mirroring = mirroring,
                     subghz = subghz,
                     busy = busy,
+                    hackrfConnected = hubState.radioOk,
+                    bookmarks = hubState.bookmarks,
                 )
                 else -> DeviceCliTab(
                     ctx = ctx,
@@ -245,6 +252,7 @@ fun FlipperScreen() {
                     busy = busy,
                     bleCandidates = bleCandidates,
                     scanningBle = scanningBle,
+                    installedApps = installedApps,
                     history = cmdHistory,
                     onSubmitCommand = { raw ->
                         val cmd = raw.trim()
@@ -259,7 +267,7 @@ fun FlipperScreen() {
     }
 
     filePreview?.let { pv ->
-        FilePreviewDialog(ctx = ctx, preview = pv, onDismiss = { FlipperLink.closeFilePreview() })
+        FilePreviewDialog(ctx = ctx, preview = pv, hackrfConnected = hubState.radioOk, onDismiss = { FlipperLink.closeFilePreview() })
     }
 
     confirmCmd?.let { cmd ->
@@ -555,7 +563,7 @@ private fun RemoteDeckTab(
                         ActionPill("Mirror via BLE", Icons.Filled.Bluetooth, C.cyan) {
                             FlipperLink.mirrorViaBle(ctx)
                         }
-                        ActionPill(if (scanningBle) "Scanning…" else "Scan BLE", Icons.Filled.BluetoothSearching, C.blue) {
+                        ActionPill(if (scanningBle) "Scanning…" else "Scan BLE", Icons.AutoMirrored.Filled.BluetoothSearching, C.blue) {
                             FlipperLink.scanBle(ctx)
                         }
                         ActionPill("Connect USB", Icons.Filled.Usb, C.amber) {
@@ -993,6 +1001,24 @@ private fun FilesBrowserTab(
     busy: Boolean,
 ) {
     val canBrowse = linkOnline && (isBle || !mirroring)
+    var fileQuery by rememberSaveable { mutableStateOf("") }
+    var extFilter by rememberSaveable { mutableStateOf("ALL") }
+
+    val filteredEntries = remember(entries, fileQuery, extFilter) {
+        val q = fileQuery.trim()
+        entries.filter { e ->
+            val ext = e.name.substringAfterLast('.', "").lowercase()
+            val typeOk = when (extFilter) {
+                "DIR" -> e.isDir
+                "SUB" -> !e.isDir && ext == "sub"
+                "NFC" -> !e.isDir && ext == "nfc"
+                "RFID" -> !e.isDir && ext == "rfid"
+                "IR" -> !e.isDir && ext == "ir"
+                else -> true
+            }
+            typeOk && (q.isEmpty() || e.name.contains(q, ignoreCase = true))
+        }
+    }
 
     LaunchedEffect(canBrowse) {
         if (canBrowse && entries.isEmpty() && !loading) {
@@ -1082,6 +1108,27 @@ private fun FilesBrowserTab(
                             FlipperLink.browseDirectory(dirPath)
                         }
                     }
+
+                    if (entries.size > 4) {
+                        OutlinedTextField(
+                            value = fileQuery,
+                            onValueChange = { fileQuery = it },
+                            singleLine = true,
+                            placeholder = { Text("Filter ${entries.size} entries in $dirPath…", color = C.muted, fontSize = 11.5.sp) },
+                            textStyle = TextStyle(color = C.text, fontSize = 12.sp, fontFamily = Mono),
+                            colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = C.cyan, unfocusedBorderColor = C.line),
+                            modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+                        )
+                        Row(
+                            Modifier.fillMaxWidth().padding(top = 6.dp).horizontalScroll(rememberScrollState()),
+                            horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        ) {
+                            for (ft in listOf("ALL", "DIR", "SUB", "NFC", "RFID", "IR")) {
+                                val on = extFilter == ft
+                                BezelMicroBtn(ft, if (on) C.cyan else C.muted) { extFilter = ft }
+                            }
+                        }
+                    }
                 }
             }
         }
@@ -1099,8 +1146,14 @@ private fun FilesBrowserTab(
                         Text("Empty directory (or tap ↻ to load).", color = C.muted, fontSize = 12.sp, fontFamily = Mono)
                     }
                 }
+            } else if (filteredEntries.isEmpty()) {
+                item {
+                    Card {
+                        Text("No files match current filter in $dirPath.", color = C.muted, fontSize = 12.sp, fontFamily = Mono)
+                    }
+                }
             } else {
-                items(entries, key = { "${it.isDir}:${it.name}" }) { entry ->
+                items(filteredEntries, key = { "${it.isDir}:${it.name}" }) { entry ->
                     StorageEntryRow(
                         dirPath = dirPath,
                         entry = entry,
@@ -1176,12 +1229,15 @@ private fun StorageEntryRow(
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun FilePreviewDialog(
     ctx: Context,
     preview: FlipperLink.FilePreview,
+    hackrfConnected: Boolean,
     onDismiss: () -> Unit,
 ) {
+    val parsedSignal = remember(preview.content) { FlipperSignalParser.parse(preview.content) }
     AlertDialog(
         onDismissRequest = onDismiss,
         confirmButton = {
@@ -1213,41 +1269,87 @@ private fun FilePreviewDialog(
             }
         },
         text = {
-            Column(
-                Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = 120.dp, max = 380.dp)
-                    .background(Color(0xFF070C10), RoundedCornerShape(8.dp))
-                    .border(1.dp, C.line, RoundedCornerShape(8.dp))
-                    .padding(10.dp)
-                    .verticalScroll(rememberScrollState()),
-                verticalArrangement = Arrangement.spacedBy(2.dp),
-            ) {
-                for (line in preview.content.lines()) {
-                    val colon = line.indexOf(':')
-                    if (colon in 1..28 && !line.trimStart().startsWith("#")) {
-                        Row(Modifier.fillMaxWidth()) {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                if (parsedSignal != null) {
+                    Column(
+                        Modifier
+                            .fillMaxWidth()
+                            .background(C.raised, RoundedCornerShape(8.dp))
+                            .border(1.dp, C.cyan.copy(alpha = 0.55f), RoundedCornerShape(8.dp))
+                            .padding(10.dp),
+                        verticalArrangement = Arrangement.spacedBy(4.dp),
+                    ) {
+                        Text("DECODED SIGNAL SUMMARY", color = C.cyan, fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+                        Text(FlipperSignalParser.formatSummaryLine(parsedSignal), color = C.text, fontSize = 12.sp, fontFamily = Mono, fontWeight = FontWeight.SemiBold)
+                        when (parsedSignal) {
+                            is FlipperSignal.SubGhz -> {
+                                parsedSignal.keyHex?.let { Text("Key: $it" + (parsedSignal.teUs?.let { te -> " · TE ${te}µs" } ?: ""), color = C.green, fontSize = 11.sp, fontFamily = Mono) }
+                                if (parsedSignal.frequencyMHz >= 1.0) {
+                                    FlowRow(Modifier.padding(top = 4.dp), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                                        BezelMicroBtn(
+                                            if (hackrfConnected) "🎧 Tune HackRF (${"%.3f".format(parsedSignal.frequencyMHz)} MHz)" else "🎧 Set Listen MHz",
+                                            C.green,
+                                        ) {
+                                            val wantAm = parsedSignal.modulation.startsWith("AM")
+                                            Hub.listenFromExternalTab(parsedSignal.frequencyMHz, amOverride = wantAm)
+                                            onDismiss()
+                                        }
+                                        BezelMicroBtn("★ Bookmark MHz", C.amber) {
+                                            Hub.toggleBookmark(parsedSignal.frequencyMHz)
+                                            Toast.makeText(ctx, "Bookmarked ${"%.4f".format(parsedSignal.frequencyMHz)} MHz in Hunt Listen", Toast.LENGTH_SHORT).show()
+                                        }
+                                    }
+                                }
+                            }
+                            is FlipperSignal.Nfc -> {
+                                val extras = listOfNotNull(parsedSignal.atqa?.let { "ATQA $it" }, parsedSignal.sak?.let { "SAK $it" }).joinToString(" · ")
+                                if (extras.isNotEmpty()) Text(extras, color = C.muted, fontSize = 11.sp, fontFamily = Mono)
+                            }
+                            is FlipperSignal.Rfid -> {}
+                            is FlipperSignal.Infrared -> {
+                                if (parsedSignal.buttonNames.isNotEmpty()) {
+                                    Text("Buttons: ${parsedSignal.buttonNames.take(12).joinToString(", ")}", color = C.muted, fontSize = 10.5.sp, fontFamily = Mono)
+                                }
+                            }
+                        }
+                    }
+                }
+                Column(
+                    Modifier
+                        .fillMaxWidth()
+                        .heightIn(min = 120.dp, max = 320.dp)
+                        .background(Color(0xFF070C10), RoundedCornerShape(8.dp))
+                        .border(1.dp, C.line, RoundedCornerShape(8.dp))
+                        .padding(10.dp)
+                        .verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(2.dp),
+                ) {
+                    for (line in preview.content.lines()) {
+                        val colon = line.indexOf(':')
+                        if (colon in 1..28 && !line.trimStart().startsWith("#")) {
+                            Row(Modifier.fillMaxWidth()) {
+                                Text(
+                                    line.substring(0, colon + 1),
+                                    color = C.cyan,
+                                    fontSize = 11.sp,
+                                    fontFamily = Mono,
+                                    fontWeight = FontWeight.SemiBold,
+                                )
+                                Text(
+                                    line.substring(colon + 1),
+                                    color = C.text,
+                                    fontSize = 11.sp,
+                                    fontFamily = Mono,
+                                )
+                            }
+                        } else {
                             Text(
-                                line.substring(0, colon + 1),
-                                color = C.cyan,
-                                fontSize = 11.sp,
-                                fontFamily = Mono,
-                                fontWeight = FontWeight.SemiBold,
-                            )
-                            Text(
-                                line.substring(colon + 1),
-                                color = C.text,
+                                line,
+                                color = if (line.trimStart().startsWith("#")) C.muted else C.text,
                                 fontSize = 11.sp,
                                 fontFamily = Mono,
                             )
                         }
-                    } else {
-                        Text(
-                            line,
-                            color = if (line.trimStart().startsWith("#")) C.muted else C.text,
-                            fontSize = 11.sp,
-                            fontFamily = Mono,
-                        )
                     }
                 }
             }
@@ -1269,13 +1371,38 @@ private fun RadioSettingsTab(
     mirroring: Boolean,
     subghz: SubGhzSettings?,
     busy: Boolean,
+    hackrfConnected: Boolean,
+    bookmarks: List<String>,
 ) {
     val canLoad = linkOnline && (isBle || !mirroring)
+    var freqQuery by rememberSaveable { mutableStateOf("") }
+
+    fun onTapFlipperFreq(hz: Long) {
+        val mhzVal = hz / 1_000_000.0
+        if (hackrfConnected) {
+            Hub.listenFromExternalTab(mhzVal)
+            Toast.makeText(ctx, "Tuning HackRF Listen to ${"%.3f".format(mhzVal)} MHz", Toast.LENGTH_SHORT).show()
+        } else {
+            Hub.toggleBookmark(mhzVal)
+            Toast.makeText(ctx, "Toggled ★ bookmark ${"%.4f".format(mhzVal)} MHz in Hunt Listen", Toast.LENGTH_SHORT).show()
+        }
+    }
 
     LaunchedEffect(canLoad) {
         if (canLoad && subghz == null && !busy) {
             FlipperLink.loadSubGhz()
         }
+    }
+
+    val filteredFreqs = remember(subghz?.frequencies, freqQuery) {
+        val list = subghz?.frequencies.orEmpty().sorted()
+        val q = freqQuery.trim()
+        if (q.isEmpty()) list else list.filter { mhz(it).contains(q, ignoreCase = true) || it.toString().contains(q) }
+    }
+    val filteredPresets = remember(subghz?.customPresets, freqQuery) {
+        val list = subghz?.customPresets.orEmpty()
+        val q = freqQuery.trim()
+        if (q.isEmpty()) list else list.filter { it.name.contains(q, true) || it.module.contains(q, true) }
     }
 
     LazyColumn(
@@ -1318,6 +1445,22 @@ private fun RadioSettingsTab(
                     }
                     Spacer(Modifier.height(8.dp))
                     KV("Include standard firmware freqs", if (subghz.addStandardFrequencies) "Enabled" else "Custom list only")
+                    Text(
+                        if (hackrfConnected) "Tip: Tap any frequency chip below to tune HackRF Listen directly to that channel."
+                        else "Tip: Tap any frequency chip below to ★ bookmark it in Hunt's HackRF Listen bank.",
+                        color = C.cyan,
+                        fontSize = 10.5.sp,
+                        modifier = Modifier.padding(top = 6.dp),
+                    )
+                    OutlinedTextField(
+                        value = freqQuery,
+                        onValueChange = { freqQuery = it },
+                        singleLine = true,
+                        placeholder = { Text("Filter frequencies or presets (e.g. 433, 915, FM)…", color = C.muted, fontSize = 11.5.sp) },
+                        textStyle = TextStyle(color = C.text, fontSize = 12.sp, fontFamily = Mono),
+                        colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = C.cyan, unfocusedBorderColor = C.line),
+                        modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+                    )
                 } else if (subghz != null && subghz.isEmpty) {
                     Text(
                         "No custom setting_user found on SD — Flipper is using built-in firmware defaults.",
@@ -1331,7 +1474,7 @@ private fun RadioSettingsTab(
         }
 
         if (subghz != null && subghz.frequencies.isNotEmpty()) {
-            val grouped = subghz.frequencies.sorted().groupBy { hz ->
+            val grouped = filteredFreqs.groupBy { hz ->
                 when {
                     hz < 360_000_000L -> "300–359 MHz (Legacy Garage / Remotes)"
                     hz < 405_000_000L -> "360–404 MHz (390 MHz Security / Gate)"
@@ -1339,9 +1482,9 @@ private fun RadioSettingsTab(
                     else -> "860–928 MHz (868 / 915AU LoRa & Industrial)"
                 }
             }
-            item {
+            if (grouped.isNotEmpty()) item {
                 Card {
-                    SectionTitle("Configured Scan Frequencies")
+                    SectionTitle("Configured Scan Frequencies (${filteredFreqs.size})")
                     Column(Modifier.padding(top = 8.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                         for ((band, list) in grouped) {
                             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -1349,9 +1492,11 @@ private fun RadioSettingsTab(
                                 FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                                     for (hz in list) {
                                         val isDef = hz == subghz.defaultFrequency
+                                        val saved = "%.4f".format(java.util.Locale.US, hz / 1e6) in bookmarks
                                         Chip(
-                                            text = if (isDef) "★ ${mhz(hz)}" else mhz(hz),
-                                            color = if (isDef) C.cyan else C.green,
+                                            text = (if (isDef) "★ " else if (saved) "☆ " else "") + mhz(hz),
+                                            color = if (isDef) C.cyan else if (saved) C.amber else C.green,
+                                            modifier = Modifier.clickable { onTapFlipperFreq(hz) },
                                         )
                                     }
                                 }
@@ -1372,7 +1517,7 @@ private fun RadioSettingsTab(
                         verticalArrangement = Arrangement.spacedBy(6.dp),
                     ) {
                         for (hz in subghz.hopperFrequencies) {
-                            Chip(mhz(hz), C.amber)
+                            Chip(mhz(hz), C.amber, modifier = Modifier.clickable { onTapFlipperFreq(hz) })
                         }
                     }
                 }
@@ -1380,11 +1525,11 @@ private fun RadioSettingsTab(
         }
 
         if (subghz != null && subghz.customPresets.isNotEmpty()) {
-            item {
+            if (filteredPresets.isNotEmpty()) item {
                 Card {
-                    SectionTitle("Custom CC1101 Presets")
+                    SectionTitle("Custom CC1101 Presets (${filteredPresets.size})")
                     Column(Modifier.padding(top = 8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        for (p in subghz.customPresets) {
+                        for (p in filteredPresets) {
                             Row(
                                 Modifier
                                     .fillMaxWidth()
@@ -1440,6 +1585,7 @@ private fun DeviceCliTab(
     busy: Boolean,
     bleCandidates: List<FlipperBle.Candidate>,
     scanningBle: Boolean,
+    installedApps: Map<String, List<String>>,
     history: List<String>,
     onSubmitCommand: (String) -> Unit,
 ) {
@@ -1476,7 +1622,7 @@ private fun DeviceCliTab(
                     if (state == FlipperLink.State.DISCONNECTED) {
                         ActionPill("Mirror via BLE", Icons.Filled.Bluetooth, C.cyan) { FlipperLink.mirrorViaBle(ctx) }
                         ActionPill("Connect BLE", Icons.Filled.Bluetooth, C.blue) { FlipperLink.connectBle(ctx, autoMirror = false) }
-                        ActionPill(if (scanningBle) "Scanning…" else "Scan BLE", Icons.Filled.BluetoothSearching, C.blue) { FlipperLink.scanBle(ctx) }
+                        ActionPill(if (scanningBle) "Scanning…" else "Scan BLE", Icons.AutoMirrored.Filled.BluetoothSearching, C.blue) { FlipperLink.scanBle(ctx) }
                         ActionPill("Connect USB", Icons.Filled.Usb, C.amber) { FlipperLink.connect(ctx) }
                     } else {
                         ActionPill("Disconnect", Icons.Filled.Close, C.red) { FlipperLink.disconnect() }
@@ -1506,19 +1652,41 @@ private fun DeviceCliTab(
             }
         }
 
-        // 2. Formatted Device Telemetry
+        // 2. Formatted Device Telemetry (refresh works over both USB CLI and BLE GATT Battery/DIS!)
         if (info.isNotEmpty()) {
             item {
                 Card {
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
                         SectionTitle("Device Telemetry")
-                        if (cliEnabled) {
+                        if (cliEnabled || (isBle && (connected || mirroring))) {
                             BezelMicroBtn("REFRESH", C.cyan) { FlipperLink.refreshInfo() }
                         }
                     }
                     Column(Modifier.padding(top = 8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         for ((k, v) in info.entries.take(18)) {
                             KV(prettyTelemetryKey(k), v)
+                        }
+                    }
+                }
+            }
+        }
+
+        // 2b. Structured Installed Apps Inventory (populated when `loader list` runs on USB CLI)
+        if (installedApps.isNotEmpty()) {
+            item {
+                Card {
+                    val totalApps = installedApps.values.sumOf { it.size }
+                    SectionTitle("Installed Flipper Apps ($totalApps)")
+                    Column(Modifier.padding(top = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        for ((sec, list) in installedApps) {
+                            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                Text("$sec (${list.size})", color = C.cyan, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
+                                FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                                    for (app in list) {
+                                        Chip(app, C.muted)
+                                    }
+                                }
+                            }
                         }
                     }
                 }

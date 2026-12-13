@@ -62,6 +62,8 @@ object FlipperLink {
     /** Discovered / bonded BLE Flipper Zero devices for one-tap wireless connection. */
     val bleCandidates = MutableStateFlow<List<FlipperBle.Candidate>>(emptyList())
     val scanningBle = MutableStateFlow(false)
+    /** Structured installed apps parsed from USB `loader list` (section -> app list). */
+    val installedApps = MutableStateFlow<Map<String, List<String>>>(emptyMap())
 
     private const val SUBGHZ_SENTINEL = "@subghz"
     private const val SCREEN_SENTINEL = "@screen"
@@ -278,6 +280,18 @@ object FlipperLink {
 
     private val permReceiver = object : BroadcastReceiver() {
         override fun onReceive(c: Context, i: Intent) {
+            if (i.action == UsbManager.ACTION_USB_DEVICE_DETACHED) {
+                val dev: android.hardware.usb.UsbDevice? = if (Build.VERSION.SDK_INT >= 33) {
+                    i.getParcelableExtra(UsbManager.EXTRA_DEVICE, android.hardware.usb.UsbDevice::class.java)
+                } else {
+                    @Suppress("DEPRECATION")
+                    i.getParcelableExtra(UsbManager.EXTRA_DEVICE)
+                }
+                if (dev != null && FlipperCdc.isFlipper(dev) && transport.value == Transport.USB) {
+                    disconnect("Flipper USB unplugged")
+                }
+                return
+            }
             if (i.action != ACTION_PERMISSION) return
             val granted = i.getBooleanExtra(UsbManager.EXTRA_PERMISSION_GRANTED, false)
             if (granted) { push("Permission granted — connecting USB…"); connect(c.applicationContext) }
@@ -287,7 +301,9 @@ object FlipperLink {
 
     private fun ensureReceiver(ctx: Context) {
         if (receiverRegistered) return
-        val f = IntentFilter(ACTION_PERMISSION)
+        val f = IntentFilter(ACTION_PERMISSION).apply {
+            addAction(UsbManager.ACTION_USB_DEVICE_DETACHED)
+        }
         if (Build.VERSION.SDK_INT >= 33) ctx.applicationContext.registerReceiver(permReceiver, f, Context.RECEIVER_EXPORTED)
         else @Suppress("UnspecifiedRegisterReceiverFlag") ctx.applicationContext.registerReceiver(permReceiver, f)
         receiverRegistered = true
@@ -379,6 +395,10 @@ object FlipperLink {
                     val pi = FlipperCli.parseInfo(out)
                     pi["charge_level"]?.let { info.value = info.value + ("charge_level" to it) }
                 }
+                if (cmd.trim() == "loader list") {
+                    val parsedApps = FlipperCli.parseLoaderList(out)
+                    if (parsedApps.isNotEmpty()) installedApps.value = parsedApps
+                }
                 if (out.isNotBlank()) push(out)
                 busy.value = false
             }
@@ -396,8 +416,14 @@ object FlipperLink {
     /** Enqueue a CLI command for the USB worker (terminal input). */
     fun send(cmd: String) { if (transport.value == Transport.USB && session != null) queue.offer(cmd) }
 
-    /** Refresh the cached device_info (USB CLI). */
-    fun refreshInfo() { if (transport.value == Transport.USB && session != null) queue.offer("device_info") }
+    /** Refresh the cached device_info (USB CLI) or GATT battery/firmware telemetry (BLE RPC). */
+    fun refreshInfo() {
+        when (transport.value) {
+            Transport.USB -> if (session != null) queue.offer("device_info")
+            Transport.BLE -> ble?.refreshTelemetry()
+            Transport.NONE -> {}
+        }
+    }
 
     /** Browse a directory on Flipper SD (`/ext`) or internal flash (`/int`) — read-only, works on BLE RPC & USB CLI. */
     fun browseDirectory(path: String = dirPath.value) {

@@ -450,9 +450,12 @@ private fun ScopePage(hub: HubState, s: Scope) {
                 Meter(meterVal)
             }
         }
+        if (on && hub.radioOk && s.mode != null && hub.hunt?.radioLive == true) {
+            item(key = "scope-spectrum") { SpectrumCard(hub) }
+        }
         if (findings.isNotEmpty()) {
             item { SectionTitle("Detections (${findings.size})", Modifier.padding(top = 4.dp)) }
-            items(findings, key = { "f-" + it.key }) { f -> FindingCard(f, hub, onTrack = {}) }
+            items(findings, key = { "f-" + it.key }) { f -> FindingCard(f, hub) }
         }
         if (ble.isNotEmpty() || wifi.isNotEmpty()) {
             item { SectionTitle("Devices nearby (${ble.size + wifi.size})", Modifier.padding(top = 4.dp)) }
@@ -490,6 +493,38 @@ private fun AircraftScopePage(hub: HubState, s: Scope) {
     val aircraft = hub.aircraft
     val positioned = remember(aircraft) { aircraft.count { it.hasPosition } }
     val loc = hub.sensors.location
+    var filterIdx by rememberSaveable { mutableStateOf(0) } // 0 All, 1 Watch/Orbit, 2 Police/Mil, 3 Heli
+    var sortIdx by rememberSaveable { mutableStateOf(0) }   // 0 Strongest, 1 Closest, 2 Lowest Alt
+
+    val rangeStats = remember(aircraft, loc) {
+        if (loc == null) null
+        else {
+            val dists = aircraft.mapNotNull { ac ->
+                val lat = ac.lat; val lon = ac.lon
+                if (lat != null && lon != null) ac to MapAgg.distanceBearing(loc.lat, loc.lon, lat, lon).first else null
+            }
+            if (dists.isEmpty()) null else dists.minBy { it.second } to dists.maxBy { it.second }
+        }
+    }
+
+    val filteredAircraft = remember(aircraft, filterIdx, sortIdx, loc) {
+        val sub = aircraft.filter { ac ->
+            when (filterIdx) {
+                1 -> ac.circling || ac.emergency != EmergencyStatus.NONE || ac.role.watchWorthy
+                2 -> ac.role == AircraftRole.POLICE || ac.role == AircraftRole.MILITARY || ac.role == AircraftRole.EMERGENCY
+                3 -> ac.role == AircraftRole.ROTORCRAFT || ac.category == com.hunt.core.adsb.EmitterCategory.ROTORCRAFT
+                else -> true
+            }
+        }
+        when (sortIdx) {
+            1 -> sub.sortedBy { ac ->
+                if (loc != null && ac.lat != null && ac.lon != null) MapAgg.distanceBearing(loc.lat, loc.lon, ac.lat!!, ac.lon!!).first
+                else Double.MAX_VALUE
+            }
+            2 -> sub.sortedBy { it.altitudeFt ?: Int.MAX_VALUE }
+            else -> sub.sortedByDescending { it.levelDbfs }
+        }
+    }
 
     LazyColumn(
         Modifier.fillMaxSize().padding(horizontal = 12.dp),
@@ -518,6 +553,15 @@ private fun AircraftScopePage(hub: HubState, s: Scope) {
                     "${aircraft.size} aircraft live ($positioned on map) · ${hub.adsbMessages} CRC-verified frames",
                     color = C.text, fontSize = 12.5.sp, fontFamily = Mono, modifier = Modifier.padding(top = 6.dp),
                 )
+                rangeStats?.let { (closest, farthest) ->
+                    val closeKm = closest.second / 1000.0
+                    val farKm = farthest.second / 1000.0
+                    val farNm = farKm / 1.852
+                    Text(
+                        "Closest: ${closest.first.displayName} (${"%.1f".format(closeKm)} km) · Max RX range: ${"%.1f".format(farKm)} km (${"%.0f".format(farNm)} nm)",
+                        color = C.cyan, fontSize = 11.5.sp, fontFamily = Mono, modifier = Modifier.padding(top = 3.dp),
+                    )
+                }
                 Text(
                     when {
                         !hub.radioOk -> "Plug in your HackRF One via USB-OTG to decode live 1090 MHz ADS-B aircraft directly off the air (works completely offline)."
@@ -530,8 +574,25 @@ private fun AircraftScopePage(hub: HubState, s: Scope) {
             }
         }
         if (aircraft.isNotEmpty()) {
-            item { SectionTitle("Aircraft in range (${aircraft.size})", Modifier.padding(top = 4.dp)) }
-            items(aircraft, key = { "ac-${it.icao}" }) { ac ->
+            item(key = "ac-filters") {
+                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Seg(listOf("All (${aircraft.size})", "Watch", "Pol / Mil", "Rotor"), filterIdx) { filterIdx = it }
+                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                        SectionTitle("Aircraft (${filteredAircraft.size})", Modifier.weight(1f))
+                        val sorts = listOf("Strongest", "Closest", "Lowest Alt")
+                        sorts.forEachIndexed { idx, lbl ->
+                            Text(
+                                lbl,
+                                color = if (sortIdx == idx) C.cyan else C.muted,
+                                fontSize = 11.5.sp,
+                                fontWeight = if (sortIdx == idx) FontWeight.SemiBold else FontWeight.Normal,
+                                modifier = Modifier.clickable { sortIdx = idx }.padding(horizontal = 7.dp, vertical = 2.dp),
+                            )
+                        }
+                    }
+                }
+            }
+            items(filteredAircraft, key = { "ac-${it.icao}" }) { ac ->
                 AircraftRadarRow(ac = ac, userLat = loc?.lat, userLon = loc?.lon) {
                     Hub.showAircraftOnMap(ac.icao)
                 }

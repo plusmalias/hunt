@@ -225,10 +225,11 @@ internal fun SpectrumCard(hub: HubState) {
 }
 
 @Composable
-fun FindingCard(f: Finding, hub: HubState, onTrack: () -> Unit) {
+fun FindingCard(f: Finding, hub: HubState, onTrack: () -> Unit = {}) {
     var open by rememberSaveable(f.key) { mutableStateOf(false) }
     val a = f.assessment
-    val locked = hub.hunt?.lock?.key == f.key
+    val locked = hub.hunt?.lock?.key == f.key || (f.deviceId.isNotEmpty() && hub.hunt?.lock?.radioId == f.deviceId)
+    val canMap = f.deviceId.isNotEmpty() && Hub.map?.findByDeviceId(f.deviceId) != null
     Card(Modifier.animateContentSize().clickable { open = !open }, accent = if (locked) C.cyan else C.tier(f.tier)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Box(
@@ -245,13 +246,16 @@ fun FindingCard(f: Finding, hub: HubState, onTrack: () -> Unit) {
         Row(Modifier.fillMaxWidth().padding(top = 6.dp), verticalAlignment = Alignment.CenterVertically) {
             // fill = true: chips take the free width (and give way on narrow screens) so Track stays at the right edge.
             Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
-                Chip("${"%.1f".format(f.freqMHz)} MHz", C.blue)
+                if (f.freqMHz > 0.0) Chip("${"%.1f".format(f.freqMHz)} MHz", C.blue)
                 if (f.strengthDb != 0.0) Chip("${"%.0f".format(f.strengthDb)} dB", C.muted)
                 Chip(com.hunt.core.detect.Category.of(f.kind).short, categoryColor(com.hunt.core.detect.Category.of(f.kind)))
             }
             Spacer(Modifier.width(6.dp))
+            if (canMap) {
+                PillButton("Map", C.blue) { Hub.showDeviceOnMap(f.deviceId, f.title) }
+            }
             PillButton(if (locked) "Tracking" else "Track", C.cyan) {
-                if (locked) Hub.lock(null) else Hub.trackFinding(f)
+                if (locked) Hub.lock(null) else { Hub.trackFinding(f); onTrack() }
             }
             // Two-way radio hits can be played (analog voice only; digital radio and pagers sound like noise).
             if (hub.radioOk && f.kind in setOf("gov_radio", "vhf_radio", "uhf_cb") && f.freqMHz > 0) {
@@ -360,6 +364,9 @@ fun TrackScreen(hub: HubState) {
                     SectionTitle("Tracking")
                     Text(lt.label, color = C.text, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, maxLines = 2)
                 }
+                if (lt.radioId != null && Hub.map?.findByDeviceId(lt.radioId!!) != null) {
+                    PillButton("Map", C.blue) { Hub.showDeviceOnMap(lt.radioId!!, lt.label) }
+                }
                 PillButton("Stop", C.muted) { Hub.lock(null) }
             }
             Row(verticalAlignment = Alignment.Bottom, modifier = Modifier.padding(top = 6.dp)) {
@@ -375,13 +382,27 @@ fun TrackScreen(hub: HubState) {
                 else if (hub.radioOk) "Waiting for HackRF data…" else "HackRF not connected — levels need the radio",
                 color = C.amber, fontSize = 12.sp)
             if (live) {
+                val matchedBle = if (phoneTarget) hub.sensors.ble.firstOrNull { it.addr == lt.radioId } else null
+                val matchedWifi = if (phoneTarget && matchedBle == null) hub.sensors.wifi.firstOrNull { it.bssid == lt.radioId } else null
+                val estRange = when {
+                    matchedBle != null && level != null ->
+                        com.hunt.core.ident.AdvDecoder.formatDistance(com.hunt.core.engine.RadarTracker.distanceM(level!!.toInt(), matchedBle.txPower1m ?: -59))
+                    matchedWifi != null && level != null ->
+                        com.hunt.core.ident.AdvDecoder.formatDistance(com.hunt.core.engine.RadarTracker.distanceM(level!!.toInt(), -44))
+                    else -> null
+                }
                 val bits = listOfNotNull(
-                    if (phoneTarget) "phone Bluetooth/Wi-Fi signal · updates ~1/s" else "HackRF narrow sweep ${"%.1f".format(lt.freqMHz)} MHz",
-                    lt.snrDb?.let { "${"%.0f".format(it)} dB above noise" },
-                    if (lt.gainCutDb > 0) "gain −${lt.gainCutDb} dB for close range (reading compensated)" else null)
+                    if (phoneTarget) "phone BT/Wi-Fi · ~1/s" else "HackRF narrow sweep ${"%.1f".format(lt.freqMHz)} MHz",
+                    estRange?.let { "est $it" },
+                    lt.peakDb?.let { "peak ${"%.1f".format(it)}" },
+                    lt.snrDb?.let { "${"%.0f".format(it)} dB SNR" },
+                    if (lt.gainCutDb > 0) "gain −${lt.gainCutDb} dB (compensated)" else null)
                 Text(bits.joinToString(" · "), color = if (lt.gainCutDb > 0) C.amber else C.muted, fontSize = 11.sp)
             }
             Meter(normLevel)
+            if (!hist.isNullOrEmpty() && hist.size >= 3) {
+                TrackHistorySparkline(hist, C.cyan)
+            }
             if (floorDb != null && peakDb != null && live)
                 Text("range ${"%.0f".format(floorDb)} … ${"%.0f".format(peakDb)} ${if (phoneTarget) "dBm" else "dB"} (last 2 min)", color = C.muted, fontSize = 10.5.sp, fontFamily = Mono)
         }
@@ -390,28 +411,76 @@ fun TrackScreen(hub: HubState) {
         Card(Modifier.weight(1f)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 SectionTitle("Direction finder", Modifier.weight(1f))
+                if (h.df.isNotEmpty()) {
+                    PillButton("↺ Reset DF", C.muted) { Hub.clearTrackDf() }
+                    Spacer(Modifier.width(4.dp))
+                }
                 Text("Tone", color = C.muted, fontSize = 12.sp); Spacer(Modifier.width(6.dp))
                 Switch(tone, { tone = it }, colors = SwitchDefaults.colors(checkedTrackColor = C.cyan))
             }
             Text(h.bestHeadingDeg?.let { "Strongest toward ${it.toInt()}° (${compass(it)}). Walk that way and watch the level rise." }
                 ?: "Turn slowly through a full circle (about 20 s)…", color = C.muted, fontSize = 12.sp)
             Spacer(Modifier.height(8.dp))
-            Polar(h?.df.orEmpty(), heading, h?.bestHeadingDeg, Modifier.weight(1f))
+            Polar(h.df, heading, h.bestHeadingDeg, Modifier.weight(1f))
         }
     }
 }
 
-/** What can be tracked right now: active alerts first, then identified nearby devices (strongest first). */
+@Composable
+private fun TrackHistorySparkline(hist: List<Pair<Double, Double>>, color: Color) {
+    Canvas(Modifier.fillMaxWidth().height(26.dp).padding(top = 4.dp)) {
+        var lo = Double.MAX_VALUE
+        var hi = -Double.MAX_VALUE
+        for (p in hist) {
+            if (p.second < lo) lo = p.second
+            if (p.second > hi) hi = p.second
+        }
+        val span = maxOf(6.0, hi - lo)
+        val path = Path()
+        hist.forEachIndexed { i, (_, v) ->
+            val x = size.width * i / (hist.size - 1).coerceAtLeast(1)
+            val y = size.height * (1f - ((v - lo) / span).toFloat().coerceIn(0f, 1f))
+            if (i == 0) path.moveTo(x, y) else path.lineTo(x, y)
+        }
+        drawPath(path, color, style = Stroke(2f))
+    }
+}
+
+/** What can be tracked right now: active alerts first, then identified nearby Bluetooth AND Wi-Fi devices (with search). */
 @Composable
 private fun TargetPicker(hub: HubState, modifier: Modifier) {
-    val alerts = remember(hub.hunt?.active) { hub.hunt?.active.orEmpty().filter { it.tier != Tier.QUIET && it.kind != "rx_artefact" } }
-    val devices = remember(hub.sensors.ble, hub.mine) {
-        hub.sensors.ble.filter { it.addr !in hub.mine && it.group != "Unnamed" }.sortedByDescending { it.rssi }.take(25)
+    var q by rememberSaveable { mutableStateOf("") }
+    val alerts = remember(hub.hunt?.active, q) {
+        hub.hunt?.active.orEmpty().filter {
+            it.tier != Tier.QUIET && it.kind != "rx_artefact" &&
+                (q.isBlank() || it.title.contains(q, true) || it.kind.contains(q, true))
+        }
+    }
+    val devices = remember(hub.sensors.ble, hub.mine, q) {
+        hub.sensors.ble.filter {
+            it.addr !in hub.mine && (q.isNotBlank() || it.group != "Unnamed") &&
+                (q.isBlank() || it.label.contains(q, true) || it.addr.contains(q, true) || (it.vendor?.contains(q, true) == true))
+        }.sortedByDescending { it.rssi }.take(25)
+    }
+    val wifiNets = remember(hub.sensors.wifi, hub.mine, q) {
+        hub.sensors.wifi.filter {
+            it.bssid.isNotEmpty() && it.bssid !in hub.mine &&
+                (q.isBlank() || it.ssid.contains(q, true) || it.bssid.contains(q, true) || (it.label?.contains(q, true) == true) || (it.vendor?.contains(q, true) == true))
+        }.sortedByDescending { it.rssi }.take(20)
     }
     Card(modifier) {
         SectionTitle("Pick a target")
-        Text("Track locks the meter and direction finder on it. Bluetooth devices use the phone's own signal (no HackRF needed).",
+        Text("Track locks the meter and direction finder on any RF alert, Bluetooth device, or Wi-Fi AP (phone BT/Wi-Fi works without HackRF).",
             color = C.muted, fontSize = 11.5.sp)
+        OutlinedTextField(
+            value = q,
+            onValueChange = { q = it },
+            singleLine = true,
+            placeholder = { Text("Filter targets (name, SSID, MAC, vendor)…", color = C.muted, fontSize = 11.5.sp) },
+            textStyle = androidx.compose.ui.text.TextStyle(color = C.text, fontSize = 12.5.sp),
+            colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = C.cyan, unfocusedBorderColor = C.line),
+            modifier = Modifier.fillMaxWidth().padding(top = 6.dp),
+        )
         LazyColumn(Modifier.fillMaxSize().padding(top = 6.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             if (alerts.isNotEmpty()) {
                 item { Text("ALERTS", color = C.muted, fontSize = 11.sp, letterSpacing = 1.5.sp, modifier = Modifier.padding(top = 4.dp)) }
@@ -433,7 +502,18 @@ private fun TargetPicker(hub: HubState, modifier: Modifier) {
                         id = d.addr, mine = false, hackrf = d.viaHackRf)
                 }
             }
-            if (alerts.isEmpty() && devices.isEmpty()) item { Text("Nothing to track yet.", color = C.muted, fontSize = 13.sp, modifier = Modifier.padding(top = 8.dp)) }
+            if (wifiNets.isNotEmpty()) {
+                item { Text("NEARBY WI-FI", color = C.muted, fontSize = 11.sp, letterSpacing = 1.5.sp, modifier = Modifier.padding(top = 8.dp)) }
+                items(wifiNets, key = { "w-" + it.bssid }) { w ->
+                    val name = w.label ?: w.ssid.ifEmpty { "(hidden network)" }
+                    val ch = com.hunt.core.detect.WifiChannelInfo.fromFreqMHz(w.centreMHz)?.format() ?: "${w.centreMHz.toInt()} MHz"
+                    DevRow("📶", name, listOfNotNull(ch, w.vendor, w.bssid).joinToString(" · "), w.rssi,
+                        if (w.kind == "camera") C.violet else C.line, id = w.bssid, mine = false)
+                }
+            }
+            if (alerts.isEmpty() && devices.isEmpty() && wifiNets.isEmpty()) {
+                item { Text(if (q.isBlank()) "Nothing to track yet." else "No targets match “$q”.", color = C.muted, fontSize = 13.sp, modifier = Modifier.padding(top = 8.dp)) }
+            }
         }
     }
 }
@@ -524,7 +604,15 @@ fun SweepScreen(hub: HubState) {
         h?.active.orEmpty().filter { it.kind in CameraKinds }
     }
     val best = remember(cams) { cams.maxOfOrNull { it.strengthDb } }
+    var peakRoomDb by rememberSaveable(inRoom) { mutableStateOf(0.0) }
+    if (inRoom && best != null && best > peakRoomDb) peakRoomDb = best
     val camNets = remember(hub.sensors.wifi) { hub.sensors.wifi.filter { it.kind == "camera" } }
+    val strongHiddenNets = remember(hub.sensors.wifi, hub.mine) {
+        hub.sensors.wifi.filter { it.ssid.isEmpty() && it.kind != "camera" && it.rssi >= -68 && it.bssid !in hub.mine }
+    }
+    val glasses = remember(hub.sensors.ble, hub.mine) {
+        hub.sensors.ble.filter { it.kind == "camera_glasses" && it.addr !in hub.mine }
+    }
     val trackers = remember(hub.sensors.ble) { hub.sensors.ble.filter { it.kind == "tracker" } }
     LazyColumn(Modifier.fillMaxSize().padding(horizontal = 12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         item { Spacer(Modifier.height(4.dp)) }
@@ -534,7 +622,13 @@ fun SweepScreen(hub: HubState) {
                 Text(if (inRoom) "Sweeping camera bands (1.2–1.3 / 2.4 / 5.8 GHz) and phone uplink bands." else "Finds wireless cameras, video senders and hidden 4G devices in a room.",
                     color = C.text, fontSize = 14.sp, modifier = Modifier.padding(top = 4.dp))
                 Spacer(Modifier.height(8.dp))
-                if (!inRoom) PillButton("Start room sweep", C.cyan) { Hub.watch(Mode.ROOM) } else PillButton("Stop (back to All)", C.muted) { Hub.watch(Mode.ALL) }
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                    if (!inRoom) PillButton("Start room sweep", C.cyan) { Hub.watch(Mode.ROOM) }
+                    else {
+                        PillButton("Stop (back to All)", C.muted) { Hub.watch(Mode.ALL) }
+                        if (peakRoomDb > 0.0) PillButton("Reset peak (+${peakRoomDb.toInt()} dB)", C.amber) { peakRoomDb = 0.0 }
+                    }
+                }
             }
         }
         item {
@@ -549,12 +643,18 @@ fun SweepScreen(hub: HubState) {
         }
         if (inRoom) item {   // meter + results only once a sweep is running
             Card {
-                SectionTitle("Strongest camera-band signal")
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    SectionTitle("Strongest camera-band signal", Modifier.weight(1f))
+                    if (peakRoomDb > 0.0) Chip("PEAK +${peakRoomDb.toInt()} dB", C.amber)
+                }
                 if (!inRoom || h?.radioLive != true) Text(if (!inRoom) "Start a room sweep to use the meter" else "Waiting for HackRF data…",
                     color = C.muted, fontSize = 12.sp, modifier = Modifier.padding(top = 4.dp))
                 // strengthDb for camera findings = dB above the sweep's floor: 0..40 dB -> full scale
                 Meter(if (inRoom && h?.radioLive == true) best?.let { (it / 40.0).coerceIn(0.0, 1.0) } ?: 0.0 else null)
             }
+        }
+        if (inRoom && hub.radioOk && h?.radioLive == true) {
+            item { SpectrumCard(hub) }
         }
         // Only real candidates are counted; explained signals (your router, a phone elsewhere in the building) are
         // listed separately with their reason instead of inflating the count.
@@ -563,24 +663,40 @@ fun SweepScreen(hub: HubState) {
         val explained = cams.filter { it.tier == Tier.QUIET }
         if (inRoom || possibleCams.isNotEmpty()) item { SectionTitle("Possible cameras (${possibleCams.size})") }
         if (inRoom && possibleCams.isEmpty()) item { Card { Text(if (inRoom) "Nothing camera-like yet. Keep sweeping." else "Start a room sweep to look for cameras.", color = C.muted, fontSize = 13.sp) } }
-        items(possibleCams, key = { it.key }) { f -> FindingCard(f, hub, onTrack = {}) }
+        items(possibleCams, key = { it.key }) { f -> FindingCard(f, hub) }
         if (phones4g.isNotEmpty()) {
             item { SectionTitle("Phone or 4G device in this room (${phones4g.size})") }
-            items(phones4g, key = { it.key }) { f -> FindingCard(f, hub, onTrack = {}) }
+            items(phones4g, key = { it.key }) { f -> FindingCard(f, hub) }
         }
         if (explained.isNotEmpty()) item {
             var open by rememberSaveable { mutableStateOf(false) }
             Column {
                 Expander("Explained — probably not cameras", explained.size, open) { open = !open }
-                if (open) for (f in explained) Box(Modifier.padding(bottom = 8.dp)) { FindingCard(f, hub, onTrack = {}) }
+                if (open) for (f in explained) Box(Modifier.padding(bottom = 8.dp)) { FindingCard(f, hub) }
             }
         }
         // Room-relevant devices only (the full lists are on the Devices tab).
+        if (glasses.isNotEmpty()) {
+            item { SectionTitle("Smart / camera glasses (${glasses.size})") }
+            items(glasses, key = { "gl-" + it.addr }) { d ->
+                DevRow("🕶", d.label, listOfNotNull(d.vendor, d.detail.ifEmpty { null }, d.addr).joinToString(" · "),
+                    d.rssi, C.red, id = d.addr, mine = d.addr in hub.mine, hackrf = d.viaHackRf)
+            }
+        }
         if (camNets.isNotEmpty()) {
             item { SectionTitle("Camera Wi-Fi networks (${camNets.size})") }
             items(camNets, key = { "cw-" + it.bssid }) { w -> DevRow("📷", "${w.label} · ${w.ssid.ifEmpty { "(hidden)" }}",
                 listOfNotNull(w.ident, w.vendor, "${w.centreMHz.toInt()} MHz", w.bssid).joinToString(" · "), w.rssi, C.violet,
                 id = w.bssid, mine = w.bssid in hub.mine) }
+        }
+        if (strongHiddenNets.isNotEmpty()) {
+            item { SectionTitle("Strong hidden Wi-Fi in room (${strongHiddenNets.size})") }
+            items(strongHiddenNets, key = { "hw-" + it.bssid }) { w ->
+                val ch = com.hunt.core.detect.WifiChannelInfo.fromFreqMHz(w.centreMHz)?.format() ?: "${w.centreMHz.toInt()} MHz"
+                DevRow("🕵", w.label ?: "(hidden SSID ≥ -68 dBm)",
+                    listOfNotNull(ch, w.vendor, w.bssid).joinToString(" · "), w.rssi, C.amber,
+                    id = w.bssid, mine = w.bssid in hub.mine)
+            }
         }
         if (trackers.isNotEmpty()) {
             item { SectionTitle("Bluetooth trackers (${trackers.size})") }
@@ -617,8 +733,19 @@ fun CellScreen(hub: HubState) {
         hub.hunt?.active.orEmpty().filter { it.kind.startsWith("cell") && it.kind != "cell_uplink" }
     }
     val serving = remember(s.cells) { s.cells.firstOrNull { it.serving } }
+    val servingBreakdown = remember(serving?.cellId, serving?.rat) {
+        if (serving?.rat?.startsWith("4G") == true) com.hunt.core.map.MapAgg.lteCellBreakdown(serving.cellId) else null
+    }
+    val servingMHz = remember(serving?.earfcnInt, serving?.rat) {
+        if (serving?.rat?.startsWith("4G") == true && serving.earfcnInt != null) {
+            com.hunt.core.map.MapAgg.lteDownlinkMHz(serving.earfcnInt)
+        } else null
+    }
     val neigh = remember(s.cells, serving) {
         s.cells.filter { c -> !c.serving && (serving == null || c.rat != serving.rat || c.channel != serving.channel || c.pciPsc != serving.pciPsc) }
+    }
+    val distinctLteSites = remember(s.cells) {
+        s.cells.mapNotNull { c -> if (c.rat.startsWith("4G")) com.hunt.core.map.MapAgg.lteENodeBId(c.cellId) else null }.distinct().size
     }
     LazyColumn(Modifier.fillMaxSize().padding(horizontal = 12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         item { Spacer(Modifier.height(4.dp)) }
@@ -637,27 +764,65 @@ fun CellScreen(hub: HubState) {
         val srvFlag = serving?.let { com.hunt.core.map.MapAgg.cellFlag(it.rat, it.mccMnc, it.serving, s.roaming, it.earfcnInt) }
         item {
             Card(accent = if (srvFlag != null) C.red else C.cyan) {
-                SectionTitle("Your phone's serving cell")
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    SectionTitle("Your phone's serving cell", Modifier.weight(1f))
+                    serving?.let { c ->
+                        Chip(if (srvFlag != null) "ANOMALY" else if (!c.trusted) "BAND MISMATCH" else "VERIFIED", if (srvFlag != null) C.red else if (!c.trusted) C.amber else C.green)
+                    }
+                }
                 if (serving == null) Text("No cell info (allow Location + Phone permissions)", color = C.muted, fontSize = 13.sp)
                 else {
+                    val carrier = com.hunt.core.map.MapAgg.network(serving.mccMnc)
                     val band = serving.bandLabel?.let { " · $it" } ?: ""
-                    Text("${serving.rat}$band · ${serving.channel}", color = C.text, fontSize = 17.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 4.dp))
-                    Text("Cell ${serving.cellId} · ${serving.pciPsc} · TAC/LAC ${serving.tacLac} · MCC-MNC ${serving.mccMnc}", color = C.muted, fontSize = 12.sp)
+                    val freqTag = servingMHz?.let { " (${"%.1f".format(it)} MHz DL)" } ?: ""
+                    Text("$carrier · ${serving.rat}$band · ${serving.channel}$freqTag", color = C.text, fontSize = 16.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 4.dp))
+                    val siteStr = servingBreakdown?.let { "eNodeB ${it.eNodeBId} · Sector ${it.sectorId} · " } ?: ""
+                    Text("${siteStr}Cell ${serving.cellId} · ${serving.pciPsc} · TAC/LAC ${serving.tacLac} · MCC-MNC ${serving.mccMnc}", color = C.muted, fontSize = 12.sp)
                     val taText = serving.timingAdvance?.let { " · TA $it (~${(it * 78.12).toInt()} m)" } ?: ""
-                    Text("${serving.dbm} dBm$taText · ${neigh.size} neighbours", color = if (srvFlag != null) C.red else C.cyan, fontFamily = Mono, fontSize = 13.5.sp)
+                    val sitesText = if (distinctLteSites > 0) " · $distinctLteSites physical site${if (distinctLteSites == 1) "" else "s"}" else ""
+                    Text("${serving.dbm} dBm$taText · ${neigh.size} neighbours$sitesText", color = if (srvFlag != null) C.red else C.cyan, fontFamily = Mono, fontSize = 13.sp)
                     if (srvFlag != null) Text("⚠ $srvFlag", color = C.red, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(top = 4.dp))
+                    val srvMapKey = com.hunt.app.MapStore.cellId(serving)
+                    if (srvMapKey != null && Hub.map?.findByDeviceId(srvMapKey) != null) {
+                        Row(Modifier.padding(top = 6.dp)) {
+                            PillButton("🗺 Show Tower on Map", C.cyan) { Hub.showDeviceOnMap(srvMapKey, "$carrier ${serving.rat}") }
+                        }
+                    }
                 }
                 s.cellSecurityStatus?.let { sec ->
                     Text(sec, color = C.muted, fontSize = 11.sp, modifier = Modifier.padding(top = 6.dp))
                 }
             }
         }
-        if (cellFindings.isNotEmpty()) { item { SectionTitle("Cell-site simulator & RF anomalies") }; items(cellFindings, key = { it.key }) { FindingCard(it, hub, onTrack = {}) } }
+        if (hub.radioOk && hub.hunt?.mode == Mode.CELL && hub.hunt.radioLive) {
+            item { SpectrumCard(hub) }
+        }
+        if (cellFindings.isNotEmpty()) { item { SectionTitle("Cell-site simulator & RF anomalies") }; items(cellFindings, key = { it.key }) { FindingCard(it, hub) } }
         if (neigh.isNotEmpty()) {
             item { SectionTitle("Neighbour cells (${neigh.size})") }
             items(neigh, key = { "n-" + it.rat + it.cellId + it.pciPsc + it.channel }) { c ->
-                Row(Modifier.fillMaxWidth().background(C.panel, RoundedCornerShape(10.dp)).padding(10.dp)) {
-                    Text("${c.rat} · ${c.channel} · ${c.pciPsc}", color = if (c.rat.startsWith("2G")) C.red else C.text, fontSize = 13.sp, modifier = Modifier.weight(1f))
+                val brk = if (c.rat.startsWith("4G")) com.hunt.core.map.MapAgg.lteCellBreakdown(c.cellId) else null
+                val mhz = if (c.rat.startsWith("4G") && c.earfcnInt != null) com.hunt.core.map.MapAgg.lteDownlinkMHz(c.earfcnInt) else null
+                val sameSite = brk != null && servingBreakdown != null && brk.eNodeBId == servingBreakdown.eNodeBId
+                Row(Modifier.fillMaxWidth().background(C.panel, RoundedCornerShape(10.dp)).padding(10.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text(
+                            "${c.rat}${c.bandLabel?.let { " · $it" } ?: ""} · ${c.channel}${mhz?.let { " (${"%.1f".format(it)} MHz)" } ?: ""} · ${c.pciPsc}",
+                            color = if (c.rat.startsWith("2G")) C.red else C.text,
+                            fontSize = 12.5.sp,
+                        )
+                        if (brk != null) {
+                            Text(
+                                "eNodeB ${brk.eNodeBId} · Sector ${brk.sectorId}" + if (sameSite) " (same serving tower)" else "",
+                                color = if (sameSite) C.green else C.muted,
+                                fontSize = 10.5.sp,
+                                fontFamily = Mono,
+                            )
+                        }
+                    }
+                    if (sameSite) {
+                        Chip("SAME SITE", C.green, Modifier.padding(end = 6.dp))
+                    }
                     Text("${c.dbm} dBm", color = C.muted, fontFamily = Mono, fontSize = 12.sp)
                 }
             }
@@ -687,6 +852,8 @@ fun CellScreen(hub: HubState) {
 fun SettingsScreen(hub: HubState) {
     LazyColumn(Modifier.fillMaxSize().padding(horizontal = 12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         item { Spacer(Modifier.height(4.dp)) }
+        // 0. Field Readiness, Permissions & Edition Telemetry.
+        item { FieldReadinessCard(hub) }
         // 1. HackRF: connection health, then gain.
         item {
             Card(accent = if (hub.drops > 0) C.amber else null) {
@@ -931,11 +1098,77 @@ private fun RadioSettingsCard(s: RadioSettings) {
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun FieldReadinessCard(hub: HubState) {
+    val ctx = androidx.compose.ui.platform.LocalContext.current
+    fun granted(p: String) = androidx.core.content.ContextCompat.checkSelfPermission(ctx, p) == android.content.pm.PackageManager.PERMISSION_GRANTED
+    val locOk = granted(android.Manifest.permission.ACCESS_FINE_LOCATION)
+    val phoneOk = granted(android.Manifest.permission.READ_PHONE_STATE)
+    val bleOk = if (android.os.Build.VERSION.SDK_INT >= 31) {
+        granted(android.Manifest.permission.BLUETOOTH_SCAN) && granted(android.Manifest.permission.BLUETOOTH_CONNECT)
+    } else locOk
+    val wifiOk = if (android.os.Build.VERSION.SDK_INT >= 33) granted(android.Manifest.permission.NEARBY_WIFI_DEVICES) else locOk
+    val notifOk = if (android.os.Build.VERSION.SDK_INT >= 33) granted(android.Manifest.permission.POST_NOTIFICATIONS) else true
+    val allPermsOk = locOk && phoneOk && bleOk && wifiOk && notifOk
+    val edition = if (com.hunt.app.BuildConfig.HAS_ESP) "Full Edition" else "Lite Edition"
+    val sats = hub.sensors.gnssUsedSats
+    val cn0 = hub.sensors.gnssMeanCn0DbHz
+    val gpsDetail = when {
+        hub.sensors.location != null && sats != null -> "GPS ±${hub.sensors.location.accM.toInt()}m · $sats sats" + (cn0?.let { " (${"%.0f".format(it)} dB-Hz)" } ?: "")
+        hub.sensors.location != null -> "GPS ±${hub.sensors.location.accM.toInt()}m"
+        else -> "Waiting for GNSS fix"
+    }
+
+    Card(accent = if (allPermsOk) null else C.amber) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            SectionTitle("Field Readiness", Modifier.weight(1f))
+            Chip("v${com.hunt.app.BuildConfig.VERSION_NAME} · $edition", C.cyan)
+        }
+        Text(
+            "$gpsDetail · ${if (hub.sensors.headingDeg != null) "Compass ${hub.sensors.headingDeg.toInt()}°" else "No compass sensor"}",
+            color = C.text,
+            fontSize = 12.sp,
+            fontFamily = Mono,
+            modifier = Modifier.padding(top = 6.dp),
+        )
+        FlowRow(
+            Modifier.padding(top = 8.dp),
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            Chip(if (locOk) "✓ Fine GPS" else "✕ Fine GPS", if (locOk) C.green else C.red)
+            Chip(if (bleOk) "✓ BLE Scan" else "✕ BLE Scan", if (bleOk) C.green else C.red)
+            Chip(if (wifiOk) "✓ Wi-Fi" else "✕ Wi-Fi", if (wifiOk) C.green else C.red)
+            Chip(if (phoneOk) "✓ Cell State" else "✕ Cell State", if (phoneOk) C.green else C.red)
+            Chip(if (notifOk) "✓ Alerts" else "✕ Alerts", if (notifOk) C.green else C.amber)
+        }
+        if (!allPermsOk) {
+            Row(Modifier.padding(top = 8.dp)) {
+                PillButton("Open App Permissions", C.amber) {
+                    runCatching {
+                        ctx.startActivity(
+                            android.content.Intent(
+                                android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                                android.net.Uri.fromParts("package", ctx.packageName, null),
+                            )
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun WalkDiffCard() {
+    val ctx = androidx.compose.ui.platform.LocalContext.current
+    val sc = androidx.compose.runtime.rememberCoroutineScope()
     var mode by rememberSaveable { mutableStateOf(0) }   // 0 = this walk vs earlier, 1 = last 24h vs older
     var expanded by rememberSaveable { mutableStateOf(false) }
     var refresh by remember { mutableStateOf(0) }
+    var exportStatus by remember { mutableStateOf("") }
     val diff = remember(mode, refresh) {
         val m = Hub.map ?: return@remember null
         val items = m.snapshot().first
@@ -953,20 +1186,50 @@ private fun WalkDiffCard() {
             Text("Capture map still loading…", color = C.muted, fontSize = 11.5.sp)
         } else {
             Text(diff.summary(), color = if (diff.newThreats.isNotEmpty()) C.amber else C.cyan, fontSize = 12.sp, fontFamily = Mono)
-            if (diff.added.isNotEmpty()) {
-                Row(Modifier.padding(top = 6.dp)) {
+            FlowRow(Modifier.padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                if (diff.added.isNotEmpty()) {
                     PillButton(if (expanded) "Hide new devices" else "Show ${diff.added.size} new devices", C.cyan) { expanded = !expanded }
                 }
-                if (expanded) {
-                    Spacer(Modifier.height(6.dp))
-                    for (item in diff.added.take(20)) {
-                        val col = if (item.category.threat) C.amber else C.text
-                        Text("• [${item.category.short}] ${item.label} (${item.bestRssi} dBm · ${item.id})",
-                            color = col, fontSize = 11.sp, fontFamily = Mono, maxLines = 1)
+                if (diff.added.isNotEmpty() || diff.removed.isNotEmpty()) {
+                    PillButton("Export Diff (.md)", C.blue) {
+                        val scopeTitle = if (mode == 0) "This walk" else "Last 24 hours"
+                        sc.launch(kotlinx.coroutines.Dispatchers.IO) {
+                            exportStatus = runCatching {
+                                val stamp = SimpleDateFormat("yyyyMMdd-HHmmss", Locale.US).format(Date())
+                                val md = diff.toMarkdown(scopeTitle)
+                                "Saved Downloads/" + com.hunt.app.Sessions.exportTextToDownloads(ctx, "Hunt-walk-diff-$stamp.md", "text/markdown", md)
+                            }.getOrElse { "Export failed: ${it.message}" }
+                        }
                     }
-                    if (diff.added.size > 20) {
-                        Text("… and ${diff.added.size - 20} more new devices", color = C.muted, fontSize = 10.5.sp, modifier = Modifier.padding(top = 2.dp))
+                }
+            }
+            if (exportStatus.isNotEmpty()) {
+                Text(exportStatus, color = if (exportStatus.startsWith("Saved")) C.green else C.amber, fontSize = 11.sp, fontFamily = Mono, modifier = Modifier.padding(top = 4.dp))
+            }
+            if (expanded && diff.added.isNotEmpty()) {
+                Spacer(Modifier.height(6.dp))
+                Text("Tap any newly discovered emitter to inspect it on the Map:", color = C.muted, fontSize = 10.5.sp)
+                for (item in diff.added.take(25)) {
+                    val col = if (item.category.threat) C.amber else C.text
+                    Row(
+                        Modifier.fillMaxWidth()
+                            .clickable { Hub.showDeviceOnMap(item.id, item.label) }
+                            .padding(vertical = 3.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text(
+                            "• [${item.category.short}] ${item.label} (${item.bestRssi} dBm · ${item.id})",
+                            color = col,
+                            fontSize = 11.sp,
+                            fontFamily = Mono,
+                            maxLines = 1,
+                            modifier = Modifier.weight(1f),
+                        )
+                        Text("🗺", fontSize = 12.sp)
                     }
+                }
+                if (diff.added.size > 25) {
+                    Text("… and ${diff.added.size - 25} more new devices (Export .md for full report)", color = C.muted, fontSize = 10.5.sp, modifier = Modifier.padding(top = 2.dp))
                 }
             }
         }
@@ -1205,7 +1468,11 @@ private fun MakeSignatureSection(ctx: android.content.Context) {
     }
 
     dialogFor?.let { (rec, cands) ->
-        MakeSignatureDialog(rec, cands, onDismiss = { dialogFor = null }) { chosen, category, label ->
+        MakeSignatureDialog(
+            initialLabel = rec.label.ifBlank { rec.name ?: "" },
+            candidates = cands,
+            onDismiss = { dialogFor = null },
+        ) { chosen, category, label ->
             val stamp = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date(rec.firstMs))
             val note = "field capture ${rec.addr} ${rec.bestRssi}dBm $stamp"
             val rules = chosen.map { SignatureFromAdvert.rule(it, category.trim(), label, note) }
@@ -1226,15 +1493,15 @@ private val SIG_CATEGORIES = listOf(
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun MakeSignatureDialog(
-    rec: com.hunt.app.BleRawLog.Rec,
+internal fun MakeSignatureDialog(
+    initialLabel: String,
     candidates: List<SignatureFromAdvert.Candidate>,
     onDismiss: () -> Unit,
     onSave: (List<SignatureFromAdvert.Candidate>, String, String) -> Unit,
 ) {
     val checked = remember { mutableStateListOf<Boolean>().apply { repeat(candidates.size) { add(true) } } }
     var category by remember { mutableStateOf("police") }
-    var label by remember { mutableStateOf(rec.label.ifBlank { rec.name ?: "" }) }
+    var label by remember { mutableStateOf(initialLabel) }
     AlertDialog(
         containerColor = C.panel,
         onDismissRequest = onDismiss,

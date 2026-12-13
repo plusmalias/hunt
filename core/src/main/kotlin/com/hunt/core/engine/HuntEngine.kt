@@ -245,6 +245,12 @@ class HuntEngine(private val learnSeconds: Double = 45.0) {
     }
     fun lockedNow(): LockedTarget? = synchronized(lock) { locked }
 
+    /** Clears accumulated polar direction-finding samples and resets peak-hold while keeping the target locked. */
+    fun clearDirectionSamples() = synchronized(lock) {
+        df.clear()
+        locked = locked?.let { it.copy(peakDb = it.currentDb) }
+    }
+
     // ---- Track: smoothing, windowed trend, close-range gain compensation
     private var trkEma: Double? = null
     private var trkLastT = 0.0

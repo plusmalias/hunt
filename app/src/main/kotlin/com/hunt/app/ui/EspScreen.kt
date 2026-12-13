@@ -33,6 +33,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -67,7 +68,7 @@ fun EspScreen() {
     val ctx = LocalContext.current
     val scope = androidx.compose.runtime.rememberCoroutineScope()
     val status by Esp.status.collectAsState()
-    var sub by remember { mutableStateOf(0) }
+    var sub by rememberSaveable { mutableStateOf(0) }
     var argFor by remember { mutableStateOf<MarCmd?>(null) }
     var showEvilPortal by remember { mutableStateOf(false) }
     var showKarma by remember { mutableStateOf(false) }
@@ -519,6 +520,7 @@ private fun PlaybookDialog(pb: com.hunt.core.marauder.Playbook, armed: Boolean, 
 @Composable
 private fun ApDetailDialog(ap: EspAp, armed: Boolean, connected: Boolean, onDismiss: () -> Unit, onInfo: (String) -> Unit, onTwinPortal: () -> Unit) {
     fun selectOnly() { EspTargets.clearSelection(); EspTargets.toggleAp(ap.bssid) }
+    val hasMapPin = remember(ap.bssid) { com.hunt.app.Hub.map?.findByDeviceId(ap.bssid) != null }
     androidx.compose.ui.window.Dialog(onDismissRequest = onDismiss) {
         Column(Modifier.fillMaxWidth().background(C.raised, RoundedCornerShape(14.dp)).padding(16.dp).verticalScroll(rememberScrollState())) {
             Text(ap.name, color = C.text, fontWeight = FontWeight.Bold, fontSize = 16.sp, maxLines = 2)
@@ -527,6 +529,21 @@ private fun ApDetailDialog(ap: EspAp, armed: Boolean, connected: Boolean, onDism
             DetailLine("Channel", "ch${ap.channel}"); DetailLine("Signal", "${ap.rssi} dBm")
             DetailLine("Security", if (ap.encrypted) "Encrypted" else "Open"); DetailLine("WPS", if (ap.wps) "Yes" else "No")
             DetailLine("Clients", ap.clients.toString())
+            Spacer(Modifier.height(12.dp))
+            Text("HUNT ENGINE", color = C.green, fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+            Spacer(Modifier.height(6.dp))
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Pill("⌖ Track in Hunt", C.cyan) {
+                    onDismiss()
+                    com.hunt.app.Hub.trackRadio(ap.bssid, ap.name)
+                }
+                if (hasMapPin) {
+                    Pill("🗺 Show on Map", C.blue) {
+                        onDismiss()
+                        com.hunt.app.Hub.showDeviceOnMap(ap.bssid, ap.name)
+                    }
+                }
+            }
             Spacer(Modifier.height(12.dp))
             Text("ACTIONS", color = C.cyan, fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
             Spacer(Modifier.height(6.dp))
@@ -598,18 +615,62 @@ private fun ScanTab(status: com.hunt.core.marauder.MarauderStatus, connected: Bo
 private fun TargetsTab(onDetail: (EspAp) -> Unit) {
     val aps by EspTargets.aps.collectAsState()
     val stations by EspTargets.stations.collectAsState()
-    var showStations by remember { mutableStateOf(false) }
+    var showStations by rememberSaveable { mutableStateOf(false) }
+    var query by rememberSaveable { mutableStateOf("") }
+    var apFilter by rememberSaveable { mutableStateOf(0) } // 0 All, 1 Open, 2 WPS, 3 Clients
+    var apSort by rememberSaveable { mutableStateOf(0) }   // 0 RSSI, 1 Clients, 2 Channel
     val selCount = aps.count { it.selected } + stations.count { it.selected }
 
-    Column(Modifier.fillMaxSize()) {
-        Row(Modifier.fillMaxWidth().padding(12.dp, 8.dp), verticalAlignment = Alignment.CenterVertically) {
-            Seg(listOf("APs ${aps.size}", "Stations ${stations.size}"), if (showStations) 1 else 0) { showStations = it == 1 }
-            Spacer(Modifier.weight(1f))
-            Text("$selCount sel", color = if (selCount > 0) C.cyan else C.muted, fontSize = 11.sp)
+    val filteredAps = remember(aps, query, apFilter, apSort) {
+        val q = query.trim()
+        val sub = aps.filter { a ->
+            val fOk = when (apFilter) {
+                1 -> !a.encrypted
+                2 -> a.wps
+                3 -> a.clients > 0
+                else -> true
+            }
+            fOk && (q.isEmpty() || a.ssid.contains(q, true) || a.bssid.contains(q, true) || (a.vendor?.contains(q, true) == true))
         }
-        Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        when (apSort) {
+            1 -> sub.sortedWith(compareByDescending<EspAp> { it.clients }.thenByDescending { it.rssi })
+            2 -> sub.sortedWith(compareBy<EspAp> { it.channel }.thenByDescending { it.rssi })
+            else -> sub.sortedByDescending { it.rssi }
+        }
+    }
+    val filteredStations = remember(stations, query) {
+        val q = query.trim()
+        if (q.isEmpty()) stations else stations.filter { it.mac.contains(q, true) || it.apName.contains(q, true) || it.ap.contains(q, true) }
+    }
+
+    Column(Modifier.fillMaxSize()) {
+        Row(Modifier.fillMaxWidth().padding(12.dp, 8.dp, 12.dp, 4.dp), verticalAlignment = Alignment.CenterVertically) {
+            Seg(listOf("APs ${aps.size}", "Stations ${stations.size}"), if (showStations) 1 else 0, Modifier.weight(1f)) { showStations = it == 1 }
+            Spacer(Modifier.width(8.dp))
+            Text("$selCount sel", color = if (selCount > 0) C.cyan else C.muted, fontSize = 11.sp, fontFamily = Mono)
+        }
+        if (aps.isNotEmpty() || stations.isNotEmpty()) {
+            OutlinedTextField(
+                value = query,
+                onValueChange = { query = it },
+                singleLine = true,
+                placeholder = { Text("Filter SSID, BSSID, vendor, station MAC…", color = C.muted, fontSize = 11.sp) },
+                textStyle = androidx.compose.ui.text.TextStyle(fontSize = 12.sp, color = C.text),
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp).height(48.dp),
+            )
+            Spacer(Modifier.height(4.dp))
+        }
+        Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp).horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
             Pill("Select all", C.muted) { if (showStations) EspTargets.selectAllStations(true) else EspTargets.selectAllAps(true) }
             Pill("Clear sel", C.muted) { EspTargets.clearSelection() }
+            if (!showStations && aps.isNotEmpty()) {
+                val filters = listOf("All", "Open", "WPS", "Clients")
+                filters.forEachIndexed { idx, lbl ->
+                    Pill(lbl, if (apFilter == idx) C.cyan else C.muted) { apFilter = idx }
+                }
+                val sortNames = listOf("⇅ RSSI", "⇅ Clients", "⇅ Ch")
+                Pill(sortNames[apSort], C.blue) { apSort = (apSort + 1) % sortNames.size }
+            }
         }
         Spacer(Modifier.height(6.dp))
         if ((if (showStations) stations else aps).isEmpty()) {
@@ -618,12 +679,12 @@ private fun TargetsTab(onDetail: (EspAp) -> Unit) {
             }
         } else if (showStations) {
             LazyColumn(Modifier.fillMaxSize().padding(horizontal = 12.dp)) {
-                items(stations, key = { it.mac }) { StaRow(it) { EspTargets.toggleSta(it.mac) } }
+                items(filteredStations, key = { it.mac }) { StaRow(it) { EspTargets.toggleSta(it.mac) } }
                 item { Spacer(Modifier.height(12.dp)) }
             }
         } else {
             LazyColumn(Modifier.fillMaxSize().padding(horizontal = 12.dp)) {
-                items(aps, key = { it.bssid }) { ApRow(it, onDetail = { onDetail(it) }) { EspTargets.toggleAp(it.bssid) } }
+                items(filteredAps, key = { it.bssid }) { ApRow(it, onDetail = { onDetail(it) }) { EspTargets.toggleAp(it.bssid) } }
                 item { Spacer(Modifier.height(12.dp)) }
             }
         }
@@ -921,13 +982,34 @@ private fun PhishLive(status: com.hunt.core.marauder.MarauderStatus, connected: 
                 else Pill("Start", C.green) { com.hunt.app.HuntPhishServer.start(ctx) }
             }
             if (srvRunning) {
+                val baseUrl = srvUrl ?: ""
+                if (baseUrl.isNotEmpty()) {
+                    Spacer(Modifier.height(6.dp))
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Pill("Copy Base URL", C.cyan) {
+                            val cm = ctx.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager
+                            cm.setPrimaryClip(android.content.ClipData.newPlainText("Hunt phish server", baseUrl))
+                            android.widget.Toast.makeText(ctx, "Copied $baseUrl", android.widget.Toast.LENGTH_SHORT).show()
+                        }
+                    }
+                }
                 Spacer(Modifier.height(8.dp))
-                Text("Open on your victim VM — captures land in Captures:", color = C.muted, fontSize = 10.sp)
+                Text("Open on your victim VM (tap any row to copy full URL) — captures land in Captures:", color = C.muted, fontSize = 10.sp)
                 Spacer(Modifier.height(4.dp))
                 srvAttacks.forEach { (id, title) ->
-                    Row(Modifier.fillMaxWidth().padding(vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
+                    val fullRoute = "${baseUrl.trimEnd('/')}/a/$id"
+                    Row(
+                        Modifier.fillMaxWidth()
+                            .clickable(enabled = baseUrl.isNotEmpty()) {
+                                val cm = ctx.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager
+                                cm.setPrimaryClip(android.content.ClipData.newPlainText("Phish route", fullRoute))
+                                android.widget.Toast.makeText(ctx, "Copied $fullRoute", android.widget.Toast.LENGTH_SHORT).show()
+                            }
+                            .padding(vertical = 4.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
                         Text(title, color = C.text, fontSize = 11.sp, modifier = Modifier.weight(1f), maxLines = 1)
-                        Text("/a/$id", color = C.blue, fontSize = 10.sp, fontFamily = Mono)
+                        Text("/a/$id ⧉", color = C.blue, fontSize = 10.sp, fontFamily = Mono)
                         Spacer(Modifier.width(8.dp))
                         Text("${srvViews[id] ?: 0}▸ ${srvSubmits[id] ?: 0}✓", color = C.muted, fontSize = 9.sp, fontFamily = Mono)
                     }
@@ -1067,6 +1149,11 @@ private fun DefendTab(connected: Boolean, onInfo: (String) -> Unit, onExport: ()
     val threats by com.hunt.app.EspDefense.threats.collectAsState()
     val watching by com.hunt.app.EspDefense.watching.collectAsState()
     val detector by com.hunt.app.EspDefense.currentDetector.collectAsState()
+    val aps by EspTargets.aps.collectAsState()
+    val hygiene = remember(aps) {
+        val recs = aps.map { com.hunt.core.marauder.ApRecord(it.bssid, it.ssid, it.channel, it.rssi, it.vendor, it.encrypted, it.wps, it.clients) }
+        com.hunt.core.marauder.EspIntel.hygieneAudit(recs)
+    }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(12.dp)) {
         // Watch control — receive-only, so no Arm needed.
         Row(Modifier.fillMaxWidth().background(if (watching) C.green.copy(alpha = 0.12f) else C.panel, RoundedCornerShape(10.dp))
@@ -1081,6 +1168,39 @@ private fun DefendTab(connected: Boolean, onInfo: (String) -> Unit, onExport: ()
             }
             if (watching) Pill("Stop", C.red) { com.hunt.app.EspDefense.stopWatch() }
             else Pill("Start", if (connected) C.green else C.muted) { if (connected) com.hunt.app.EspDefense.startWatch() }
+        }
+        if (aps.isNotEmpty()) {
+            Spacer(Modifier.height(10.dp))
+            val hasTwins = hygiene.evilTwinSuspects.isNotEmpty()
+            Column(
+                Modifier.fillMaxWidth()
+                    .background(if (hasTwins) C.red.copy(alpha = 0.10f) else C.panel, RoundedCornerShape(10.dp))
+                    .border(1.dp, if (hasTwins) C.red else C.line, RoundedCornerShape(10.dp))
+                    .padding(12.dp),
+            ) {
+                Text(
+                    "PASSIVE AIRSPACE HYGIENE (${aps.size} SCANNED APs)",
+                    color = if (hasTwins) C.red else C.cyan,
+                    fontSize = 10.5.sp,
+                    fontWeight = FontWeight.Bold,
+                    letterSpacing = 1.sp,
+                )
+                Spacer(Modifier.height(4.dp))
+                Text(
+                    "Open APs: ${hygiene.openCount} · WPS enabled: ${hygiene.wpsCount} · Hidden SSIDs: ${hygiene.hiddenCount} · Evil-Twin mismatches: ${hygiene.evilTwinSuspects.size}",
+                    color = C.text,
+                    fontSize = 11.5.sp,
+                    fontFamily = Mono,
+                )
+                for (tw in hygiene.evilTwinSuspects) {
+                    Spacer(Modifier.height(6.dp))
+                    Text(
+                        "⚠ Possible Evil Twin on “${tw.ssid}”: encrypted + OPEN BSSIDs both active (${tw.bssids.joinToString(", ")} · ch ${tw.channels.joinToString("/")})",
+                        color = C.red,
+                        fontSize = 11.sp,
+                    )
+                }
+            }
         }
         Spacer(Modifier.height(10.dp))
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {

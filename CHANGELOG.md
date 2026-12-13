@@ -4,6 +4,18 @@ All notable updates to **Hunt** since the initial GitHub release (`2026-11-21`).
 
 ---
 
+## 2026-12-13 (v0.1.4) — Full App Audit, Cross-Tab Polish & Tab-by-Tab SIGINT Upgrades
+
+- **App shell, multi-hardware status & Classic BT pipeline (`MainActivity.kt`, `HuntService.kt`, `MapStore.kt`, `MapAgg.kt`, `FlipperLink.kt`):**
+  - Live bottom-bar status badges (`Alerts` active count, `Devices` Track lock, `Map` live aircraft, `Scope` active focused mission, `ESP` connected/TX-armed, `Flipper` connected/live mirror), multi-hardware `TopBar` reflecting wireless Flipper BLE RPC alongside HackRF/ESP32, automatic Flipper USB hotplug/unplug handling, and unified cross-tab `Show on Map` / `Tune HackRF Listen` jumps.
+  - Fixed `MapAgg.importSession` dropping Bluetooth Classic (`btc`) sightings during walk imports, and wired live `ClassicScanner` hits into `Devices` (`All`/`BT`) and `MapStore`.
+- **Alerts (`AlertsScreen.kt`, `RfPresets.kt`):** Added one-tap AU/global field Listen presets (`UHF CB 40`, `UHF CB 5`, `433.92 ISM`, `Marine 16`, `Air 121.5`, `915 ISM`), live `AM`/`NFM` modulation override & `±12.5 kHz` fine-step controls while listening, `Map` jump buttons on findings, and a collapsible **Earlier this session** alert history list.
+- **Devices, Radar & Track (`DevicesScreen.kt`, `RadarScreen.kt`, `Screens.kt`):** Added instant search & sort (`Strongest` / `Newest` / `A–Z`), interactive `WifiInspectorSheet` (exact 2.4/5/6 GHz channel, co-channel AP congestion, Remote ID, ESP target select) and `CellInspectorSheet` (3GPP EARFCN MHz + physical `eNodeB` & `Sector` breakdown), direct `＋ Make Rule` inside `BleInspectorSheet`, Wi-Fi target support + search in `Track` picker, and a 2-minute signal sparkline + peak-hold + `↺ Reset DF` in `Track`.
+- **Map (`MapScreen.kt`, `WalkDiff.kt`):** Made imported `CameraPoiOverlay` fixed speed/ANPR/CCTV diamonds tappable to inspect, added a `Known cameras` layer switch + `<250 m` approaching-camera HUD chip, live walked-distance readout, and an in-map `⬇ Export` menu (`GeoJSON`, `KML`, `WiGLE CSV`) scoped to the selected time period.
+- **Scope (`ScopeScreen.kt`, `Screens.kt`):** Embedded live `SpectrumCard` + tap-to-listen waterfall inside active narrow-band RF scopes (`Police`, `Drones`, `Cameras`, `Cells`, `DEW`, `Works`), added ADS-B role filters/sorting & max RX range telemetry, Room Sweep peak-hold + strong hidden Wi-Fi & camera-glasses checks, and `SAME SITE` eNodeB neighbour correlation in `Fake cell towers`.
+- **ESP & Phish (`EspScreen.kt`, `EspIntel.kt`):** Added `TARGETS` search/security/client filters & `Track in Hunt` / `Show on Map` actions, a passive **Airspace Hygiene & Evil-Twin Encryption-Mismatch Audit** card in `DEFEND`, and one-tap URL copy buttons in `PHISH`.
+- **Flipper & Settings (`FlipperScreen.kt`, `FlipperSignalParser.kt`, `Screens.kt`):** Added read-only `.sub`/`.nfc`/`.rfid`/`.ir` signal decoding in `FILES` with one-tap **Tune HackRF Listen** & **★ Bookmark MHz** on `.sub` files and `RADIO` frequency chips, `FILES` search & extension filters, BLE GATT battery refresh, structured USB `Installed Apps` inventory, a `Field Readiness & Permissions` card in Settings, and `.md` Walk Diff export + tap-to-map.
+
 ## 2026-12-13 (v0.1.3) — Cell-site-simulator detection hardening
 
 - **Fewer false positives (`CellDowngradeWatch.kt`):** The phone-only IMSI-catcher watcher no longer raises constant "LTE PCI collision" alerts for a phone sitting on its own serving tower. PCI (0–503) is heavily reused in real LTE networks and the sectors/carriers of one eNodeB legitimately share it, so PCI reuse is now evaluated per eNodeB (`ECI >> 8`) and demoted to a corroborating factor rather than its own alert.

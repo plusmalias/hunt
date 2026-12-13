@@ -1,5 +1,9 @@
 package com.hunt.app.ui
 
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.Context
+import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -23,10 +27,12 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.FilterList
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ModalBottomSheet
@@ -49,30 +55,43 @@ import androidx.compose.runtime.snapshots.SnapshotStateMap
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.hunt.app.BleDev
+import com.hunt.app.BuildConfig
 import com.hunt.app.CellObs
+import com.hunt.app.ClassicDev
+import com.hunt.app.ClassicScanner
+import com.hunt.app.EspTargets
 import com.hunt.app.GattInspector
 import com.hunt.app.Hub
 import com.hunt.app.HubState
 import com.hunt.app.MapStore
 import com.hunt.app.TrackerRinger
+import com.hunt.app.UserSignatures
 import com.hunt.app.WifiNet
 import com.hunt.core.adsb.Aircraft
 import com.hunt.core.adsb.AircraftRole
 import com.hunt.core.adsb.EmergencyStatus
 import com.hunt.core.detect.Category
 import com.hunt.core.detect.Finding
+import com.hunt.core.detect.SignatureFromAdvert
+import com.hunt.core.detect.WifiChannelInfo
 import com.hunt.core.engine.Mode
+import com.hunt.core.engine.RadarTracker
 import com.hunt.core.ident.AdvDecoder
 import com.hunt.core.ident.AdvParser
 import com.hunt.core.ident.RuleDb
 import com.hunt.core.ident.Vendors
 import com.hunt.core.map.MapAgg
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 /** Every strict category shown on the Map (threats first, then everyday devices & infrastructure). */
 val AllDeviceCategories: List<Category> = Category.entries.filter { it != Category.OTHER }
@@ -82,13 +101,18 @@ private enum class DeviceSource(val label: String) {
     ALL("All"), BT("BT"), WIFI("Wi-Fi"), CELLS("Cells"), AIR("Air")
 }
 
+private enum class DeviceSort(val label: String) {
+    STRONGEST("Strongest"), NEWEST("Newest"), NAME("A–Z")
+}
+
 /** One live item in the unified Devices list, tagged with its exact Map [Category]. */
-private sealed class LiveEntry(val key: String, val category: Category, val sortRssi: Int) {
-    class Ble(val dev: BleDev, cat: Category) : LiveEntry("b-${dev.addr}", cat, dev.rssi)
-    class Wifi(val net: WifiNet, cat: Category) : LiveEntry("w-${net.bssid}", cat, net.rssi)
-    class Cell(val obs: CellObs, val id: String, val flag: String?, cat: Category) : LiveEntry("c-$id", cat, obs.dbm)
-    class Air(val ac: Aircraft, cat: Category) : LiveEntry("a-${ac.icao}", cat, ac.levelDbfs.toInt())
-    class Rf(val finding: Finding, cat: Category) : LiveEntry("f-${finding.key}", cat, finding.strengthDb.toInt())
+private sealed class LiveEntry(val key: String, val category: Category, val sortRssi: Int, val seenMs: Long, val sortName: String) {
+    class Ble(val dev: BleDev, cat: Category) : LiveEntry("b-${dev.addr}", cat, dev.rssi, dev.lastSeen, dev.label)
+    class Classic(val dev: ClassicDev, cat: Category) : LiveEntry("btc-${dev.mac}", cat, dev.rssi, dev.lastMs, dev.label)
+    class Wifi(val net: WifiNet, cat: Category) : LiveEntry("w-${net.bssid}", cat, net.rssi, net.seenMs, net.label ?: net.ssid)
+    class Cell(val obs: CellObs, val id: String, val flag: String?, cat: Category) : LiveEntry("c-$id", cat, obs.dbm, Long.MAX_VALUE, obs.cellId)
+    class Air(val ac: Aircraft, cat: Category) : LiveEntry("a-${ac.icao}", cat, ac.levelDbfs.toInt(), (ac.lastSeen * 1000).toLong(), ac.displayName)
+    class Rf(val finding: Finding, cat: Category) : LiveEntry("f-${finding.key}", cat, finding.strengthDb.toInt(), (finding.t * 1000).toLong(), finding.title)
 }
 
 internal fun bleCategoryOf(d: BleDev): Category {
@@ -112,6 +136,7 @@ internal fun wifiCategoryOf(w: WifiNet): Category {
     return MapAgg.wifiCategory(w.kind ?: "ap", lbl, w.ident.orEmpty())
 }
 
+@Suppress("UNUSED_PARAMETER")
 private fun cellCategoryOf(c: CellObs, flag: String?): Category =
     if (flag != null) Category.FAKE_CELLS else Category.TOWERS
 
@@ -192,19 +217,34 @@ private fun NearbyList(hub: HubState) {
     var catFilterName by rememberSaveable { mutableStateOf<String?>(null) }
     val catFilter = catFilterName?.let { n -> Category.entries.firstOrNull { it.name == n } }
     var threatsOnly by rememberSaveable { mutableStateOf(false) }
+    var searchQuery by rememberSaveable { mutableStateOf("") }
+    var sortIdx by rememberSaveable { mutableIntStateOf(0) }
+    val sortMode = DeviceSort.entries[sortIdx % DeviceSort.entries.size]
     var pickerOpen by rememberSaveable { mutableStateOf(false) }
     val open = remember { mutableStateMapOf<String, Boolean>() }
     var inspected by remember { mutableStateOf<BleDev?>(null) }
     val liveInspected = inspected?.let { cur -> hub.sensors.ble.firstOrNull { it.addr == cur.addr } ?: cur }
+    var inspectedWifi by remember { mutableStateOf<WifiNet?>(null) }
+    val liveInspectedWifi = inspectedWifi?.let { cur -> hub.sensors.wifi.firstOrNull { it.bssid == cur.bssid } ?: cur }
+    var inspectedCell by remember { mutableStateOf<Triple<CellObs, String, String?>?>(null) }
+    val classicDevs by ClassicScanner.devices.collectAsState()
 
     // Build unified live entries across ALL domains (excluding "mine" devices, shown in Yours at bottom)
-    val allEntries = remember(hub.sensors.ble, hub.sensors.wifi, hub.sensors.cells, hub.sensors.roaming, hub.aircraft, hub.hunt?.active, hub.mine) {
+    val allEntries = remember(hub.sensors.ble, classicDevs, hub.classicScan, hub.sensors.wifi, hub.sensors.cells, hub.sensors.roaming, hub.aircraft, hub.hunt?.active, hub.mine) {
         buildList {
-            val bleIds = HashSet<String>(hub.sensors.ble.size)
+            val bleIds = HashSet<String>(hub.sensors.ble.size + classicDevs.size)
             for (d in hub.sensors.ble) {
                 if (d.addr in hub.mine) continue
                 bleIds += d.addr
                 add(LiveEntry.Ble(d, bleCategoryOf(d)))
+            }
+            if (hub.classicScan) {
+                for (cd in classicDevs) {
+                    if (cd.mac in hub.mine || cd.mac in bleIds) continue
+                    bleIds += cd.mac
+                    val cat = Category.ofGroup(MapAgg.bleGroupFor(cd.kind, cd.label))
+                    add(LiveEntry.Classic(cd, cat))
+                }
             }
             val wifiIds = HashSet<String>(hub.sensors.wifi.size)
             for (w in hub.sensors.wifi) {
@@ -234,7 +274,7 @@ private fun NearbyList(hub: HubState) {
     val sourceEntries = remember(allEntries, source) {
         when (source) {
             DeviceSource.ALL -> allEntries
-            DeviceSource.BT -> allEntries.filter { it is LiveEntry.Ble || (it is LiveEntry.Rf && it.category == Category.FOLLOWERS) }
+            DeviceSource.BT -> allEntries.filter { it is LiveEntry.Ble || it is LiveEntry.Classic || (it is LiveEntry.Rf && it.category == Category.FOLLOWERS) }
             DeviceSource.WIFI -> allEntries.filterIsInstance<LiveEntry.Wifi>()
             DeviceSource.CELLS -> allEntries.filter { it is LiveEntry.Cell || (it is LiveEntry.Rf && it.category in setOf(Category.FAKE_CELLS, Category.NEW_CELLS, Category.UPLINKS)) }
             DeviceSource.AIR -> allEntries.filter { it is LiveEntry.Air || (it is LiveEntry.Rf && it.category == Category.AIRCRAFT_WATCH) }
@@ -252,13 +292,30 @@ private fun NearbyList(hub: HubState) {
             .sortedWith(compareByDescending<Category> { it.threat }.thenByDescending { countsInSource[it] ?: 0 })
     }
 
-    val filteredEntries = remember(sourceEntries, catFilter, threatsOnly) {
+    val filteredEntries = remember(sourceEntries, catFilter, threatsOnly, searchQuery) {
+        val q = searchQuery.trim()
         sourceEntries.filter { e ->
-            (catFilter == null || e.category == catFilter) && (!threatsOnly || e.category.threat)
+            val catOk = (catFilter == null || e.category == catFilter) && (!threatsOnly || e.category.threat)
+            if (!catOk) return@filter false
+            if (q.isEmpty()) return@filter true
+            when (e) {
+                is LiveEntry.Ble -> listOfNotNull(e.dev.label, e.dev.addr, e.dev.vendor, e.dev.detail, e.dev.adv, e.dev.group).any { it.contains(q, true) }
+                is LiveEntry.Classic -> listOfNotNull(e.dev.label, e.dev.mac, e.dev.cls, e.dev.name).any { it.contains(q, true) }
+                is LiveEntry.Wifi -> listOfNotNull(e.net.ssid, e.net.bssid, e.net.label, e.net.vendor, e.net.ident).any { it.contains(q, true) }
+                is LiveEntry.Cell -> listOfNotNull(MapAgg.network(e.obs.mccMnc), e.obs.rat, e.obs.cellId, e.obs.channel, e.obs.bandLabel, e.obs.pciPsc).any { it.contains(q, true) }
+                is LiveEntry.Air -> listOfNotNull(e.ac.callsign, e.ac.icao, e.ac.country, e.ac.role.label, e.ac.squawk).any { it.contains(q, true) }
+                is LiveEntry.Rf -> listOfNotNull(e.finding.title, e.finding.protocol, e.finding.detail).any { it.contains(q, true) }
+            }
         }
     }
-    val byCat = remember(filteredEntries) {
-        filteredEntries.groupBy { it.category }.mapValues { (_, list) -> list.sortedByDescending { it.sortRssi } }
+    val byCat = remember(filteredEntries, sortMode) {
+        filteredEntries.groupBy { it.category }.mapValues { (_, list) ->
+            when (sortMode) {
+                DeviceSort.STRONGEST -> list.sortedByDescending { it.sortRssi }
+                DeviceSort.NEWEST -> list.sortedByDescending { it.seenMs }
+                DeviceSort.NAME -> list.sortedBy { it.sortName.lowercase() }
+            }
+        }
     }
 
     Column(Modifier.fillMaxSize()) {
@@ -363,6 +420,58 @@ private fun NearbyList(hub: HubState) {
                         fontSize = 12.sp, fontWeight = FontWeight.SemiBold, maxLines = 1,
                     )
                 }
+            }
+        }
+
+        // 2b. Compact Instant Search + Sort Bar
+        Row(
+            Modifier.fillMaxWidth().padding(bottom = 6.dp),
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Row(
+                Modifier.weight(1f).height(38.dp)
+                    .background(C.panel, RoundedCornerShape(10.dp))
+                    .border(1.dp, if (searchQuery.isNotEmpty()) C.cyan else C.line, RoundedCornerShape(10.dp))
+                    .padding(horizontal = 10.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Icon(Icons.Filled.Search, "Search live devices", tint = C.muted, modifier = Modifier.size(16.dp))
+                Spacer(Modifier.width(6.dp))
+                Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
+                    if (searchQuery.isEmpty()) {
+                        Text(
+                            "Filter name, MAC, SSID, vendor, UUID…",
+                            color = C.muted, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                        )
+                    }
+                    BasicTextField(
+                        value = searchQuery,
+                        onValueChange = { searchQuery = it },
+                        singleLine = true,
+                        textStyle = TextStyle(color = C.text, fontSize = 12.5.sp),
+                        cursorBrush = SolidColor(C.cyan),
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                }
+                if (searchQuery.isNotEmpty()) {
+                    Icon(
+                        Icons.Filled.Close,
+                        "Clear search",
+                        tint = C.muted,
+                        modifier = Modifier.size(16.dp).clickable { searchQuery = "" },
+                    )
+                }
+            }
+            Row(
+                Modifier.height(38.dp)
+                    .background(C.panel, RoundedCornerShape(10.dp))
+                    .border(1.dp, C.line, RoundedCornerShape(10.dp))
+                    .clickable { sortIdx = (sortIdx + 1) % DeviceSort.entries.size }
+                    .padding(horizontal = 10.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text("⇅ ${sortMode.label}", color = C.cyan, fontSize = 11.5.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
             }
         }
 
@@ -492,12 +601,16 @@ private fun NearbyList(hub: HubState) {
                 val rows = byCat[cat].orEmpty()
                 if (rows.isEmpty()) continue
                 shownAny = true
-                categorySection(cat, rows.size, open) {
+                val isOpenOverride = searchQuery.isNotBlank()
+                categorySection(cat, rows.size, open, forceOpen = isOpenOverride) {
                     items(rows.take(100), key = { it.key }) { entry ->
                         when (entry) {
                             is LiveEntry.Ble -> bleRow(hub, entry.dev) { inspected = it }
-                            is LiveEntry.Wifi -> wifiRow(hub, entry.net, entry.category)
-                            is LiveEntry.Cell -> cellRow(entry.obs, entry.flag, entry.category)
+                            is LiveEntry.Classic -> classicBtRow(hub, entry.dev, entry.category)
+                            is LiveEntry.Wifi -> wifiRow(hub, entry.net, entry.category) { inspectedWifi = it }
+                            is LiveEntry.Cell -> cellRow(entry.obs, entry.flag, entry.category) {
+                                inspectedCell = Triple(entry.obs, entry.id, entry.flag)
+                            }
                             is LiveEntry.Air -> airRow(hub, entry.ac)
                             is LiveEntry.Rf -> rfFindingRow(entry.finding, entry.category)
                         }
@@ -529,7 +642,7 @@ private fun NearbyList(hub: HubState) {
                 if (totalMine > 0) {
                     section("Yours", totalMine, open) {
                         items(myBle, key = { "my-b-" + it.addr }) { d -> bleRow(hub, d) { inspected = it } }
-                        items(myWifi, key = { "my-w-" + it.bssid }) { w -> wifiRow(hub, w, wifiCategoryOf(w)) }
+                        items(myWifi, key = { "my-w-" + it.bssid }) { w -> wifiRow(hub, w, wifiCategoryOf(w)) { inspectedWifi = it } }
                     }
                 }
             }
@@ -570,6 +683,12 @@ private fun NearbyList(hub: HubState) {
 
     liveInspected?.let { dev ->
         BleInspectorSheet(dev = dev, mine = dev.addr in hub.mine, onDismiss = { inspected = null })
+    }
+    liveInspectedWifi?.let { net ->
+        WifiInspectorSheet(net = net, allWifi = hub.sensors.wifi, mine = net.bssid in hub.mine, onDismiss = { inspectedWifi = null })
+    }
+    inspectedCell?.let { (obs, id, flag) ->
+        CellInspectorSheet(obs = obs, cellKey = id, flag = flag, allCells = hub.sensors.cells, onDismiss = { inspectedCell = null })
     }
 }
 
@@ -737,11 +856,12 @@ private fun LazyListScope.categorySection(
     cat: Category,
     n: Int,
     open: SnapshotStateMap<String, Boolean>,
+    forceOpen: Boolean = false,
     rows: LazyListScope.() -> Unit,
 ) {
     if (n == 0) return
     val key = cat.title
-    val isOpen = open[key] ?: (key !in ClosedByDefault)
+    val isOpen = forceOpen || (open[key] ?: (key !in ClosedByDefault))
     val col = categoryColor(cat)
     item(key = "catsec-${cat.name}") {
         Row(
@@ -803,9 +923,24 @@ private fun bleRow(hub: HubState, d: BleDev, onInspect: (BleDev) -> Unit) {
 }
 
 @Composable
-private fun wifiRow(hub: HubState, w: WifiNet, cat: Category) {
+private fun classicBtRow(hub: HubState, d: ClassicDev, cat: Category) {
+    val vendor = Vendors.ouiName(d.mac)
+    DevRow(
+        icon = categoryIcon(cat),
+        title = d.label,
+        sub = listOfNotNull("BR/EDR · ${d.cls}", vendor, d.mac).joinToString(" · "),
+        rssi = d.rssi,
+        accent = if (cat.threat) categoryColor(cat) else C.cyan,
+        id = d.mac,
+        mine = d.mac in hub.mine,
+    )
+}
+
+@Composable
+private fun wifiRow(hub: HubState, w: WifiNet, cat: Category, onInspect: (WifiNet) -> Unit) {
     val title = w.rid?.title ?: w.label?.let { "$it · ${w.ssid.ifEmpty { "(hidden)" }}" } ?: w.ssid.ifEmpty { "(hidden network)" }
-    val sub = listOfNotNull(w.rid?.detail?.ifEmpty { null }, w.ident, w.vendor, "${w.centreMHz.toInt()} MHz", w.bssid).joinToString(" · ")
+    val ch = WifiChannelInfo.fromFreqMHz(w.centreMHz)?.let { "Ch ${it.channel}" } ?: "${w.centreMHz.toInt()} MHz"
+    val sub = listOfNotNull(w.rid?.detail?.ifEmpty { null }, w.ident, w.vendor, ch, w.bssid).joinToString(" · ")
     DevRow(
         icon = categoryIcon(cat),
         title = title,
@@ -815,17 +950,21 @@ private fun wifiRow(hub: HubState, w: WifiNet, cat: Category) {
         id = w.bssid,
         mine = w.bssid in hub.mine,
         broadcastsPos = w.rid?.lat != null,
+        onClick = { onInspect(w) },
     )
 }
 
 @Composable
-private fun cellRow(c: CellObs, flag: String?, cat: Category) {
+private fun cellRow(c: CellObs, flag: String?, cat: Category, onInspect: () -> Unit) {
     val net = MapAgg.network(c.mccMnc)
-    val title = "$net ${c.rat}" + (c.bandLabel?.let { " · $it" } ?: "") + if (c.serving) " (serving)" else ""
+    val brk = if (c.rat.startsWith("4G")) MapAgg.lteCellBreakdown(c.cellId) else null
+    val mhz = if (c.rat.startsWith("4G") && c.earfcnInt != null) MapAgg.lteDownlinkMHz(c.earfcnInt) else null
+    val title = "$net ${c.rat}" + (c.bandLabel?.let { " · $it" } ?: "") + (mhz?.let { " (${"%.1f".format(it)}M)" } ?: "") + if (c.serving) " (serving)" else ""
     val sub = listOfNotNull(
         flag?.let { "⚠ $it" },
+        brk?.let { "eNB ${it.eNodeBId}:${it.sectorId}" },
         c.timingAdvance?.let { "TA $it (~${(it * 78.12).toInt()} m)" },
-        "TAC ${c.tacLac} · CID ${c.cellId} · ${c.pciPsc} · ${c.channel}",
+        "TAC ${c.tacLac} · ${c.pciPsc} · ${c.channel}",
     ).joinToString(" · ")
     DevRow(
         icon = categoryIcon(cat),
@@ -833,6 +972,7 @@ private fun cellRow(c: CellObs, flag: String?, cat: Category) {
         sub = sub,
         rssi = c.dbm,
         accent = if (flag != null) C.red else categoryColor(cat),
+        onClick = onInspect,
     )
 }
 
@@ -925,6 +1065,10 @@ internal fun BleInspectorSheet(dev: BleDev, mine: Boolean, onDismiss: () -> Unit
     val cadenceText = remember(dev.addr, dev.lastSeen) { Hub.cadence.cadenceText(dev.addr, System.currentTimeMillis()) }
     val canRing = remember(dev.addr, dev.kind, dev.group, dev.adv, dev.label) { TrackerRinger.supportsRing(dev) }
     val addrKind = remember(dev.addr, dev.isRandomAddr) { AdvDecoder.classifyAddress(dev.addr, dev.isRandomAddr) }
+    val sigCandidates = remember(dev.adv) { SignatureFromAdvert.candidates(dev.adv) }
+    val hasMapPin = remember(dev.addr) { Hub.map?.findByDeviceId(dev.addr) != null }
+    var makeRuleOpen by remember { mutableStateOf(false) }
+    var ruleSavedStatus by remember(dev.addr) { mutableStateOf("") }
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
@@ -978,8 +1122,18 @@ internal fun BleInspectorSheet(dev: BleDev, mine: Boolean, onDismiss: () -> Unit
                     Hub.trackRadio(dev.addr, dev.label)
                     onDismiss()
                 }
+                if (hasMapPin) {
+                    PillButton("🗺 Map", C.blue) {
+                        Hub.showDeviceOnMap(dev.addr, dev.label)
+                        onDismiss()
+                    }
+                }
                 PillButton(if (mine) "★ Marked mine" else "☆ Mark mine", if (mine) C.green else C.muted) {
                     Hub.toggleMine(dev.addr)
+                }
+                PillButton("📋 Copy", C.muted) {
+                    val clip = listOfNotNull(dev.label, dev.addr, dev.vendor, "${dev.rssi} dBm", dev.adv.ifBlank { null }, dev.rawAdvHex.ifBlank { null }).joinToString(" | ")
+                    copyPlain(ctx, "BLE device", clip)
                 }
                 val gattBusy = gattRes != null && !gattRes!!.done
                 PillButton(if (gattBusy) "Inspecting…" else "Inspect GATT", C.cyan) {
@@ -999,6 +1153,12 @@ internal fun BleInspectorSheet(dev: BleDev, mine: Boolean, onDismiss: () -> Unit
                         }
                     }
                 }
+                if (sigCandidates.isNotEmpty()) {
+                    PillButton("＋ Make Rule", C.green) { makeRuleOpen = true }
+                }
+            }
+            if (ruleSavedStatus.isNotEmpty()) {
+                Text(ruleSavedStatus, color = C.green, fontSize = 11.5.sp, fontFamily = Mono)
             }
 
             ringMsg?.let { (msg, done, ok) ->
@@ -1044,6 +1204,238 @@ internal fun BleInspectorSheet(dev: BleDev, mine: Boolean, onDismiss: () -> Unit
                             Text(line.hex, color = C.muted, fontSize = 10.5.sp, fontFamily = Mono)
                         }
                     }
+                }
+            }
+
+            Spacer(Modifier.height(24.dp))
+        }
+    }
+
+    if (makeRuleOpen && sigCandidates.isNotEmpty()) {
+        MakeSignatureDialog(
+            initialLabel = dev.label.ifBlank { dev.name ?: "" },
+            candidates = sigCandidates,
+            onDismiss = { makeRuleOpen = false },
+        ) { chosen, category, label ->
+            val stamp = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
+            val note = "field capture ${dev.addr} ${dev.rssi}dBm $stamp"
+            val rules = chosen.map { SignatureFromAdvert.rule(it, category.trim(), label, note) }
+            ruleSavedStatus = runCatching {
+                val (added, total) = UserSignatures.addRules(ctx, rules)
+                "Saved +$added custom rule(s) ($total active)"
+            }.getOrElse { "Failed: ${it.message}" }
+            makeRuleOpen = false
+        }
+    }
+}
+
+private fun copyPlain(ctx: Context, label: String, text: String) {
+    val cm = ctx.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+    cm.setPrimaryClip(ClipData.newPlainText(label, text))
+    Toast.makeText(ctx, "Copied to clipboard", Toast.LENGTH_SHORT).show()
+}
+
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
+@Composable
+internal fun WifiInspectorSheet(
+    net: WifiNet,
+    allWifi: List<WifiNet>,
+    mine: Boolean,
+    onDismiss: () -> Unit,
+) {
+    val ctx = LocalContext.current
+    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    val cat = wifiCategoryOf(net)
+    val chInfo = remember(net.centreMHz) { WifiChannelInfo.fromFreqMHz(net.centreMHz) }
+    val coChannelCount = remember(allWifi, net.centreMHz, net.bssid) {
+        allWifi.count { it.bssid != net.bssid && kotlin.math.abs(it.centreMHz - net.centreMHz) < 3.0 }
+    }
+    val estRange = remember(net.rssi) { AdvDecoder.formatDistance(RadarTracker.distanceM(net.rssi, ref1m = -44)) }
+    val hasMapPin = remember(net.bssid) { Hub.map?.findByDeviceId(net.bssid) != null }
+    val espAps by EspTargets.aps.collectAsState()
+    val espMatch = remember(espAps, net.bssid) { espAps.firstOrNull { it.bssid.equals(net.bssid, ignoreCase = true) } }
+    val title = net.rid?.title ?: net.label ?: net.ssid.ifEmpty { "(hidden network)" }
+
+    ModalBottomSheet(
+        onDismissRequest = onDismiss,
+        sheetState = sheetState,
+        containerColor = C.bg,
+    ) {
+        Column(
+            Modifier
+                .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 16.dp, vertical = 4.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(categoryIcon(cat), fontSize = 22.sp)
+                Spacer(Modifier.width(10.dp))
+                Column(Modifier.weight(1f)) {
+                    Text(title, color = if (mine) C.green else C.text, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                    Text(
+                        listOfNotNull(cat.title, net.vendor, "${net.rssi} dBm").joinToString(" · "),
+                        color = C.muted, fontSize = 11.5.sp,
+                    )
+                }
+            }
+
+            Card(accent = if (cat.threat) categoryColor(cat) else null) {
+                Text("SSID: ${net.ssid.ifEmpty { "(hidden / blank SSID)" }}", color = C.text, fontSize = 12.5.sp, fontFamily = Mono)
+                Text("BSSID: ${net.bssid}", color = C.cyan, fontSize = 12.sp, fontFamily = Mono, modifier = Modifier.padding(top = 3.dp))
+                Text(
+                    "RF: ${chInfo?.format() ?: "${net.centreMHz.toInt()} MHz"} · ${net.centreMHz.toInt()} MHz (${net.widthMHz.toInt()} MHz wide)",
+                    color = C.text, fontSize = 12.sp, fontFamily = Mono, modifier = Modifier.padding(top = 3.dp),
+                )
+                Text(
+                    "Est. range: $estRange · Co-channel APs: $coChannelCount",
+                    color = C.green, fontSize = 11.5.sp, fontFamily = Mono, modifier = Modifier.padding(top = 3.dp),
+                )
+                net.ident?.takeIf { it.isNotBlank() }?.let {
+                    Text("Fingerprint / IEs: $it", color = C.muted, fontSize = 11.5.sp, modifier = Modifier.padding(top = 4.dp))
+                }
+                net.rule?.let { rm ->
+                    Text("Rule match: ${rm.rule.label} (${rm.why})", color = C.amber, fontSize = 11.5.sp, modifier = Modifier.padding(top = 4.dp))
+                }
+            }
+
+            net.rid?.info?.let { ridInfo ->
+                val rows = remember(ridInfo) { ridInfo.telemetryLines() }
+                Card(accent = if (ridInfo.isEmergency) C.red else C.cyan) {
+                    SectionTitle(if (ridInfo.isEmergency) "⚠ Drone Emergency Telemetry" else "Live Wi-Fi Drone Remote ID")
+                    Spacer(Modifier.height(4.dp))
+                    for ((k, v) in rows) {
+                        Row(Modifier.fillMaxWidth().padding(vertical = 1.dp)) {
+                            Text("$k:", color = C.muted, fontSize = 11.5.sp, modifier = Modifier.width(105.dp))
+                            Text(v, color = if (ridInfo.isEmergency && k == "Status") C.red else C.text, fontSize = 11.5.sp, fontFamily = Mono, modifier = Modifier.weight(1f))
+                        }
+                    }
+                }
+            }
+
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                PillButton("⌖ Track", C.cyan) {
+                    Hub.trackRadio(net.bssid, title)
+                    onDismiss()
+                }
+                if (hasMapPin) {
+                    PillButton("🗺 Map", C.blue) {
+                        Hub.showDeviceOnMap(net.bssid, title)
+                        onDismiss()
+                    }
+                }
+                PillButton(if (mine) "★ Marked mine" else "☆ Mark mine", if (mine) C.green else C.muted) {
+                    Hub.toggleMine(net.bssid)
+                }
+                if (BuildConfig.HAS_ESP && espMatch != null) {
+                    PillButton(if (espMatch.selected) "⚡ ESP Selected" else "⚡ Select in ESP", C.amber) {
+                        EspTargets.toggleAp(espMatch.bssid)
+                    }
+                }
+                PillButton("📋 Copy", C.muted) {
+                    val clip = listOfNotNull(net.ssid.ifEmpty { "(hidden)" }, net.bssid, net.vendor, chInfo?.format(), "${net.rssi} dBm").joinToString(" | ")
+                    copyPlain(ctx, "Wi-Fi AP", clip)
+                }
+            }
+
+            Spacer(Modifier.height(24.dp))
+        }
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
+@Composable
+private fun CellInspectorSheet(
+    obs: CellObs,
+    cellKey: String,
+    flag: String?,
+    allCells: List<CellObs>,
+    onDismiss: () -> Unit,
+) {
+    val ctx = LocalContext.current
+    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    val net = MapAgg.network(obs.mccMnc)
+    val brk = remember(obs.cellId, obs.rat) { if (obs.rat.startsWith("4G")) MapAgg.lteCellBreakdown(obs.cellId) else null }
+    val mhz = remember(obs.earfcnInt, obs.rat) {
+        if (obs.rat.startsWith("4G") && obs.earfcnInt != null) MapAgg.lteDownlinkMHz(obs.earfcnInt) else null
+    }
+    val sameSiteCount = remember(allCells, brk) {
+        if (brk == null) 0
+        else allCells.count { c -> c !== obs && c.rat.startsWith("4G") && MapAgg.lteENodeBId(c.cellId) == brk.eNodeBId }
+    }
+    val hasMapPin = remember(cellKey) { Hub.map?.findByDeviceId(cellKey) != null }
+
+    ModalBottomSheet(
+        onDismissRequest = onDismiss,
+        sheetState = sheetState,
+        containerColor = C.bg,
+    ) {
+        Column(
+            Modifier
+                .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 16.dp, vertical = 4.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(if (flag != null) "🗼" else "📶", fontSize = 22.sp)
+                Spacer(Modifier.width(10.dp))
+                Column(Modifier.weight(1f)) {
+                    Text(
+                        "$net ${obs.rat}" + if (obs.serving) " (Serving)" else " (Neighbour)",
+                        color = if (flag != null) C.red else C.text,
+                        fontSize = 16.sp,
+                        fontWeight = FontWeight.Bold,
+                    )
+                    Text(
+                        listOfNotNull(obs.bandLabel, mhz?.let { "${"%.1f".format(it)} MHz DL" }, "${obs.dbm} dBm").joinToString(" · "),
+                        color = C.muted,
+                        fontSize = 11.5.sp,
+                    )
+                }
+            }
+
+            Card(accent = if (flag != null) C.red else C.cyan) {
+                if (flag != null) {
+                    Text("⚠ $flag", color = C.red, fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(bottom = 6.dp))
+                }
+                Text("PLMN (MCC-MNC): ${obs.mccMnc} ($net)", color = C.text, fontSize = 12.sp, fontFamily = Mono)
+                if (brk != null) {
+                    Text(
+                        "Physical Site: eNodeB ${brk.eNodeBId} · Sector ${brk.sectorId}" +
+                            if (sameSiteCount > 0) " (+$sameSiteCount other sector/carrier on this mast)" else "",
+                        color = C.green, fontSize = 12.sp, fontFamily = Mono, modifier = Modifier.padding(top = 3.dp),
+                    )
+                }
+                Text("Cell ID: ${obs.cellId} · ${obs.pciPsc}", color = C.text, fontSize = 12.sp, fontFamily = Mono, modifier = Modifier.padding(top = 3.dp))
+                Text("TAC / LAC: ${obs.tacLac} · Channel: ${obs.channel}", color = C.text, fontSize = 12.sp, fontFamily = Mono, modifier = Modifier.padding(top = 3.dp))
+                obs.timingAdvance?.let { ta ->
+                    Text("Timing Advance: $ta (~${(ta * 78.12).toInt()} m radius)", color = C.cyan, fontSize = 12.sp, fontFamily = Mono, modifier = Modifier.padding(top = 3.dp))
+                }
+                if (!obs.trusted) {
+                    Text("⚠ Modem band vs EARFCN mismatch (excluded from CSS baseline)", color = C.amber, fontSize = 11.5.sp, modifier = Modifier.padding(top = 4.dp))
+                }
+            }
+
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                if (hasMapPin) {
+                    PillButton("🗺 Show on Map", C.cyan) {
+                        Hub.showDeviceOnMap(cellKey, "$net ${obs.rat}")
+                        onDismiss()
+                    }
+                }
+                PillButton("📋 Copy Cell", C.muted) {
+                    val clip = listOfNotNull(
+                        "$net ${obs.rat}",
+                        "PLMN ${obs.mccMnc}",
+                        brk?.let { "eNodeB ${it.eNodeBId} sec ${it.sectorId}" },
+                        "CID ${obs.cellId}",
+                        "TAC ${obs.tacLac}",
+                        obs.channel,
+                        obs.pciPsc,
+                        "${obs.dbm} dBm",
+                    ).joinToString(" | ")
+                    copyPlain(ctx, "Cell tower", clip)
                 }
             }
 

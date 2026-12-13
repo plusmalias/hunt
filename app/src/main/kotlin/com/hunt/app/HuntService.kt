@@ -38,6 +38,15 @@ import kotlinx.coroutines.launch
 
 data class RadioSettings(val lna: Int = 32, val vga: Int = 30, val amp: Boolean = false)
 
+/** Cross-tab request to jump straight to the Map tab and center/inspect a captured item or coordinate. */
+data class MapJumpRequest(
+    val deviceId: String? = null,
+    val lat: Double? = null,
+    val lon: Double? = null,
+    val title: String? = null,
+    val seq: Long = System.nanoTime(),
+)
+
 /** Everything the UI observes, published by the service. */
 data class HubState(
     val radio: String = "No HackRF connected",
@@ -127,10 +136,15 @@ object Hub {
         service?.replanAsync()
     }
     fun lock(t: LockedTarget?) = engine.lockTarget(t)
+    fun clearTrackDf() = engine.clearDirectionSamples()
     /** Bumped to ask the UI to show the Track tab. */
     val goTrack = MutableStateFlow(0)
+    /** Bumped to ask the UI to show the Alerts tab (e.g. when tuning HackRF Listen from Flipper). */
+    val goAlerts = MutableStateFlow(0)
     /** Set to an ICAO hex to jump straight to the Map tab centered on that live aircraft. */
     val goMapAircraft = MutableStateFlow<String?>(null)
+    /** Set to jump straight to the Map tab centered on a specific captured device or coordinate. */
+    val goMapTarget = MutableStateFlow<MapJumpRequest?>(null)
     /** Live 1090 MHz ADS-B aircraft tracker (decodes DF17/DF18 position, velocity, callsign, police/mil & orbit detection). */
     val adsb = com.hunt.core.adsb.AdsbTracker()
     /** Field diagnostics: rolling log of distinct raw BLE adverts heard, exportable to pin down real signatures. */
@@ -163,20 +177,41 @@ object Hub {
     fun setBleAutoAgc(on: Boolean) { bleAutoAgc = on; if (bleHackrf) service?.replanAsync() }
     /** Dedicated 1090 MHz ADS-B aircraft radar: the HackRF listens continuously at 1090 MHz 2 Msps. */
     @Volatile var adsbHackrf = false
-    /** Listen (analog voice): the HackRF leaves the sweep and plays this frequency until stopped. 0 = off. */
+    /** Listen (analog voice / OOK): the HackRF leaves the sweep and plays this frequency until stopped. 0 = off. */
     @Volatile var listenMHz = 0.0
-    fun listen(mhz: Double) { listenMHz = mhz; service?.replanAsync() }
-    fun stopListen() { listenMHz = 0.0; service?.replanAsync() }
+    @Volatile var listenAmOverride: Boolean? = null
+    fun listen(mhz: Double, amOverride: Boolean? = null) {
+        listenMHz = mhz
+        listenAmOverride = amOverride
+        service?.replanAsync()
+    }
+    fun listenFromExternalTab(mhz: Double, amOverride: Boolean? = null) {
+        listen(mhz, amOverride)
+        goAlerts.value++
+    }
+    fun toggleListenModulation() {
+        if (listenMHz <= 0.0) return
+        val cur = listenIsAm(listenMHz)
+        listenAmOverride = !cur
+        service?.replanAsync()
+    }
+    fun stepListenKhz(deltaKhz: Double) {
+        if (listenMHz <= 0.0) return
+        val next = (listenMHz + deltaKhz / 1000.0).coerceIn(1.0, 6000.0)
+        listenMHz = next
+        service?.replanAsync()
+    }
+    fun stopListen() { listenMHz = 0.0; listenAmOverride = null; service?.replanAsync() }
     /** While listening: save [seconds] of raw IQ (signed 8-bit I/Q, 2 Msps, ~4 MB/s) + a SigMF description. */
     fun recordIq(seconds: Int) { service?.startIqCaptureAsync(seconds) }
     fun toggleBookmark(mhz: Double) { store?.toggleBookmark("%.4f".format(java.util.Locale.US, mhz)) }
     fun setOfflineMap(on: Boolean) { store?.offlineMap = on }
     fun setClassicScan(on: Boolean) { store?.btClassicScan = on; service?.let { ClassicScanner.setEnabled(it, on) } }
     fun setAdsbInAll(on: Boolean) { store?.adsbInAll = on; service?.replanAsync() }
-    /** Airband is AM; everything else here is narrowband FM. */
-    fun listenIsAm(mhz: Double) = mhz in 108.0..137.0
+    /** Airband (108-137) and OOK ISM (315/433.92) default to AM; voice LMR defaults to NFM; user override wins. */
+    fun listenIsAm(mhz: Double): Boolean = listenAmOverride ?: com.hunt.core.detect.RfPresets.defaultAm(mhz)
     /** What the HackRF sweeps (All / Drones / Cells / Room); also leaves long-range Bluetooth & dedicated ADS-B modes. */
-    fun watch(m: Mode) { bleHackrf = false; adsbHackrf = false; scope = null; listenMHz = 0.0; setMode(m) }
+    fun watch(m: Mode) { bleHackrf = false; adsbHackrf = false; scope = null; listenMHz = 0.0; listenAmOverride = null; setMode(m) }
     /** The Scope tab's running scan (name), or null. Set by startScope; any other mode change clears it. */
     @Volatile var scope: String? = null
     /** Scoped scan: the HackRF looks only for this (its own bands, long-range Bluetooth, or continuous 1090 MHz ADS-B). */
@@ -209,6 +244,12 @@ object Hub {
     fun longRangeBle(on: Boolean) { bleHackrf = on; if (on) { adsbHackrf = false; listenMHz = 0.0 }; service?.replanAsync() }
     fun dedicatedAdsb(on: Boolean) { adsbHackrf = on; if (on) { bleHackrf = false; listenMHz = 0.0 }; service?.replanAsync() }
     fun showAircraftOnMap(icao: String) { goMapAircraft.value = icao }
+    fun showDeviceOnMap(deviceId: String, title: String? = null) {
+        goMapTarget.value = MapJumpRequest(deviceId = deviceId, title = title)
+    }
+    fun showCoordOnMap(lat: Double, lon: Double, title: String? = null) {
+        goMapTarget.value = MapJumpRequest(lat = lat, lon = lon, title = title)
+    }
     /** Companion on: the PortaPack stays in Mayhem and gets the phone's time + GPS. Off: switch it to HackRF as before. */
     fun setCompanion(on: Boolean) { store?.companion = on; service?.let { s -> s.scopeLaunchConnect() } }
     /** Switch preferred USB radio (Auto / HackRF / ESP32) — strictly one active at a time. */
@@ -393,6 +434,7 @@ class HuntService : Service() {
         ClassicScanner.onSightings = { list ->
             val now = Hub.now()
             for (r in list) recorder?.radio(now, r.source, r.id, r.kind, r.rssi, r.label)
+            runCatching { map?.observeClassic(now, sensors.state.value.location, ClassicScanner.devices.value, Hub.engine.mine.toSet()) }
             scope.launch { Hub.engine.onPhoneRadios(now, list) }
         }
         runCatching { ClassicScanner.setEnabled(this, store.btClassicScan) }
@@ -528,7 +570,7 @@ class HuntService : Service() {
                         dataRate = if (hackrf != null) rate else 0f, dataAgeS = watchdog.silentMs(monoMs).let { if (it < 0) -1 else (it / 1000).toInt() },
                         wdResets = watchdog.resets, battery = battery, charging = charging, recLowSpace = rec?.lowSpace == true,
                         listenMHz = if (listening != 0.0) (if (listenTuned != 0.0) listenTuned else listening) else 0.0,
-                        listenAm = Hub.listenIsAm(listening), listenDb = listenDb, listenOpen = listenOpen,
+                        listenAm = listenAmNow, listenDb = listenDb, listenOpen = listenOpen,
                         listenLooks = listenLooks, bookmarks = store.bookmarks(), offlineMap = store.offlineMap, classicScan = store.btClassicScan,
                         iqLeftS = ((iqLeft + com.hunt.core.dsp.ChannelRx.FS * 2 - 1) / (com.hunt.core.dsp.ChannelRx.FS * 2)).toInt(), iqLast = iqLast,
                         activeRadio = activeRadio, usbRadioChoice = choice, hackrfPresent = hackrfPresent, espPresent = espPresent,
@@ -763,6 +805,7 @@ class HuntService : Service() {
     // ---- Listen: one voice channel from IQ (core ChannelRx) to the phone speaker. Receive only.
     @Volatile private var listening = 0.0          // MHz being played (as requested), 0 = off
     @Volatile private var listenTuned = 0.0        // exact channel found by the fine search
+    @Volatile private var listenAmNow = false
     @Volatile private var listenDb = -99
     @Volatile private var listenOpen = false
     @Volatile private var audio: android.media.AudioTrack? = null
@@ -854,6 +897,7 @@ class HuntService : Service() {
     private fun startListen(h: HackRf, mhz: Double) {
         val st = Hub.settings
         val am = Hub.listenIsAm(mhz)
+        listenAmNow = am
         val step = if (am) 25_000L else 12_500L
         val centre = Math.round(mhz * 1e6 / step) * step
         val rate = com.hunt.core.dsp.ChannelRx.AUDIO_HZ
@@ -1017,7 +1061,8 @@ class HuntService : Service() {
         val h = hackrf ?: return
         val lf = Hub.listenMHz
         if (lf > 0) {
-            if (!force && listening == lf) return
+            val wantAm = Hub.listenIsAm(lf)
+            if (!force && listening == lf && listenAmNow == wantAm) return
             listening = lf; bleRx = false; adsbRxMode = false; plan = null
             startListen(h, lf)
             return

@@ -156,6 +156,32 @@ class MapStore(ctx: Context, private val currentSession: String?) {
         if (changed) bump(false)
     }
 
+    /** Ingest opt-in Bluetooth Classic (BR/EDR) inquiry hits into the persistent capture map + LocateTracker. */
+    fun observeClassic(
+        t: Double,
+        loc: Location?,
+        classic: List<ClassicDev>,
+        mine: Set<String>,
+    ) {
+        if (loc == null || loc.accM > 100 || classic.isEmpty()) return
+        val recentMs = System.currentTimeMillis() - 90_000
+        var changed = false
+        synchronized(lock) {
+            val track = recentFixes.toList().ifEmpty { listOf(MapAgg.Fix(t, loc.lat, loc.lon, loc.accM)) }
+            for (d in classic) {
+                if (d.mac.isEmpty() || d.mac in mine || d.lastMs < recentMs) continue
+                val heard = d.lastMs / 1000.0
+                val at = MapAgg.positionAt(track, heard, stillS = 60.0) ?: MapAgg.Fix(t, loc.lat, loc.lon, loc.accM)
+                val grp = MapAgg.bleGroupFor(d.kind, d.label)
+                val vendor = com.hunt.core.ident.Vendors.ouiName(d.mac)
+                val detail = "Classic BR/EDR · ${d.cls}" + (d.name?.takeIf { it.isNotBlank() && it != d.label }?.let { " · “$it”" } ?: "")
+                if (put(Layer.BLE, d.mac, d.label, d.kind, vendor, detail, d.rssi, at, heard, null, grp)) changed = true
+                Hub.locate.observe(d.mac, d.rssi, at.lat, at.lon, at.accM, d.lastMs)
+            }
+        }
+        if (changed) bump(false)
+    }
+
     /**
      * Record positioned 1090 MHz ADS-B aircraft in the capture map (Layer.AIRCRAFT) using the aircraft's own
      * broadcast GPS coordinates (exactLat/exactLon), so flights persist across walk history and GeoJSON/KML exports.
@@ -252,6 +278,19 @@ class MapStore(ctx: Context, private val currentSession: String?) {
     }
 
     fun snapshot(): Pair<List<MapItem>, List<MapEvent>> = synchronized(lock) { items.values.toList() to events.toList() }
+
+    /** O(1) lookup across map layers for a specific device ID (BLE MAC, Wi-Fi BSSID, Cell key, or Aircraft ICAO). */
+    fun findByDeviceId(deviceId: String): MapItem? {
+        if (deviceId.isBlank()) return null
+        synchronized(lock) {
+            for (layer in Layer.entries) {
+                items[MapAgg.key(layer, deviceId)]?.let { return it }
+                items[MapAgg.key(layer, deviceId.uppercase())]?.let { return it }
+                items[MapAgg.key(layer, deviceId.lowercase())]?.let { return it }
+            }
+        }
+        return null
+    }
 
     /** Wipes the map (old sessions are not re-imported). */
     fun clear() {

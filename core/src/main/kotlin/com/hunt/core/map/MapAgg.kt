@@ -1211,6 +1211,47 @@ object MapAgg {
     fun lteENodeBId(cellId: String): Long? =
         if (validCellId(cellId)) cellId.toLongOrNull()?.takeIf { it in 0..268435455 }?.shr(8) else null
 
+    data class LteCellBreakdown(val eNodeBId: Long, val sectorId: Int)
+
+    /** Decodes a 28-bit LTE ECI into its physical 20-bit eNodeB site ID and 8-bit sector/carrier ID (0..255). */
+    fun lteCellBreakdown(cellId: String): LteCellBreakdown? {
+        if (!validCellId(cellId)) return null
+        val eci = cellId.toLongOrNull()?.takeIf { it in 1..268435454L } ?: return null
+        return LteCellBreakdown(eNodeBId = eci shr 8, sectorId = (eci and 0xFFL).toInt())
+    }
+
+    /** Exact 3GPP TS 36.101 LTE downlink centre frequency in MHz from EARFCN, or null if outside common bands. */
+    fun lteDownlinkMHz(earfcn: Int): Double? = when (earfcn) {
+        in 0..599 -> 2110.0 + 0.1 * (earfcn - 0)          // B1
+        in 600..1199 -> 1930.0 + 0.1 * (earfcn - 600)     // B2
+        in 1200..1949 -> 1805.0 + 0.1 * (earfcn - 1200)   // B3
+        in 1950..2399 -> 2110.0 + 0.1 * (earfcn - 1950)   // B4
+        in 2400..2649 -> 869.0 + 0.1 * (earfcn - 2400)    // B5
+        in 2750..3449 -> 2620.0 + 0.1 * (earfcn - 2750)   // B7
+        in 3450..3799 -> 925.0 + 0.1 * (earfcn - 3450)    // B8
+        in 5010..5179 -> 729.0 + 0.1 * (earfcn - 5010)    // B12
+        in 5180..5279 -> 746.0 + 0.1 * (earfcn - 5180)    // B13
+        in 5730..5849 -> 734.0 + 0.1 * (earfcn - 5730)    // B17
+        in 6150..6449 -> 791.0 + 0.1 * (earfcn - 6150)    // B20
+        in 9210..9659 -> 758.0 + 0.1 * (earfcn - 9210)    // B28 (700 APT)
+        in 38650..39649 -> 2300.0 + 0.1 * (earfcn - 38650) // B40 (2300 TDD)
+        in 41590..43589 -> 3400.0 + 0.1 * (earfcn - 41590) // B42 (3500 TDD)
+        in 66436..67335 -> 2110.0 + 0.1 * (earfcn - 66436) // B66
+        else -> null
+    }
+
+    /** Total walked distance in metres across multi-segment GPS tracks (never bridging across segment breaks). */
+    fun trackDistanceM(segments: List<List<com.hunt.core.engine.Location>>): Double {
+        var sum = 0.0
+        for (seg in segments) {
+            for (i in 1 until seg.size) {
+                val a = seg[i - 1]; val b = seg[i]
+                sum += distanceBearing(a.lat, a.lon, b.lat, b.lon).first
+            }
+        }
+        return sum
+    }
+
     /**
      * Cell-site-simulator evidence from the phone's own cell list. Only strong signs, no "unusual cell" guesses:
      *  - any 2G GSM cell: Australia switched 2G off (Telstra 2016, Optus / Vodafone 2017-18);
@@ -1316,7 +1357,7 @@ object MapAgg {
             // More than 30 s from any fix: the sighting is kept, but it can't move the position estimate.
             val fix = positionAt(good, r.t, stillS = 30.0) ?: continue
             if (r.t < good.first().t - 30.0) continue
-            val layer = when (r.source) { "ble" -> Layer.BLE; "wifi" -> Layer.WIFI; "cell" -> Layer.CELL; else -> continue }
+            val layer = when (r.source) { "ble", "btc" -> Layer.BLE; "wifi" -> Layer.WIFI; "cell" -> Layer.CELL; else -> continue }
             val key = key(layer, r.id)
             // Cell ids are rat|mccmnc|tac|cid; serving state isn't recorded, so only the 2G rule applies here.
             val flag = if (layer == Layer.CELL) cellFlag(r.kind, r.id.split('|').getOrElse(1) { "" }, false, true) else null

@@ -454,6 +454,18 @@ class FlipperBle(
         engine.listDirectory(path, onComplete)
     }
 
+    /** Re-queries GATT Battery (0x180F) + Firmware Revision (0x180A) through the serialized GattOp queue. */
+    fun refreshTelemetry() {
+        val g = gatt ?: return
+        if (!isReady || closing) return
+        g.getService(SVC_BATTERY)?.getCharacteristic(CHR_BATTERY)?.let {
+            enqueueOp(GattOp.ReadChar(it, "battery"))
+        }
+        g.getService(SVC_DIS)?.getCharacteristic(CHR_FIRMWARE)?.let {
+            enqueueOp(GattOp.ReadChar(it, "firmware_version"))
+        }
+    }
+
     fun disconnect(reason: String = "BLE disconnected") {
         closing = true
         stopScan()
