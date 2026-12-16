@@ -155,6 +155,9 @@ private fun App() {
     LaunchedEffect(goAlerts) { if (goAlerts > 0) sel = Screen.ALERTS }
     LaunchedEffect(goMapAircraft) { if (goMapAircraft != null) sel = Screen.MAP }
     LaunchedEffect(goMapTarget) { if (goMapTarget != null) sel = Screen.MAP }
+    val goVideo by com.hunt.app.Video.goVideo.collectAsState()
+    val videoStatus by com.hunt.app.Video.status.collectAsState()
+    LaunchedEffect(goVideo) { if (goVideo > 0) sel = Screen.SCOPE }
     LaunchedEffect(goFlipper) { if (goFlipper > 0 && BuildConfig.HAS_FLIPPER) sel = Screen.FLIPPER }
 
     val alertCount = remember(hub.hunt?.active, hub.sensors.ble, hub.mine) {
@@ -202,7 +205,7 @@ private fun App() {
                     val dotColor: Color? = when (t.screen) {
                         Screen.DEVICES -> if (trackLocked) C.cyan else null
                         Screen.MAP -> if (hub.aircraft.isNotEmpty()) Color(0xFF38BDF8) else null
-                        Screen.SCOPE -> if (scopeActive) C.green else null
+                        Screen.SCOPE -> if (videoStatus.active) (if (videoStatus.locked) C.green else C.amber) else if (scopeActive) C.green else null
                         Screen.ESP -> if (espStatus.armed) C.red else if (hub.espConnected) C.green else null
                         Screen.FLIPPER -> if (flipperState == FlipperLink.State.SCREEN) C.cyan else if (flipperOnline) C.green else null
                         else -> null

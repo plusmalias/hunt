@@ -40,7 +40,7 @@ class GovRadioDetector(
         /**
          * VHF land mobile 148–174 MHz: rural fire brigades, SES, councils, farms, rail — but also pagers and marine VHF.
          * Too mixed to say who is talking, so it is shown, never alerted (HuntEngine.NO_ALERT_KINDS).
-         * Field case 2026-11-10: a fire truck across the road keyed up here (~149 MHz), not in the 400 MHz band.
+         * Field case: a nearby fire truck keyed up here (~149 MHz), not in the 400 MHz band.
          */
         fun vhf() = GovRadioDetector(148.0e6, 174.0e6, "vhf-radio", "vhf_radio", "VHF two-way radio", "VHF land mobile 148–174 MHz",
             "VHF is used by rural fire brigades, SES, councils, farms and rail, and also by pagers and boats: a transmitter is close (not who).")

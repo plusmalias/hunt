@@ -39,6 +39,8 @@ class HackRf(private val usb: UsbManager, val device: UsbDevice) {
         private const val STYLE_INTERLEAVED = 1
 
         fun isHackRf(d: UsbDevice) = d.vendorId == VID && d.productId == PID_HACKRF_ONE
+        private const val QUEUE_DEPTH = 8
+        private const val QUEUE_BYTES = 262_144
     }
 
     private var conn: UsbDeviceConnection? = null
@@ -249,7 +251,8 @@ class HackRf(private val usb: UsbManager, val device: UsbDevice) {
      * chunks on the reader thread. Used for Bluetooth decoding (4 Msps on one advertising channel).
      */
     fun startRx(freqHz: Long, rateHz: Long, filterHz: Int, lna: Int, vga: Int, amp: Boolean,
-                onIq: (ByteArray, Int) -> Unit, onError: (String) -> Unit, onRecover: (String) -> Unit = {}) {
+                onIq: (ByteArray, Int) -> Unit, onError: (String) -> Unit, onRecover: (String) -> Unit = {},
+                transferBytes: Int = 262_144, queued: Boolean = false) {
         stop()
         val c = conn ?: return onError("HackRF not open")
         val rate = ByteArray(8); le32(rateHz, rate, 0); le32(1L, rate, 4)
@@ -262,8 +265,39 @@ class HackRf(private val usb: UsbManager, val device: UsbDevice) {
         val gen = ++generation
         running = true
         fun live() = running && generation == gen
+        // Queued native receive (several transfers always in flight): no gaps for the HackRF FIFO to overflow in.
+        if (queued && UsbRxNative.available) {
+            val h = runCatching { UsbRxNative.nStart(c.fileDescriptor, ep.address, QUEUE_DEPTH, QUEUE_BYTES) }.getOrDefault(0L)
+            if (h != 0L) {
+                synchronized(nativeLock) { nativeRx = h }
+                thread = Thread({
+                    val buf = ByteArray(QUEUE_BYTES)
+                    var lastProcErr = 0L
+                    try {
+                        while (true) {
+                            val n = UsbRxNative.nRead(h, buf)
+                            if (n < 0) {
+                                if (n != -1 && live()) onError(if (!stillAttached()) "HackRF USB link lost (power or cable)" else "USB read failed ($n)")
+                                break
+                            }
+                            if (n == 0 || !live()) continue          // empty URB, or draining after stop()
+                            try { onIq(buf, n) } catch (e: Exception) {
+                                val now = System.currentTimeMillis()
+                                if (now - lastProcErr > 10_000) { lastProcErr = now; onRecover("processing error (radio kept running): ${e.javaClass.simpleName}: ${e.message}") }
+                            }
+                        }
+                    } finally {
+                        synchronized(nativeLock) { if (nativeRx == h) nativeRx = 0L }
+                        UsbRxNative.nFree(h)
+                    }
+                }, "hackrf-rx-q").apply { isDaemon = true; start() }
+                return
+            }
+            onRecover("queued USB receive unavailable — using blocking reads")
+        }
         thread = Thread({
-            val buf = ByteArray(262_144)
+            // Larger transfers = fewer gaps between blocking reads (each gap loses samples at high rates, e.g. 20 Msps video).
+            val buf = ByteArray(transferBytes)
             var fails = 0
             var lastProcErr = 0L
             try {
@@ -291,9 +325,13 @@ class HackRf(private val usb: UsbManager, val device: UsbDevice) {
         }, "hackrf-rx").apply { isDaemon = true; start() }
     }
 
+    private val nativeLock = Any()
+    private var nativeRx = 0L
+
     fun stop() {
         running = false
         generation++
+        synchronized(nativeLock) { if (nativeRx != 0L) UsbRxNative.nCancel(nativeRx) }   // reader drains, frees, exits
         val t = thread
         if (t != null && Thread.currentThread() !== t) t.join(1500)   // never join ourselves (error path)
         thread = null

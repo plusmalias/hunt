@@ -192,6 +192,9 @@ private fun SessionHistoryRow(row: SessionAlertRow, hub: HubState) {
             if (hub.radioOk && f.freqMHz > 0 && f.kind in setOf("gov_radio", "vhf_radio", "uhf_cb")) {
                 PillButton("Listen", C.green) { Hub.listen(f.freqMHz) }
             }
+            if (hub.radioOk && f.kind in setOf("fpv_video", "camera_analog") && f.freqMHz in 5000.0..6000.0) {
+                PillButton("📺 Watch video", C.violet) { com.hunt.app.Video.watchFromAlert(f.freqMHz) }
+            }
             if (hasMap) {
                 PillButton("🗺 Map", C.blue) {
                     if (f.deviceId.isNotEmpty() && Hub.map?.findByDeviceId(f.deviceId) != null) {

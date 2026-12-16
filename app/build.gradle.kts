@@ -6,6 +6,9 @@ plugins {
 android {
     namespace = "com.hunt.app"
     compileSdk = 34
+    ndkVersion = "27.3.13750724"
+    // Native FM video demodulator (live FPV video, 20 Msps hot path). Kotlin fallback if the library is missing.
+    externalNativeBuild { ndkBuild { path = file("src/main/cpp/Android.mk") } }
 
     defaultConfig {
         applicationId = "com.hunt.app"
@@ -13,6 +16,8 @@ android {
         targetSdk = 34
         versionCode = 5
         versionName = "0.1.4"
+        ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
+        externalNativeBuild { ndkBuild { arguments += "NDK_APPLICATION_MK=${projectDir}/src/main/cpp/Application.mk" } }
     }
 
     buildTypes {

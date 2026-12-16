@@ -181,6 +181,7 @@ object Hub {
     @Volatile var listenMHz = 0.0
     @Volatile var listenAmOverride: Boolean? = null
     fun listen(mhz: Double, amOverride: Boolean? = null) {
+        Video.offForOtherMode()
         listenMHz = mhz
         listenAmOverride = amOverride
         service?.replanAsync()
@@ -211,11 +212,12 @@ object Hub {
     /** Airband (108-137) and OOK ISM (315/433.92) default to AM; voice LMR defaults to NFM; user override wins. */
     fun listenIsAm(mhz: Double): Boolean = listenAmOverride ?: com.hunt.core.detect.RfPresets.defaultAm(mhz)
     /** What the HackRF sweeps (All / Drones / Cells / Room); also leaves long-range Bluetooth & dedicated ADS-B modes. */
-    fun watch(m: Mode) { bleHackrf = false; adsbHackrf = false; scope = null; listenMHz = 0.0; listenAmOverride = null; setMode(m) }
+    fun watch(m: Mode) { Video.offForOtherMode(); bleHackrf = false; adsbHackrf = false; scope = null; listenMHz = 0.0; listenAmOverride = null; setMode(m) }
     /** The Scope tab's running scan (name), or null. Set by startScope; any other mode change clears it. */
     @Volatile var scope: String? = null
     /** Scoped scan: the HackRF looks only for this (its own bands, long-range Bluetooth, or continuous 1090 MHz ADS-B). */
     fun startScope(name: String, mode: Mode?, hackrfBle: Boolean, hackrfAdsb: Boolean = false) {
+        Video.offForOtherMode()
         listenMHz = 0.0
         when {
             hackrfAdsb -> { setMode(Mode.ALL); dedicatedAdsb(true) }
@@ -241,8 +243,10 @@ object Hub {
         }
     }
     fun clearMine() { engine.mine.clear(); store?.setMine(emptySet()) }
-    fun longRangeBle(on: Boolean) { bleHackrf = on; if (on) { adsbHackrf = false; listenMHz = 0.0 }; service?.replanAsync() }
-    fun dedicatedAdsb(on: Boolean) { adsbHackrf = on; if (on) { bleHackrf = false; listenMHz = 0.0 }; service?.replanAsync() }
+    fun longRangeBle(on: Boolean) { bleHackrf = on; if (on) { Video.offForOtherMode(); adsbHackrf = false; listenMHz = 0.0 }; service?.replanAsync() }
+    fun dedicatedAdsb(on: Boolean) { adsbHackrf = on; if (on) { Video.offForOtherMode(); bleHackrf = false; listenMHz = 0.0 }; service?.replanAsync() }
+    /** Video took the HackRF: listen / long-range BLE / dedicated ADS-B / scoped sweep stop (they resume as normal sweeping after). */
+    fun clearOtherHackRfModes() { listenMHz = 0.0; listenAmOverride = null; bleHackrf = false; adsbHackrf = false; scope = null }
     fun showAircraftOnMap(icao: String) { goMapAircraft.value = icao }
     fun showDeviceOnMap(deviceId: String, title: String? = null) {
         goMapTarget.value = MapJumpRequest(deviceId = deviceId, title = title)
@@ -468,7 +472,7 @@ class HuntService : Service() {
                     if (watchdog.shouldReset(monoMs)) {
                         logConn("watchdog: no data from the HackRF — reopening (reset ${watchdog.resets})")
                         synchronized(this@HuntService) {
-                            hackrf?.let { h -> runCatching { h.close() }; hackrf = null; plan = null; bleRx = false; adsbRxMode = false
+                            hackrf?.let { h -> runCatching { h.close() }; hackrf = null; plan = null; bleRx = false; adsbRxMode = false; videoKey = null; Video.stopDecode()
                                 radioOk = false; radioText = "HackRF stalled — reopening…" }
                         }
                         Hub.engine.onRadioReset()
@@ -668,6 +672,7 @@ class HuntService : Service() {
             hackrf = null; plan = null; bleRx = false; adsbRxMode = false
             Hub.engine.onRadioReset()
         }
+        if (videoKey != null) { videoKey = null; Video.stopDecode() }
         if (audio != null) { stopAudio(); listening = 0.0 }
         radioOk = false
     }
@@ -884,7 +889,7 @@ class HuntService : Service() {
             synchronized(this@HuntService) {
                 if (hackrf === h) {
                     runCatching { h.close() }
-                    hackrf = null; plan = null; bleRx = false; adsbRxMode = false
+                    hackrf = null; plan = null; bleRx = false; adsbRxMode = false; videoKey = null
                     if (stopListenAudio) listening = 0.0
                     radioText = msg; radioOk = false
                 }
@@ -1056,9 +1061,24 @@ class HuntService : Service() {
         )
     }
 
+    @Volatile private var videoKey: String? = null
+
     @Synchronized
     fun replan(force: Boolean) {
         val h = hackrf ?: return
+        // Live FPV video owns the HackRF while wanted (20 Msps raw IQ; everything else pauses).
+        if (Video.wanted) {
+            val key = Video.configKey()
+            if (!force && videoKey == key) return
+            if (listening != 0.0) { listening = 0.0; h.stop(); stopAudio() }
+            videoKey = key; bleRx = false; adsbRxMode = false; plan = null
+            logConn("video ${"%.1f".format(Video.wantMhz)} MHz @ ${Video.rate / 1_000_000.0} Msps")
+            Video.start(h, this,
+                onData = { watchdog.data(android.os.SystemClock.elapsedRealtime()) },
+                onError = { msg -> videoKey = null; teardownHackRfAsync(h, msg) })
+            return
+        }
+        if (videoKey != null) { videoKey = null; plan = null; h.stop(); Video.stopDecode(); logConn("video stopped") }
         val lf = Hub.listenMHz
         if (lf > 0) {
             val wantAm = Hub.listenIsAm(lf)

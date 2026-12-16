@@ -25,6 +25,8 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -176,13 +178,17 @@ fun ScopeScreen(hub: HubState) {
     // null = 2-column mission grid; non-null = focused mission console for that Scope
     var openScopeName by rememberSaveable { mutableStateOf<String?>(null) }
     val openScope = openScopeName?.let { n -> Scope.entries.firstOrNull { it.name == n } }
+    // Drones mission: 0 = detection list, 1 = live analog FPV video (HackRF raw IQ -> PAL/NTSC picture).
+    var dronesView by rememberSaveable { mutableStateOf(0) }
+    val goVideo by com.hunt.app.Video.goVideo.collectAsState()
+    LaunchedEffect(goVideo) { if (goVideo > 0) { openScopeName = Scope.DRONES.name; dronesView = 1 } }
 
     BackHandler(enabled = openScope != null) { openScopeName = null }
 
     if (openScope == null) {
         ScopeMissionGrid(hub = hub, onOpen = { openScopeName = it.name })
     } else {
-        ScopeMissionDetail(hub = hub, scope = openScope, onBack = { openScopeName = null })
+        ScopeMissionDetail(hub = hub, scope = openScope, onBack = { openScopeName = null }, dronesView = dronesView, onDronesView = { dronesView = it })
     }
 }
 
@@ -349,7 +355,7 @@ private fun ScopeTile(
 }
 
 @Composable
-private fun ScopeMissionDetail(hub: HubState, scope: Scope, onBack: () -> Unit) {
+private fun ScopeMissionDetail(hub: HubState, scope: Scope, onBack: () -> Unit, dronesView: Int = 0, onDronesView: (Int) -> Unit = {}) {
     val on = running(hub, scope)
     Column(Modifier.fillMaxSize()) {
         // Clean focused top navigation bar (replaces horizontal pill strip)
@@ -396,6 +402,12 @@ private fun ScopeMissionDetail(hub: HubState, scope: Scope, onBack: () -> Unit) 
             when (scope) {
                 Scope.CAMERAS -> SweepScreen(hub)
                 Scope.AIRCRAFT -> AircraftScopePage(hub, scope)
+                Scope.DRONES -> Column(Modifier.fillMaxSize()) {
+                    val video by com.hunt.app.Video.status.collectAsState()
+                    Seg(listOf("Detect", if (video.active) "📺 Live video ●" else "📺 Live video"), dronesView,
+                        Modifier.padding(horizontal = 12.dp, vertical = 8.dp)) { onDronesView(it) }
+                    Box(Modifier.weight(1f)) { if (dronesView == 1) VideoScreen(hub) else ScopePage(hub, scope) }
+                }
                 Scope.CELLS -> Column(Modifier.fillMaxSize()) {
                     if (scope.what.isNotEmpty()) {
                         Text(scope.what, color = C.muted, fontSize = 11.5.sp, modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp))
